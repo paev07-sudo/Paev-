@@ -41,12 +41,13 @@ export const MENU = {
   },
   drinks: {
     label: 'Boissons & desserts',
-    tag: 'Pour finir sur une note sucrée',
+    tag: 'Canettes 33 cl bien fraîches',
     items: [
-      { name: 'Soda 33 cl', desc: 'Cola, citron, orange, thé froid', price: 3.5 },
+      { name: 'Coca-Cola · Zero · Cherry', desc: 'Canette 33 cl', price: 3.5 },
+      { name: 'Fanta · Oasis Tropical', desc: 'Canette 33 cl', price: 3.5 },
+      { name: 'Ice Tea pêche', desc: 'Canette 33 cl', price: 3.5 },
       { name: 'Eau minérale 50 cl', desc: 'Plate ou gazeuse', price: 3 },
       { name: 'Tiramisu maison', desc: 'Mascarpone, café, cacao', price: 7, star: true },
-      { name: 'Panna cotta', desc: 'Coulis de fruits rouges', price: 6.5 },
       { name: 'Fondant au chocolat', desc: 'Cœur coulant, servi tiède', price: 7 },
     ],
   },
