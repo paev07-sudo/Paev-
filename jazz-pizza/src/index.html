@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jazz Pizza Sàrl · Pizzas, kebabs & tacos · Territet-Montreux</title>
+<meta name="description" content="Jazz Pizza Sàrl, pizzas, kebabs et tacos à Territet, Montreux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="jp-logo" viewBox="0 0 200 200">
+    <defs><path id="jp-ring" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs>
+    <circle cx="100" cy="100" r="98" fill="#140f1d"/>
+    <circle cx="100" cy="100" r="94" fill="none" stroke="#f2b134" stroke-width="3"/>
+    <circle cx="100" cy="100" r="65" fill="none" stroke="#f2b134" stroke-width="1.4" opacity=".55"/>
+    <text font-family="'Bebas Neue', Impact, sans-serif" font-size="22" fill="#f6ecd9" letter-spacing="2"><textPath href="#jp-ring" textLength="492" lengthAdjust="spacing">JAZZ PIZZA ★ MONTREUX ★ PIZZAS · KEBABS · TACOS ★</textPath></text>
+    <circle cx="100" cy="100" r="60" fill="#0b0910"/>
+    <g fill="none" stroke="#2d2638" stroke-width=".9"><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="52.5"/><circle cx="100" cy="100" r="49"/><circle cx="100" cy="100" r="45.5"/><circle cx="100" cy="100" r="42"/></g>
+    <path d="M100,100 L149.24,108.68 A50,50 0 1 1 140.96,71.32 Z" fill="#e0a458"/>
+    <path d="M100,100 L143.33,107.64 A44,44 0 1 1 136.04,74.76 Z" fill="#c0392b"/>
+    <g fill="#f4d06f" opacity=".9"><circle cx="80" cy="92" r="9"/><circle cx="96" cy="122" r="8"/><circle cx="72" cy="118" r="6"/><circle cx="112" cy="76" r="7"/><circle cx="118" cy="120" r="6"/></g>
+    <g fill="#8e1f17"><circle cx="68" cy="104" r="7"/><circle cx="90" cy="72" r="7"/><circle cx="104" cy="130" r="7"/><circle cx="122" cy="126" r="6"/><circle cx="84" cy="110" r="5"/></g>
+    <g fill="#2f7d3a"><ellipse cx="78" cy="80" rx="5" ry="2.6" transform="rotate(-30 78 80)"/><ellipse cx="114" cy="108" rx="5" ry="2.6" transform="rotate(40 114 108)"/></g>
+    <circle cx="100" cy="100" r="3.2" fill="#f2b134"/>
+    <g fill="#f2b134">
+      <ellipse cx="129" cy="100" rx="6.4" ry="4.6" transform="rotate(-22 129 100)"/>
+      <rect x="133.6" y="74" width="2.6" height="25" rx="1"/>
+      <path d="M136.2,74 q10,6 7,17 q-1,-8 -7,-10 z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="loader" aria-hidden="true">
+  <svg class="loader-logo"><use href="#jp-logo"/></svg>
+  <p>Mise en place du groove…</p>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#hero" class="brand" aria-label="Jazz Pizza, accueil">
+    <svg class="brand-logo"><use href="#jp-logo"/></svg>
+    <span class="wordmark"><span class="wm-jazz">Jazz</span><span class="wm-pizza">Pizza</span></span>
+  </a>
+  <nav class="links">
+    <a href="#histoire">L’histoire</a>
+    <a href="#menu">La carte</a>
+    <a href="#infos">Infos</a>
+  </nav>
+  <a href="#infos" class="btn btn-small">Commander</a>
+</header>
+
+<main>
+  <section id="hero" class="section">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Territet · Montreux · Riviera vaudoise</p>
+      <h1 class="hero-title">
+        <span class="t-jazz" data-split>Jazz</span>
+        <span class="t-pizza" data-split>Pizza</span>
+      </h1>
+      <p class="lead">Pizzas, kebabs et tacos servis avec le groove de Montreux. Une carte qui se joue comme un standard : des classiques, et quelques improvisations maison.</p>
+      <div class="cta">
+        <a href="#menu" class="btn">Voir la carte</a>
+        <a href="#infos" class="btn btn-ghost">Nous trouver</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><span></span>Scroller</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Pizzas</span><i>♪</i><span>Kebabs</span><i>♪</i><span>Tacos</span><i>♪</i><span>Desserts</span><i>♪</i><span>Montreux</span><i>♪</i>
+      <span>Pizzas</span><i>♪</i><span>Kebabs</span><i>♪</i><span>Tacos</span><i>♪</i><span>Desserts</span><i>♪</i><span>Montreux</span><i>♪</i>
+    </div>
+  </div>
+
+  <section id="histoire" class="section">
+    <div class="story">
+      <p class="eyebrow">L’histoire</p>
+      <h2 class="reveal">Une pizza, ça se joue <em>comme un standard de jazz.</em></h2>
+      <p class="reveal">Au bord du Léman, entre le château de Chillon et les scènes du festival, Jazz Pizza a nourri Territet et Montreux. Pâte travaillée à la main, broche qui tourne tout le service, tacos grillés minute : chaque commande a son tempo.</p>
+      <p class="reveal">Le nom vient de la ville : ici la musique est partout, et la cuisine suit le même rythme.</p>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="8">0</b><span>parts par pizza</span></div>
+        <div class="stat reveal"><b data-count="33">0</b><span>tours à la minute</span></div>
+        <div class="stat reveal"><b data-count="6">0</b><span>sauces pour vos tacos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="menu-wrap">
+      <div class="menu-stage" aria-hidden="true">
+        <p class="stage-caption"><span id="stage-label">Pizzas</span><small id="stage-tag">Au feu de bois, pâte maison</small></p>
+      </div>
+      <div class="menu-panel">
+        <p class="eyebrow">La carte</p>
+        <h2 class="reveal">Choisissez <em>votre morceau.</em></h2>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="cards" id="cards" role="tabpanel"></div>
+        <div class="extras" id="extras"></div>
+        <p class="note">Prix en CHF, à titre indicatif.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="infos" class="section">
+    <div class="infos">
+      <p class="eyebrow">Infos pratiques</p>
+      <h2 class="reveal">On vous attend <em>au bord du lac.</em></h2>
+      <div class="info-grid">
+        <div class="info-card reveal">
+          <h3>Adresse</h3>
+          <p>Avenue de Chillon 70<br>1820 Territet · Montreux</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>Horaires</h3>
+          <p>Lun – Jeu · 11h – 14h / 17h – 23h<br>Ven – Sam · 11h – 00h<br>Dimanche · 17h – 23h</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>Commander</h3>
+          <p>Sur place, à l’emporter<br>et en livraison sur la Riviera</p>
+          <a class="btn btn-small" href="#hero">Téléphone à venir</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg class="footer-logo"><use href="#jp-logo"/></svg>
+  <p>© Jazz Pizza Sàrl · Territet-Montreux</p>
+</footer>
+
+<script>/*JS*/</script>
+</body>
+</html>
