@@ -9,8 +9,11 @@ const ev = (p: Partial<BabyEvent>): BabyEvent => ({ id: Math.random().toString()
 
 describe('summary', () => {
   it('ignore les entrées supprimées pour la dernière entrée', () => {
-    const l = latestByType([ev({ start: now - H }), ev({ start: now, deleted: true })])
+    const l = latestByType([ev({ start: now - H }), ev({ start: now, deleted: true })], now)
     expect(l.bottle!.start).toBe(now - H)
+  })
+  it('ignore une entrée saisie dans le futur', () => {
+    expect(latestByType([ev({ start: now - H }), ev({ start: now + 2 * H })], now).bottle!.start).toBe(now - H)
   })
   it('le sommeil se mesure depuis le réveil', () => {
     expect(refTime(ev({ type: 'sleep', start: now - 2 * H, end: now - H }))).toBe(now - H)

@@ -6,6 +6,8 @@ import { daySummary, latestByType, refTime } from '../lib/summary'
 import { describeDetail } from '../lib/describe'
 import { formatAgo, formatClock, formatDuration } from '../lib/time'
 import { formatAge, useSettings } from '../lib/settings'
+import { Forecast } from './Forecast'
+import { NextUp } from './NextUp'
 
 interface Props {
   events: BabyEvent[]
@@ -16,7 +18,7 @@ interface Props {
 
 export function Home({ events, now, onOpen, onToggle }: Props) {
   const { babyName, birthDate } = useSettings()
-  const latest = latestByType(events)
+  const latest = latestByType(events, now)
   const today = daySummary(events, now)
   const sleeping = latest.sleep?.end === null
   const hour = new Date(now).getHours()
@@ -32,11 +34,8 @@ export function Home({ events, now, onOpen, onToggle }: Props) {
         </h1>
       </header>
 
-      <div className="grid grid-cols-3 gap-2 rounded-3xl bg-white/[0.04] p-3 ring-1 ring-white/8">
-        <Stat label="Lait" value={`${today.bottleMl}`} unit="ml" sub={`${today.bottles} biberon${today.bottles > 1 ? 's' : ''}`} />
-        <Stat label="Sommeil" value={formatDuration(today.sleepMs)} sub="depuis minuit" />
-        <Stat label="Couches" value={`${today.diapers}`} sub="aujourd'hui" />
-      </div>
+      <NextUp events={events} now={now} onTap={() => document.getElementById('forecast')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+
 
       <SleepHero cat={CAT.sleep} ev={latest.sleep} sleeping={sleeping} now={now} onToggle={() => onToggle('sleep')} onMore={() => onOpen('sleep')} />
 
@@ -47,6 +46,14 @@ export function Home({ events, now, onOpen, onToggle }: Props) {
             onMore={c.toggle ? () => onOpen(c.type) : undefined} />
         ))}
       </div>
+
+      <div className="grid grid-cols-3 gap-2 rounded-3xl bg-white/[0.04] p-3 ring-1 ring-white/8">
+        <Stat label="Lait" value={`${today.bottleMl}`} unit="ml" sub={`${today.bottles} biberon${today.bottles > 1 ? 's' : ''}`} />
+        <Stat label="Sommeil" value={formatDuration(today.sleepMs)} sub="depuis minuit" />
+        <Stat label="Couches" value={`${today.diapers}`} sub="aujourd'hui" />
+      </div>
+
+      <div id="forecast" className="scroll-mt-4"><Forecast events={events} now={now} babyName={babyName} /></div>
 
       <p className="px-2 text-center text-xs leading-relaxed text-white/30">
         Cette appli sert à noter et à repérer des habitudes. Elle ne remplace pas l'avis d'un pédiatre ou d'une sage-femme.

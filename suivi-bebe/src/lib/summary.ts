@@ -2,10 +2,11 @@ import type { BabyEvent, EventType } from './types'
 import { startOfDay } from './time'
 
 /** Dernière entrée de chaque catégorie (hors supprimées). */
-export function latestByType(events: BabyEvent[]): Partial<Record<EventType, BabyEvent>> {
+export function latestByType(events: BabyEvent[], now: number = Date.now()): Partial<Record<EventType, BabyEvent>> {
   const out: Partial<Record<EventType, BabyEvent>> = {}
   for (const e of events) {
-    if (e.deleted) continue
+    // Une entrée saisie dans le futur (erreur d'heure) n'est pas « la dernière »
+    if (e.deleted || e.start > now + 60_000) continue
     const cur = out[e.type]
     if (!cur || e.start > cur.start) out[e.type] = e
   }
