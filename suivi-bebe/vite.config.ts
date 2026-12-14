@@ -2,12 +2,17 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { viteSingleFile } from 'vite-plugin-singlefile'
+
+// `npm run build:artifact` produit un seul fichier HTML pour Claude (sans service worker)
+const artifact = !!process.env.VITE_ARTIFACT
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: artifact,
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
@@ -26,5 +31,7 @@ export default defineConfig({
         ],
       },
     }),
+    ...(artifact ? [viteSingleFile()] : []),
   ],
+  build: artifact ? { outDir: 'dist-artifact', copyPublicDir: false } : {},
 })

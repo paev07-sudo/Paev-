@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useLiveQuery } from 'dexie-react-hooks'
 import { Home as HomeIcon, ListOrdered, Settings as SettingsIcon } from 'lucide-react'
-import { db, addEvent, updateEvent, deleteEvent } from './lib/db'
-import type { BabyEvent, EventType } from './lib/types'
+import { addEvent, updateEvent, deleteEvent, useStore } from './lib/store'
+import type { EventType } from './lib/types'
 import { CAT } from './lib/categories'
 import { latestByType } from './lib/summary'
 import { formatDuration } from './lib/time'
@@ -24,7 +23,7 @@ export default function App() {
 function Shell() {
   const [tab, setTab] = useState<Tab>('home')
   const [sheet, setSheet] = useState<SheetTarget | null>(null)
-  const events = useLiveQuery(() => db.events.toArray(), [], [] as BabyEvent[])
+  const { events, backend, warning } = useStore()
   const now = useNow()
   const toast = useToast()
 
@@ -52,13 +51,18 @@ function Shell() {
   return (
     <div className="bg-app flex h-full flex-col">
       <main className="pt-safe flex-1 overflow-y-auto">
+        {warning && <p className="mx-4 mb-2 rounded-2xl bg-amber-400/15 px-4 py-2 text-sm text-amber-200 ring-1 ring-amber-300/30">{warning}</p>}
+        {backend === 'loading' ? (
+          <div className="grid h-[60dvh] place-items-center text-white/40">Chargement…</div>
+        ) : (
         <AnimatePresence mode="wait">
           <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
             {tab === 'home' && <Home events={events} now={now} onOpen={(type) => setSheet({ type })} onToggle={toggle} />}
             {tab === 'journal' && <Journal events={events} now={now} onEdit={(e) => setSheet({ type: e.type, existing: e })} />}
-            {tab === 'settings' && <Settings events={events} />}
+            {tab === 'settings' && <Settings events={events} backend={backend} />}
           </motion.div>
         </AnimatePresence>
+        )}
       </main>
 
       <nav className="pb-safe border-t border-white/8 bg-[#0b0d17]/85 backdrop-blur-xl">

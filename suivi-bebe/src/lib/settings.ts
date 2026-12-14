@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { onCloudSettings, saveCloudSettings } from './store'
 
 export interface Settings {
   babyName: string
@@ -15,10 +16,25 @@ function load(): Settings {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') } } catch { return DEFAULTS }
 }
 
-export function saveSettings(patch: Partial<Settings>) {
-  cache = { ...cache, ...patch }
-  localStorage.setItem(KEY, JSON.stringify(cache))
+function apply(next: Settings) {
+  cache = next
+  try { localStorage.setItem(KEY, JSON.stringify(cache)) } catch { /* stockage indisponible */ }
   listeners.forEach((l) => l())
+}
+
+// Réglages partagés entre les deux téléphones quand la base Claude est active
+onCloudSettings((d) => {
+  const next = { ...cache }
+  if (typeof d.babyName === 'string') next.babyName = d.babyName
+  if (typeof d.birthDate === 'string') next.birthDate = d.birthDate
+  apply(next)
+})
+
+let saveTimer: ReturnType<typeof setTimeout> | undefined
+export function saveSettings(patch: Partial<Settings>) {
+  apply({ ...cache, ...patch })
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(() => saveCloudSettings({ ...cache }), 800)
 }
 
 export function useSettings(): Settings {

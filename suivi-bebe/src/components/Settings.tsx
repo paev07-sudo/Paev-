@@ -1,16 +1,17 @@
 import { useRef, useState } from 'react'
 import { Download, Upload, ShieldAlert, Trash2 } from 'lucide-react'
 import type { BabyEvent } from '../lib/types'
-import { db } from '../lib/db'
+import { clearAll, importEvents, type Backend } from '../lib/store'
 import { importBabyTracker } from '../lib/importBabyTracker'
 import { readImportFiles } from '../lib/zip'
 import { saveSettings, useSettings } from '../lib/settings'
 import { parseCsv } from '../lib/importBabyTracker'
 
-export function Settings({ events }: { events: BabyEvent[] }) {
+export function Settings({ events, backend }: { events: BabyEvent[]; backend: Backend }) {
   const s = useSettings()
   const fileRef = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState('')
+  const [wipeStep, setWipeStep] = useState(0)
   const count = events.filter((e) => !e.deleted).length
 
   async function onImport(files: FileList | null) {
@@ -20,16 +21,14 @@ export function Settings({ events }: { events: BabyEvent[] }) {
       const read = await readImportFiles(files)
       const r = importBabyTracker(read)
       // On ne remplace pas une entrée déjà présente (modifiée ou supprimée ici) par la version importée
-      const existing = new Set((await db.events.bulkGet(r.events.map((e) => e.id))).filter(Boolean).map((e) => e!.id))
-      const fresh = r.events.filter((e) => !existing.has(e.id))
-      await db.events.bulkPut(fresh)
+      const { added, existing } = await importEvents(r.events)
       // Prénom du bébé lu dans la première colonne
       if (!s.babyName) {
         const first = read.find((f) => f.name.endsWith('.csv'))
         const name = first && parseCsv(first.text)[1]?.[0]?.trim()
         if (name) saveSettings({ babyName: name })
       }
-      setStatus(`${fresh.length} entrées importées${existing.size ? `, ${existing.size} déjà présentes` : ''}${r.duplicates ? `, ${r.duplicates} doublons fusionnés` : ''}${r.skipped ? `, ${r.skipped} lignes ignorées` : ''}.`)
+      setStatus(`${added} entrées importées${existing ? `, ${existing} déjà présentes` : ''}${r.duplicates ? `, ${r.duplicates} doublons fusionnés` : ''}${r.skipped ? `, ${r.skipped} lignes ignorées` : ''}.`)
     } catch (err) {
       setStatus(`Import impossible : ${(err as Error).message}`)
     }
@@ -37,7 +36,7 @@ export function Settings({ events }: { events: BabyEvent[] }) {
   }
 
   async function onExport() {
-    const all = await db.events.toArray()
+    const all = events
     const blob = new Blob([JSON.stringify({ version: 1, settings: s, events: all }, null, 1)], { type: 'application/json' })
     const name = `suivi-bebe-${new Date().toISOString().slice(0, 10)}.json`
     const file = new File([blob], name, { type: 'application/json' })
@@ -49,9 +48,9 @@ export function Settings({ events }: { events: BabyEvent[] }) {
   }
 
   async function onWipe() {
-    if (!confirm('Effacer toutes les données de ce téléphone ? Cette action est définitive.')) return
-    if (!confirm('Vraiment tout effacer ?')) return
-    await db.events.clear()
+    if (wipeStep < 2) { setWipeStep(wipeStep + 1); return }
+    await clearAll()
+    setWipeStep(0)
     setStatus('Données effacées.')
   }
 
@@ -76,10 +75,11 @@ export function Settings({ events }: { events: BabyEvent[] }) {
           <div><p>Importer depuis Baby Tracker</p><p className="text-xs text-white/40">Fichier .zip ou fichiers .csv de l'export</p></div>
         </button>
         <input ref={fileRef} type="file" multiple accept=".zip,.csv,text/csv,application/zip" className="hidden" onChange={(e) => onImport(e.target.files)} />
-        <button onClick={onExport} className="flex w-full items-center gap-3 border-t border-white/5 px-4 py-4 text-left active:bg-white/5">
+        {backend === 'local' && <button onClick={onExport} className="flex w-full items-center gap-3 border-t border-white/5 px-4 py-4 text-left active:bg-white/5">
           <Download size={20} className="text-indigo-300" />
           <div><p>Exporter une sauvegarde</p><p className="text-xs text-white/40">{count} entrées sur ce téléphone</p></div>
-        </button>
+        </button>}
+        {backend === 'cloud' && <p className="border-t border-white/5 px-4 py-3 text-xs text-white/40">{count} entrées, enregistrées dans Claude et partagées entre vos appareils.</p>}
         {status && <p className="border-t border-white/5 px-4 py-3 text-sm text-indigo-200">{status}</p>}
       </Group>
 
@@ -93,13 +93,15 @@ export function Settings({ events }: { events: BabyEvent[] }) {
           </p>
         </div>
         <div className="border-t border-white/5 px-4 py-3 text-xs text-white/40">
-          Version locale : les données restent pour l'instant uniquement sur ce téléphone.
+          {backend === 'cloud'
+            ? "Les données sont gardées dans Claude, visibles uniquement par les personnes avec qui tu partages cette page."
+            : "Version locale : les données restent uniquement sur cet appareil."}
         </div>
       </Group>
 
       <Group title="Zone sensible">
-        <button onClick={onWipe} className="flex w-full items-center gap-3 px-4 py-4 text-left text-rose-300 active:bg-white/5">
-          <Trash2 size={20} /> Effacer toutes les données de ce téléphone
+        <button onClick={onWipe} onBlur={() => setWipeStep(0)} className="flex w-full items-center gap-3 px-4 py-4 text-left text-rose-300 active:bg-white/5">
+          <Trash2 size={20} /> {['Effacer toutes les données', 'Sûr ? Tout sera perdu, touche encore', 'Dernière confirmation : tout effacer'][wipeStep]}
         </button>
       </Group>
     </div>

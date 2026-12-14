@@ -3,7 +3,7 @@
 | Phase | Contenu | État |
 |---|---|---|
 | 1 | Version locale : saisie rapide, accueil « il y a X », journal, import Baby Tracker, PWA hors ligne | ✅ faite |
-| 2 | Mise en ligne (Vercel) + comptes et synchro entre vos deux iPhone (Supabase) | à faire |
+| 2 | Synchro entre vos deux iPhone : page publiée dans Claude avec sa base partagée (`npm run build:artifact`) | ✅ faite |
 | 3 | Graphiques jour / semaine (lait, sommeil, couches, courbe de poids) | à faire |
 | 4 | Prévisions : prochain réveil, prochain repas, prochaine couche, moments d'apaisement, avec explication courte | à faire |
 | 5 | Assistant : questions en français sur vos données (« il a bu combien aujourd'hui ? ») | à faire |
