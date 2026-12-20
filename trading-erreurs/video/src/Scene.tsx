@@ -8,8 +8,8 @@ import {BASES, buildKeys} from './acting';
 import {energyAt, speakingAt, visemeAt} from './data/time';
 import {theme} from './theme';
 
-const ORDER: CastId[] = ['nino', 'ines', 'bertrand'];
-const SEED: Record<CastId, number> = {nino: 3, ines: 11, bertrand: 23};
+const ORDER: CastId[] = ['nino', 'sacha', 'bertrand'];
+const SEED: Record<CastId, number> = {nino: 3, sacha: 11, bertrand: 23};
 
 // Where each character's eyes go for a gaze target.
 const gazeTo = (who: CastId, target: string): {x: number; y: number; turn: number} => {

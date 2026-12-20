@@ -64,7 +64,7 @@ export const CastSheet: React.FC = () => (
 		<Trio
 			who={[
 				{id: 'nino', pose: {...BASE_POSE, ...EMO.proud, ...arm('r', 'phone'), lookX: 0.4}, viseme: 'X'},
-				{id: 'ines', pose: {...BASE_POSE, ...EMO.listen, ...arm('r', 'point')}, viseme: 'C'},
+				{id: 'sacha', pose: {...BASE_POSE, ...EMO.listen, ...arm('r', 'point')}, viseme: 'C'},
 				{id: 'bertrand', pose: {...BASE_POSE, ...EMO.smug, ...arm('l', 'cross'), ...arm('r', 'cross'), lookX: -0.5}, viseme: 'X'},
 			]}
 		/>
@@ -77,10 +77,10 @@ export const CastSheet: React.FC = () => (
 			<Portrait id="bertrand" emo="tense" r="count3" label="Bertrand · compte" v="C" />
 			<Portrait id="bertrand" emo="worried" r="shrug" label="Bertrand · doute" />
 			<Portrait id="bertrand" emo="shock" label="Bertrand · choc" />
-			<Portrait id="ines" emo="stern" r="stop" label="Inès · stop" v="B" />
-			<Portrait id="ines" emo="sceptic" label="Inès · sceptique" look={-0.6} />
-			<Portrait id="ines" emo="happy" l="count1" label="Inès · règle" v="D" />
-			<Portrait id="ines" emo="neutral" l="open" r="open" label="Inès · explique" v="E" />
+			<Portrait id="sacha" emo="stern" r="stop" label="Sacha · stop" v="B" />
+			<Portrait id="sacha" emo="sceptic" label="Sacha · sceptique" look={-0.6} />
+			<Portrait id="sacha" emo="happy" l="count1" label="Sacha · règle" v="D" />
+			<Portrait id="sacha" emo="neutral" l="open" r="open" label="Sacha · explique" v="E" />
 		</div>
 	</AbsoluteFill>
 );

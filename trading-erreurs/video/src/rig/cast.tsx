@@ -111,68 +111,111 @@ export const NINO: Spec = {
 	),
 };
 
-// ======================= INÈS, 34, the mentor =======================
-const ines = {skin: '#EDB68F', shade: '#D39570', hair: '#191820', blazer: '#22495A', blazerShade: '#173543', tee: '#F6F2EA'};
-export const INES: Spec = {
-	id: 'ines',
-	skin: ines.skin,
-	skinShade: ines.shade,
-	lip: '#B5605A',
-	iris: '#3F6B4C',
-	brow: ines.hair,
-	browThick: 8,
-	sleeve: ines.blazer,
-	sleeveShade: ines.blazerShade,
-	cuff: ines.blazerShade,
-	armWidth: 42,
+// ======================= SACHA, 27, the mentor =======================
+// Calm, sharp, a little cocky. Chestnut curly mop with curls falling on the forehead (Nino's curls are
+// black, short and stacked on top), light stubble, silver chain + one hoop, sunglasses hooked on the tee,
+// open charcoal overshirt. Signature: one curl that drops in front of his right eye.
+const sacha = {skin: '#D9A27A', shade: '#B98059', hair: '#3B2216', hairHi: '#7A4A2E', jacket: '#2C313B', jacketShade: '#1E222A', tee: '#F7F4EE', silver: '#D7DCE2'};
+const Curls: React.FC<{c: [number, number, number][]; fill: string; hi?: string}> = ({c, fill, hi}) => (
+	<g>
+		{c.map(([x, y, r], i) => (
+			<circle key={'o' + i} cx={x} cy={y} r={r + 3.5} fill={INK} />
+		))}
+		{c.map(([x, y, r], i) => (
+			<circle key={'f' + i} cx={x} cy={y} r={r} fill={fill} />
+		))}
+		{hi
+			? c.map(([x, y, r], i) => (
+					<path key={'h' + i} d={`M${x - r * 0.45},${y + r * 0.1} a${r * 0.45},${r * 0.45} 0 1 1 ${r * 0.5},${r * 0.35}`} stroke={hi} strokeWidth={3.5} fill="none" strokeLinecap="round" />
+				))
+			: null}
+	</g>
+);
+export const SACHA: Spec = {
+	id: 'sacha',
+	skin: sacha.skin,
+	skinShade: sacha.shade,
+	lip: sacha.shade,
+	iris: '#6B4A1F',
+	brow: '#2A170E',
+	browThick: 11,
+	sleeve: sacha.jacket,
+	sleeveShade: sacha.jacketShade,
+	cuff: sacha.jacketShade,
+	armWidth: 46,
+	eyeGap: 43,
 	backHair: () => (
-		// blunt bob, falls to the jaw
-		<path d="M-118,-20 C-126,-110 -70,-142 0,-142 C70,-142 126,-110 118,-20 L122,96 C100,104 84,96 80,84 L-80,84 C-84,96 -100,104 -122,96 Z" fill={ines.hair} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+		// volume behind the head: the mop is wider than the skull
+		<Curls
+			fill={sacha.hair}
+			c={[
+				[-108, -70, 30], [-116, -30, 28], [-110, 8, 24], [108, -70, 30], [116, -30, 28], [110, 8, 24],
+				[-70, -120, 34], [0, -138, 36], [70, -120, 34],
+			]}
+		/>
 	),
 	ears: () => (
 		<g>
-			<Ear x={-92} y={14} skin={ines.skin} flip={-1} />
-			<Ear x={92} y={14} skin={ines.skin} flip={1} />
-			{/* gold hoops */}
-			<circle cx={-104} cy={52} r={13} fill="none" stroke={INK} strokeWidth={7} />
-			<circle cx={-104} cy={52} r={13} fill="none" stroke="#E7B33A" strokeWidth={4} />
-			<circle cx={104} cy={52} r={13} fill="none" stroke={INK} strokeWidth={7} />
-			<circle cx={104} cy={52} r={13} fill="none" stroke="#E7B33A" strokeWidth={4} />
+			<Ear x={-94} y={14} skin={sacha.skin} flip={-1} />
+			<Ear x={94} y={14} skin={sacha.skin} flip={1} />
+			{/* silver hoop (left) + stud (right) */}
+			<circle cx={-100} cy={44} r={9} fill="none" stroke={INK} strokeWidth={6.5} />
+			<circle cx={-100} cy={44} r={9} fill="none" stroke={sacha.silver} strokeWidth={3.5} />
+			<circle cx={101} cy={32} r={5} fill={sacha.silver} stroke={INK} strokeWidth={3} />
 		</g>
 	),
-	headShape: () => <Head w={92} top={-110} chin={108} j={36} skin={ines.skin} shade={ines.shade} />,
+	headShape: () => <Head w={94} top={-112} chin={116} j={50} skin={sacha.skin} shade={sacha.shade} />,
+	face: (turn) => (
+		// light stubble along the jaw and upper lip
+		<g transform={`translate(${turn * 2},0)`} opacity={0.32}>
+			<path d="M-82,30 C-78,80 -46,108 0,112 C46,108 78,80 82,30 C70,74 44,96 0,98 C-44,96 -70,74 -82,30 Z" fill="#5A3A26" />
+			<path d="M-30,60 Q0,52 30,60 L28,66 Q0,60 -28,66 Z" fill="#5A3A26" />
+		</g>
+	),
 	frontHair: () => (
 		<g>
-			{/* straight blunt fringe + side panels over the cheeks */}
-			<path d="M-104,-40 C-108,-112 -60,-128 0,-128 C60,-128 108,-112 104,-40 L104,-56 L-104,-56 Z" fill={ines.hair} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
-			<path d="M-100,-62 L100,-62" stroke={INK} strokeWidth={SW} />
-			<path d="M-104,-60 C-112,0 -108,60 -96,86 L-84,86 C-90,40 -92,-10 -88,-60 Z" fill={ines.hair} stroke={INK} strokeWidth={4} />
-			<path d="M104,-60 C112,0 108,60 96,86 L84,86 C90,40 92,-10 88,-60 Z" fill={ines.hair} stroke={INK} strokeWidth={4} />
-			<path d="M-40,-118 q30,-8 60,0" stroke="#3B3A48" strokeWidth={5} fill="none" strokeLinecap="round" />
-			{/* pencil tucked behind the right ear */}
-			<g transform="translate(116,-34) rotate(28)">
-				<rect x={-6} y={-46} width={12} height={84} rx={2} fill="#F2C230" stroke={INK} strokeWidth={4} />
-				<path d="M-6,38 L0,54 L6,38 Z" fill="#E9C9A0" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
-				<rect x={-6} y={-54} width={12} height={10} rx={2} fill="#E77B8A" stroke={INK} strokeWidth={3.5} />
-			</g>
+			<Curls
+				fill={sacha.hair}
+				hi={sacha.hairHi}
+				c={[
+					[-96, -60, 24], [-84, -92, 28], [-52, -118, 30], [-12, -128, 32], [30, -124, 31], [66, -106, 29], [92, -76, 25], [100, -44, 20],
+					[-100, -28, 17], [-62, -92, 24], [-24, -100, 24], [18, -100, 24], [54, -88, 22],
+					// fringe curls on the forehead
+					[-44, -76, 17], [-6, -78, 18], [34, -74, 16],
+				]}
+			/>
+			{/* the signature curl dropping in front of his right eye */}
+			<path d="M28,-64 c14,6 14,22 2,26 c-10,3 -14,-8 -6,-12" stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />
+			<path d="M28,-64 c14,6 14,22 2,26 c-10,3 -14,-8 -6,-12" stroke={sacha.hair} strokeWidth={5} fill="none" strokeLinecap="round" />
 		</g>
 	),
 	torso: () => (
 		<g>
-			<Neck w={26} skin={ines.skin} shade={ines.shade} />
-			{/* tee */}
-			<path d="M-70,150 L70,150 L60,420 L-60,420 Z" fill={ines.tee} stroke={INK} strokeWidth={SW} />
-			<path d="M-34,150 Q0,190 34,150" fill={ines.skin} stroke={INK} strokeWidth={SW} />
-			{/* blazer */}
-			<path d="M-146,420 C-156,250 -138,174 -64,152 L-22,290 L-36,420 Z" fill={ines.blazer} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
-			<path d="M146,420 C156,250 138,174 64,152 L22,290 L36,420 Z" fill={ines.blazer} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
-			<path d="M146,420 C156,250 138,174 64,152 L80,190 C120,220 118,320 112,420 Z" fill={ines.blazerShade} opacity={0.7} />
-			{/* lapels */}
-			<path d="M-64,152 L-40,236 L-78,212 L-58,184 Z" fill={ines.blazerShade} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-			<path d="M64,152 L40,236 L78,212 L58,184 Z" fill={ines.blazerShade} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+			<Neck w={30} skin={sacha.skin} shade={sacha.shade} />
+			{/* white tee */}
+			<path d="M-74,150 L74,150 L64,420 L-64,420 Z" fill={sacha.tee} stroke={INK} strokeWidth={SW} />
+			<path d="M-36,150 Q0,186 36,150" fill={sacha.skin} stroke={INK} strokeWidth={SW} />
+			{/* silver chain */}
+			<path d="M-36,154 Q0,214 36,154" fill="none" stroke={INK} strokeWidth={7} />
+			<path d="M-36,154 Q0,214 36,154" fill="none" stroke={sacha.silver} strokeWidth={4} strokeDasharray="6 3" />
+			{/* sunglasses hooked on the collar */}
+			<g transform="translate(0,214) rotate(-4)">
+				<path d="M-4,0 L4,0" stroke={INK} strokeWidth={5} />
+				<path d="M-46,-8 L-4,-8 C-4,14 -14,22 -26,22 C-40,22 -48,10 -46,-8 Z" fill="#1B1E24" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+				<path d="M46,-8 L4,-8 C4,14 14,22 26,22 C40,22 48,10 46,-8 Z" fill="#1B1E24" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+				<path d="M-36,-2 l10,0 M14,-2 l10,0" stroke="#7E8BA0" strokeWidth={3} strokeLinecap="round" />
+			</g>
+			{/* open overshirt */}
+			<path d="M-150,420 C-160,250 -140,174 -66,152 L-48,240 L-44,420 Z" fill={sacha.jacket} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+			<path d="M150,420 C160,250 140,174 66,152 L48,240 L44,420 Z" fill={sacha.jacket} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+			<path d="M150,420 C160,250 140,174 66,152 L82,196 C122,226 120,320 114,420 Z" fill={sacha.jacketShade} opacity={0.75} />
+			{/* collar points + chest pocket */}
+			<path d="M-66,152 L-34,206 L-74,196 Z" fill={sacha.jacketShade} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+			<path d="M66,152 L34,206 L74,196 Z" fill={sacha.jacketShade} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+			<path d="M-124,262 L-80,262 L-80,300 L-124,300 Z" fill="none" stroke="#4A5160" strokeWidth={4} />
 		</g>
 	),
-	mouthY: 70,
+	mouthY: 74,
 };
 
 // ======================= BERTRAND, 52, the stubborn one =======================
@@ -251,5 +294,5 @@ export const BERTRAND: Spec = {
 	mouthY: 80,
 };
 
-export const CAST = {nino: NINO, ines: INES, bertrand: BERTRAND};
+export const CAST = {nino: NINO, sacha: SACHA, bertrand: BERTRAND};
 export type CastId = keyof typeof CAST;

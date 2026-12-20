@@ -3,7 +3,7 @@ import {theme} from '../theme';
 
 const INK = theme.color.ink;
 export const DESK_Y = 700;
-export const SEATS = {nino: {x: 205, y: 335, s: 0.98}, ines: {x: 540, y: 322, s: 1}, bertrand: {x: 875, y: 332, s: 1.02}} as const;
+export const SEATS = {nino: {x: 205, y: 335, s: 0.98}, sacha: {x: 540, y: 322, s: 1}, bertrand: {x: 875, y: 332, s: 1.02}} as const;
 
 // Back wall, shelf, window and props. Static: drawn once per frame, no motion of its own.
 export const OfficeBack: React.FC = () => (
@@ -72,7 +72,7 @@ export const Desk: React.FC = () => (
 // Props that sit on the desk, drawn after the arms where hands do not reach.
 export const DeskProps: React.FC = () => (
 	<g>
-		{/* Inès's laptop, seen from behind */}
+		{/* Sacha's laptop, seen from behind */}
 		<g transform={`translate(540,${DESK_Y})`}>
 			<path d="M-96,-6 L-84,-72 L84,-72 L96,-6 Z" fill="#B9C0C8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
 			<circle cx={0} cy={-40} r={9} fill="#E9EDF1" stroke={INK} strokeWidth={3} />

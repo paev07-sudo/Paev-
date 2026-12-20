@@ -15,7 +15,10 @@ import wave
 import numpy as np
 import soundfile as sf
 from faster_whisper import WhisperModel
-from piper import PiperVoice, SynthesisConfig
+try:
+    from piper import PiperVoice, SynthesisConfig
+except ImportError:  # only needed for Piper fallback
+    PiperVoice = SynthesisConfig = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PV, WM, RHUBARB = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -35,6 +38,15 @@ def run(cmd):
 
 def synth(line):
     v = cfg['voices'][line['who']]
+    cb = os.path.join(ROOT, 'sound', 'cb', line['id'] + '.wav')
+    if os.path.exists(cb):  # expressive take from tools/cb_voice.py (Chatterbox)
+        raw = cb
+    else:
+        raw = piper(line, v)
+    return finish(line, v, raw)
+
+
+def piper(line, v):
     if v['model'] not in voices:
         voices[v['model']] = PiperVoice.load(os.path.join(PV, v['model'] + '.onnx'))
     raw = os.path.join(tmp, line['id'] + '_raw.wav')
@@ -43,10 +55,14 @@ def synth(line):
             line['say'], w,
             syn_config=SynthesisConfig(speaker_id=v['speaker'], length_scale=v['length_scale'], noise_scale=0.6, noise_w_scale=0.75),
         )
-    pitch = 2 ** (v['semitones'] / 12)
+    return raw
+
+
+def finish(line, v, raw):
+    pitch = 2 ** (v.get('semitones', 0) / 12)
     af = [f'aresample={SR}']
-    if abs(pitch - 1) > 1e-3 or abs(v['tempo'] - 1) > 1e-3:
-        af.append(f"rubberband=pitch={pitch:.5f}:tempo={v['tempo']}:formant=preserved")
+    if abs(pitch - 1) > 1e-3 or abs(v.get('tempo', 1) - 1) > 1e-3:
+        af.append(f"rubberband=pitch={pitch:.5f}:tempo={v.get('tempo', 1)}:formant=preserved")
     # trim silence at both ends, small fades, level each line to the same loudness
     af += [
         'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02',
@@ -80,10 +96,17 @@ def main():
         # word timings from whisper, mapped onto the words as displayed
         y16 = subprocess.run(['ffmpeg', '-i', f, '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout
         a16 = np.frombuffer(y16, dtype=np.float32)
-        segs, _ = wm.transcribe(a16, language='fr', word_timestamps=True, initial_prompt=line['say'])
-        heard = [w for s in segs for w in (s.words or [])]
-        heard_tokens = [re.sub(r'[^\wÀ-ÿœ\']', '', w.word.lower()) for w in heard]
         said_tokens = [re.sub(r'[^\wÀ-ÿœ\']', '', w) for w in norm_words(line['say'])]
+        heard, heard_tokens = None, None
+        for prompt in (line['say'], None):  # the prompt sometimes triggers a stock hallucination
+            segs, _ = wm.transcribe(a16, language='fr', word_timestamps=True, initial_prompt=prompt)
+            h = [w for s in segs for w in (s.words or [])]
+            ht = [re.sub(r'[^\wÀ-ÿœ\']', '', w.word.lower()) for w in h]
+            r = difflib.SequenceMatcher(a=said_tokens, b=ht, autojunk=False).ratio()
+            if heard is None or r > best_r:
+                heard, heard_tokens, best_r = h, ht, r
+            if r > 0.8:
+                break
         sm = difflib.SequenceMatcher(a=said_tokens, b=heard_tokens, autojunk=False)
         said_times = [None] * len(said_tokens)
         for blk in sm.get_matching_blocks():

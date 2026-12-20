@@ -2,7 +2,7 @@ import React from 'react';
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {UI_FONT} from '../fonts';
 import {theme} from '../theme';
-import {L, W, VOICE_END, DURATION} from '../data/time';
+import {L, W, DURATION} from '../data/time';
 import {Candle, S1, S1_ENTRY, S2, S2_ENTRY} from './series';
 import {BASE_POSE, Character, EMO} from '../rig/Character';
 import {CAST, CastId} from '../rig/cast';
@@ -39,7 +39,7 @@ const sections = () => {
 	const s2 = L('l07').start - 0.35;
 	const s3 = L('l11').start - 0.35;
 	const s4 = L('l13').start - 0.35;
-	const s5 = VOICE_END + 0.15;
+	const s5 = L('l16').start - 0.3;
 	return {s0: 0, s1, s2, s3, s4, s5, end: DURATION + 1};
 };
 
@@ -306,7 +306,7 @@ export const Panel: React.FC = () => {
 	const brokeT = W('l15', 'cassé');
 
 	// ===== S5: CTA =====
-	const tapT = S.s5 + 0.9;
+	const tapT = W('l16', 'bio');
 
 	const pnlPulse = (pt: number) => Math.max(0, 1 - Math.abs(t - pt) / 0.18);
 
@@ -523,21 +523,47 @@ export const Panel: React.FC = () => {
 				{t >= S.s5 - 0.1 ? (
 					<div style={{position: 'absolute', left: 60, right: 60, top: 940, fontFamily: GEIST, ...show(t, S.s5, S.end)}}>
 						<div style={{background: C.card, borderRadius: 30, padding: '44px 40px', boxShadow: '0 10px 30px rgba(40,30,20,0.10)', textAlign: 'center'}}>
-							<div style={{fontSize: 34, fontWeight: 700, color: C.muted, letterSpacing: '0.06em'}}>LA SUITE</div>
-							<div style={{fontSize: 76, fontWeight: 800, color: C.text, lineHeight: 1.1, marginTop: 10}}>Le levier, ou comment perdre plus vite</div>
+							<div style={{fontSize: 34, fontWeight: 700, color: C.green, letterSpacing: '0.08em'}}>MA FORMATION</div>
+							<div style={{fontSize: 70, fontWeight: 800, color: C.text, lineHeight: 1.1, marginTop: 10}}>La méthode complète, pas à pas</div>
+							<div style={{display: 'flex', justifyContent: 'center', gap: 14, marginTop: 28}}>
+								{['Stop', 'Risque', 'Discipline'].map((k, i) => (
+									<div
+										key={k}
+										style={{
+											fontSize: 32,
+											fontWeight: 700,
+											color: C.text,
+											background: '#EFEBE3',
+											borderRadius: 999,
+											padding: '10px 26px',
+											opacity: ci(t, S.s5 + 0.25 + i * 0.12, S.s5 + 0.5 + i * 0.12, 0, 1),
+											translate: `0 ${ci(t, S.s5 + 0.25 + i * 0.12, S.s5 + 0.5 + i * 0.12, 14, 0, E.out)}px`,
+										}}
+									>
+										✓ {k}
+									</div>
+								))}
+							</div>
 							<div style={{display: 'flex', justifyContent: 'center', marginTop: 36, position: 'relative'}}>
 								<div
 									style={{
-										background: t < tapT ? C.red : '#2A2620',
+										background: t < tapT ? C.green : '#2A2620',
 										color: '#fff',
-										fontSize: 44,
+										fontSize: 46,
 										fontWeight: 800,
-										padding: '22px 60px',
+										padding: '24px 64px',
 										borderRadius: 999,
-										scale: `${1 - Math.max(0, 1 - Math.abs(t - tapT) / 0.12) * 0.06}`,
+										display: 'flex',
+										alignItems: 'center',
+										gap: 16,
+										scale: `${(1 - Math.max(0, 1 - Math.abs(t - tapT) / 0.12) * 0.06) * (1 + 0.03 * Math.sin(t * 6) * (t < tapT ? 1 : 0))}`,
 									}}
 								>
-									{t < tapT ? 'S’abonner' : 'Abonné ✓'}
+									<svg width={42} height={42} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round">
+										<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
+										<path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
+									</svg>
+									{t < tapT ? 'Lien en bio' : 'Lien en bio ✓'}
 								</div>
 								{/* tap cursor */}
 								<div
@@ -573,7 +599,7 @@ export const Panel: React.FC = () => {
 							{a: S.s3, b: onePct - 0.2, text: 'ERREUR 3 : TOUT MISER'},
 							{a: onePct - 0.2, b: S.s4, text: '1 % PAR TRADE, PAS PLUS'},
 							{a: S.s4, b: S.s5, text: 'LES 3 RÈGLES'},
-							{a: S.s5, b: S.end, text: 'PARTIE 2 · ABONNE-TOI'},
+							{a: S.s5, b: S.end, text: 'MA FORMATION · LIEN EN BIO'},
 						]}
 					/>
 				</div>

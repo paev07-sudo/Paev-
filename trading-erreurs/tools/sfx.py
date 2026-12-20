@@ -57,7 +57,7 @@ events = [
     (W('l12', '1'), ding, 0.25),
     *[(W('l13', k) + 0.05, (lambda f=f: pop(f)), 0.25) for k, f in (('stop', 784), ('1', 988), ('revanche', 1175))],
     (W('l15', 'cassé') + 0.05, thud, 0.5),
-    (s5 + 0.9, click, 0.35),
+    (W('l16', 'bio'), click, 0.35),
 ]
 
 n = int(dur * SR)
