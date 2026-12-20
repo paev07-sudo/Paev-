@@ -27,9 +27,8 @@ où se met ton stop, et pourquoi tu entres.
 | Accès à vie et mises à jour | |
 
 ## Prix (recommandation)
-- **97 €** TTC, paiement unique. Prix de lancement **67 €** pendant 7 jours (compte à rebours honnête, vrai
-  changement de prix ensuite).
-- Option : paiement en 3 fois (3 × 25 € au lancement, 3 × 35 € ensuite ; systeme.io gère les paiements échelonnés).
+- **59 €** TTC, paiement unique, accès à vie. Prix fixe : pas de faux prix barré, pas de compte à rebours.
+- Pas de paiement en plusieurs fois à ce prix (inutile sous 60 €, et chaque échéance coûte des frais Stripe).
 - Pourquoi ce prix : assez bas pour un débutant qui vient de TikTok (achat d'impulsion possible), assez
   haut pour être pris au sérieux. Plus tard : une offre « accompagnement » à 297-497 € (lives de groupe,
   correction de journal) pour ceux qui ont fini la formation.

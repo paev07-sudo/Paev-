@@ -17,7 +17,7 @@ mettre un euro.
 La formation pas à pas pour débutants : 7 modules, 31 leçons courtes, le calculateur de position et le
 journal de trading inclus.
 
-**Bouton** : Je veux la méthode complète — 67 € au lieu de 97 €
+**Bouton** : Je veux la méthode complète — 59 €
 **Sous le bouton** : Accès immédiat et à vie · Satisfait ou remboursé 14 jours
 
 ---
@@ -67,7 +67,7 @@ Puis tu le prouves : 30 trades en démo, notés dans ton journal, avant de passe
 - 📄 Le plan de trading à remplir
 - ✅ La checklist avant chaque trade, à imprimer
 
-**Bouton** : Je commence maintenant — 67 €
+**Bouton** : Je commence maintenant — 59 €
 
 ---
 
@@ -111,7 +111,7 @@ pertes et à suivre une méthode ; les résultats dépendent de toi et du march�
 utilisent surtout le forex et les actions.
 **L'accès dure combien de temps ?** À vie, mises à jour comprises.
 
-**Bouton** : Je rejoins La Méthode Complète — 67 €
+**Bouton** : Je rejoins La Méthode Complète — 59 €
 
 ---
 

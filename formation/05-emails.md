@@ -59,19 +59,19 @@ journal, et tu ne passes en réel que si tu as respecté ton plan à plus de 90 
 
 Ça paraît lent. C'est la façon la plus rapide d'arrêter de perdre bêtement.
 
-Le prix de lancement (67 € au lieu de 97 €) s'arrête dans 3 jours. [Je rejoins La Méthode Complète]
+Tout est dans La Méthode Complète, 59 € une fois, accès à vie. [Je rejoins La Méthode Complète]
 
 ---
 
 ### Email 5 — J+6
-**Objet** : Dernier jour à 67 €
+**Objet** : Moins cher qu'un seul mauvais trade
 **Texte**
-{prénom}, petit rappel : le prix de lancement de La Méthode Complète se termine ce soir à minuit.
+{prénom}, un seul trade sans stop peut coûter plus que 59 €. La Méthode Complète coûte 59 €, une fois.
 
 7 modules, 31 leçons courtes, le calculateur, le journal, le plan à remplir et la checklist.
 Satisfait ou remboursé 14 jours.
 
-[J'en profite avant minuit]
+[Je rejoins pour 59 €]
 
 Et si ce n'est pas le moment, aucun souci : continue de suivre Sacha sur TikTok, chaque vidéo est une
 règle gratuite.
@@ -80,6 +80,5 @@ règle gratuite.
 
 > Chaque email se termine par : « Contenu pédagogique, pas un conseil en investissement. » et le lien de
 > désinscription (systeme.io l'ajoute automatiquement).
-> Le compte à rebours doit être **vrai** : passe réellement le prix à 97 € après la date annoncée (en
-> changeant le prix sur le bon de commande, ou avec un deuxième tunnel). Un faux compte à rebours est une
-> pratique commerciale trompeuse.
+> Pas de compte à rebours : le prix est fixe à 59 €. Si un jour tu fais une vraie promo limitée, la date
+> annoncée doit être vraie (un faux compte à rebours est une pratique commerciale trompeuse).

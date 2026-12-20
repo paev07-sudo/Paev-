@@ -47,7 +47,7 @@ Durée totale : 1 journée pour tout monter, sans les vidéos. Compte 3 à 5 jou
 | 5 | Page de remerciement | « Bienvenue ! Ton accès est dans ta boîte mail. » + lien vers l'espace élève | — |
 
 - Pour chaque page, choisis un modèle simple et remplace les textes. Vérifie toujours l'aperçu **mobile**.
-- Sur le **bon de commande** : crée l'**offre de prix** (67 € paiement unique, et si tu veux 3 × 25 €),
+- Sur le **bon de commande** : crée l'**offre de prix** (59 € paiement unique),
   puis **associe la formation à l'offre** : l'élève reçoit son accès automatiquement après paiement.
   Ajoute la **case à cocher** de renonciation au droit de rétractation pour accès immédiat (voir `07-juridique.md`)
   et les liens CGV / confidentialité.
@@ -70,11 +70,11 @@ la campagne** de l'étape 5. Le PDF `bonus/Les-5-regles-du-debutant.pdf` se tél
    s'inscrire à la campagne « Bienvenue 5 règles ».
 2. Déclencheur « Nouvelle vente » sur l'offre La Méthode Complète → actions : ajouter le tag
    `client-methode`, **désinscrire de la campagne** « Bienvenue 5 règles » (personne ne reçoit
-   « dernier jour à 67 € » après avoir acheté), donner accès à la formation si ce n'est pas déjà fait par l'offre.
+   un email de vente après avoir acheté), donner accès à la formation si ce n'est pas déjà fait par l'offre.
 
-## Étape 7 — Le prix de lancement honnête
-Note la date de fin (J+7). Ce jour-là, change le prix de l'offre à 97 € et mets à jour les textes de la page
-de vente. Si tu affiches un compte à rebours, il doit correspondre à cette vraie date.
+## Étape 7 — Le prix
+Prix fixe : 59 € TTC, paiement unique. Pas de compte à rebours ni de prix barré. Le site 3D (dossier `docs/`)
+affiche le même prix : si tu le changes un jour, change-le aux deux endroits.
 
 ## Étape 8 — Tester avant d'ouvrir (30 min)
 1. Active le **mode test** de Stripe et achète avec la carte de test de Stripe.
