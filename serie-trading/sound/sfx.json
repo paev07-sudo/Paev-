@@ -1,13 +1,9 @@
 [
- {"line": "l03", "fx": "click", "gain": 0.30},
- {"line": "l04", "word": "800", "fx": "down", "gain": 0.28},
- {"line": "l06", "word": "stop", "fx": "click", "gain": 0.25},
- {"line": "l07", "word": "doublé", "fx": "click", "gain": 0.25},
- {"line": "l09", "word": "double", "fx": "thud", "gain": 0.55, "offset": 0.05},
- {"line": "l10", "word": "réduit", "fx": "pop", "gain": 0.22},
- {"line": "l12", "word": "1", "fx": "ding", "gain": 0.25},
- {"line": "l13", "word": "stop", "fx": "pop:784", "gain": 0.25, "offset": 0.05},
- {"line": "l13", "word": "1", "fx": "pop:988", "gain": 0.25, "offset": 0.05},
- {"line": "l13", "word": "revanche", "fx": "pop:1175", "gain": 0.25, "offset": 0.05},
- {"line": "l15", "word": "cassé", "fx": "thud", "gain": 0.5, "offset": 0.05}
+ {"line": "l04", "word": "20", "fx": "click", "gain": 0.28},
+ {"line": "l05", "word": "140", "fx": "pop:988", "gain": 0.24},
+ {"line": "l06", "word": "300", "fx": "down", "gain": 0.3},
+ {"line": "l07", "word": "perds", "fx": "thud", "gain": 0.5},
+ {"line": "l09", "word": "deux", "fx": "ding", "gain": 0.25},
+ {"line": "l11", "word": "200", "fx": "pop:1175", "gain": 0.26},
+ {"line": "l13", "word": "raison", "fx": "pop:784", "gain": 0.22}
 ]

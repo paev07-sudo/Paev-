@@ -1,5 +1,7 @@
-# facts.md
+# facts.md — épisode 002, le ratio risque/rendement
 
-- ESMA (2018) : les brokers doivent afficher qu'entre 74 et 89 % des comptes CFD de particuliers perdent de l'argent.
-- 3 erreurs / 3 règles : structure de la vidéo (pas de stop, se refaire en doublant, tout miser) et règles de gestion du risque (stop avant l'entrée, réduire après une perte, 1 % de risque par trade).
-- Montants fictifs de démonstration : 800, 1 400, 100, 2 000 ($). Lot ×2, ×0,5. Jauge 100 % / 1 %.
+- Résultat d'une série de trades = (nombre de gains × gain moyen) − (nombre de pertes × perte moyenne). Arithmétique, pas de source nécessaire.
+- Exemple A (fictif) : risque 100 $, objectif 20 $. 7 gagnants × 20 $ = +140 $ ; 3 perdants × 100 $ = −300 $ ; total −160 $.
+- Exemple B (fictif) : risque 100 $, objectif 200 $ (ratio 1:2). 4 gagnants × 200 $ = +800 $ ; 6 perdants × 100 $ = −600 $ ; total +200 $.
+- Viser au moins le double de son risque (ratio 1:2) est une règle courante de gestion du risque, présentée comme un principe, pas comme une promesse de gain. Les frais (spread) sont ignorés dans l'exemple.
+- ESMA (2018) : les brokers doivent afficher qu'entre 74 et 89 % des comptes CFD de particuliers perdent de l'argent (mention en bas d'écran).

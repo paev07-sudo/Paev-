@@ -48,13 +48,16 @@ bash tools/produce.sh voices 3          # 3 prises max par réplique, la meilleu
 bash tools/produce.sh timeline          # fichiers de ligne, timings mot à mot, lip-sync -> timeline.json
 ```
 
-Chaque ligne affichée par `timeline` doit être entendue mot pour mot (colonne `heard`). Si une réplique
+Chaque ligne affichée par `timeline` doit être entendue mot pour mot (colonne `heard` ; de petites variantes
+d'orthographe comme « trèdes »/« trades » ou « 4 »/« quatre » sont normales, un mot manquant ou ajouté ne l'est pas). Si une réplique
 est fausse ou contient des mots en trop : `bash tools/produce.sh voices 4 l07` puis relancer `timeline`.
 Ne jamais modifier `sound/refs/ref_sacha.wav` ni les réglages `voices.sacha`.
 
 ## 4. Image (skills : `remotion-motion-graphics`, `caption-styles`, `title-design`, `maps-and-data-motion`, `social-overlays`)
 
-Réécrire les trois fichiers d'épisode, en partant de ceux de l'épisode 1 :
+Réécrire les fichiers d'épisode en partant d'un épisode existant (`episodes/*/src/`) : 001 = graphique en
+bougies, cartes P&L, jauge, checklist ; 002 = outil de position (zones risque/objectif), pastilles de trades,
+lignes de calcul, cartes récap. Copier, puis adapter :
 
 - `video/src/episode/acting.ts` : `BASES` (Sacha = `MENTOR_BASE`, ne pas changer) et `buildKeys()`.
   Clés ancrées sur les mots (`W('l04', 'mot')`). Une action par beat, rien d'immobile plus de 2,5 s.
@@ -66,7 +69,7 @@ Réécrire les trois fichiers d'épisode, en partant de ceux de l'épisode 1 :
   la dernière pastille `CTA_PILL` et `<Disclaimer />`. Un visuel nouveau par épisode est bienvenu
   (jauge, checklist, calculatrice, calendrier, comparatif avant/après) ; chiffres qui comptent (count-up),
   entrées sur 3 propriétés, jamais d'easing linéaire.
-- `video/src/episode/series.ts` : les bougies fictives (`makeSeries`) si l'épisode a un graphique.
+- `video/src/episode/series.ts` : les bougies fictives (`makeSeries`, voir `episodes/001-*/src/series.ts`) si l'épisode a un graphique.
 - `sound/sfx.json` : 3 à 8 accents sur des événements visibles (le tap de la fin est ajouté tout seul).
 
 Contrôle obligatoire (boucle « rendre puis regarder ») :

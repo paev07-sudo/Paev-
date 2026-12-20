@@ -1,19 +1,140 @@
+// Episode 002 — le ratio risque/rendement. Bottom app panel, timed on the dialogue.
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {L, W, DURATION} from '../data/time';
-import {S1, S1_ENTRY, S2, S2_ENTRY} from './series';
-import {C, E, GEIST, ci, show, fmt, money, Avatar, Pill, Card, Chart, reveal, priceAt} from '../ui/kit';
+import {C, E, GEIST, ci, show, fmt, Pill, Card} from '../ui/kit';
 import {CTA_PILL, Disclaimer, FormationCTA} from '../ui/cta';
 
 // ---------------- section clock ----------------
 const sections = () => {
-	const s1 = L('l03').start - 0.35;
-	const s2 = L('l07').start - 0.35;
-	const s3 = L('l11').start - 0.35;
-	const s4 = L('l13').start - 0.35;
-	const s5 = L('cta').start - 0.3;
-	return {s0: 0, s1, s2, s3, s4, s5, end: DURATION + 1};
+	const s1 = L('l03').start - 0.3;
+	const s2 = L('l05').start - 0.3;
+	const s3 = L('l09').start - 0.3;
+	const s4 = L('l11').start - 0.3;
+	const s5 = L('l13').start - 0.3;
+	const s6 = L('cta').start - 0.3;
+	return {s0: 0, s1, s2, s3, s4, s5, s6, end: DURATION + 1};
 };
+
+const usd = (v: number) => (v > 0 ? '+' : '') + fmt(Math.round(v)) + '\u00a0$';
+const pulseAt = (t: number, at: number) => Math.max(0, 1 - Math.abs(t - at) / 0.18);
+
+// ---------------- ten trade dots ----------------
+// state per dot: 'w' win, 'l' loss ; each pops in at its own time
+const Dots: React.FC<{t: number; dots: {k: 'w' | 'l'; at: number}[]; top: number}> = ({t, dots, top}) => (
+	<div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', justifyContent: 'center', gap: 14}}>
+		{dots.map((d, i) => {
+			const p = ci(t, d.at, d.at + 0.28, 0, 1, E.back);
+			const on = t >= d.at;
+			return (
+				<div
+					key={i}
+					style={{
+						width: 80,
+						height: 80,
+						borderRadius: 40,
+						border: `5px solid ${on ? (d.k === 'w' ? C.green : C.red) : '#D9D3C8'}`,
+						background: on ? (d.k === 'w' ? C.green : C.red) : '#EFEBE3',
+						display: 'flex',
+						alignItems: 'center',
+						justifyContent: 'center',
+						color: '#fff',
+						fontFamily: GEIST,
+						fontWeight: 800,
+						fontSize: 38,
+						scale: `${on ? 0.6 + 0.4 * p : 1}`,
+					}}
+				>
+					{on ? (d.k === 'w' ? '✓' : '✕') : ''}
+				</div>
+			);
+		})}
+	</div>
+);
+
+// ---------------- maths lines (7 × +20 $ = +140 $) ----------------
+const MathLine: React.FC<{t: number; at: number; n: number; each: number; top: number}> = ({t, at, n, each, top}) => {
+	const total = n * each;
+	const col = each > 0 ? C.green : C.red;
+	return (
+		<div style={{position: 'absolute', left: 60, right: 60, top, textAlign: 'center', fontFamily: GEIST, fontSize: 62, fontWeight: 700, color: C.text, ...show(t, at, 1e9)}}>
+			{n} × <span style={{color: col}}>{usd(each)}</span> = <span style={{color: col, fontWeight: 800}}>{usd(ci(t, at, at + 0.6, 0, total, E.out))}</span>
+		</div>
+	);
+};
+
+// ---------------- position tool: risk zone vs reward zone ----------------
+// Entry line in the middle, red zone (risk) below, green zone (target) above. Heights in px per $.
+const PositionTool: React.FC<{t: number; risk: number; reward: number; riskShow: number; rewardShow: number; top: number}> = ({t, risk, reward, riskShow, rewardShow, top}) => {
+	const k = 1.6; // px per $
+	const x0 = 150;
+	const w = 560;
+	const entryY = top + 370;
+	const rh = risk * k * riskShow;
+	const gh = Math.max(reward * k * rewardShow, rewardShow > 0 ? 6 : 0);
+	return (
+		<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
+			{/* mini price path, for context */}
+			<path d={`M${x0 - 90},${entryY + 40} L${x0 - 60},${entryY + 10} L${x0 - 30},${entryY + 24} L${x0},${entryY}`} stroke={C.ink} strokeWidth={5} fill="none" strokeLinejoin="round" />
+			<rect x={x0} y={entryY} width={w} height={rh} fill={C.red} opacity={0.22} />
+			<rect x={x0} y={entryY} width={w} height={rh} fill="none" stroke={C.red} strokeWidth={4} opacity={riskShow} />
+			<rect x={x0} y={entryY - gh} width={w} height={gh} fill={C.green} opacity={0.22} />
+			<rect x={x0} y={entryY - gh} width={w} height={gh} fill="none" stroke={C.green} strokeWidth={4} opacity={rewardShow > 0 ? 1 : 0} />
+			<line x1={x0 - 20} x2={x0 + w + 20} y1={entryY} y2={entryY} stroke={C.ink} strokeWidth={5} strokeDasharray="14 10" />
+			<text x={x0 + w + 30} y={entryY + 12} fontFamily={GEIST} fontWeight={700} fontSize={34} fill={C.ink}>
+				ENTRÉE
+			</text>
+			<g opacity={riskShow}>
+				<text x={x0 + w + 30} y={entryY + rh + 4} fontFamily={GEIST} fontWeight={800} fontSize={40} fill={C.red}>
+					STOP
+				</text>
+				<text x={x0 + w / 2} y={entryY + rh / 2 + 18} textAnchor="middle" fontFamily={GEIST} fontWeight={800} fontSize={54} fill={C.red}>
+					−{fmt(risk)} $
+				</text>
+			</g>
+			<g opacity={rewardShow > 0 ? 1 : 0}>
+				<text x={x0 + w + 30} y={gh < 60 ? entryY - gh - 22 : entryY - gh + 12} fontFamily={GEIST} fontWeight={800} fontSize={40} fill={C.green}>
+					OBJECTIF
+				</text>
+				<text x={x0 + w / 2} y={gh < 70 ? entryY - gh - 16 : entryY - gh / 2 + 18} textAnchor="middle" fontFamily={GEIST} fontWeight={800} fontSize={gh > 70 ? 54 : 44} fill={C.green}>
+					+{fmt(Math.round(reward * Math.min(1, rewardShow)))} $
+				</text>
+			</g>
+		</svg>
+	);
+};
+
+// ---------------- recap row ----------------
+const Recap: React.FC<{t: number; at: number; top: number; good: boolean; title: string; sub: string; value: string}> = ({t, at, top, good, title, sub, value}) => (
+	<div
+		style={{
+			position: 'absolute',
+			left: 60,
+			right: 60,
+			top,
+			height: 150,
+			background: C.card,
+			borderRadius: 28,
+			border: `5px solid ${good ? C.green : C.red}`,
+			display: 'flex',
+			alignItems: 'center',
+			padding: '0 34px',
+			gap: 26,
+			fontFamily: GEIST,
+			boxShadow: '0 10px 30px rgba(40,30,20,0.10)',
+			...show(t, at, 1e9),
+		}}
+	>
+		<div style={{width: 76, height: 76, borderRadius: 38, background: good ? C.green : C.red, color: '#fff', fontSize: 46, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+			{good ? '✓' : '✕'}
+		</div>
+		<div style={{flex: 1}}>
+			<div style={{fontSize: 40, fontWeight: 800, color: C.text}}>{title}</div>
+			<div style={{fontSize: 30, fontWeight: 500, color: C.muted, marginTop: 4}}>{sub}</div>
+		</div>
+		<div style={{fontSize: 64, fontWeight: 800, color: good ? C.green : C.red}}>{value}</div>
+	</div>
+);
 
 // ---------------- the panel ----------------
 export const Panel: React.FC = () => {
@@ -21,293 +142,141 @@ export const Panel: React.FC = () => {
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
 	const S = sections();
+	const l11 = L('l11');
 
-	// ===== S0: equity curve with three cliffs =====
-	const eq = [10000, 9920, 10080, 9960, 10040, 7600, 7720, 7560, 7680, 4650, 4780, 4600, 4700, 2140];
-	const cliffs = [5, 9, 13];
-	const s0draw = ci(t, 0.15, L('l02').end - 0.1, 0, 1, E.inOut);
-	const eqX = (i: number) => 90 + (i / (eq.length - 1)) * 780;
-	const eqY = (v: number) => 1110 + ((10200 - v) / 8400) * 380;
-	const pos = s0draw * (eq.length - 1);
-	const pi = Math.floor(pos);
-	const pf = pos - pi;
-	const eqNow = pi >= eq.length - 1 ? eq[eq.length - 1] : eq[pi] + (eq[pi + 1] - eq[pi]) * pf;
-	const eqPath = eq
-		.slice(0, pi + 1)
-		.map((v, i) => `${i ? 'L' : 'M'}${eqX(i)},${eqY(v)}`)
-		.join(' ') + (pi < eq.length - 1 ? ` L${eqX(pi + pf)},${eqY(eqNow)}` : '');
-	const cliffNames = ['PAS DE STOP', 'SE REFAIRE', 'TOUT MISER'];
+	// S0 hook: 7 wins, 3 losses, still negative
+	const hookDots = [...Array(10)].map((_, i) => ({k: (i < 7 ? 'w' : 'l') as 'w' | 'l', at: 0.25 + i * 0.13}));
+	const hookTotal = ci(t, 0.4, 1.8, 0, -160, E.out);
 
-	// ===== S1: Bertrand, no stop =====
-	const l03 = L('l03'), l05 = L('l05');
-	const s1shown = reveal(t, [
-		[S.s1, 0],
-		[S.s1 + 0.7, S1_ENTRY + 1],
-		[l03.end + 0.1, S1_ENTRY + 1],
-		[W('l04', '800'), S1_ENTRY + 11],
-		[l05.start, S1_ENTRY + 11],
-		[l05.end + 0.05, S1.length],
-	]);
-	const s1pnl = s1shown <= S1_ENTRY + 1 ? 0 : (priceAt(S1, s1shown) - 100) * 100;
-	const stopT = W('l06', 'stop');
-	const stopDraw = ci(t, stopT - 0.1, stopT + 0.6, 0, 1, E.inOut);
-	const exitIdx = S1.findIndex((d, i) => i > S1_ENTRY && d.l <= 99);
-	const dim = ci(t, stopT + 0.7, stopT + 1.3, 0, 1, E.inOut);
+	// S1: Nino's trade
+	const r1 = ci(t, W('l04', 'risque') - 0.1, W('l04', 'risque') + 0.4, 0, 1, E.out);
+	const g1 = ci(t, W('l04', '20') - 0.1, W('l04', '20') + 0.35, 0, 1, E.back);
 
-	// ===== S2: Nino doubles the lot =====
-	
-	const s2shown = reveal(t, [
-		[S.s2, 0],
-		[S.s2 + 0.7, S2_ENTRY + 1],
-		[W('l07', 'doublé'), S2_ENTRY + 1],
-		[W('l09', 'double'), S2.length],
-	]);
-	const s2pnl = s2shown <= S2_ENTRY + 1 ? 0 : (priceAt(S2, s2shown) - 100) * 200;
-	const stampT = W('l09', 'double');
-	const reduceT = W('l10', 'réduit');
-	const lotSwap = ci(t, reduceT - 0.05, reduceT + 0.35, 0, 1, E.back);
+	// S2: ten trades like that
+	const winAt = W('l05', 'gagnes');
+	const lossAt = W('l06', 'perds');
+	const s2dots = [...Array(10)].map((_, i) => ({
+		k: (i < 7 ? 'w' : 'l') as 'w' | 'l',
+		at: i < 7 ? winAt + i * 0.12 : lossAt + (i - 7) * 0.16,
+	}));
+	const s2total = t < lossAt ? ci(t, winAt, W('l05', '140'), 0, 140, E.out) : ci(t, lossAt, W('l06', '300'), 140, -160, E.inOut);
+	const s2stamp = W('l07', 'perds');
 
-	// ===== S3: everything on one trade =====
-	const allIn = W('l11', 'tout');
-	const onePct = W('l12', '1');
-	const risk = t < onePct ? ci(t, allIn - 0.1, W('l11', 'compte', 'e'), 2, 100, E.out) : ci(t, onePct - 0.05, onePct + 0.5, 100, 1, E.out);
-	const riskCol = risk > 5 ? C.red : C.green;
+	// S3: the rule, target grows to 2x the risk
+	const growAt = W('l09', 'deux');
+	const g3 = ci(t, growAt - 0.1, growAt + 0.7, 0.2, 2, E.inOut);
+	const ratioPulse = pulseAt(t, W('l10', '200'));
 
-	// ===== S4: the three rules =====
-	const checks = [W('l13', 'stop'), W('l13', '1'), W('l13', 'revanche')];
-	const brokeT = W('l15', 'cassé');
+	// S4: 4 wins out of 10 is enough
+	const s4dots = [...Array(10)].map((_, i) => ({k: (i < 4 ? 'w' : 'l') as 'w' | 'l', at: S.s4 + 0.4 + i * 0.12}));
+	const s4total = ci(t, W('l11', 'quatre'), W('l11', '200', 'e'), 0, 200, E.out);
 
-	// ===== S5: CTA =====
-	const tapT = W('cta', 'bio');
-
-	const pnlPulse = (pt: number) => Math.max(0, 1 - Math.abs(t - pt) / 0.18);
+	// S5 recap
+	const rec1 = S.s5 + 0.1;
+	const rec2 = W('l13', 'combien') - 0.1;
 
 	return (
 		<div style={{position: 'absolute', left: 0, top: 820, width: 1080, height: 1100, background: C.ui}}>
 			<div style={{position: 'absolute', left: 0, top: -820, width: 1080, height: 1920}}>
-				{/* ---------- S0 ---------- */}
+				{/* ---------- S0: hook ---------- */}
 				{t < S.s1 ? (
-					<>
-						<Card
-							who="bertrand"
-							title="Compte de départ"
-							sub="10 000 $ · trois erreurs"
-							value={fmt(Math.round(eqNow)) + '\u00a0$'}
-							valueColor={eqNow < 9000 ? C.red : C.text}
-							label="SOLDE"
-							style={{...show(t, -1, S.s1)}}
-						/>
-						<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0, ...show(t, -1, S.s1)}}>
-							{[0, 1, 2, 3].map((k) => (
-								<line key={k} x1={70} x2={1010} y1={1110 + k * 127} y2={1110 + k * 127} stroke="#E2DDD4" strokeWidth={2} />
-							))}
-							<path d={eqPath + ` L${eqX(pi + pf)},1520 L${eqX(0)},1520 Z`} fill={C.red} opacity={0.08} />
-							<path d={eqPath} fill="none" stroke={C.red} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
-							{cliffs.map((ci_, k) => {
-								const p = ci(pos, ci_ - 0.05, ci_ + 0.4, 0, 1, E.back);
-								return p > 0 ? (
-									<g key={k} transform={`translate(${eqX(ci_)},${eqY(eq[ci_]) + 58}) scale(${p})`}>
-										<circle r={30} fill={C.ink} />
-										<text y={11} textAnchor="middle" fontFamily={GEIST} fontWeight={800} fontSize={32} fill="#fff">
-											{k + 1}
-										</text>
-										<text y={70} textAnchor="middle" fontFamily={GEIST} fontWeight={800} fontSize={24} fill={C.ink} letterSpacing="0.04em">
-											{cliffNames[k]}
-										</text>
-									</g>
-								) : null;
-							})}
-						</svg>
-					</>
+					<div style={{position: 'absolute', inset: 0, ...show(t, -1, S.s1)}}>
+						<Card who="nino" title="Nino · 10 trades" sub="7 gagnants · 3 perdants" value={usd(hookTotal)} valueColor={hookTotal < 0 ? C.red : C.text} label="RÉSULTAT" style={{}} />
+						<Dots t={t} dots={hookDots} top={1110} />
+						<div style={{position: 'absolute', left: 60, right: 60, top: 1260, textAlign: 'center', fontFamily: GEIST, fontSize: 52, fontWeight: 800, color: C.text, ...show(t, 1.5, 1e9)}}>
+							70 % de réussite… <span style={{color: C.red}}>et dans le rouge</span>
+						</div>
+					</div>
 				) : null}
 
-				{/* ---------- S1 ---------- */}
+				{/* ---------- S1: Nino's trade ---------- */}
 				{t >= S.s1 - 0.1 && t < S.s2 ? (
-					<>
-						<Card
-							who="bertrand"
-							title="Bertrand · Achat 1 lot"
-							sub={
-								dim > 0.5 ? (
-									<span style={{color: C.green, fontWeight: 700}}>Avec un stop : −100 $</span>
-								) : (
-									<span>
-										Stop : <b style={{color: C.red}}>aucun</b>
-									</span>
-								)
-							}
-							value={money(s1pnl)}
-							valueColor={s1pnl < 0 ? C.red : C.text}
-							label="P&L"
-							pulse={pnlPulse(W('l04', '800')) + pnlPulse(l05.end)}
-							style={show(t, S.s1, S.s2)}
-						/>
-						<div style={{position: 'absolute', inset: 0, ...show(t, S.s1, S.s2, 0.12)}}>
-							<Chart
-								data={S1}
-								shown={s1shown}
-								entry={S1_ENTRY}
-								yMin={84.5}
-								yMax={101.5}
-								stopAt={99}
-								stopDraw={stopDraw}
-								exitIdx={exitIdx}
-								dimAfter={dim}
-								entryLabel="ACHAT"
-								entryShow={ci(t, l03.start, l03.start + 0.35, 0, 1, E.back)}
-							/>
-						</div>
-					</>
+					<div style={{position: 'absolute', inset: 0, ...show(t, S.s1, S.s2)}}>
+						<Card who="nino" title="Nino · Dernier trade" sub="Risque 100 $ · Objectif 20 $" value={g1 > 0 ? '1 : 0,2' : '—'} valueColor={g1 > 0 ? C.red : C.muted} label="RATIO" style={{}} pulse={pulseAt(t, W('l04', '20'))} />
+						<PositionTool t={t} risk={100} reward={20} riskShow={r1} rewardShow={g1} top={1060} />
+					</div>
 				) : null}
 
-				{/* ---------- S2 ---------- */}
+				{/* ---------- S2: ten trades like that ---------- */}
 				{t >= S.s2 - 0.1 && t < S.s3 ? (
-					<>
-						<Card
-							who="nino"
-							title={lotSwap > 0.5 ? 'Nino · Achat 0,5 lot' : 'Nino · Achat 2 lots'}
-							sub={
-								<span>
-									Hier : <b style={{color: C.red}}>−1 000 $</b>
-								</span>
-							}
-							value={money(s2pnl)}
-							valueColor={s2pnl < 0 ? C.red : C.text}
-							label="P&L"
-							pulse={pnlPulse(stampT)}
-							style={show(t, S.s2, S.s3)}
-						/>
-						<div style={{position: 'absolute', inset: 0, ...show(t, S.s2, S.s3, 0.12)}}>
-							<Chart
-								data={S2}
-								shown={s2shown}
-								entry={S2_ENTRY}
-								yMin={88.5}
-								yMax={102.5}
-								entryLabel="ACHAT ×2"
-								entryShow={ci(t, W('l07', 'doublé') - 0.1, W('l07', 'doublé') + 0.25, 0, 1, E.back)}
-							/>
-						</div>
-						{/* lot chip: x2 -> x0,5 */}
-						<div style={{position: 'absolute', left: 60, top: 1530, display: 'flex', gap: 18, alignItems: 'center', fontFamily: GEIST, ...show(t, W('l07', 'doublé'), S.s3)}}>
-							<div style={{background: lotSwap > 0.5 ? C.green : C.red, color: '#fff', fontWeight: 800, fontSize: 36, padding: '12px 24px', borderRadius: 16, scale: `${1 + Math.sin(Math.PI * lotSwap) * 0.15}`}}>
-								LOT {lotSwap > 0.5 ? '×0,5' : '×2'}
-							</div>
-							<div style={{fontSize: 30, fontWeight: 600, color: C.muted, opacity: ci(t, reduceT + 0.2, reduceT + 0.6, 0, 1)}}>
-								même chute = <b style={{color: C.text}}>−500 $</b>
-							</div>
-						</div>
-						{/* stamp */}
-						{t >= stampT - 0.05 ? (
-							<div
-								style={{
-									position: 'absolute',
-									left: 0,
-									right: 0,
-									top: 1220,
-									display: 'flex',
-									justifyContent: 'center',
-									opacity: ci(t, stampT - 0.05, stampT + 0.05, 0, 1),
-									scale: `${ci(t, stampT - 0.05, stampT + 0.25, 1.6, 1, E.out)}`,
-									rotate: '-8deg',
-								}}
-							>
-								<div style={{border: `8px solid ${C.red}`, color: C.red, fontFamily: GEIST, fontWeight: 800, fontSize: 84, padding: '6px 34px', borderRadius: 20, background: 'rgba(255,255,255,0.88)', letterSpacing: '0.02em'}}>
-									−2 000 $
-								</div>
-							</div>
-						) : null}
-					</>
-				) : null}
-
-				{/* ---------- S3 ---------- */}
-				{t >= S.s3 - 0.1 && t < S.s4 ? (
-					<>
-						<Card
-							who="nino"
-							title="Nino · Dernier trade"
-							sub={t < onePct ? 'Taille : tout le compte' : 'Taille : 1 % du compte'}
-							value={fmt(Math.round(risk * 100)) + '\u00a0$'}
-							valueColor={riskCol}
-							label="EN JEU"
-							style={show(t, S.s3, S.s4)}
-						/>
-						<div style={{position: 'absolute', left: 60, right: 60, top: 1080, height: 380, background: C.card, borderRadius: 28, boxShadow: '0 10px 30px rgba(40,30,20,0.10)', padding: '40px 48px', fontFamily: GEIST, ...show(t, S.s3, S.s4, 0.12)}}>
-							<div style={{fontSize: 30, fontWeight: 700, color: C.muted, letterSpacing: '0.06em'}}>RISQUE SUR CE TRADE</div>
-							<div style={{fontSize: 140, fontWeight: 800, color: riskCol, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1}}>{Math.round(risk)}&nbsp;%</div>
-							<div style={{position: 'relative', height: 34, borderRadius: 17, background: '#EEE9E1', marginTop: 18, overflow: 'hidden'}}>
-								<div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${Math.max(2, risk)}%`, background: riskCol, borderRadius: 17}} />
-								<div style={{position: 'absolute', left: '1%', top: -6, bottom: -6, width: 4, background: C.ink, opacity: 0.6}} />
-							</div>
-							<div style={{display: 'flex', justifyContent: 'space-between', fontSize: 26, fontWeight: 600, color: C.muted, marginTop: 12}}>
-								<span>max conseillé : 1 %</span>
-								<span>100 %</span>
-							</div>
-						</div>
-					</>
-				) : null}
-
-				{/* ---------- S4 ---------- */}
-				{t >= S.s4 - 0.1 && t < S.s5 ? (
-					<div style={{position: 'absolute', left: 60, right: 60, top: 892, fontFamily: GEIST, ...show(t, S.s4, S.s5)}}>
-						{['Un stop posé avant d’entrer', '1 % de risque par trade, maximum', 'Après une perte : on réduit'].map((txt, i) => {
-							const ck = ci(t, checks[i] - 0.05, checks[i] + 0.3, 0, 1, E.back);
-							const enter = ci(t, S.s4 + 0.1 + i * 0.12, S.s4 + 0.55 + i * 0.12, 0, 1, E.enter);
-							return (
+					<div style={{position: 'absolute', inset: 0, ...show(t, S.s2, S.s3)}}>
+						<Card who="nino" title="Nino · 10 trades pareils" sub="Risque 100 $ · Objectif 20 $" value={usd(s2total)} valueColor={s2total < 0 ? C.red : C.green} label="RÉSULTAT" style={{}} pulse={pulseAt(t, W('l05', '140')) + pulseAt(t, W('l06', '300'))} />
+						<Dots t={t} dots={s2dots} top={1090} />
+						<MathLine t={t} at={W('l05', 'sept')} n={7} each={20} top={1230} />
+						<MathLine t={t} at={W('l06', 'trois')} n={3} each={-100} top={1330} />
+						{t >= s2stamp - 0.05 ? (
+							<div style={{position: 'absolute', left: 0, right: 0, top: 1450, display: 'flex', justifyContent: 'center'}}>
 								<div
-									key={i}
 									style={{
-										display: 'flex',
-										alignItems: 'center',
-										gap: 26,
-										background: C.card,
-										borderRadius: 26,
-										padding: '30px 32px',
-										marginBottom: 22,
-										boxShadow: '0 10px 30px rgba(40,30,20,0.10)',
-										opacity: enter,
-										translate: `0 ${(1 - enter) * 30}px`,
-										outline: ck > 0.5 ? `4px solid ${C.green}` : '4px solid transparent',
+										border: `7px solid ${C.red}`,
+										color: C.red,
+										background: 'rgba(255,255,255,0.92)',
+										borderRadius: 22,
+										padding: '6px 30px',
+										fontFamily: GEIST,
+										fontWeight: 800,
+										fontSize: 60,
+										rotate: '-5deg',
+										scale: `${ci(t, s2stamp - 0.05, s2stamp + 0.2, 1.8, 1, E.snap)}`,
+										opacity: ci(t, s2stamp - 0.05, s2stamp + 0.1, 0, 1),
 									}}
 								>
-									<div style={{width: 64, height: 64, borderRadius: 32, background: C.ink, color: '#fff', fontWeight: 800, fontSize: 34, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
-									<div style={{flex: 1, fontSize: 40, fontWeight: 700, color: C.text}}>{txt}</div>
-									<div style={{width: 64, height: 64, borderRadius: 16, border: `4px solid ${ck > 0.5 ? C.green : '#D6D0C6'}`, background: ck > 0.5 ? C.green : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', scale: `${0.7 + 0.3 * ck}`}}>
-										<svg width={40} height={40} viewBox="0 0 40 40">
-											<path d="M8,21 L17,30 L33,11" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={44} strokeDashoffset={44 * (1 - ck)} />
-										</svg>
-									</div>
-								</div>
-							);
-						})}
-						{t >= brokeT - 0.05 ? (
-							<div style={{display: 'flex', justifyContent: 'center', marginTop: 10, opacity: ci(t, brokeT - 0.05, brokeT + 0.05, 0, 1), scale: `${ci(t, brokeT - 0.05, brokeT + 0.25, 1.5, 1, E.out)}`, rotate: '-5deg'}}>
-								<div style={{display: 'flex', alignItems: 'center', gap: 18, border: `7px solid ${C.red}`, color: C.red, background: 'rgba(255,255,255,0.92)', borderRadius: 22, padding: '10px 28px 10px 14px', fontWeight: 800, fontSize: 56}}>
-									<Avatar id="nino" size={76} />
-									NINO : 0 / 3
+									TOTAL : −160 $
 								</div>
 							</div>
 						) : null}
 					</div>
 				) : null}
 
-				{/* ---------- S5: CTA (fixed for the series) ---------- */}
-				<FormationCTA t={t} start={S.s5} end={S.end} tapT={tapT} />
+				{/* ---------- S3: risk 1, aim 2 ---------- */}
+				{t >= S.s3 - 0.1 && t < S.s4 ? (
+					<div style={{position: 'absolute', inset: 0, ...show(t, S.s3, S.s4)}}>
+						<Card who="sacha" title="La règle de Sacha" sub="Vise au moins 2 fois ton risque" value={g3 >= 1.95 ? '1 : 2' : '1 : ' + fmt(g3, 1)} valueColor={g3 >= 1.95 ? C.green : C.muted} label="RATIO" style={{}} pulse={ratioPulse} />
+						<PositionTool t={t} risk={100} reward={100 * g3} riskShow={1} rewardShow={1} top={1060} />
+					</div>
+				) : null}
+
+				{/* ---------- S4: 4 wins out of 10 ---------- */}
+				{t >= S.s4 - 0.1 && t < S.s5 ? (
+					<div style={{position: 'absolute', inset: 0, ...show(t, S.s4, S.s5)}}>
+						<Card who="sacha" title="10 trades en ratio 1 : 2" sub="4 gagnants · 6 perdants" value={usd(s4total)} valueColor={s4total > 0 ? C.green : C.text} label="RÉSULTAT" style={{}} pulse={pulseAt(t, W('l11', '200'))} />
+						<Dots t={t} dots={s4dots} top={1090} />
+						<MathLine t={t} at={W('l11', 'gagnant')} n={4} each={200} top={1230} />
+						<MathLine t={t} at={W('l11', 'dix')} n={6} each={-100} top={1330} />
+						<div style={{position: 'absolute', left: 60, right: 60, top: 1450, textAlign: 'center', fontFamily: GEIST, fontSize: 56, fontWeight: 800, color: C.green, ...show(t, l11.end - 0.2, 1e9)}}>
+							40 % de réussite, et dans le vert
+						</div>
+					</div>
+				) : null}
+
+				{/* ---------- S5: what matters ---------- */}
+				{t >= S.s5 - 0.1 && t < S.s6 ? (
+					<div style={{position: 'absolute', inset: 0, ...show(t, S.s5, S.s6)}}>
+						<Recap t={t} at={rec1} top={900} good={false} title="7 sur 10, ratio 1 : 0,2" sub="gagne souvent, gagne peu" value="−160 $" />
+						<Recap t={t} at={rec2} top={1090} good title="4 sur 10, ratio 1 : 2" sub="gagne moins souvent, gagne plus" value="+200 $" />
+						<div style={{position: 'absolute', left: 60, right: 60, top: 1300, display: 'flex', justifyContent: 'center', ...show(t, W('l13', 'raison') - 0.1, 1e9)}}>
+							<div style={{background: C.pill, color: '#fff', fontFamily: GEIST, fontWeight: 800, fontSize: 46, padding: '20px 40px', borderRadius: 22}}>
+								Vise au moins 2× ton risque
+							</div>
+						</div>
+					</div>
+				) : null}
+
+				{/* ---------- S6: CTA (fixed for the series) ---------- */}
+				<FormationCTA t={t} start={S.s6} end={S.end} tapT={W('cta', 'bio')} />
 
 				{/* pill on the seam */}
 				<div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}}>
 					<Pill
 						t={t}
 						items={[
-							{a: -1, b: S.s1, text: 'LES 3 ERREURS QUI VIDENT UN COMPTE'},
-							{a: S.s1, b: stopT - 0.15, text: 'ERREUR 1 : PAS DE STOP'},
-							{a: stopT - 0.15, b: S.s2, text: 'LE STOP SE POSE AVANT'},
-							{a: S.s2, b: reduceT - 0.3, text: 'ERREUR 2 : SE REFAIRE'},
-							{a: reduceT - 0.3, b: S.s3, text: 'APRÈS UNE PERTE, ON RÉDUIT'},
-							{a: S.s3, b: onePct - 0.2, text: 'ERREUR 3 : TOUT MISER'},
-							{a: onePct - 0.2, b: S.s4, text: '1 % PAR TRADE, PAS PLUS'},
-							{a: S.s4, b: S.s5, text: 'LES 3 RÈGLES'},
-							{a: S.s5, b: S.end, text: CTA_PILL},
+							{a: -1, b: S.s1, text: 'GAGNER SOUVENT… ET PERDRE ?'},
+							{a: S.s1, b: S.s2, text: 'LE TRADE DE NINO'},
+							{a: S.s2, b: S.s3, text: '7 GAGNANTS, 3 PERDANTS'},
+							{a: S.s3, b: S.s4, text: 'RISQUE 1, VISE 2'},
+							{a: S.s4, b: S.s5, text: '4 GAGNANTS SUR 10 = +200 $'},
+							{a: S.s5, b: S.s6, text: 'CE QUI COMPTE'},
+							{a: S.s6, b: S.end, text: CTA_PILL},
 						]}
 					/>
 				</div>
@@ -317,3 +286,4 @@ export const Panel: React.FC = () => {
 		</div>
 	);
 };
+

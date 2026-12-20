@@ -1,0 +1,59 @@
+1
+00:00:00,150 --> 00:00:03,112
+Tu peux gagner sept trades sur dix, et quand même perdre.
+
+2
+00:00:03,412 --> 00:00:06,021
+Impossible. Moi, je gagne presque à chaque fois !
+
+3
+00:00:06,271 --> 00:00:07,682
+Montre-moi ton dernier trade.
+
+4
+00:00:07,932 --> 00:00:10,437
+Je risque 100 $ pour en gagner 20 $. Facile !
+
+5
+00:00:10,787 --> 00:00:14,638
+Sur dix trades, tu en gagnes sept. Ça fait +140 $.
+
+6
+00:00:14,888 --> 00:00:17,687
+Tu en perds trois. Ça fait −300 $.
+
+7
+00:00:18,037 --> 00:00:20,294
+Attends… je gagne souvent, mais je perds plus ?
+
+8
+00:00:20,494 --> 00:00:22,390
+Ah, ça, c'est les maths, mon grand.
+
+9
+00:00:22,790 --> 00:00:25,708
+La règle : vise au moins deux fois ce que tu risques.
+
+10
+00:00:25,958 --> 00:00:28,451
+Tu risques 100 $, tu vises 200 $.
+
+11
+00:00:28,751 --> 00:00:33,037
+Même en gagnant quatre trades sur dix, tu finis à +200 $.
+
+12
+00:00:33,437 --> 00:00:35,836
+Donc on peut avoir tort plus souvent, et gagner ?
+
+13
+00:00:36,086 --> 00:00:39,907
+Exactement. Ce qui compte, c'est combien tu gagnes quand tu as raison.
+
+14
+00:00:40,257 --> 00:00:42,674
+Compris. Je vais avoir raison deux fois plus souvent !
+
+15
+00:00:43,124 --> 00:00:46,418
+Tu veux la méthode complète ? Ma formation, c'est le lien en bio !

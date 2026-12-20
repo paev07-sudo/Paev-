@@ -27,106 +27,99 @@
   {
    "id": "l01",
    "who": "sacha",
-   "text": "Trois erreurs vident les petits comptes.",
-   "say": "Trois erreurs vident les petits comptes.",
-   "pause": 0.1
+   "text": "Tu peux gagner sept trades sur dix, et quand même perdre.",
+   "say": "Tu peux gagner sept trèdes sur dix, et quand même perdre.",
+   "pause": 0.3
   },
   {
    "id": "l02",
-   "who": "sacha",
-   "text": "Et vous deux, vous les faites toutes !",
-   "say": "Et vous deux, vous les faites toutes !",
-   "pause": 0.35
+   "who": "nino",
+   "text": "Impossible. Moi, je gagne presque à chaque fois !",
+   "say": "Impossible. Moi, je gagne presque à chaque fois !",
+   "pause": 0.25
   },
   {
    "id": "l03",
-   "who": "bertrand",
-   "text": "Moi, pas de stop. Je laisse respirer.",
-   "say": "Moi, pas de stop. Je laisse respirer.",
+   "who": "sacha",
+   "text": "Montre-moi ton dernier trade.",
+   "say": "Montre-moi ton dernier trède.",
    "pause": 0.25
   },
   {
    "id": "l04",
-   "who": "sacha",
-   "text": "Respirer ? Tu es à −800 $ !",
-   "say": "Respirer ? Tu es à moins huit cents dollars !",
-   "pause": 0.2
+   "who": "nino",
+   "text": "Je risque 100 $ pour en gagner 20 $. Facile !",
+   "say": "Je risque cent dollars pour en gagner vingt. Facile !",
+   "pause": 0.35
   },
   {
    "id": "l05",
-   "who": "bertrand",
-   "text": "Il va remonter.",
-   "say": "Il va remonter.",
-   "pause": 0.35
+   "who": "sacha",
+   "text": "Sur dix trades, tu en gagnes sept. Ça fait +140 $.",
+   "say": "Sur dix trèdes, tu en gagnes sept. Ça fait plus cent quarante dollars.",
+   "pause": 0.25
   },
   {
    "id": "l06",
    "who": "sacha",
-   "text": "Un stop se pose avant d'entrer. Ensuite, on n'y touche plus.",
-   "say": "Un stop se pose avant d'entrer. Ensuite, on n'y touche plus.",
-   "pause": 0.45
+   "text": "Tu en perds trois. Ça fait −300 $.",
+   "say": "Tu en perds trois. Ça fait moins trois cents dollars.",
+   "pause": 0.35
   },
   {
    "id": "l07",
    "who": "nino",
-   "text": "Moi, j'ai perdu hier. Alors j'ai doublé le lot pour me refaire.",
-   "say": "Moi, j'ai perdu hier. Alors j'ai doublé le lot pour me refaire.",
+   "text": "Attends… je gagne souvent, mais je perds plus ?",
+   "say": "Attends… je gagne souvent, mais je perds plus ?",
    "pause": 0.2
   },
   {
    "id": "l08",
-   "who": "sacha",
-   "text": "Et alors ?",
-   "say": "Et alors ?",
-   "pause": 0.15
+   "who": "bertrand",
+   "text": "Ah, ça, c'est les maths, mon grand.",
+   "say": "Ah, ça, c'est les maths, mon grand.",
+   "pause": 0.4
   },
   {
    "id": "l09",
-   "who": "nino",
-   "text": "J'ai perdu le double.",
-   "say": "J'ai perdu le double.",
-   "pause": 0.4
+   "who": "sacha",
+   "text": "La règle : vise au moins deux fois ce que tu risques.",
+   "say": "La règle : vise au moins deux fois ce que tu risques.",
+   "pause": 0.25
   },
   {
    "id": "l10",
    "who": "sacha",
-   "text": "Après une perte, on réduit. On ne double jamais !",
-   "say": "Après une perte, on réduit. On ne double jamais !",
-   "pause": 0.45
+   "text": "Tu risques 100 $, tu vises 200 $.",
+   "say": "Tu risques cent dollars, tu vises deux cents dollars.",
+   "pause": 0.3
   },
   {
    "id": "l11",
-   "who": "nino",
-   "text": "Bon. Dernier trade, je mets tout le compte.",
-   "say": "Bon. Dernier trède, je mets tout le compte.",
-   "pause": 0.2
+   "who": "sacha",
+   "text": "Même en gagnant quatre trades sur dix, tu finis à +200 $.",
+   "say": "Même en gagnant quatre trèdes sur dix, tu finis à plus deux cents dollars.",
+   "pause": 0.4
   },
   {
    "id": "l12",
-   "who": "sacha",
-   "text": "Non. 1 % par trade. Pas plus.",
-   "say": "Non. Un pour cent par trède. Pas plus.",
-   "pause": 0.45
+   "who": "bertrand",
+   "text": "Donc on peut avoir tort plus souvent, et gagner ?",
+   "say": "Donc on peut avoir tort plus souvent, et gagner ?",
+   "pause": 0.25
   },
   {
    "id": "l13",
    "who": "sacha",
-   "text": "Un stop posé. 1 % de risque. Jamais de revanche.",
-   "say": "Un stop posé. Un pour cent de risque. Jamais de revanche.",
-   "pause": 0.3
+   "text": "Exactement. Ce qui compte, c'est combien tu gagnes quand tu as raison.",
+   "say": "Exactement. Ce qui compte, c'est combien tu gagnes quand tu as raison.",
+   "pause": 0.35
   },
   {
    "id": "l14",
-   "who": "bertrand",
-   "text": "Ça fait trois règles.",
-   "say": "Ça fait trois règles.",
-   "pause": 0.15
-  },
-  {
-   "id": "l15",
    "who": "nino",
-   "text": "J'en ai déjà cassé trois.",
-   "say": "J'en ai déjà cassé trois.",
+   "text": "Compris. Je vais avoir raison deux fois plus souvent !",
+   "say": "Compris. Je vais avoir raison deux fois plus souvent !",
    "pause": 0.45
   },
   {

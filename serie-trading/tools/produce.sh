@@ -29,7 +29,7 @@ mix)
   ffmpeg -hide_banner -i $A/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" ;;
 stills)
   out="$1"; shift; mkdir -p "$out"
-  (cd video && node stills.mjs "$out" "$@" | tail -1)
+  (cd video && node stills.mjs "$out" "$@" 2>/dev/null | tail -1)
   ffmpeg -loglevel error -y -pattern_type glob -i "$out/t*.png" -vf "scale=270:-1,tile=6x2" -frames:v 1 "$out/sheet.png"
   echo "sheet: $out/sheet.png" ;;
 render)

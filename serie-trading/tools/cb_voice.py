@@ -29,7 +29,7 @@ os.makedirs(out, exist_ok=True)
 rep_path = os.path.join(out, 'report.json')
 report = json.load(open(rep_path)) if os.path.exists(rep_path) else {}
 
-SAME = {'trèd': 'trade', 'trède': 'trade', 'trade': 'trade', 'trades': 'trade'}
+SAME = {'trèd': 'trade', 'trède': 'trade', 'trèdes': 'trade', 'trade': 'trade', 'trades': 'trade'}
 
 
 def toks(s):
