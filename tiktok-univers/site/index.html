@@ -292,7 +292,9 @@ dialog::backdrop{background:rgba(8,9,12,.7);backdrop-filter:blur(6px)}
 {
   // ---------------------------------------------------------------- réglages
   // Liens de paiement Payhip (un par offre). Vides = bouton « bientôt disponible ».
-  window.PAYHIP = { guide: '', kit: '', coaching: '' };
+  window.PAYHIP = { guide: 'https://payhip.com/b/1M78I', kit: 'https://payhip.com/b/kSVJm', coaching: 'https://payhip.com/b/HSCDx' };
+  // Passe à true quand les vrais fichiers de la formation sont dans Payhip et que les produits sont visibles.
+  window.VENTES_OUVERTES = false;
   // Avis : uniquement de vrais acheteurs. Exemple d'entrée :
   // { nom: 'Prénom N.', note: 5, texte: 'Ce que la personne a écrit.', date: '2027-01-12', source: 'Payhip' }
   window.REVIEWS = [];
@@ -422,7 +424,7 @@ Donne ensuite la liste des personnages (prénom, âge, une couleur de vêtement,
   $('#cards').innerHTML = OFFERS.map((o) => `<article class="offer ${o.top ? 'top' : ''}">${o.tag ? `<span class="tag">${o.tag}</span>` : ''}<h3>${o.name}</h3><div class="price">${o.price} €<span> TTC</span></div><ul>${o.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><button class="btn ${o.top ? 'main' : 'dark'}" data-buy="${o.id}">Choisir ${o.name.toLowerCase()}</button></article>`).join('');
   $('#cards').addEventListener('click', (e) => {
     const b = e.target.closest('[data-buy]'); if (!b) return;
-    const o = OFFERS.find((x) => x.id === b.dataset.buy), url = window.PAYHIP[o.id];
+    const o = OFFERS.find((x) => x.id === b.dataset.buy), url = window.VENTES_OUVERTES ? window.PAYHIP[o.id] : '';
     open(`<h2>${o.name} · ${o.price} €</h2><p>Paiement unique, fichiers envoyés par e-mail juste après l'achat.${o.id === 'coaching' ? ' Tu reçois aussi le lien pour réserver ta première séance.' : ''}</p>${url ? `<div class="agree"><label><input type="checkbox" id="a1"><span>${o.id === 'coaching' ? `Je demande l'accès immédiat aux fichiers et je reconnais perdre mon droit de rétractation sur ceux-ci. Pour l'accompagnement, je garde 14 jours pour me rétracter ; si je commence une séance avant, je paie la part déjà réalisée.` : `Je demande l'accès immédiat au contenu numérique et je reconnais perdre mon droit de rétractation dès le téléchargement.`}</span></label><label><input type="checkbox" id="a2"><span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label></div><p class="err" id="aerr"></p><button class="btn main" id="pay" style="width:100%">Payer ${o.price} €</button>` : `<p><b>Le paiement ouvre très bientôt.</b> Reviens dans quelques jours : la page de paiement sécurisée sera disponible ici.</p>`}`);
     const pay = $('#pay'); if (pay) pay.onclick = () => { if (!$('#a1').checked || !$('#a2').checked) { $('#aerr').textContent = 'Coche les deux cases pour continuer.'; return; } location.href = url; };
   });
