@@ -1,0 +1,6 @@
+moteur/modeles/
+episodes/*/audio/
+episodes/*/rendu/
+episodes/*/video.js
+episodes/*/index.html
+*.mp4

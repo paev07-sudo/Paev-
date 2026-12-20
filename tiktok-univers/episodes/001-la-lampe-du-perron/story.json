@@ -1,0 +1,756 @@
+{
+ "titre": "La lampe du perron",
+ "registre": "larmes",
+ "voix": "02",
+ "emotion": 0.55,
+ "motsCles": [
+  "lampe",
+  "s'éteint",
+  "mamie",
+  "odette",
+  "trembler",
+  "tremblé",
+  "inès",
+  "petite"
+ ],
+ "phrases": [
+  "Dans ma ville, au-dessus de chaque porte, il y a une lampe.",
+  "Elle reste allumée tant que quelqu'un, quelque part, pense à ceux qui vivent derrière.",
+  "Et si plus personne ne pense à toi, elle s'éteint.",
+  "Alors ici, le maire fait un discours tous les matins.",
+  "Sa lampe éblouit les avions.",
+  "La boulangerie brille même la nuit. Tout le monde pense au pain.",
+  "Et monsieur Paulin a acheté une ampoule de rechange. Personne n'ose lui dire que ça ne marche pas comme ça.",
+  "Moi, c'est Inès. J'ai dix ans.",
+  "En face de chez nous, il y a la maison de mamie Odette.",
+  "Mamie oublie tout. Les clés, les jours, les prénoms.",
+  "Elle m'appelle « ma grande », parce qu'elle ne sait plus le mien.",
+  "Un soir de décembre, sa lampe s'est mise à trembler.",
+  "Maman a soupiré. À son âge, c'est normal. Les gens oublient.",
+  "Alors j'ai décidé de penser à elle. Très fort. Tout le temps.",
+  "En classe, je pensais à mamie. À la cantine, je pensais à mamie.",
+  "Le soir, sa lampe tremblait toujours.",
+  "J'ai pleuré dans la cuisine. Je pense à elle, et ça ne marche pas.",
+  "Alors j'ai traversé la rue.",
+  "Mamie était assise devant sa fenêtre, dans le noir.",
+  "Je lui ai demandé ce qu'elle faisait.",
+  "Elle a dit : « Je surveille la lumière de la petite d'en face. »",
+  "« Je ne sais plus son prénom. Mais je ne veux pas qu'elle s'éteigne. »",
+  "Notre lampe à nous n'avait jamais tremblé. Pas une seule fois.",
+  "Puis elle m'a parlé d'une certaine Odette. Seize ans, une robe rouge, le bal du port.",
+  "Je n'avais jamais pensé à Odette. Je pensais à mamie.",
+  "Et mamie, elle, ne se souvenait plus d'être mamie.",
+  "Ce soir-là, j'ai pensé à une fille de seize ans qui dansait.",
+  "Sa lampe a arrêté de trembler.",
+  "Depuis, chaque soir, je traverse la rue. Elle me raconte Odette.",
+  "Elle ne sait toujours pas mon prénom.",
+  "Mais de chaque côté de la rue, il y a une lampe qui ne s'éteint pas."
+ ],
+ "silences": [
+  16,
+  21,
+  26
+ ],
+ "personnages": {
+  "ines": {
+   "age": "enfant",
+   "haut": "#F2C230",
+   "bas": "#2b3a55",
+   "cheveux": "#2a1a12",
+   "cheveux2": "#4a3020",
+   "coiffure": "ponytail",
+   "tenue": "hoodie"
+  },
+  "mamie": {
+   "age": "adulte",
+   "haut": "#7b5aa6",
+   "haut2": "#efe6d6",
+   "cheveux": "#d9d6d0",
+   "cheveux2": "#f2f0ea",
+   "coiffure": "bun",
+   "lunettes": true,
+   "tenue": "cardigan",
+   "silhouette": "short"
+  },
+  "maman": {
+   "age": "adulte",
+   "haut": "#2E6F73",
+   "cheveux": "#5a3a22",
+   "cheveux2": "#7a5232",
+   "coiffure": "long",
+   "tenue": "sweater"
+  },
+  "maire": {
+   "age": "adulte",
+   "haut": "#2b2f3a",
+   "haut2": "#ffffff",
+   "cheveux": "#3a3a3a",
+   "coiffure": "bald",
+   "accessoires": [
+    "mustache"
+   ],
+   "tenue": "suit",
+   "silhouette": "stout"
+  },
+  "boulangere": {
+   "age": "adulte",
+   "haut": "#ffffff",
+   "haut2": "#D9735B",
+   "cheveux": "#b5652a",
+   "coiffure": "bun",
+   "tenue": "apron",
+   "silhouette": "big"
+  },
+  "paulin": {
+   "age": "adulte",
+   "haut": "#8a6a4a",
+   "cheveux": "#777777",
+   "coiffure": "buzz",
+   "accessoires": [
+    "beard",
+    "cap:#4a5a3a"
+   ],
+   "tenue": "plaid",
+   "silhouette": "tall"
+  }
+ },
+ "decors": {
+  "rue_nuit": {
+   "type": "rue",
+   "seed": 11,
+   "ambiance": "night",
+   "etages": 2,
+   "objets": {
+    "lampe": {
+     "type": "lampe",
+     "ancre": "door",
+     "y": 1.75,
+     "z": -0.15,
+     "etat": "allumee",
+     "x": 0.6
+    }
+   }
+  },
+  "maison_mamie": {
+   "type": "rue",
+   "seed": 5,
+   "ambiance": "night",
+   "etages": 1,
+   "facade": "#e8dcc0",
+   "objets": {
+    "lampe": {
+     "type": "lampe",
+     "ancre": "door",
+     "y": 1.75,
+     "z": -0.15,
+     "etat": "tremble",
+     "x": 0.6
+    }
+   }
+  },
+  "mairie": {
+   "type": "rue",
+   "seed": 21,
+   "ambiance": "day",
+   "etages": 2,
+   "facade": "#f2ece0",
+   "objets": {
+    "lampe": {
+     "type": "lampe",
+     "ancre": "door",
+     "y": 1.75,
+     "z": -0.15,
+     "etat": "eblouit",
+     "x": 0.6
+    },
+    "pancarte": {
+     "type": "panneau",
+     "texte": "MAIRIE",
+     "ancre": "door",
+     "y": 2.6,
+     "z": 0.35,
+     "l": 1.6,
+     "h": 0.5,
+     "x": 0
+    }
+   }
+  },
+  "boulangerie": {
+   "type": "interieur",
+   "piece": "shop",
+   "ambiance": "night",
+   "mur": "#f3d1c8",
+   "sol": "tile",
+   "panneau": "BOULANGERIE",
+   "seed": 8
+  },
+  "maison_paulin": {
+   "type": "rue",
+   "seed": 33,
+   "ambiance": "dusk",
+   "etages": 1,
+   "objets": {
+    "lampe": {
+     "type": "lampe",
+     "ancre": "door",
+     "y": 1.75,
+     "z": -0.15,
+     "etat": "faible",
+     "x": 0.6
+    }
+   }
+  },
+  "cuisine": {
+   "type": "interieur",
+   "piece": "kitchen",
+   "ambiance": "night",
+   "mur": "#cfe3f2",
+   "sol": "tile",
+   "seed": 2
+  },
+  "classe": {
+   "type": "interieur",
+   "piece": "office",
+   "ambiance": "day",
+   "mur": "#d9e8cf",
+   "sol": "wood",
+   "panneau": "ÉCOLE",
+   "seed": 6
+  },
+  "salon_mamie": {
+   "type": "interieur",
+   "piece": "living",
+   "ambiance": "night",
+   "mur": "#e9d8b8",
+   "sol": "carpet",
+   "seed": 9
+  }
+ },
+ "plans": [
+  {
+   "phrases": [
+    0
+   ],
+   "decor": "rue_nuit",
+   "cadre": "decor",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    1
+   ],
+   "decor": "rue_nuit",
+   "cadre": "objet",
+   "objet": "lampe",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    2
+   ],
+   "decor": "maison_paulin",
+   "cadre": "objet",
+   "objet": "lampe",
+   "etats": {
+    "lampe": [
+     [
+      "allumee",
+      0
+     ],
+     [
+      "tremble",
+      0.25
+     ],
+     [
+      "eteinte",
+      0.65
+     ]
+    ]
+   },
+   "camera": "recule"
+  },
+  {
+   "phrases": [
+    3
+   ],
+   "decor": "mairie",
+   "cadre": "plan",
+   "lieu": "rue",
+   "persos": [
+    {
+     "id": "maire",
+     "bras": "up",
+     "expr": "grin"
+    }
+   ],
+   "parle": "maire",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    4
+   ],
+   "decor": "mairie",
+   "cadre": "decor",
+   "camera": "recule"
+  },
+  {
+   "phrases": [
+    5
+   ],
+   "decor": "boulangerie",
+   "cadre": "plan",
+   "persos": [
+    {
+     "id": "boulangere",
+     "bras": "hips",
+     "expr": "grin"
+    }
+   ],
+   "camera": "glisse_d"
+  },
+  {
+   "phrases": [
+    6
+   ],
+   "decor": "maison_paulin",
+   "cadre": "plan",
+   "lieu": "porte",
+   "persos": [
+    {
+     "id": "paulin",
+     "bras": "point",
+     "expr": [
+      [
+       "smug",
+       0
+      ],
+      [
+       "innocent",
+       0.6
+      ]
+     ]
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    7
+   ],
+   "decor": "rue_nuit",
+   "cadre": "gros",
+   "lieu": "rue",
+   "persos": [
+    {
+     "id": "ines",
+     "expr": [
+      [
+       "calm",
+       0
+      ],
+      [
+       "innocent",
+       0.5
+      ]
+     ],
+     "bras": "wave"
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    8
+   ],
+   "decor": "maison_mamie",
+   "cadre": "decor",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    9
+   ],
+   "decor": "salon_mamie",
+   "cadre": "plan",
+   "persos": [
+    {
+     "id": "mamie",
+     "expr": "dazed",
+     "bras": "shrug"
+    }
+   ],
+   "camera": "glisse_g"
+  },
+  {
+   "phrases": [
+    10
+   ],
+   "decor": "salon_mamie",
+   "cadre": "duo",
+   "persos": [
+    {
+     "id": "mamie",
+     "pos": "gauche",
+     "regarde": "autre",
+     "expr": "calm"
+    },
+    {
+     "id": "ines",
+     "pos": "droite",
+     "regarde": "autre",
+     "expr": "worried"
+    }
+   ],
+   "parle": "mamie",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    11
+   ],
+   "decor": "maison_mamie",
+   "cadre": "objet",
+   "objet": "lampe",
+   "camera": "avance",
+   "etats": {
+    "lampe": [
+     [
+      "allumee",
+      0
+     ],
+     [
+      "tremble",
+      0.35
+     ]
+    ]
+   }
+  },
+  {
+   "phrases": [
+    12
+   ],
+   "decor": "cuisine",
+   "cadre": "plan",
+   "persos": [
+    {
+     "id": "maman",
+     "expr": "worried",
+     "bras": "cross"
+    }
+   ],
+   "parle": "maman",
+   "camera": "glisse_d"
+  },
+  {
+   "phrases": [
+    13
+   ],
+   "decor": "rue_nuit",
+   "cadre": "gros",
+   "lieu": "rue",
+   "persos": [
+    {
+     "id": "ines",
+     "expr": "stern",
+     "bras": "hips"
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    14
+   ],
+   "decor": "classe",
+   "cadre": "plan",
+   "persos": [
+    {
+     "id": "ines",
+     "pose": "assis",
+     "expr": "worried"
+    }
+   ],
+   "camera": "glisse_g"
+  },
+  {
+   "phrases": [
+    15
+   ],
+   "decor": "maison_mamie",
+   "cadre": "objet",
+   "objet": "lampe",
+   "camera": "recule"
+  },
+  {
+   "phrases": [
+    16
+   ],
+   "decor": "cuisine",
+   "cadre": "gros",
+   "persos": [
+    {
+     "id": "ines",
+     "expr": "pain"
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    17
+   ],
+   "decor": "rue_nuit",
+   "cadre": "plan",
+   "lieu": "rue",
+   "persos": [
+    {
+     "id": "ines",
+     "marche": -2.2,
+     "expr": "worried"
+    }
+   ],
+   "camera": "glisse_g",
+   "transition": "fondu"
+  },
+  {
+   "phrases": [
+    18
+   ],
+   "decor": "salon_mamie",
+   "cadre": "plan",
+   "persos": [
+    {
+     "id": "mamie",
+     "pose": "assis",
+     "regarde": "gauche",
+     "expr": "calm"
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    19
+   ],
+   "decor": "salon_mamie",
+   "cadre": "duo",
+   "persos": [
+    {
+     "id": "ines",
+     "pos": "gauche",
+     "regarde": "autre",
+     "expr": "worried",
+     "pose": "assis"
+    },
+    {
+     "id": "mamie",
+     "pos": "droite",
+     "pose": "assis",
+     "regarde": "autre",
+     "expr": "calm"
+    }
+   ],
+   "parle": "ines",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    20
+   ],
+   "decor": "salon_mamie",
+   "cadre": "gros",
+   "persos": [
+    {
+     "id": "mamie",
+     "pose": "assis",
+     "expr": "calm"
+    }
+   ],
+   "parle": "mamie",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    21
+   ],
+   "decor": "salon_mamie",
+   "cadre": "tresgros",
+   "persos": [
+    {
+     "id": "mamie",
+     "pose": "assis",
+     "expr": [
+      [
+       "calm",
+       0
+      ],
+      [
+       "worried",
+       0.5
+      ]
+     ]
+    }
+   ],
+   "parle": "mamie",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    22
+   ],
+   "decor": "rue_nuit",
+   "cadre": "objet",
+   "objet": "lampe",
+   "camera": "recule"
+  },
+  {
+   "phrases": [
+    23
+   ],
+   "decor": "salon_mamie",
+   "cadre": "plan",
+   "persos": [
+    {
+     "id": "mamie",
+     "pose": "assis",
+     "expr": "grin"
+    }
+   ],
+   "parle": "mamie",
+   "camera": "glisse_d"
+  },
+  {
+   "phrases": [
+    24
+   ],
+   "decor": "salon_mamie",
+   "cadre": "gros",
+   "persos": [
+    {
+     "id": "ines",
+     "expr": [
+      [
+       "worried",
+       0
+      ],
+      [
+       "shock",
+       0.55
+      ]
+     ]
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    25
+   ],
+   "decor": "salon_mamie",
+   "cadre": "gros",
+   "persos": [
+    {
+     "id": "mamie",
+     "pose": "assis",
+     "expr": "dazed"
+    }
+   ],
+   "camera": "recule"
+  },
+  {
+   "phrases": [
+    26
+   ],
+   "decor": "salon_mamie",
+   "cadre": "gros",
+   "persos": [
+    {
+     "id": "ines",
+     "expr": [
+      [
+       "calm",
+       0
+      ],
+      [
+       "innocent",
+       0.6
+      ]
+     ]
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    27
+   ],
+   "decor": "maison_mamie",
+   "cadre": "objet",
+   "objet": "lampe",
+   "etats": {
+    "lampe": [
+     [
+      "tremble",
+      0
+     ],
+     [
+      "allumee",
+      0.45
+     ]
+    ]
+   },
+   "camera": "recule"
+  },
+  {
+   "phrases": [
+    28
+   ],
+   "decor": "salon_mamie",
+   "cadre": "duo",
+   "persos": [
+    {
+     "id": "ines",
+     "pos": "gauche",
+     "pose": "assis",
+     "regarde": "autre",
+     "expr": "grin"
+    },
+    {
+     "id": "mamie",
+     "pos": "droite",
+     "pose": "assis",
+     "regarde": "autre",
+     "expr": "grin"
+    }
+   ],
+   "parle": "ines",
+   "camera": "glisse_g",
+   "transition": "fondu"
+  },
+  {
+   "phrases": [
+    29
+   ],
+   "decor": "salon_mamie",
+   "cadre": "gros",
+   "persos": [
+    {
+     "id": "ines",
+     "pose": "assis",
+     "expr": "innocent"
+    }
+   ],
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    30
+   ],
+   "decor": "rue_nuit",
+   "cadre": "decor",
+   "camera": "recule",
+   "transition": "fondu"
+  }
+ ]
+}
