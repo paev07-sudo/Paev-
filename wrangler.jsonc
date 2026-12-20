@@ -1,0 +1,9 @@
+// Mise en ligne du site « Dans ma ville » sur Cloudflare (site statique, aucun code serveur).
+{
+  "name": "paev",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./tiktok-univers/site",
+    "not_found_handling": "404-page"
+  }
+}
