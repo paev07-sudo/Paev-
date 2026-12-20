@@ -11,7 +11,7 @@ Site statique (aucune compilation). Hébergement gratuit : Cloudflare Pages. Pai
 
 ## 2. Cloudflare (hébergement)
 
-Projet Cloudflare : `paev` (Workers et Pages), configuré par `wrangler.jsonc` à la racine du dépôt.
+Projet Cloudflare : `dansmaville` (Workers et Pages), configuré par `wrangler.jsonc` à la racine du dépôt.
 Commande de déploiement : `npx wrangler deploy`. Branche de production : `claude/confident-edison-viunxw`.
 
 Ancienne méthode (Pages) :

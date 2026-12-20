@@ -1,6 +1,6 @@
 // Mise en ligne du site « Dans ma ville » sur Cloudflare (site statique, aucun code serveur).
 {
-  "name": "paev",
+  "name": "dansmaville",
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./tiktok-univers/site",
