@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dans ma ville, la méthode</title>
-<meta name="claude:search" content="Page de vente d'une formation pour créer des séries d'histoires animées en 3D au format vertical TikTok. On y voit un extrait vidéo dans un téléphone sur fond jaune, la structure des histoires, les étapes de fabrication, le contenu, deux offres et une FAQ. Style affiche, jaune vif, noir et rouge.">
+<meta name="claude:search" content="Page de vente d'une formation pour créer des séries d'histoires animées en 3D au format vertical TikTok. Un studio 3D interactif permet de choisir décor, ambiance, ton et personnages dans un écran vertical sous-titré, puis un plateau tournant présente un casting. Suivent un vrai épisode, la méthode, les offres et une FAQ. Style affiche, jaune vif, noir et rouge.">
 <meta name="description" content="La méthode pour écrire, animer en 3D et sonoriser une courte histoire par jour au format vertical, avec des outils gratuits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
 :root{color-scheme:light dark;--sun:#F2C230;--ink:light-dark(#14161a,#f3f1ea);--bg:light-dark(#ffffff,#15171c);--soft:light-dark(#f4f2ec,#1f2228);--line:light-dark(#e2ded3,#30343c);--red:#d9342b;--night:#14161a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -96,6 +97,38 @@ details p{margin:12px 0 0}
 footer{background:var(--night);color:#cfcbc0;font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{color:#fff}
+
+/* studio 3D */
+.hero .in{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.hero{padding-bottom:clamp(40px,6vw,88px)}
+.hero .txt{padding-bottom:0}
+.screen{position:relative;width:min(360px,86vw);aspect-ratio:9/16;border-radius:38px;background:var(--night);padding:10px;box-shadow:0 30px 70px rgba(20,22,26,.35)}
+.screen canvas{width:100%;height:100%;display:block;border-radius:30px;background:#0a1433 url(media/extrait.jpg) center/cover;touch-action:pan-y;cursor:grab}
+.screen canvas:active{cursor:grabbing}
+.cap{position:absolute;left:10px;right:10px;top:68%;text-align:center;font:800 clamp(24px,7.4vw,31px)/1.1 Poppins,sans-serif;color:#fff;-webkit-text-stroke:7px #13203a;paint-order:stroke fill;text-shadow:0 5px 12px rgba(10,20,40,.5);pointer-events:none;padding:0 14px}
+.cap em{font-style:normal;color:var(--sun)}
+.ep{position:absolute;left:26px;bottom:26px;color:#fff;font:600 13px Inter,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
+.ep b{display:block;font:700 15px Poppins,sans-serif}
+.hint{position:absolute;top:22px;left:0;right:0;text-align:center;color:#fff;font:600 13px Inter,sans-serif;opacity:.85;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ctl{margin-top:26px;display:grid;gap:14px;max-width:560px}
+.ctl fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl legend{font:700 14px Poppins,sans-serif;margin-bottom:6px;float:left;width:100%}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--night);background:rgba(255,255,255,.55);color:var(--night);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--night);color:#fff}
+.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.who .btn{min-height:46px}
+.who span{font:700 16px Poppins,sans-serif}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);gap:18px}.hero .txt{display:contents}.hero h1{order:1}.hero .lead{order:2}.screen{justify-self:center;order:3}.ctl{order:4;margin-top:4px}.hero .cta{order:5;margin:8px 0 0}}
+.cast{background:var(--night);color:#f3f1ea}
+.cast .stage{position:relative;height:clamp(340px,44vw,480px);margin-top:18px;border-radius:28px;background:radial-gradient(120% 90% at 50% 110%,#2E6F73 0,#1c2d3d 55%,#14161a 100%);overflow:hidden}
+.cast canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.names span{background:#262a33;border-radius:999px;padding:8px 14px;font-size:15px}
+.cast .btn{background:var(--sun);color:var(--night);border-color:var(--sun)}
+.real{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.real video{width:min(320px,80vw);aspect-ratio:9/16;border-radius:28px;background:#000}
+@media(max-width:760px){.real{grid-template-columns:minmax(0,1fr)}.real video{justify-self:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -109,11 +142,21 @@ footer a{color:#fff}
 <header class="band hero" id="top"><div class="in">
   <div class="txt">
     <h1>Une histoire animée en 3D, chaque jour, faite par toi.</h1>
-    <p class="lead">La méthode complète pour écrire, animer et sonoriser de courtes histoires verticales pour TikTok, Reels et Shorts, avec des voix gratuites et Claude Code. Sans logiciel 3D à apprendre, sans abonnement à une IA vidéo.</p>
-    <div class="cta"><a class="btn dark" href="#offres">Voir les offres</a><a class="btn ghost" href="#methode">Comment ça marche</a></div>
-    <small>Extrait ci-contre : épisode 001, « La lampe du perron », fabriqué avec cette méthode.</small>
+    <p class="lead">Choisis un décor, une ambiance, un ton, et rencontre tes personnages : c'est exactement comme ça qu'on fabrique un épisode. La méthode complète pour écrire, animer et sonoriser des histoires verticales, avec des voix gratuites et Claude Code.</p>
+    <div class="ctl" id="ctl">
+      <fieldset><legend>Décor</legend><button class="chip" data-k="decor" data-v="rue">La rue</button><button class="chip" data-k="decor" data-v="salon">Le salon</button><button class="chip" data-k="decor" data-v="port">Le port</button><button class="chip" data-k="decor" data-v="boulangerie">La boulangerie</button></fieldset>
+      <fieldset><legend>Ambiance</legend><button class="chip" data-k="mood" data-v="jour">Jour</button><button class="chip" data-k="mood" data-v="crepuscule">Crépuscule</button><button class="chip" data-k="mood" data-v="nuit">Nuit</button></fieldset>
+      <fieldset><legend>Ton de l'histoire</legend><button class="chip" data-k="mode" data-v="rires">Rires</button><button class="chip" data-k="mode" data-v="larmes">Larmes</button><button class="chip" data-k="mode" data-v="frissons">Frissons</button></fieldset>
+      <div class="who"><button class="btn dark" id="recast">Nouveaux personnages</button><span id="moi">Moi, c'est…</span></div>
+    </div>
+    <div class="cta"><a class="btn dark" href="#offres">Voir les offres</a><a class="btn ghost" href="#episode">Voir un vrai épisode</a></div>
   </div>
-  <div class="phone"><video src="media/extrait.mp4" poster="media/extrait.jpg" autoplay muted loop playsinline aria-label="Extrait animé : une rue la nuit, sous-titre « Dans ma ville »"></video></div>
+  <div class="screen">
+    <canvas id="studio" aria-label="Aperçu 3D d'une scène : décor, personnages et sous-titre changent selon tes choix"></canvas>
+    <div class="hint">Glisse pour tourner autour</div>
+    <div class="cap" id="cap" aria-live="off"></div>
+    <div class="ep"><b>Dans ma ville</b>Épisode du jour</div>
+  </div>
 </div></header>
 
 <section class="band" id="formule"><div class="in">
@@ -123,11 +166,21 @@ footer a{color:#fff}
   <div class="ex">Exemple de règle : <q>Dans ma ville, au-dessus de chaque porte, il y a une lampe. Elle reste allumée tant que quelqu'un, quelque part, pense à ceux qui vivent derrière.</q></div>
 </div></section>
 
-<section class="band gal" aria-label="Images d'un épisode"><div class="in">
-  <h2>Des personnages, des décors, de la lumière.</h2>
-  <p>Images tirées de l'épisode 001. Tout est calculé en 3D dans le navigateur, image par image : pas de génération d'images par IA, donc des personnages qui restent les mêmes d'un plan à l'autre.</p>
-  <div class="strip" id="strip"></div>
-  <div class="nav2"><button id="prev" aria-label="Images précédentes">‹</button><button id="next" aria-label="Images suivantes">›</button></div>
+<section class="band cast" id="casting"><div class="in">
+  <h2>Chaque jour, de nouveaux habitants.</h2>
+  <p>Enfants, voisins, commerçants, grands-parents : chaque épisode invente sa propre distribution, avec ses couleurs, ses coiffures et ses têtes. Fais tourner le plateau, ou tire un nouveau casting.</p>
+  <div class="stage"><canvas id="casting3d" aria-label="Plateau tournant en 3D avec cinq personnages"></canvas></div>
+  <div class="names" id="names"></div>
+  <button class="btn" id="recast2">Nouveau casting</button>
+</div></section>
+
+<section class="band" id="episode"><div class="in real">
+  <video src="media/episode.mp4" poster="media/extrait.jpg" controls playsinline preload="none"></video>
+  <div>
+    <h2>Un vrai épisode, du début.</h2>
+    <p>Les 30 premières secondes de « La lampe du perron », l'épisode 001, avec la voix et la musique. Tout est fabriqué avec la méthode : histoire, voix off gratuite, animation 3D image par image, sous-titres et mixage.</p>
+    <p>Pas de génération d'images par IA : les personnages sont construits en 3D, donc ils restent identiques d'un plan à l'autre.</p>
+  </div>
 </div></section>
 
 <section class="band" id="methode"><div class="in">
@@ -178,16 +231,6 @@ footer a{color:#fff}
   document.getElementById('beats').innerHTML = beats.map(([h, p, c], i) =>
     `<div class="beat ${c || ''}"><b>Temps ${i + 1}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
 
-  const scenes = ['Le maire', 'Monsieur Paulin et sa lampe', 'La maman d\'Inès', 'Inès traverse la rue', 'Mamie Odette', 'Mamie, sur son canapé'];
-  document.getElementById('strip').innerHTML = scenes.map((c, i) =>
-    `<figure><img src="media/scene${i + 1}.jpg" alt="${c}" loading="lazy" width="480" height="667"><figcaption>${c}</figcaption></figure>`).join('');
-  const strip = document.getElementById('strip');
-  const step = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: 'smooth' });
-  document.getElementById('prev').addEventListener('click', () => step(-1));
-  document.getElementById('next').addEventListener('click', () => step(1));
-  strip.tabIndex = 0;
-  strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-
   const steps = [
     ['Écrire l\'histoire', 'La règle, les personnages, les décors et les plans, dans un seul fichier texte guidé.', '20 min'],
     ['La voix off', 'Deux voix françaises gratuites et open source, générées sur ton ordinateur, calées au mot près.', 'Automatique'],
@@ -236,6 +279,62 @@ footer a{color:#fff}
     ['Puis-je être remboursé ?', 'Il s\'agit d\'un contenu numérique livré immédiatement : les conditions sont détaillées dans les conditions générales de vente. En cas de problème de téléchargement, écris-nous et on règle ça.']
   ];
   document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+<script type="module">
+import { createStudio, randomPerson } from './studio3d.js';
+{
+  const RULES = {
+    rue: { rires: "Dans ma ville, au-dessus de chaque porte, il y a une lampe. Celle du maire éblouit les avions.", larmes: "Dans ma ville, chaque lampe reste allumée tant que quelqu'un pense à toi.", frissons: "Dans ma ville, une lampe s'est allumée chez quelqu'un qui n'existe pas." },
+    salon: { rires: "Dans ma ville, les canapés racontent tes secrets aux invités.", larmes: "Dans ma ville, un canapé garde la forme de ceux qui sont partis.", frissons: "Dans ma ville, quelqu'un s'assoit sur ton canapé chaque nuit à trois heures." },
+    port: { rires: "Dans ma ville, les mouettes rendent la monnaie.", larmes: "Dans ma ville, le phare cherche les gens qui se sont perdus.", frissons: "Dans ma ville, un bateau rentre au port tous les soirs. Sans personne à bord." },
+    boulangerie: { rires: "Dans ma ville, le pain a le goût de ton souvenir préféré. Sauf le mardi.", larmes: "Dans ma ville, la boulangère garde une baguette pour ceux qui ne viendront plus.", frissons: "Dans ma ville, la boulangerie ouvre à minuit. Et le pain est encore chaud." }
+  };
+  const KEY = new Set(['lampe', 'lampes', 'canapé', 'canapés', 'phare', 'bateau', 'mouettes', 'pain', 'baguette', 'boulangerie', 'secrets', 'minuit', 'avions', 'monnaie']);
+  const GLUE = new Set(['le', 'la', 'les', 'un', 'une', 'de', 'du', 'au', 'aux', 'à', 'et', 'ma', 'ton', 'tes', 'sa', 'il', 'elle', 'qui', 'que', 'dans', 'pour', 'chaque', 'se', "s'est", 'sur', 'ceux', 'y', 'a', 'est', 'ne', "n'existe", 'quelqu\'un']);
+  const st = { decor: 'rue', mood: 'nuit', mode: 'larmes' };
+  const capEl = document.getElementById('cap'), moi = document.getElementById('moi');
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  let chunks = [], ci = 0, timer;
+  function makeChunks(text) {
+    const w = text.split(' '), out = []; let i = 0;
+    while (i < w.length) { let j = i + 1; while (j < w.length && j - i < 3 && !/[.,]$/.test(w[j - 1]) && GLUE.has(w[j - 1].toLowerCase())) j++; out.push(w.slice(i, j)); i = j; }
+    return out;
+  }
+  function tick() {
+    clearTimeout(timer);
+    if (ci >= chunks.length) { capEl.innerHTML = ''; ci = 0; timer = setTimeout(tick, 1400); return; }
+    const c = chunks[ci++];
+    capEl.innerHTML = c.map((w) => KEY.has(w.toLowerCase().replace(/[.,]/g, '')) ? `<em>${esc(w)}</em>` : esc(w)).join(' ');
+    timer = setTimeout(tick, 260 + c.join(' ').length * 38 + (/[.]$/.test(c[c.length - 1]) ? 450 : 0));
+  }
+  function caption() { chunks = makeChunks(RULES[st.decor][st.mode]); ci = 0; tick(); }
+  function press() { for (const b of document.querySelectorAll('#ctl .chip')) b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v); }
+  let studio;
+  try {
+    studio = createStudio(document.getElementById('studio'), { fov: 46 });
+    studio.setCast([randomPerson('enfant'), randomPerson()]);
+    studio.setDecor(st.decor); studio.setMood(st.mood); studio.setMode(st.mode);
+  } catch (e) { console.warn('3D indisponible', e); }
+  const who = () => { if (studio) moi.textContent = `Moi, c'est ${studio.cast[0].label}.`; };
+  who(); press(); caption();
+  document.getElementById('ctl').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    st[b.dataset.k] = b.dataset.v; press(); caption();
+    if (!studio) return;
+    if (b.dataset.k === 'decor') { studio.setDecor(b.dataset.v); studio.setMode(st.mode); }
+    if (b.dataset.k === 'mood') studio.setMood(b.dataset.v);
+    if (b.dataset.k === 'mode') studio.setMode(b.dataset.v);
+  });
+  document.getElementById('recast').addEventListener('click', () => { if (!studio) return; studio.setCast([randomPerson(Math.random() < 0.6 ? 'enfant' : undefined), randomPerson()]); who(); });
+
+  const names = document.getElementById('names');
+  try {
+    const cs = createStudio(document.getElementById('casting3d'), { fov: 38, height: 1.1, sway: 0.25, maxDpr: 1.75 });
+    const list = () => { const a = [], seen = new Set(); for (const t of ['enfant', 'adulte', 'ancien', 'enfant', 'adulte']) { let p; do { p = randomPerson(t); } while (seen.has(p.name) || seen.has(p.label.split(', ')[1])); seen.add(p.name); if (p.label.includes(', ')) seen.add(p.label.split(', ')[1]); a.push(p); } names.innerHTML = a.map((p) => `<span>${esc(p.label)}</span>`).join(''); return a; };
+    const set = cs.casting(list());
+    document.getElementById('recast2').addEventListener('click', () => set(list()));
+  } catch (e) { console.warn('3D indisponible', e); }
 }
 </script>
 </body>
