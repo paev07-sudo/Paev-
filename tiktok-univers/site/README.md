@@ -1,0 +1,21 @@
+# Site de vente — mise en ligne
+
+Site statique (aucune compilation). Hébergement gratuit : Cloudflare Pages. Paiement et envoi du PDF : Payhip.
+
+## 1. Payhip (paiement + envoi du PDF + TVA)
+1. Crée un compte sur payhip.com (plan gratuit).
+2. Ajoute deux produits numériques : « Le guide » (29 €) et « Le kit complet » (49 €), avec leurs fichiers.
+3. Copie le lien de chaque produit (format `https://payhip.com/b/XXXX`).
+4. Dans `index.html`, colle-les dans `const PAYHIP = { guide: '...', kit: '...' };`.
+   Tant qu'un lien est vide, le bouton affiche « Le paiement ouvre très bientôt ».
+
+## 2. Cloudflare Pages (hébergement)
+1. Crée un compte sur dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git.
+2. Choisis le dépôt `Paev-`, branche `claude/confident-edison-viunxw` (ou la branche principale après fusion).
+3. Framework preset : None. Build command : vide. Build output directory : `tiktok-univers/site`.
+4. Le site est en ligne sur `<nom>.pages.dev`. Chaque push le met à jour.
+5. Nom de domaine (optionnel) : Custom domains → ajouter le domaine acheté.
+
+## 3. À compléter avant d'ouvrir les ventes
+- `mentions-legales.html` et `cgv.html` : les zones surlignées en jaune (identité, SIRET, e-mail, médiateur).
+- Prix et contenu des offres : tableau `offers` dans `index.html`.

@@ -4,3 +4,4 @@ episodes/*/rendu/
 episodes/*/video.js
 episodes/*/index.html
 *.mp4
+!site/media/*.mp4
