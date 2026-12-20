@@ -22,6 +22,6 @@ Ancienne méthode (Pages) :
 5. Nom de domaine (optionnel) : Custom domains → ajouter le domaine acheté.
 
 ## 3. À compléter avant d'ouvrir les ventes
-- `mentions-legales.html` et `cgv.html` : les zones surlignées en jaune (identité, SIRET, e-mail, médiateur).
+- `mentions-legales.html` et `cgv.html` : les zones surlignées en jaune (identité, adresse, e-mail, numéro IDE si inscrit au registre du commerce). Vendeur établi en Suisse : droit suisse, TVA suisse seulement au-delà de 100 000 CHF de chiffre d'affaires annuel.
 - Prix et contenu des offres : tableau `OFFERS` dans `index.html`.
 - Avis : tableau `window.REVIEWS` dans `index.html`, uniquement de vrais avis d'acheteurs.
