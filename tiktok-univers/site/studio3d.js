@@ -277,7 +277,24 @@ function street(g, glow, xs) {
 export const DECOR_LIST = [
   ['rue', 'La rue'], ['salon', 'Le salon'], ['port', 'Le port'], ['boulangerie', 'La boulangerie'],
   ['ecole', 'L\'école'], ['plage', 'La plage'], ['foret', 'La forêt'],
+  ['parc', 'Le parc'], ['marche', 'Le marché'], ['gare', 'La gare'], ['bibliotheque', 'La bibliothèque'], ['fete', 'La fête foraine'],
 ];
+// guirlande d'ampoules entre deux points
+function garland(g, glow, a, b, n = 9, sag = 0.35) {
+  for (let i = 0; i <= n; i++) {
+    const k = i / n, p = a.clone().lerp(b, k); p.y -= Math.sin(k * Math.PI) * sag;
+    const m = new T.Mesh(new T.SphereGeometry(0.06, 8, 6), glowMat(glow)); m.position.copy(p); g.add(m);
+  }
+  const mid = a.clone().lerp(b, 0.5); mid.y -= sag;
+  const l = new T.PointLight(0xffd08a, 0, 6, 1.5); l.position.copy(mid); g.add(l); glow.lights.push([l, 5]);
+}
+function bench(g, x, z, rotY = 0, c = 0x2f6a4a) {
+  const b = new T.Group(); b.position.set(x, 0, z); b.rotation.y = rotY; g.add(b);
+  part(box(1.5, 0.08, 0.45), c, 0, 0.45, 0, b, 0.015); part(box(1.5, 0.4, 0.06), c, 0, 0.72, -0.2, b, 0.015);
+  for (const s of [-0.65, 0.65]) part(box(0.06, 0.45, 0.4), 0x2b2f3a, s, 0.22, 0, b, 0.01);
+  return b;
+}
+function stripes(c1, c2, n = 8) { return new T.MeshToonMaterial({ gradientMap: grad, map: canvasTex(128, 32, (c, w, h) => { for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? c2 : c1; c.fillRect(i * w / n, 0, w / n + 1, h); } }) }); }
 const DECORS = {
   rue(glow) {
     const g = street(new T.Group(), glow, [-3.6, 0, 3.6]);
@@ -421,6 +438,141 @@ const DECORS = {
     const fl = new T.PointLight(0xff9a40, 0, 6, 1.4); fl.position.y = 0.6; fire.add(fl); glow.lights.push([fl, 7, 0, true]);
     return { g, stand: 2.0, target: V(0, 1.25, 0.9), dist: 7.2 };
   },
+  parc(glow) {
+    const g = new T.Group();
+    flat(80, 50, 0x6aa84f, 0, 0, 0, g);
+    const path = part(new T.CylinderGeometry(3.4, 3.4, 0.02, 48), 0xd9c9a3, 0, 0.01, 0.4, g, 0); path.scale.z = 0.6;
+    const ft = new T.Group(); ft.position.set(0, 0, -2.4); g.add(ft);
+    part(new T.CylinderGeometry(1.3, 1.4, 0.45, 32), 0xbfb8aa, 0, 0.22, 0, ft, 0.03);
+    flat(2.3, 2.3, 0x5ab4e0, 0, 0.46, 0, ft).scale.set(1, 1, 1);
+    part(new T.CylinderGeometry(0.12, 0.18, 1.1, 12), 0xbfb8aa, 0, 0.8, 0, ft, 0.02);
+    part(new T.CylinderGeometry(0.5, 0.35, 0.18, 20), 0xbfb8aa, 0, 1.35, 0, ft, 0.02);
+    const jet = part(new T.ConeGeometry(0.16, 0.7, 10), new T.MeshBasicMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.75 }), 0, 1.75, 0, ft, 0); glow.bob.push(jet);
+    bench(g, -3, -0.6, 0.5); bench(g, 3, -0.6, -0.5);
+    const sw = new T.Group(); sw.position.set(5.2, 0, -2.2); g.add(sw);
+    for (const s of [-1, 1]) { const p = part(new T.CylinderGeometry(0.05, 0.05, 2.3, 8), 0xd9342b, s * 1.1, 1.1, 0, sw, 0.012); p.rotation.z = s * 0.12; }
+    part(new T.CylinderGeometry(0.05, 0.05, 2.4, 8), 0xd9342b, 0, 2.25, 0, sw, 0.012).rotation.z = Math.PI / 2;
+    for (const x of [-0.45, 0.45]) { part(box(0.4, 0.05, 0.25), 0xF2C230, x, 0.55, 0, sw, 0.01); for (const s of [-0.17, 0.17]) part(box(0.015, 1.65, 0.015), 0x2b2f3a, x + s, 1.4, 0, sw, 0); }
+    for (const [x, z, s] of [[-6, -1.5, 1.4], [-4.2, -4.5, 1.6], [3.8, -5, 1.5], [7.5, 0.5, 1.2], [-7.5, 1.5, 1.1], [0.8, -6.5, 1.7]]) g.add(tree(x, z, s));
+    for (const [x, z] of [[-1.6, 2.4], [1.7, 2.6], [-4.5, 1.8]]) for (let i = 0; i < 5; i++) part(new T.SphereGeometry(0.07, 8, 6), [0xff8fa3, 0xF2C230, 0xffffff][i % 3], x + Math.cos(i * 1.3) * 0.3, 0.07, z + Math.sin(i * 1.3) * 0.2, g, 0);
+    g.add(streetLamp(-1.9, -1.2, glow), streetLamp(2.1, -1.2, glow));
+    return { g, stand: 1.4, target: V(0, 1.25, 0.4), dist: 7.4 };
+  },
+  marche(glow) {
+    const g = new T.Group();
+    const pav = canvasTex(256, 256, (c) => { c.fillStyle = '#b9ad9a'; c.fillRect(0, 0, 256, 256); c.strokeStyle = '#9d9180'; c.lineWidth = 3; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) c.strokeRect(i * 32 + (j % 2) * 16, j * 32, 32, 32); });
+    pav.wrapS = pav.wrapT = T.RepeatWrapping; pav.repeat.set(14, 10);
+    flat(80, 50, new T.MeshToonMaterial({ gradientMap: grad, map: pav }), 0, 0, 0, g);
+    const walls = [0xf3d1c8, 0xf6e3b4, 0xcfe3f2, 0xe8dcc0];
+    [-6.6, -3.2, 3.2, 6.6].forEach((x, i) => g.add(house(x, -6.2, walls[i], 0x2f5a8a, 0x6b3a2e, glow, 2)));
+    const fruits = [[0xd9342b, 0xffb020, 0x4f9d5d], [0xF2C230, 0xff8f3a, 0x8a4ab0], [0xe25a5a, 0x6fb35c, 0xffd34d]];
+    [[-3.3, '#d9342b'], [0, '#3a7bd5'], [3.3, '#4f9d5d']].forEach(([x, col], k) => {
+      const st = new T.Group(); st.position.set(x, 0, -2.2); g.add(st);
+      part(box(2.6, 0.9, 1.0), 0x8a5a3a, 0, 0.45, 0, st, 0.025);
+      for (const a of [-1.2, 1.2]) for (const b of [-0.45, 0.45]) part(box(0.07, 2.2, 0.07), 0xf4f1ea, a, 1.1, b, st, 0.01);
+      const aw = part(box(2.9, 0.08, 1.5), stripes(col, '#ffffff'), 0, 2.25, 0.2, st, 0.02); aw.rotation.x = 0.22;
+      for (let c = 0; c < 3; c++) {
+        part(box(0.75, 0.22, 0.6), 0xc8a06a, -0.85 + c * 0.85, 1.0, 0.1, st, 0.012);
+        for (let i = 0; i < 6; i++) part(new T.SphereGeometry(0.11, 10, 8), fruits[k][c], -1.05 + c * 0.85 + (i % 3) * 0.2, 1.18, i < 3 ? 0 : 0.22, st, 0.008);
+      }
+    });
+    garland(g, glow, V(-5, 2.8, -1.2), V(0, 2.8, -1.2)); garland(g, glow, V(0, 2.8, -1.2), V(5, 2.8, -1.2));
+    for (const [x, z] of [[4.8, 0.6], [5.3, 1.1], [-5, 0.9]]) part(box(0.55, 0.4, 0.45), 0xa8743e, x, 0.2, z, g, 0.015);
+    g.add(streetLamp(-5.2, -0.6, glow), streetLamp(5.2, -0.6, glow));
+    return { g, stand: 1.0, target: V(0, 1.3, 0.2), dist: 7.2 };
+  },
+  gare(glow) {
+    const g = new T.Group();
+    flat(80, 8, 0xcfc6b4, 0, 0, 2, g);
+    part(box(80, 0.6, 0.4), 0xe4ddd0, 0, -0.3, -1.8, g, 0.02);
+    flat(80, 0.25, 0xF2C230, 0, 0.005, -1.45, g);
+    flat(80, 6, 0x6b6258, 0, -0.6, -4.5, g);
+    for (const z of [-3.6, -4.8]) part(box(80, 0.08, 0.1), 0x9aa0a8, 0, -0.52, z, g, 0);
+    for (let i = -20; i < 20; i++) part(box(0.25, 0.05, 1.8), 0x5a4632, i * 1.2, -0.57, -4.2, g, 0);
+    const train = new T.Group(); train.position.set(-2, -0.6, -4.2); g.add(train); glow.train = train;
+    for (let c = 0; c < 3; c++) {
+      const car = new T.Group(); car.position.x = c * 6.4; train.add(car);
+      part(box(6, 2.4, 2.2), c === 0 ? 0xd9342b : 0x3a7bd5, 0, 1.6, 0, car, 0.03);
+      part(box(6, 0.3, 2.3), 0xf4f1ea, 0, 2.9, 0, car, 0.02);
+      for (let w = 0; w < 4; w++) { const m = new T.MeshBasicMaterial({ color: 0xa9d4ef }); glow.win.push(m); const p = new T.Mesh(box(0.9, 0.7, 0.04), m); p.position.set(-2.1 + w * 1.4, 1.9, 1.12); car.add(p); }
+      for (const x of [-2.2, 2.2]) part(new T.CylinderGeometry(0.35, 0.35, 2.3, 16), 0x2b2f3a, x, 0.35, 0, car, 0.015).rotation.x = Math.PI / 2;
+    }
+    for (const x of [-4.5, 0, 4.5]) part(new T.CylinderGeometry(0.1, 0.1, 3.4, 10), 0x2e6f73, x, 1.7, -1.2, g, 0.015);
+    const roof = part(box(12, 0.15, 3.2), 0x2e6f73, 0, 3.45, -0.6, g, 0.025); roof.rotation.x = -0.08;
+    const clk = new T.Group(); clk.position.set(0, 2.85, -1.05); g.add(clk);
+    part(new T.CylinderGeometry(0.42, 0.42, 0.1, 28), 0x2b2f3a, 0, 0, 0, clk, 0.015).rotation.x = Math.PI / 2;
+    const face = new T.Mesh(new T.CircleGeometry(0.36, 28), textTex(128, 128, (c) => { c.fillStyle = '#fff'; c.fillRect(0, 0, 128, 128); c.strokeStyle = '#1b1a20'; c.lineWidth = 6; c.lineCap = 'round'; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; c.beginPath(); c.moveTo(64 + Math.sin(a) * 50, 64 - Math.cos(a) * 50); c.lineTo(64 + Math.sin(a) * 58, 64 - Math.cos(a) * 58); c.stroke(); } c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 24); c.moveTo(64, 64); c.lineTo(92, 70); c.stroke(); }));
+    face.position.z = 0.06; clk.add(face);
+    const sign = new T.Mesh(new T.PlaneGeometry(2.2, 0.5), textTex(512, 116, (c, w, h) => { c.fillStyle = '#1d2b4a'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '800 62px "Plus Jakarta Sans", "Arial Black", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GARE', w / 2, h / 2 + 4); }));
+    sign.position.set(-3.2, 2.9, -1.05); g.add(sign);
+    bench(g, 3.4, -0.2, 0, 0x8a5a3a);
+    part(box(0.5, 0.6, 0.35), 0xd9342b, -4.6, 0.3, 1.2, g, 0.02); part(box(0.36, 0.08, 0.3), 0x2b2f3a, -4.6, 0.64, 1.2, g, 0.01);
+    pendant(g, glow, -2.2, 2.9, -0.2, 0x2e6f73); pendant(g, glow, 2.2, 2.9, -0.2, 0x2e6f73);
+    return { g, stand: 1.0, target: V(0, 1.3, 0.2), dist: 7.4 };
+  },
+  bibliotheque(glow) {
+    const g = new T.Group();
+    flat(14, 10, 0x8a5a3a, 0, 0, 0, g);
+    part(box(14, 4.2, 0.2), 0x6b4a3a, 0, 2.1, -2.6, g, 0);
+    part(box(0.2, 4.2, 10), 0x7a5644, -4.4, 2.1, 2.4, g, 0);
+    windowView(g, glow, -4.28, 2.1, 0.4, 1.6, 1.8, Math.PI / 2);
+    const cols = ['#d9342b', '#3a7bd5', '#F2C230', '#4f9d5d', '#8a4ab0', '#ff8f3a', '#2e6f73', '#f4f1ea'];
+    for (const sx of [-2.3, 0, 2.3]) {
+      const sh = new T.Group(); sh.position.set(sx, 0, -2.25); g.add(sh);
+      part(box(2.1, 3.4, 0.5), 0x5a3a28, 0, 1.7, 0, sh, 0.03);
+      for (let r = 0; r < 4; r++) {
+        part(box(2.0, 0.06, 0.48), 0x4a2e1e, 0, 0.35 + r * 0.8, 0.02, sh, 0);
+        let x = -0.9; let i = (r * 5 + Math.round(sx * 3)) & 7;
+        while (x < 0.85) { const w = 0.1 + ((i * 37) % 5) * 0.02, h = 0.5 + ((i * 13) % 4) * 0.05; part(box(w, h, 0.36), cols[i % 8], x + w / 2, 0.39 + r * 0.8 + h / 2, 0.08, sh, 0.006); x += w + 0.015; i++; }
+      }
+    }
+    const lad = new T.Group(); lad.position.set(3.4, 0, -1.8); lad.rotation.x = -0.2; g.add(lad);
+    for (const s of [-0.25, 0.25]) part(box(0.06, 3.2, 0.06), 0xc8a06a, s, 1.6, 0, lad, 0.01);
+    for (let i = 0; i < 7; i++) part(box(0.5, 0.05, 0.05), 0xc8a06a, 0, 0.3 + i * 0.42, 0, lad, 0);
+    const tb = new T.Group(); tb.position.set(-2.6, 0, 0.2); g.add(tb);
+    part(box(1.6, 0.08, 0.9), 0xc8843a, 0, 0.76, 0, tb, 0.015);
+    for (const [a, b] of [[-0.7, -0.35], [0.7, -0.35], [-0.7, 0.35], [0.7, 0.35]]) part(box(0.06, 0.74, 0.06), 0x5a3a28, a, 0.37, b, tb, 0);
+    for (let i = 0; i < 3; i++) part(box(0.4, 0.08, 0.3), cols[i * 2], -0.3 + i * 0.05, 0.84 + i * 0.08, 0, tb, 0.006);
+    const arm = new T.Group(); arm.position.set(2.6, 0, 0.3); arm.rotation.y = -0.6; g.add(arm);
+    part(box(1.0, 0.45, 0.9), 0x2e6f73, 0, 0.32, 0, arm, 0.025); part(box(1.0, 0.8, 0.22), 0x2e6f73, 0, 0.8, -0.35, arm, 0.025);
+    for (const s of [-1, 1]) part(box(0.2, 0.55, 0.9), 0x25595c, s * 0.5, 0.5, 0, arm, 0.02);
+    const rug = part(new T.CylinderGeometry(1.6, 1.6, 0.02, 40), 0x8a4ab0, 0, 0.01, 0.8, g, 0); rug.scale.z = 0.55;
+    pendant(g, glow, -1.2, 3.0, 0.3, 0x4f9d5d); pendant(g, glow, 1.4, 3.0, 0.3, 0x4f9d5d);
+    return { g, stand: 0.9, target: V(0, 1.3, 0), dist: 6.4, indoor: true };
+  },
+  fete(glow) {
+    const g = new T.Group();
+    flat(80, 50, 0x5f9a4a, 0, 0, 0, g);
+    flat(14, 6, 0xc8a878, 0, 0.01, 1, g);
+    const wh = new T.Group(); wh.position.set(2.6, 0, -5.4); g.add(wh);
+    for (const s of [-1, 1]) { const l = part(box(0.14, 5.6, 0.14), 0xf4f1ea, s * 1.3, 2.6, 0.5, wh, 0.015); l.rotation.z = s * 0.25; }
+    const rim = new T.Group(); rim.position.y = 5; wh.add(rim); (glow.spin ||= []).push([rim, 0.25]);
+    part(new T.TorusGeometry(2.6, 0.06, 8, 48), 0xd9342b, 0, 0, 0, rim, 0.012);
+    part(new T.TorusGeometry(1.2, 0.05, 8, 36), 0xd9342b, 0, 0, 0, rim, 0.01);
+    const cabins = [];
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * Math.PI * 2;
+      const sp = part(box(0.05, 2.6, 0.05), 0xf4f1ea, Math.cos(a) * 1.3, Math.sin(a) * 1.3, 0, rim, 0); sp.rotation.z = a - Math.PI / 2;
+      const b = new T.Mesh(new T.SphereGeometry(0.06, 8, 6), glowMat(glow)); b.position.set(Math.cos(a) * 2.6, Math.sin(a) * 2.6, 0.12); rim.add(b);
+      const cb = new T.Group(); cb.position.set(Math.cos(a) * 2.6, Math.sin(a) * 2.6, 0.35); rim.add(cb); cabins.push(cb);
+      part(box(0.5, 0.45, 0.45), ['#F2C230', '#3a7bd5', '#4f9d5d', '#ff8fa3'][i % 4], 0, -0.3, 0, cb, 0.015);
+    }
+    glow.cabins = cabins;
+    part(new T.CylinderGeometry(0.2, 0.2, 0.4, 14), 0xf4f1ea, 0, 5, 0.1, wh, 0.015).rotation.x = Math.PI / 2;
+    const tent = new T.Group(); tent.position.set(-3.8, 0, -3); g.add(tent);
+    part(new T.CylinderGeometry(1.8, 1.8, 1.8, 16, 1, true), stripes('#d9342b', '#ffffff', 16), 0, 0.9, 0, tent, 0.03);
+    part(new T.ConeGeometry(2.1, 1.6, 16), stripes('#d9342b', '#F2C230', 16), 0, 2.6, 0, tent, 0.03);
+    part(new T.ConeGeometry(0.12, 0.5, 8), 0x3a7bd5, 0, 3.6, 0, tent, 0.01);
+    const kiosk = new T.Group(); kiosk.position.set(0.4, 0, -1.9); g.add(kiosk);
+    part(box(1.6, 1.0, 0.8), 0xff8fa3, 0, 0.5, 0, kiosk, 0.025);
+    const aw = part(box(1.8, 0.08, 1.0), stripes('#ff8fa3', '#ffffff'), 0, 2.0, 0.15, kiosk, 0.015); aw.rotation.x = 0.2;
+    for (const s of [-0.75, 0.75]) part(box(0.06, 1.1, 0.06), 0xf4f1ea, s, 1.5, 0.3, kiosk, 0.008);
+    for (const x of [-0.4, 0, 0.4]) { part(new T.CylinderGeometry(0.015, 0.015, 0.3, 6), 0xf4f1ea, x, 1.15, 0.1, kiosk, 0); part(new T.SphereGeometry(0.13, 10, 8), 0xffc4d6, x, 1.35, 0.1, kiosk, 0.008); }
+    garland(g, glow, V(-6, 3.0, -1.0), V(-1, 3.0, -1.0), 10); garland(g, glow, V(-1, 3.0, -1.0), V(5.5, 3.0, -1.0), 12);
+    for (const s of [-6, -1, 5.5]) part(new T.CylinderGeometry(0.05, 0.05, 3.0, 8), 0x5a4632, s, 1.5, -1.0, g, 0.01);
+    for (const [x, z, c] of [[-2, 2.6, 0xd9342b], [2.6, 2.2, 0x3a7bd5]]) { const b = part(new T.SphereGeometry(0.18, 12, 10), c, x, 1.9, z, g, 0.01); glow.bob.push(b); part(box(0.008, 1.6, 0.008), 0x1b1a20, 0, -0.9, 0, b, 0); }
+    return { g, stand: 1.2, target: V(0, 1.4, 0.2), dist: 7.6 };
+  },
 };
 
 // ------------------------------------------------------------------ ambiances, tons, météo
@@ -457,7 +609,7 @@ function applyMoodTo(scene, L, glow, moodName, indoor) {
   for (const [l, base, inside] of glow.lights) l.intensity = base * (indoor && inside ? Math.max(n, 0.35) : n) * (inside || 1);
   return m;
 }
-const newGlow = () => ({ win: [], bulb: [], fire: [], lights: [], views: [], bob: [] });
+const newGlow = () => ({ win: [], bulb: [], fire: [], lights: [], views: [], bob: [], spin: [] });
 
 // ------------------------------------------------------------------ studio
 export function createStudio(canvas, o = {}) {
@@ -556,6 +708,9 @@ export function createStudio(canvas, o = {}) {
     }
     if (glow.flame) { glow.flame.scale.set(1, 0.85 + Math.sin(t * 13) * 0.15, 1); }
     if (glow.beam) { glow.beam[0].rotation.y = t * 0.7; glow.beam[1].opacity = 0.22 * m.night; }
+    for (const [o, k] of glow.spin) o.rotation.z = t * k;
+    if (glow.cabins) for (const c of glow.cabins) c.rotation.z = -t * 0.25;
+    if (glow.train) glow.train.position.x = -2 + Math.sin(t * 0.12) * 1.2;
     glow.bob.forEach((b, i) => { if (b.isGroup) { b.position.y = -0.2 + Math.sin(t * 1.3 + i * 2) * 0.05; b.rotation.z = Math.sin(t * 1.1 + i) * 0.04; } else b.position.z += Math.sin(t * 0.9 + i) * 0.002; });
     const cx = cam.position.x;
     if (rain.visible) {

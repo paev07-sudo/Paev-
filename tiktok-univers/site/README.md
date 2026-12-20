@@ -4,9 +4,9 @@ Site statique (aucune compilation). Hébergement gratuit : Cloudflare Pages. Pai
 
 ## 1. Payhip (paiement + envoi du PDF + TVA)
 1. Crée un compte sur payhip.com (plan gratuit).
-2. Ajoute deux produits numériques : « Le guide » (29 €) et « Le kit complet » (49 €), avec leurs fichiers.
+2. Ajoute trois produits : « Le guide » (35 €), « Le kit complet » (49 €) et « L'accompagnement » (99 €, mêmes fichiers que le kit + le lien de réservation de la première séance dans le message de confirmation).
 3. Copie le lien de chaque produit (format `https://payhip.com/b/XXXX`).
-4. Dans `index.html`, colle-les dans `const PAYHIP = { guide: '...', kit: '...' };`.
+4. Dans `index.html`, colle-les dans `window.PAYHIP = { guide: '...', kit: '...', coaching: '...' };`.
    Tant qu'un lien est vide, le bouton affiche « Le paiement ouvre très bientôt ».
 
 ## 2. Cloudflare Pages (hébergement)
@@ -18,4 +18,5 @@ Site statique (aucune compilation). Hébergement gratuit : Cloudflare Pages. Pai
 
 ## 3. À compléter avant d'ouvrir les ventes
 - `mentions-legales.html` et `cgv.html` : les zones surlignées en jaune (identité, SIRET, e-mail, médiateur).
-- Prix et contenu des offres : tableau `offers` dans `index.html`.
+- Prix et contenu des offres : tableau `OFFERS` dans `index.html`.
+- Avis : tableau `window.REVIEWS` dans `index.html`, uniquement de vrais avis d'acheteurs.
