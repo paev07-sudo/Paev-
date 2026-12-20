@@ -3,7 +3,10 @@
 Compte gratuit suffisant pour démarrer. D'après les tests publiés en 2026, le plan gratuit comprend
 1 formation, 3 tunnels, 2 000 contacts et les emails illimités, sans commission sur les ventes (seuls les
 frais Stripe/PayPal s'appliquent). Vérifie sur systeme.io/fr/pricing : les offres peuvent changer.
-Les noms de menus ci-dessous peuvent légèrement différer selon la version de l'interface.
+Menu actuel (décembre 2026) : Tableau de bord, CRM, Sites, Emails, SMS, Automatisations, Ressources, Ventes ;
+les réglages sont sous la roue dentée à côté du nom du compte. Si un nom diffère, l'« Assistant IA » en haut
+de systeme.io ou la recherche de aide.systeme.io donnent le chemin exact.
+Conseil : monte les pages sur ordinateur, l'éditeur de pages est pénible sur téléphone.
 
 Durée totale : 1 journée pour tout monter, sans les vidéos. Compte 3 à 5 jours pour tourner les 31 vidéos.
 
@@ -11,13 +14,13 @@ Durée totale : 1 journée pour tout monter, sans les vidéos. Compte 3 à 5 jou
 
 ## Étape 0 — Le compte (15 min)
 1. Crée ton compte sur systeme.io (gratuit, sans carte bancaire).
-2. **Paramètres → Profil** : ton nom, ton adresse (obligatoire légalement dans le pied des emails).
+2. **Paramètres (roue dentée à côté du nom du compte) → Profil** : ton nom, ton adresse (obligatoire légalement dans le pied des emails).
 3. **Paramètres → Emails** : nom et adresse d'expéditeur. Idéalement une adresse sur ton propre domaine,
    authentifiée (systeme.io guide la configuration DNS) : tes emails arrivent moins souvent dans les spams.
-4. **Paramètres → Paiements** : connecte **Stripe** (carte bancaire) et, si tu veux, **PayPal**.
+4. **Paramètres → Paiements** (ou « Intégrations de paiement ») : connecte **Stripe** (carte bancaire) et, si tu veux, **PayPal**.
 
 ## Étape 1 — La formation (2 h + tournage)
-1. **Produits → Formations → Créer** : nom « La Méthode Complète », une image de couverture.
+1. **Ventes → Formations** (ou « Mes formations ») **→ Créer** : nom « La Méthode Complète », une image de couverture.
 2. Crée les **7 modules** (un par fichier dans `02-programme/`), puis les **31 leçons** dans chaque module.
 3. Dans chaque leçon :
    - la **vidéo** : tu peux la téléverser ou coller un lien Vimeo/YouTube **non répertorié** ;
@@ -30,10 +33,10 @@ Durée totale : 1 journée pour tout monter, sans les vidéos. Compte 3 à 5 jou
    ton écran de trading, ou me demander de les produire en vidéos animées avec Sacha.
 
 ## Étape 2 — Les tags (5 min)
-**Contacts → Tags** : crée `aimant-5-regles` (a téléchargé le guide) et `client-methode` (a acheté).
+**CRM → Tags** : crée `aimant-5-regles` (a téléchargé le guide) et `client-methode` (a acheté).
 
 ## Étape 3 — Le tunnel de vente (2 h)
-**Tunnels → Créer** un tunnel « La Méthode Complète » avec ces étapes, dans cet ordre :
+**Sites → Tunnels de vente → Créer** un tunnel « La Méthode Complète » avec ces étapes, dans cet ordre :
 
 | # | type d'étape | contenu | après validation, aller à |
 |---|---|---|---|
