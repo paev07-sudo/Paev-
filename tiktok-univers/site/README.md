@@ -11,7 +11,7 @@ Site statique (aucune compilation). Hébergement gratuit : Cloudflare Pages. Pai
 
 ## 2. Cloudflare (hébergement)
 
-Projet Cloudflare : `dansmaville` (Workers et Pages), configuré par `wrangler.jsonc` à la racine du dépôt.
+Projet Cloudflare : `3d` (adresse https://3d.dansmaville-formation.workers.dev) (Workers et Pages), configuré par `wrangler.jsonc` à la racine du dépôt.
 Commande de déploiement : `npx wrangler deploy`. Branche de production : `claude/confident-edison-viunxw`.
 
 Ancienne méthode (Pages) :
