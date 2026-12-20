@@ -9,7 +9,12 @@ Site statique (aucune compilation). Hébergement gratuit : Cloudflare Pages. Pai
 4. Dans `index.html`, colle-les dans `window.PAYHIP = { guide: '...', kit: '...', coaching: '...' };`.
    Tant qu'un lien est vide, le bouton affiche « Le paiement ouvre très bientôt ».
 
-## 2. Cloudflare Pages (hébergement)
+## 2. Cloudflare (hébergement)
+
+Projet Cloudflare : `paev` (Workers et Pages), configuré par `wrangler.jsonc` à la racine du dépôt.
+Commande de déploiement : `npx wrangler deploy`. Branche de production : `claude/confident-edison-viunxw`.
+
+Ancienne méthode (Pages) :
 1. Crée un compte sur dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git.
 2. Choisis le dépôt `Paev-`, branche `claude/confident-edison-viunxw` (ou la branche principale après fusion).
 3. Framework preset : None. Build command : vide. Build output directory : `tiktok-univers/site`.
