@@ -13,7 +13,7 @@ Légende utilisée dans tout le document :
 
 | Source | Statut |
 |---|---|
-| Site `hypebrick.pages.dev/novembre` | **NON ANALYSÉ.** Le réseau de cet environnement bloque ce domaine (refus du proxy, HTTP 403). Je n'ai rien inventé sur son contenu. La section 6 liste ce que je dois vérifier une fois l'accès ouvert. |
+| Site `hypebrick.pages.dev` | **Analysé** (après ouverture de l'accès réseau) : pages `/novembre` et `/ville`, feuilles de style, scripts, 142 vignettes du kit, 15 aperçus de pages du guide, 10 extraits vidéo du kit. Voir la section 6. Je n'ai **pas** acheté le produit : le contenu réel du guide et du kit reste inconnu au-delà de ce que montre la page. |
 | Vidéos fournies | **5 vidéos analysées** (tu en annonçais 3). |
 | Skills | **18 skills trouvés dans cet environnement, pas 118.** Voir la section 7. |
 
@@ -47,7 +47,7 @@ Format technique des fichiers [OBSERVÉ] : 576×1024 (9:16), 30 i/s. C'est la qu
 | V4 | « Dans ma ville, il y a une porte au milieu de la place. Chaque nuit, quelqu'un frappe trois coups de l'autre côté. » |
 | V5 | « Dans ma ville, il y a deux clans. » |
 
-**[DÉDUIT]** C'est une tendance (un « format ») partagée par plusieurs créateurs. Le nom de la page de référence (`/novembre`) et le compte @novembreville laissent penser que HypeBrick vend la méthode qui produit ce format, voire celle de ce compte. **À confirmer sur le site.**
+**[DÉDUIT]** C'est une tendance (un « format ») partagée par plusieurs créateurs. Le nom de la page de référence (`/novembre`) et le compte @novembreville laissent penser que HypeBrick vend la méthode qui produit ce format, voire celle de ce compte. **Confirmé par le site (section 6) : @novembreville est le compte de l'auteur de HypeBrick.**
 
 Le mécanisme : **une seule règle surnaturelle, énoncée en une phrase, qui gouverne une ville entière**. Elle crée immédiatement une question dans la tête du spectateur (« et si… ? ») : c'est l'accroche. Puis l'histoire explore les conséquences de cette règle jusqu'à un retournement qui la fait voir autrement.
 
@@ -145,7 +145,7 @@ Point clé pour notre bible : **les mêmes personnages reviennent dans chaque é
 ### 4.2 Animation [OBSERVÉ + DÉDUIT]
 - **Animation limitée** : clignements, changements d'expression, gestes simples (main levée, tête qui tourne), quelques marches. La force vient du *cadrage* et du *montage*, pas de l'animation.
 - **Défauts visibles** : interpénétrations (des cheveux passent à travers le visage, V1 vers 1 min 18), proportions qui varient légèrement d'un plan à l'autre.
-- **[DÉDUIT, NON VÉRIFIÉ]** La durée très courte des plans, ces petits défauts et la variation des proportions sont typiques d'une chaîne **« image IA → animation IA plan par plan »** (on génère une image fixe, puis on l'anime sur quelques secondes). Une animation 3D classique sous Blender reste aussi possible pour certains plans. **Les outils exacts sont [INCONNUS]**. Le site HypeBrick, qui parle de *prompts*, devrait trancher.
+- ~~[DÉDUIT] Chaîne « image IA → animation IA »~~ **Cette hypothèse était fausse.** Le site HypeBrick l'affirme [OBSERVÉ sur le site] : « Il ne génère pas la vidéo. Il la construit. Claude écrit le programme qui dessine ta ville en 3D, puis la filme image par image sur ton ordinateur. » La 3D « tourne dans le navigateur ». C'est donc de la **3D procédurale pilotée par Claude Code**, et non de la génération d'images. Les « prompts » vendus sont des consignes de texte pour Claude ou ChatGPT, pas des prompts d'image. Les petits défauts (interpénétrations) viennent donc du moteur, pas d'une IA vidéo.
 
 ### 4.3 Sous-titres [OBSERVÉ]
 - @novembreville : **1 à 3 mots à la fois**, police à empattements grasse (type Clarendon/Cooper), blanche avec ombre portée, centrée vers 60 % de la hauteur. Sobre, ton « livre de contes ».
@@ -180,9 +180,54 @@ Point clé pour notre bible : **les mêmes personnages reviennent dans chaque é
 
 ---
 
-## 6. CE QUI RESTE À ANALYSER SUR HYPEBRICK (dès que l'accès est ouvert)
+## 6. LE SITE HYPEBRICK
 
-Création des personnages et fiches, prompts exacts, méthode de cohérence entre les scènes, liste des lieux et des ambiances, outils cités (image, vidéo, voix, montage), organisation des ressources, offre et prix, structure commerciale de la page.
+### 6.1 Qui est derrière, et le lien avec les vidéos
+- **[OBSERVÉ]** HypeBrick vend deux méthodes : **Novembreville** (`/novembre` : histoires sombres, 2 à 3 min, ville grise, narrateur enfant) et **Dans cette ville** (`/ville` : histoires absurdes d'environ 1 min, ville colorée, héros « au bonnet grenouille », style en blocs).
+- **[OBSERVÉ]** Les aperçus du guide Novembreville montrent **Félix** (écharpe rouge, « Moi. ») et des scènes identiques à V1 à V3. Une histoire citée, « Sans un bleu », correspond au sujet de V1. **[DÉDUIT, quasi certain]** @novembreville est le compte de l'auteur de HypeBrick.
+- **[OBSERVÉ]** Le site dit n'avoir « pas de lien avec les autres créateurs d'histoires "Dans cette ville" ». **[INCONNU]** Le lien éventuel entre @dans.maville, @kimosthenic et HypeBrick. Le style en blocs de V5 ressemble au kit « Dans cette ville », mais sans preuve.
+- Résultats annoncés (captures, non vérifiables par moi) : Novembreville lancé le 8 décembre 2026, 18,8 M de vues et 47 370 abonnés en 12 jours (TikTok et YouTube Shorts), 914 € de récompenses TikTok en 7 jours, 439 € pour une seule histoire. Les **mêmes vidéos sont publiées sur TikTok et YouTube Shorts** : à retenir pour nous.
+
+### 6.2 La méthode : comment une vidéo est réellement fabriquée [OBSERVÉ sur le site]
+1. **Trouver la règle** : « une phrase surnaturelle, simple, avec un prix » (ex. : « si tu ne tiens pas une promesse, la porte de ta maison s'efface »). On la teste avant d'écrire.
+2. **Écrire l'histoire en 6 moments** (aperçu de la page 22 du guide) :
+   1. *La règle, et son prix* : première phrase, sans introduction.
+   2. *La ville qui vit avec* : 2 ou 3 détails concrets, comment les gens s'arrangent avec la règle.
+   3. *Ceux qu'on aime* : le narrateur, sa famille, une habitude tendre.
+   4. *Le petit détail* : un fait sans importance, raconté en passant, qui prépare la fin.
+   5. *La peur* : la règle frappe, tout le monde croit savoir qui elle vise.
+   6. *Le retournement, puis la fin* : la règle frappait quelqu'un d'autre ; une action pour réparer ; une dernière phrase très courte.
+
+   Autres règles visibles : « trouver la fin en premier » ; « la dernière phrase montre un objet ou un geste, jamais de morale » ; un texte de **350 à 450 mots** ; un narrateur de 9 ou 10 ans qui « constate » sans commenter (« Maman a mis trois assiettes. Puis elle n'a pas mangé. » plutôt que « L'angoisse s'est emparée de la maison »).
+3. **Claude Code construit la vidéo** : le kit dessine la ville, place les personnages, cale **au moins un plan par phrase** sur la voix, vérifie chaque image (visages, cadrage) ; l'utilisateur valide le texte, l'aperçu, puis la voix.
+4. **La mise en scène** (chapitre 7) : moins de 2 s par plan en moyenne, même dans une histoire lente ; le visage cadré *au-dessus* du sous-titre ; remplir l'image (passants, fenêtres éclairées, objets de l'histoire). Une ambiance lumineuse par moment : « le présent est gris », « ce qu'on aime est chaud » (souvenirs, cuisine, lampe).
+5. **Voix** : ElevenLabs (≈ 6 $/mois) ou sa propre voix, une seule prise. **Musique** : douce, bibliothèque gratuite. Publication avec les numéros d'aide quand le sujet est lourd.
+
+Coûts annexes affichés : Claude Pro (20 $/mois, pour Claude Code), ElevenLabs facultatif. Rendu : « Promis » (2 min) « se filme en moins de trois minutes » sur un Mac.
+
+### 6.3 Le kit (ressources) [OBSERVÉ]
+- Novembreville : 10 ambiances (quartier gris, neige, nuit, pluie, soir, souvenir ; séjour jour, soir, nuit, souvenir), 63 lieux, 156 personnages, 80 expressions, 100 gestes, 114 objets, 23 animaux, 150 bruitages.
+- Organisation en **familles** : ambiances, lieux, rôles (maire, mamie, facteur…), visages (choc, honte, larme, terreur…), gestes (accroupi, à genoux, supplie, tremble…), objets (caramel, réveil, sablier, valise…), animaux, voisins.
+- Le kit vendu est **plus simple que la série de l'auteur** : traits plus fins, décors moins détaillés. Le héros, les décors, la voix et la musique de l'auteur **ne sont pas fournis**, « pour que tes histoires ne ressemblent pas aux miennes ».
+- Cohérence des personnages : obtenue **par construction**. Un personnage est un modèle 3D réutilisé, il ne change donc pas de visage d'un plan à l'autre. Pas de « prompts de cohérence » : c'est la mémoire de série tenue par Claude.
+
+### 6.4 L'offre commerciale [OBSERVÉ]
+| Offre | Prix | Contenu |
+|---|---|---|
+| Novembreville | 39,99 € | Guide 13 chapitres (96 pages PDF), 18 prompts, kit 3D, histoire d'exemple « Promis » |
+| Dans cette ville : guide | 19,99 € | 12 chapitres (124 p.), 24 prompts |
+| Dans cette ville : kit seul | 24,99 € | Moteur 3D, 60 lieux, 177 personnages… |
+| Dans cette ville : Complète | 29,99 € | Guide et kit |
+| Ultra | 49,99 € | Les deux séries |
+
+- Paiement par **Payhip**, livraison d'un ZIP, renonciation au droit de rétractation, vente aux majeurs. Ventes **« pas encore ouvertes »** au 20 décembre 2026.
+- Structure de la page : bandeau de preuves défilant, captures TikTok Studio et YouTube Studio datées, schéma en 4 étapes, mur interactif du kit (bruitages à écouter), aperçus du guide, comparatif « ce que tu reçois / ce que je garde », coûts annexes transparents, FAQ, rappel « aucun revenu garanti ».
+- Design : thème sombre bleu nuit (`#12161c`, texte `#efe9df`), titres à empattements **Newsreader** (italique en accent corail), texte **Geist**. Peu d'animation : un bandeau qui défile et des extraits vidéo de 4,3 s en boucle. Une détection du navigateur intégré de TikTok invite à ouvrir la page dans Safari ou Chrome, parce que les vidéos ne s'y lancent pas : bonne idée à reprendre.
+
+### 6.5 Conséquences pour nous
+- **Bonne nouvelle technique** : c'est exactement la chaîne de production déjà présente dans ce dépôt (projet Krisalis : animation HTML pilotée par `seek(t)`, rendu image par image avec Playwright, mixage audio en Python). Nous pouvons construire **notre propre moteur 3D** sur le même principe, avec une qualité supérieure (1080×1920, 60 i/s possibles, aucun défaut de clipping toléré).
+- **Différenciation commerciale** : HypeBrick est sobre, presque sans 3D sur sa propre page. Ton idée d'une page de vente en vraie 3D animée est une vraie différence. Leurs forces sont la transparence (chiffres datés, limites assumées) et un extrait gratuit. Elles sont à égaler.
+- **Ne pas copier** : leur règle d'écriture en 6 moments et leurs textes sont leur propriété. Nous concevrons notre propre structure et notre propre format d'ouverture en phase 2.
 
 ## 7. LES SKILLS
 
