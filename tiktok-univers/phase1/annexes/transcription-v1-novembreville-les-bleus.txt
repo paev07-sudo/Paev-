@@ -1,0 +1,113 @@
+lang=fr p=1.00
+[   0.0-   3.8] Dans ma ville, quand tu fais du mal à quelqu'un, le bleu, c'est toi qui l'as.
+[   3.8-   5.3] Sur la main, si tu as frappé.
+[   5.3-   7.0] Sur la bouche, si tu as parlé.
+[   7.0-   8.2] Et il ne part jamais.
+[   8.2-  10.3] Sauf si quelqu'un d'autre dit, c'est ma faute.
+[  10.3-  12.2] Alors, c'est lui qui le porte.
+[  12.2-  13.8] Le dentiste a les deux mains bleues.
+[  13.8-  15.2] Il jure que c'est le métier.
+[  15.2-  17.4] Mon copain Hugo, lui, prend les bleus des autres.
+[  17.4-  18.4] Trois billes le bleu.
+[  18.4-  19.9] Et si tu ne pès pas, il dit,
+[  19.9-  22.4] en fait, c'est pas ma faute et tu le récupères.
+[  22.4-  24.4] Le maire porte des gants, même en doute.
+[  24.4-  25.8] Il dit qu'il est frileux.
+[  25.8-  27.0] Ma mère aussi portait des gants.
+[  27.0-  28.8] Et une écharpe, jusqu'au nez.
+[  28.8-  30.3] Moi, je m'appelle Félix.
+[  30.3-  32.4] Et un soir, par la porte de la salle de bain,
+[  32.4-  33.9] j'ai vu ce qu'il y avait dessous.
+[  33.9-  36.1] Ses mains étaient bleues, jusqu'au coude.
+[  36.1-  37.3] Sa bouche aussi.
+[  37.3-  39.1] Papa, lui, n'avait pas une marque.
+[  39.1-  41.0] Tous les étés, le maire lui donnait la médaille
+[  41.0-  42.7] de l'homme le plus gentil de la ville.
+[  42.7-  44.3] Je lui ai demandé qui maman frappait.
+[  44.3-  45.5] Il m'a caressé les cheveux.
+[  45.5-  46.9] Ne lui en veux pas à mon grand.
+[  46.9-  48.7] Moi, elle ne m'avait jamais touché.
+[  48.7-  51.0] Alors j'ai compris que c'était lui qui elle frappait.
+[  51.0-  52.6] Toute la ville l'avait compris aussi.
+[  52.6-  55.1] La boulangère disait, on ne sert pas les gens comme vous.
+[  57.0-  58.5] Maman disait, monstres.
+[  58.5-  60.4] Juste assez fort pour qu'elle l'entende.
+[  60.4-  61.6] Et maman baissait les yeux.
+[  61.6-  63.2] Pardon, c'est ma faute.
+[  63.2-  66.0] Même la nuit, à travers le mur, je l'entendait pleurer.
+[  66.0-  67.9] C'est ma faute, c'est ma faute.
+[  67.9-  70.5] Je me disais, au moins, elle regrette.
+[  70.5-  72.8] Pour mes 9 ans, elle a fait un gâteau pour 12.
+[  72.8-  74.2] Elle avait mis des gants 9.
+[  74.2-  75.2] Personne n'est venu.
+[  75.2-  76.8] Les parents avaient trop peur d'elle.
+[  76.8-  79.7] J'ai crié, c'est à cause de toi, t'es un monstre.
+[  79.7-  81.5] Et ça m'a brûlé, au coin de la bouche.
+[  81.5-  83.0] Un bleu, mon premier.
+[  83.0-  84.3] Maman s'est jeté à genoux.
+[  84.3-  85.4] Non, pas toi.
+[  85.4-  86.7] C'est ma faute, mon coeur.
+[  86.7-  87.8] C'est ma faute.
+[  87.8-  89.2] Le bleu a quitté ma bouche.
+[  89.2-  91.2] Et je l'ai vu arriver sur la sienne.
+[  91.2-  92.2] Alors c'était ça.
+[  92.2-  94.1] Ma mère n'avait jamais frappé personne.
+[  94.1-  95.9] Elle prenait les bleus des autres.
+[  95.9-  98.6] Si l'histoire s'arrêtait là, elle serait belle.
+[  98.6- 100.8] Mais moi, des bleus, je n'en avais fait qu'un.
+[ 100.8- 102.6] Elle en avait jusqu'au coude.
+[ 102.6- 104.8] Et à la maison, on n'était que trois.
+[ 104.8- 107.3] Cette nuit-là, j'ai collé mon oreille au mur.
+[ 107.3- 109.4] Avant la voix de maman, il y en avait une autre.
+[ 109.4- 110.6] Très douce.
+[ 110.6- 112.0] C'est la faute à qui ?
+[ 112.0- 113.5] C'est ma faute.
+[ 113.5- 115.7] Le lendemain, toute la ville était sur la place.
+[ 115.7- 118.4] Papa a monté chercher sa médaille en chemise blanche.
+[ 118.4- 120.2] Maman était au fond, toute seule.
+[ 120.2- 121.1] Je lui ai pris la main.
+[ 121.1- 122.8] Dis-le, maman, comme Hugo.
+[ 122.8- 125.1] Elle a regardé papa et ne souriait plus.
+[ 125.1- 128.3] Et tout bas, elle a dit, en fait, ce n'est pas ma faute.
+[ 128.3- 131.0] Sur les strades, une main de papa est devenue bleue.
+[ 131.0- 132.4] Elle l'a redit plus fort.
+[ 132.4- 135.4] L'autre main, les poignets, les coudes, la bouche.
+[ 135.4- 137.6] Dix ans de bleu qui rentrait chez eux.
+[ 137.6- 139.5] Plus personne n'applaudissait.
+[ 139.5- 142.7] Mais quand maman a baissé son écharpe, sa bouche était encore bleue.
+[ 142.8- 144.6] Cela, ce n'était pas papa.
+[ 144.6- 146.1] Alors elle s'est tournée vers la ville.
+[ 146.1- 147.6] Ce n'est pas ma faute.
+[ 147.6- 149.7] Mme Corbin a mis la main devant sa bouche.
+[ 149.7- 153.0] Puis la boulangère, puis la maîtresse, puis toute la place.
+[ 153.0- 154.6] Des années de monstres.
+[ 154.6- 156.2] Elle les avait tous pris.
+[ 156.2- 159.4] Il lui en restait un seul, au coin de la bouche, le mien.
+[ 159.4- 160.1] Elle a souri.
+[ 160.1- 161.8] Celui-là, je le garde.
+[ 161.8- 165.3] J'ai dit, non maman, celui-là, c'est ma faute.
+[ 165.3- 168.4] Papa a quitté la ville le soir même, les mains dans les poches.
+[ 168.4- 170.0] Maman ne porte plus de gants.
+[ 170.0- 172.3] Et moi, j'ai un bleu au coin de la bouche.
+[ 172.3- 173.8] Il ne partira jamais.
+[ 173.8- 176.0] Quand des gens d'ailleurs me demandent, qui t'a fait ça ?
+[ 176.0- 177.3] Je réponds, moi.
+[ 178.7- 180.5] Toi aussi, tu viens d'ailleurs.
+[ 180.5- 182.4] Et chez toi, c'est l'inverse.
+[ 182.4- 184.8] Chez toi, celui qui frappe n'a pas une marque.
+[ 184.8- 186.2] C'est elle qui a les bleus.
+[ 186.2- 188.5] Et elle dit quand même, c'est ma faute.
+[ 188.5- 190.7] Ça s'appelle les violences conjugales.
+[ 190.7- 192.4] En France, des femmes comme ma mère,
+[ 192.4- 194.5] on en compte plus de 200 000 par an.
+[ 194.5- 196.4] Et ça, c'est seulement celle qu'on connaît.
+[ 196.4- 199.4] Les autres, mettent des manches longues, même en haute.
+[ 199.4- 201.4] Chez toi, une phrase ne suffit pas.
+[ 201.4- 203.0] Il faut quelqu'un au bout du fil.
+[ 203.0- 205.2] Pour elle, c'est le 39,19.
+[ 205.2- 206.3] Et si tu es un enfant,
+[ 206.3- 208.2] et que tu entends des choses à travers le mur,
+[ 208.2- 209.8] c'est le 119.
+[ 209.8- 211.7] Ma mère a mis 10 ans à le dire.
+[ 211.7- 213.7] Alors moi, je te le dis tout de suite.
+[ 213.7- 215.0] Ce n'est pas ta faute.

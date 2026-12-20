@@ -1,0 +1,95 @@
+lang=fr p=1.00
+[   0.0-   4.0] Dans ma ville, quand tu meurs, tu deviens la dernière chose que tu as tenue dans ta main.
+[   4.0-   6.5] Tu restes tiède et tu gardes tes habitudes.
+[   6.5-   8.9] Mais si tu meurs les mains vides, tu ne deviens rien.
+[   8.9-   9.9] Tu disparais.
+[   9.9-  12.5] Alors ici, on fait très attention à ce qu'on tient.
+[  12.5-  14.3] Mon oncle Bernard est une télécommande.
+[  14.3-  15.9] Il met encore le foot tout seul.
+[  15.9-  17.8] Ma grandante est une brosse à toilette.
+[  17.8-  18.7] On n'en parle pas.
+[  18.7-  21.0] La vieille Mme Le Noir est morte en tenant son chat.
+[  21.0-  22.9] Depuis, le chat fait les mots croisés.
+[  22.9-  25.6] Et Mme Corbin, la voisine, dort avec ses jumelles.
+[  25.6-  26.5] On ne sait jamais.
+[  26.5-  28.0] Moi, je m'appelle Félix.
+[  28.0-  30.0] Et mon père savait tout faire de ses mains.
+[  30.0-  31.7] Il réparait les vélos de toute la rue.
+[  31.7-  33.3] Il sifflait avec deux doigts.
+[  33.3-  35.3] Il tapotait la table quand il réfléchissait.
+[  35.3-  37.6] Il remettait la mèche de Maman derrière son oreille.
+[  37.6-  40.2] Et quand j'étais triste, il m'ébourifait les cheveux.
+[  40.2-  42.1] Cet automne, il est tombé malade.
+[  42.1-  43.8] Le docteur lui a donné trois semaines.
+[  43.8-  46.0] Alors toute la famille est arrivée avec des idées.
+[  46.0-  47.9] Tata a apporté une montre en or.
+[  47.9-  49.2] Tu prendras de la valeur.
+[  49.2-  50.9] Mme Corbin a prêté ses jumelles.
+[  50.9-  51.9] Cinq minutes.
+[  51.9-  55.3] Maman, elle, a juste posé son alliance sur la table de nuit.
+[  55.3-  57.0] Papa a dit non à tout le monde.
+[  57.1-  59.1] Je ne veux pas finir sur une étagère.
+[  59.1-  60.5] Un soir, il m'a demandé.
+[  60.5-  62.6] Et toi, bonhomme, tu veux que je devienne quoi ?
+[  62.6-  64.0] J'ai répondu, rien.
+[  64.0-  65.1] Je veux que tu restes.
+[  65.1-  66.8] Il a tapoté le drap, longtemps.
+[  66.8-  68.5] Puis il a dit, d'accord.
+[  68.5-  71.0] Trois semaines plus tard, ses mains étaient toujours vides.
+[  71.0-  72.5] Mme Corbin avait son idée.
+[  72.5-  74.4] Un homme qui ne veut rien tenir, petit.
+[  74.4-  76.4] C'est un homme qui veut partir pour de bon.
+[  76.4-  79.2] Le dernier soir, je lui ai apporté ma petite voiture rouge.
+[  79.2-  80.1] Ma préférée.
+[  80.1-  81.0] Il l'a repoussée.
+[  81.0-  82.0] Il m'a tendu la main.
+[  82.0-  83.0] Viens là, bonhomme.
+[  83.0-  84.8] J'ai crié, t'avais dit d'accord.
+[  84.8-  86.7] Manteur, t'as qu'à disparaître.
+[  87.0-  88.2] Claquer la porte.
+[  88.2-  90.6] Dans la nuit, je suis revenu sur la pointe des pieds.
+[  90.6-  91.4] Il dormait.
+[  91.4-  93.2] J'ai glissé la petite voiture dans sa main
+[  93.2-  94.8] et j'ai refermé ses doigts dessus.
+[  94.8-  96.8] Au moins, il deviendrait quelque chose.
+[  96.8-  99.4] Je me suis endormi là, la tête sur son lit.
+[  99.4- 102.3] Le matin, la petite voiture était par terre, froide.
+[ 102.3- 104.2] Ses mains étaient ouvertes, vides.
+[ 104.2- 106.4] Papa avait disparu, comme il voulait.
+[ 106.4- 107.2] Je n'ai pas pleuré.
+[ 107.2- 109.6] J'ai jeté la petite voiture au fond d'un tiroir.
+[ 109.6- 110.8] Dehors, il gelait.
+[ 110.8- 112.1] J'ai perdu mon gant droit.
+[ 112.1- 113.6] Je ne m'en suis même pas aperçu.
+[ 113.6- 115.8] A l'école, la maîtresse a regardé ma dictée.
+[ 115.8- 117.6] Ce n'est pas ton écriture, Félix.
+[ 117.6- 120.2] Et le soir, à table, quelque chose tapotait.
+[ 120.2- 121.4] Maman a levé la tête.
+[ 121.4- 122.6] Ce n'était que moi.
+[ 122.6- 124.5] Une nuit, j'ai fini par pleurer.
+[ 124.5- 126.3] Et une main m'a ébouriffé les cheveux.
+[ 126.3- 127.5] C'était la mienne.
+[ 127.5- 129.1] Ma main droite, elle était tiède.
+[ 129.1- 130.8] Une main, c'est toujours tiède.
+[ 130.8- 132.7] Personne n'avait pensé à vérifier.
+[ 132.7- 134.8] La dernière nuit, Papa ne dormait pas.
+[ 134.8- 135.8] Il a ouvert les doigts.
+[ 135.8- 137.0] La petite voiture est tombée.
+[ 137.0- 138.1] Et il a pris ma main.
+[ 138.1- 139.7] Celle que je ne lui avais pas donnée.
+[ 139.7- 141.2] Papa n'était pas mort les mains vides.
+[ 141.2- 143.7] La dernière chose qu'il avait tenue, c'était ma main.
+[ 143.7- 146.2] Il ne voulait pas me regarder grandir depuis une étagère.
+[ 146.2- 147.5] Je lui avais demandé de rester.
+[ 147.5- 148.6] Il avait dit d'accord.
+[ 148.6- 149.8] Il n'avait pas menti.
+[ 149.8- 151.3] J'ai couru dans la chambre de maman.
+[ 151.3- 152.5] Je n'ai rien eu à dire.
+[ 152.5- 154.9] Ma main droite lui a remis sa mèche derrière l'oreille.
+[ 154.9- 157.9] Depuis, à table, elle s'assoit toujours à ma droite.
+[ 157.9- 160.2] Aujourd'hui, je répare les vélos de toute la rue.
+[ 160.2- 161.5] Je siffle avec deux doigts.
+[ 161.5- 162.5] Je n'ai jamais appris.
+[ 162.5- 164.4] Les gens disent que j'ai les mains de mon père.
+[ 164.4- 165.3] Une seule.
+[ 165.3- 167.3] Et quand j'ai peur, elle prend l'autre.

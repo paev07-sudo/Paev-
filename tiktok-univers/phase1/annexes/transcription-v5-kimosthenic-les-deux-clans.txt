@@ -1,0 +1,56 @@
+lang=fr p=1.00
+[   0.0-   1.6] Dans ma ville, il y a deux clans.
+[   1.6-   2.8] Les huss huss huss,
+[   2.8-   3.6] huss huss huss,
+[   3.6-   4.6] et les tchikibre.
+[   4.6-   5.6] Tchikibre.
+[   5.6-   7.8] Les huss huss huss driblent tout le temps.
+[   7.8-   9.2] À chaque rebond, ils crient.
+[   9.2-  10.8] Huss huss huss, toujours par trois.
+[  10.8-  11.6] Au réveil.
+[  11.6-  13.0] Huss huss huss, au mariage.
+[  13.0-  15.0] Huss huss huss huss, chez le docteur.
+[  15.0-  16.6] Huss huss huss, même bébé.
+[  16.6-  17.2] Tchikibre.
+[  17.2-  19.4] Les tchikibre, eux, ne disent qu'un seul mot.
+[  19.4-  20.2] Pour tout.
+[  20.2-  20.8] Tchikibre.
+[  20.8-  21.8] Il fait beau.
+[  21.8-  22.4] Tchikibre.
+[  22.4-  23.0] Oui.
+[  23.0-  24.0] Tchikibre.
+[  24.0-  25.2] La boulangerie, c'est où ?
+[  25.2-  25.7] Tchikibre.
+[  25.7-  26.2] La.
+[  26.2-  27.0] Tchikibre.
+[  27.0-  28.0] Tchikibre.
+[  28.0-  29.6] Je t'aime depuis le premier jour.
+[  29.6-  30.2] Tchikibre.
+[  30.2-  30.8] Ok.
+[  30.8-  32.2] Leur chef, c'est Leval.
+[  32.2-  33.4] Tchikibre.
+[  33.4-  34.4] Tchikibre.
+[  34.4-  36.4] Et le chef des huss, c'est Lebron.
+[  36.4-  37.2] Huss huss huss.
+[  37.2-  39.0] Et moi, j'habite pile sur la ligne.
+[  39.0-  40.2] Aucun clon veut de moi.
+[  40.2-  42.0] Mais hier, Lebron a perdu son ballon,
+[  42.0-  42.8] il a roulé,
+[  42.8-  44.2] et il a traversé la ligne.
+[  44.2-  45.4] Leval l'a ramassé.
+[  45.4-  46.6] Tchikibre.
+[  46.6-  48.2] Lebron a driblé sans ballons.
+[  48.2-  49.8] Huss huss huss, c'est la guerre.
+[  49.8-  51.6] Tchikibre.
+[  51.6-  52.6] Trois heures plus tard,
+[  55.6-  57.2] et là, le ballon s'est envolé,
+[  57.2-  58.4] et il a atterri chez moi.
+[  58.4-  61.0] Alors, j'ai fait ce que personne n'avait jamais fait.
+[  61.0-  62.8] Tchikibre.
+[  62.8-  64.0] Leval, d'accord.
+[  64.0-  64.6] Huss.
+[  64.6-  65.8] Lebron, d'accord.
+[  65.8-  67.2] Tchikibre.
+[  67.2-  68.6] Depuis, il n'y a plus qu'un clon.
+[  68.6-  70.6] Sauf Lebron, il n'y arrive toujours pas.
+[  70.6-  72.0] Huss.

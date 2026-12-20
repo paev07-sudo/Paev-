@@ -1,0 +1,33 @@
+lang=fr p=1.00
+[   0.0-   2.4] Dans ma ville, il y a une porte au milieu de la place.
+[   2.4-   5.0] Chaque nuit, quelqu'un fera trois coups de l'autre côté.
+[   5.0-   8.5] Hier soir, j'ai volé la clé du maire et la porte s'est ouverte.
+[   8.5-  12.2] De l'autre côté, il y avait la place, ma place.
+[  12.2-  15.3] Les mêmes maisons, la même fontaine, la même mairie.
+[  15.3-  18.3] Mais tout était gris, pas un bruit, pas une lumière.
+[  18.3-  21.3] Et l'eau de la fontaine ne coulait pas vers le bas, elle remontait.
+[  21.3-  23.5] Et juste derrière la porte, il y avait un homme.
+[  23.5-  25.5] C'était le maire, mais pas le nôtre.
+[  25.5-  28.1] Celui-là était maigre, avec une barbe jusqu'au ventre
+[  28.1-  30.7] et les mains pleines de bleu, à force de frapper.
+[  30.7-  32.9] Et sa montre, il l'apportait au poignet gauche.
+[  32.9-  36.0] Il m'a attrapé le bras et il a dit, surtout, ne passe pas.
+[  36.0-  38.5] Il y a 30 ans, lui aussi avait ouvert la porte.
+[  38.5-  42.9] Et de l'autre côté, il avait trouvé quelqu'un qui lui ressemblait très pour très, son double.
+[  42.9-  46.0] Le double avait souri, il était passé et il avait refermé à clé.
+[  46.0-  50.2] Depuis, c'est le double qui émerde et le vrai frappe, toutes les nuits.
+[  50.2-  53.7] Pas encore, ça voulait dire, pas encore le moment de le laisser revenir.
+[  53.7-  56.5] J'ai voulu reculer, mais j'avais déjà un pied de l'autre côté.
+[  56.5-  59.3] Derrière le maire, dans le noir, quelqu'un s'est avancé.
+[  59.3-  62.9] Un garçon, avec un bonnet orange, mon bonnet, mon visage.
+[  62.9-  64.5] C'est lui qui avait dit mon prénom.
+[  64.5-  68.0] Il m'a souri, il a levé la main pour me dire au revoir, la main gauche.
+[  68.0-  69.5] Puis, il est passé à côté de moi.
+[  69.5-  72.1] Il est entré dans ma ville et il a refermé la porte.
+[  72.1-  74.3] Clique, depuis, c'est moi qui frappe.
+[  74.3-  76.4] Trois coups, chaque nuit, à minuit.
+[  76.4-  79.1] À travers le bois, j'entends ma mère dire bonjour à mon double.
+[  79.1-  82.1] Tous les matins, sur le chemin de l'école, elle n'a rien remarqué.
+[  82.1-  85.0] Et chaque nuit, quand je frappe, quelqu'un s'approche de la porte.
+[  85.1-  86.8] Il murmure, pas encore.
+[  86.8-  89.0] Mais ce n'est plus la voie du maire, c'est la mienne.
