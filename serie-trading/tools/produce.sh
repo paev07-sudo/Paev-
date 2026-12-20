@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# One entry point for every production step of an episode (see serie/RUNBOOK.md).
+#   bash tools/produce.sh voices [takes] [ids]   Chatterbox takes for sound/lines.json -> sound/cb/*.wav
+#   bash tools/produce.sh timeline               line files + word timings + lip-sync -> video/src/data/timeline.json
+#   bash tools/produce.sh mix                    SFX (sound/sfx.json) + room tone, -14 LUFS -> video/public/audio/mix.wav
+#   bash tools/produce.sh stills <dir> <t...>    check frames (seconds) as PNG + sheet.png
+#   bash tools/produce.sh render <episode_dir>   full render + TikTok export + .srt + checks into <episode_dir>
+#   bash tools/produce.sh lock                   verify the locked mentor (look, voice, CTA) is unchanged
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+T="${SERIE_TOOLS:-/opt/serie}"
+PY="$T/venv/bin/python"
+cd "$ROOT"
+step="${1:-}"; shift || true
+
+case "$step" in
+voices)
+  HF_HUB_DISABLE_XET=1 "$PY" tools/cb_voice.py "${1:-3}" ${2:-} 2>&1 | grep -E "^(l|cta)[0-9a-z]* take|done|Error|Traceback" ;;
+timeline)
+  "$PY" tools/voice.py 2>&1 | grep -vE "Warning|warn\(" ;;
+mix)
+  python3 tools/sfx.py video
+  A=video/public/audio
+  ffmpeg -loglevel error -y -i $A/mix_raw.wav -af "volume=8dB,alimiter=limit=0.7:attack=1:release=50:level=disabled" -c:a pcm_s16le $A/lim.wav
+  read -r i tp lra th off < <(ffmpeg -hide_banner -i $A/lim.wav -af loudnorm=I=-14:TP=-1.5:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p' |
+    python3 -c "import json,sys;j=json.load(sys.stdin);print(j['input_i'],j['input_tp'],j['input_lra'],j['input_thresh'],j['target_offset'])")
+  ffmpeg -loglevel error -y -i $A/lim.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$i:measured_TP=$tp:measured_LRA=$lra:measured_thresh=$th:offset=$off:linear=true,aresample=48000" -ac 2 -c:a pcm_s16le $A/mix.wav
+  rm -f $A/lim.wav $A/mix_raw.wav
+  ffmpeg -hide_banner -i $A/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" ;;
+stills)
+  out="$1"; shift; mkdir -p "$out"
+  (cd video && node stills.mjs "$out" "$@" | tail -1)
+  ffmpeg -loglevel error -y -pattern_type glob -i "$out/t*.png" -vf "scale=270:-1,tile=6x2" -frames:v 1 "$out/sheet.png"
+  echo "sheet: $out/sheet.png" ;;
+render)
+  ep="$1"; mkdir -p "$ep"
+  (cd video && npx tsc --noEmit && npx remotion render src/index.ts Episode out/episode.mp4 --codec h264 --crf 18 --audio-codec aac --audio-bitrate 192k --concurrency 4 2>&1 | tail -1)
+  name="$(basename "$ep")"
+  ffmpeg -loglevel error -y -i video/out/episode.mp4 -c:v libx264 -preset slow -crf 20 -profile:v high -pix_fmt yuv420p \
+    -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "$ep/$name.mp4"
+  python3 - "$ep/$name.srt" <<'EOF'
+import json, sys
+tl = json.load(open('video/src/data/timeline.json'))
+f = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t % 3600 // 60, int(t % 60), round(t % 1 * 1000) % 1000)
+open(sys.argv[1], 'w').write('\n'.join(f"{i}\n{f(l['start'])} --> {f(l['end'])}\n{l['text']}\n" for i, l in enumerate(tl['lines'], 1)))
+EOF
+  dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$ep/$name.mp4")
+  lufs=$(ffmpeg -hide_banner -i "$ep/$name.mp4" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | awk '{print $2}')
+  frz=$(ffmpeg -hide_banner -i "$ep/$name.mp4" -vf "freezedetect=n=0.001:d=2.5" -an -f null - 2>&1 | grep -c freeze_start || true)
+  ffmpeg -loglevel error -y -i "$ep/$name.mp4" -vf "fps=12/$(printf '%.0f' "$dur"),scale=180:-1,tile=6x2" -frames:v 1 "$ep/contact.png"
+  echo "{\"duration\": $dur, \"lufs\": $lufs, \"freezes_over_2_5s\": $frz}" | tee "$ep/checks.json"
+  # keep the episode's sources next to its video, so any episode can be rebuilt later
+  mkdir -p "$ep/src"
+  cp script.md sound/lines.json sound/sfx.json video/src/data/timeline.json video/src/episode/*.ts* "$ep/src/"
+  [ -f facts.md ] && cp facts.md "$ep/src/" || true
+  ls -la "$ep" ;;
+lock)
+  python3 tools/check_lock.py ;;
+*)
+  sed -n 2,9p "$0"; exit 1 ;;
+esac
