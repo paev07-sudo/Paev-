@@ -4,337 +4,522 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dans ma ville, la méthode</title>
-<meta name="claude:search" content="Page de vente d'une formation pour créer des séries d'histoires animées en 3D au format vertical TikTok. Un studio 3D interactif permet de choisir décor, ambiance, ton et personnages dans un écran vertical sous-titré, puis un plateau tournant présente un casting. Suivent un vrai épisode, la méthode, les offres et une FAQ. Style affiche, jaune vif, noir et rouge.">
+<meta name="claude:search" content="Site de vente d'une formation pour créer des séries d'histoires animées en 3D au format vertical. Une rue en 3D animée sert de fond, un studio interactif permet de composer une scène en choisissant lieu, personnage, ambiance, météo et ton dans des bandes qui défilent. Suivent le contenu de la formation en fenêtres détaillées, le programme, un vrai épisode, les avis, les offres avec tunnel d'achat et une FAQ. Style sombre et cinématographique, accent corail.">
 <meta name="description" content="La méthode pour écrire, animer en 3D et sonoriser une courte histoire par jour au format vertical, avec des outils gratuits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
-:root{color-scheme:light dark;--sun:#F2C230;--ink:light-dark(#14161a,#f3f1ea);--bg:light-dark(#ffffff,#15171c);--soft:light-dark(#f4f2ec,#1f2228);--line:light-dark(#e2ded3,#30343c);--red:#d9342b;--night:#14161a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0e1015;--s1:#161920;--s2:#1d2129;--line:#2a2f39;--ink:#f3f1ec;--mute:#a7abb5;--acc:#ff6b4a;--acc2:#ffb199;--sky:#8fc7ff;--paper:#f4f1ec;--dark:#13151a}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
-h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:20px;line-height:1.2}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.05;margin:0 0 .45em;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:62ch}
-a{color:inherit}
-img,video{max-width:100%;display:block}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+a{color:inherit}img,video{max-width:100%;display:block}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px Poppins,sans-serif;text-decoration:none;border:2px solid var(--night);cursor:pointer}
-.btn.dark{background:var(--night);color:#fff}.btn.ghost{background:transparent;color:var(--night)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.kick{display:inline-block;font:600 14px Inter,sans-serif;color:var(--acc2);margin-bottom:14px}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#d6d7dc}
+.mute{color:var(--mute)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--acc);color:#fff;box-shadow:0 10px 30px rgba(255,107,74,.35)}
+.btn.main::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.main:hover::after{transform:translateX(120%)}
+.btn.line{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.rv{transform:translateY(28px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{transform:none}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--night);border-bottom:2px solid var(--night)}
-nav .in{display:flex;align-items:center;gap:20px;min-height:64px;padding:0 max(5vw,16px)}
-nav .logo{font:800 19px Poppins,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
-nav .lk{display:flex;gap:22px}nav .lk a{text-decoration:none;font-weight:600}
-nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:760px){nav .lk{display:none}}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(14,16,21,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .in{display:flex;align-items:center;gap:26px;min-height:72px;padding:0 max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px "Plus Jakarta Sans",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center}
+.logo i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+nav .lk{display:flex;gap:24px}nav .lk a{text-decoration:none;color:#d6d7dc;font-weight:500}nav .lk a:hover{color:#fff}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:900px){nav .lk{display:none}}
 /* hero */
-.hero{background:var(--sun);color:var(--night);padding-top:clamp(32px,5vw,72px);padding-bottom:0;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:end}
-.hero .txt{padding-bottom:clamp(40px,6vw,96px)}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
-.hero small{display:block;font-size:14px;opacity:.8}
-.phone{justify-self:center;width:min(330px,78vw);aspect-ratio:9/17.5;background:var(--night);border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 30px 60px rgba(20,22,26,.25)}
-.phone video{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px 34px 0 0;background:#223}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:8px}}
-/* structure */
-.beats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:36px;border:2px solid var(--ink);border-radius:20px;overflow:hidden}
-.beat{padding:20px 18px;border-right:2px solid var(--ink);background:var(--bg)}
-.beat:last-child{border-right:0}
-.beat b{display:block;font:800 13px Poppins,sans-serif;color:var(--red);margin-bottom:6px}
-.beat h3{font-size:18px}.beat p{font-size:15px;margin:0}
-.beat.turn{background:var(--sun);color:var(--night)}.beat.turn b{color:var(--night)}
-@media(max-width:980px){.beats{grid-template-columns:repeat(2,minmax(0,1fr))}.beat{border-bottom:2px solid var(--ink)}.beat:nth-child(2n){border-right:0}.beat:nth-last-child(-n+2){border-bottom:0}}
-.ex{margin-top:28px;padding:22px 24px;background:var(--soft);border-radius:16px;font-size:16px}
-.ex q{font-family:Poppins,sans-serif;font-weight:700}
-/* gallery */
-.gal{background:var(--night);color:#f3f1ea}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:28px}
-.strip figure{flex:0 0 min(230px,62vw);margin:0;scroll-snap-align:start}
-.strip img{border-radius:16px;aspect-ratio:1080/1500;object-fit:cover;width:100%}
-.strip figcaption{font-size:14px;margin-top:8px;opacity:.85}
-.gal .nav2{display:flex;gap:10px;margin-top:14px}
-.gal .nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid #f3f1ea;background:transparent;color:#f3f1ea;font:700 20px Poppins,sans-serif;cursor:pointer}
-/* steps */
-.steps{display:grid;gap:14px;margin-top:32px}
-.step{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 22px;border:2px solid var(--line);border-radius:18px}
-.step .n{width:56px;height:56px;border-radius:50%;background:var(--sun);color:var(--night);display:grid;place-items:center;font:800 22px Poppins,sans-serif}
-.step h3{margin:0 0 4px}.step p{margin:0;font-size:15.5px}
-.step .t{font:700 14px Poppins,sans-serif;background:var(--soft);padding:8px 14px;border-radius:999px;white-space:nowrap}
-@media(max-width:640px){.step{grid-template-columns:56px minmax(0,1fr)}.step .t{grid-column:2;justify-self:start}}
-/* content */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-ul.check{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-ul.check li{padding:14px 18px 14px 52px;background:var(--soft);border-radius:14px;position:relative}
-ul.check li::before{content:"";position:absolute;left:18px;top:19px;width:18px;height:10px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
-.note{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin-top:24px}
-/* offers */
-.offers{background:var(--sun);color:var(--night)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px;max-width:960px}
-@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
-.card{background:#fff;color:#14161a;border:2px solid var(--night);border-radius:24px;padding:28px;display:flex;flex-direction:column}
-.card.main{background:var(--night);color:#fff}
-.card .tag{align-self:flex-start;font:700 13px Poppins,sans-serif;background:var(--red);color:#fff;padding:5px 12px;border-radius:999px;margin-bottom:14px}
-.card .price{font:800 52px Poppins,sans-serif;line-height:1;margin:6px 0 4px}
-.card .price span{font-size:18px;font-weight:600}
-.card ul{padding-left:20px;margin:16px 0 24px;flex:1}.card li{margin-bottom:8px}
-.card .btn{width:100%}
-.card.main .btn{background:var(--sun);color:var(--night);border-color:var(--sun)}
-.card .later{font-size:14px;margin-top:10px;opacity:.8;display:none}
-.pay{font-size:15px;margin-top:22px;max-width:70ch}
-/* faq */
-details{border-bottom:2px solid var(--line);padding:18px 0}
-summary{font:700 18px Poppins,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
-summary::after{content:"+";font-size:26px;color:var(--red)}details[open] summary::after{content:"–"}
-details p{margin:12px 0 0}
-footer{background:var(--night);color:#cfcbc0;font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{color:#fff}
-
-/* studio 3D */
-.hero .in{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.hero{padding-bottom:clamp(40px,6vw,88px)}
-.hero .txt{padding-bottom:0}
-.screen{position:relative;width:min(360px,86vw);aspect-ratio:9/16;border-radius:38px;background:var(--night);padding:10px;box-shadow:0 30px 70px rgba(20,22,26,.35)}
-.screen canvas{width:100%;height:100%;display:block;border-radius:30px;background:#0a1433 url(media/extrait.jpg) center/cover;touch-action:pan-y;cursor:grab}
-.screen canvas:active{cursor:grabbing}
-.cap{position:absolute;left:10px;right:10px;top:68%;text-align:center;font:800 clamp(24px,7.4vw,31px)/1.1 Poppins,sans-serif;color:#fff;-webkit-text-stroke:7px #13203a;paint-order:stroke fill;text-shadow:0 5px 12px rgba(10,20,40,.5);pointer-events:none;padding:0 14px}
-.cap em{font-style:normal;color:var(--sun)}
-.ep{position:absolute;left:26px;bottom:26px;color:#fff;font:600 13px Inter,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
-.ep b{display:block;font:700 15px Poppins,sans-serif}
-.hint{position:absolute;top:22px;left:0;right:0;text-align:center;color:#fff;font:600 13px Inter,sans-serif;opacity:.85;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.ctl{margin-top:26px;display:grid;gap:14px;max-width:560px}
-.ctl fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ctl legend{font:700 14px Poppins,sans-serif;margin-bottom:6px;float:left;width:100%}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--night);background:rgba(255,255,255,.55);color:var(--night);font:600 15px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--night);color:#fff}
-.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.who .btn{min-height:46px}
-.who span{font:700 16px Poppins,sans-serif}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);gap:18px}.hero .txt{display:contents}.hero h1{order:1}.hero .lead{order:2}.screen{justify-self:center;order:3}.ctl{order:4;margin-top:4px}.hero .cta{order:5;margin:8px 0 0}}
-.cast{background:var(--night);color:#f3f1ea}
-.cast .stage{position:relative;height:clamp(340px,44vw,480px);margin-top:18px;border-radius:28px;background:radial-gradient(120% 90% at 50% 110%,#2E6F73 0,#1c2d3d 55%,#14161a 100%);overflow:hidden}
-.cast canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-.names{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.names span{background:#262a33;border-radius:999px;padding:8px 14px;font-size:15px}
-.cast .btn{background:var(--sun);color:var(--night);border-color:var(--sun)}
-.real{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.real video{width:min(320px,80vw);aspect-ratio:9/16;border-radius:28px;background:#000}
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;padding-top:120px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,16,21,.92) 0%,rgba(14,16,21,.55) 45%,rgba(14,16,21,.05) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.hero .in{position:relative;z-index:2;width:100%}
+.hero h1{max-width:12ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:#cfd1d7}
+.trust span{display:flex;align-items:center;gap:8px}.trust span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+@media(max-width:700px){.hero::before{background:linear-gradient(0deg,var(--bg) 8%,rgba(14,16,21,.78) 50%,rgba(14,16,21,.15) 100%)}}
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--s1);overflow:hidden;padding:20px 0}
+.ticker div{display:flex;gap:56px;width:max-content;animation:tick 70s linear infinite}
+.ticker span{font:700 clamp(18px,2vw,24px) "Plus Jakarta Sans",sans-serif;white-space:nowrap;color:#e7e5df}
+.ticker span b{color:var(--acc)}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* studio */
+.studio{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:40px}
+.phone{position:sticky;top:96px;width:min(370px,86vw);aspect-ratio:9/16;border-radius:42px;padding:10px;background:linear-gradient(160deg,#3a3f4b,#16181e);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone canvas{width:100%;height:100%;display:block;border-radius:33px;background:#0a1433 url(media/extrait.jpg) center/cover;touch-action:pan-y;cursor:grab}
+.cap{position:absolute;left:10px;right:10px;top:67%;text-align:center;font:800 clamp(24px,7.4vw,30px)/1.1 "Plus Jakarta Sans",sans-serif;color:#fff;-webkit-text-stroke:7px #13203a;paint-order:stroke fill;text-shadow:0 5px 12px rgba(10,20,40,.5);pointer-events:none;padding:0 16px}
+.cap em{font-style:normal;color:#ffd34d}
+.ep{position:absolute;left:28px;bottom:28px;color:#fff;font:500 13px Inter,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}.ep b{display:block;font:700 15px "Plus Jakarta Sans",sans-serif}
+.hint{position:absolute;top:24px;left:0;right:0;text-align:center;color:#fff;font:600 12.5px Inter,sans-serif;opacity:.8;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.opts{display:grid;gap:30px}
+.opt h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;margin-bottom:12px}
+.opt h3 small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 auto;width:150px;border-radius:18px;background:var(--s2);border:1.5px solid var(--line);padding:0;color:var(--ink);cursor:pointer;text-align:left;overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#4a505d}
+.card[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,107,74,.25)}
+.card .th{aspect-ratio:4/5;background:radial-gradient(90% 70% at 50% 30%,#2c3442,#171a21);display:block;width:100%;object-fit:cover}
+.card span{display:block;padding:10px 12px 12px;font:600 14px/1.3 Inter,sans-serif}
+.card.p .th{background:radial-gradient(80% 60% at 50% 40%,#36404f,#1a1e26)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--s2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:border-color .2s,transform .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip i{width:30px;height:30px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{border-color:var(--acc);background:#2a1d1a}
+.dice{margin-top:4px}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0;justify-self:center}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-top:48px}
+.stats div{background:var(--s1);padding:28px 24px}
+.stats strong{display:block;font:800 clamp(40px,5vw,60px)/1 "Plus Jakarta Sans",sans-serif;color:var(--acc)}
+.stats span{color:#d6d7dc}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* bento */
+.paper{background:var(--paper);color:var(--dark)}
+.paper .lead{color:#3c3f47}.paper .kick{color:#c8432a}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px;margin-top:44px}
+.tile{position:relative;border-radius:26px;padding:26px;background:#fff;border:1px solid #e3ded5;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;transform-style:preserve-3d}
+.tile:hover{box-shadow:0 24px 50px rgba(20,22,26,.14)}
+.tile h3{margin:0 0 6px;font-size:21px}.tile p{margin:0;font-size:15.5px;color:#4a4d55}
+.tile .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#fff1ec;color:#d8492c}
+.tile .ic svg{width:28px;height:28px}
+.tile .more{font:700 14px "Plus Jakarta Sans",sans-serif;color:#d8492c;display:flex;gap:6px;align-items:center}
+.tile.big{grid-column:span 2;grid-row:span 2;background:var(--dark);color:#fff;border-color:var(--dark);overflow:hidden}
+.tile.big p{color:#c9cbd2}.tile.big .ic{background:#2a1d1a;color:var(--acc)}
+.tile.big .pages{display:flex;gap:10px;margin-top:8px}
+.tile.big .pages i{flex:1;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(180deg,#fff 0 22%,#f1ede6 22% 100%);box-shadow:0 10px 20px rgba(0,0,0,.35);transform:rotate(-4deg)}
+.tile.big .pages i:nth-child(2){transform:rotate(2deg) translateY(-8px);background:linear-gradient(180deg,var(--acc) 0 30%,#fff 30% 100%)}
+.tile.big .pages i:nth-child(3){transform:rotate(6deg);background:linear-gradient(180deg,#1d2129 0 45%,#fff 45% 100%)}
+.tile.wide{grid-column:span 2}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.big{grid-row:span 1}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.tile.big,.tile.wide{grid-column:span 1}}
+/* programme */
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.phase{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:24px}
+.phase h3{color:var(--acc2);font-size:16px;margin-bottom:16px}
+.ch{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ch i{font:800 15px "Plus Jakarta Sans",sans-serif;font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--s2);display:grid;place-items:center;color:#fff}
+.ch b{display:block;font:700 16px "Plus Jakarta Sans",sans-serif}.ch span{font-size:14.5px;color:var(--mute)}
+@media(max-width:1000px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.prog{grid-template-columns:minmax(0,1fr)}}
+/* épisode */
+.real{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.real video{width:min(330px,80vw);aspect-ratio:9/16;border-radius:30px;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.5)}
 @media(max-width:760px){.real{grid-template-columns:minmax(0,1fr)}.real video{justify-self:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* avis */
+.reviews{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:36px}
+.score{background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:30px}
+.score strong{font:800 64px/1 "Plus Jakarta Sans",sans-serif}
+.stars{display:flex;gap:4px;margin:12px 0}
+.stars svg{width:24px;height:24px}
+.rlist{display:grid;gap:14px}
+.rcard{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:22px}
+.rcard header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}
+.rcard b{font:700 16px "Plus Jakarta Sans",sans-serif}
+.rcard small{color:var(--mute)}
+.empty{border:1.5px dashed #3a3f4b;border-radius:22px;padding:28px;color:#d6d7dc}
+@media(max-width:820px){.reviews{grid-template-columns:minmax(0,1fr)}}
+/* offres */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px;max-width:980px}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
+.offer{border-radius:28px;padding:32px;background:#fff;color:var(--dark);border:1px solid #e3ded5;display:flex;flex-direction:column}
+.offer.top{background:var(--dark);color:#fff;border-color:var(--dark);box-shadow:0 30px 70px rgba(20,22,26,.25)}
+.offer .tag{align-self:flex-start;font:700 13px Inter,sans-serif;background:var(--acc);color:#fff;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.offer .price{font:800 60px/1 "Plus Jakarta Sans",sans-serif;margin:8px 0 6px}
+.offer .price span{font-size:18px;font-weight:600;opacity:.7}
+.offer ul{list-style:none;padding:0;margin:18px 0 26px;flex:1;display:grid;gap:10px}
+.offer li{padding-left:30px;position:relative}
+.offer li::before{content:"";position:absolute;left:4px;top:7px;width:14px;height:8px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.offer .btn{width:100%}
+.secure{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:14.5px;color:#3c3f47}
+.secure span{display:flex;gap:8px;align-items:center}.secure svg{width:18px;height:18px;color:#d8492c}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font:700 18px "Plus Jakarta Sans",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(225deg)}
+details p{margin:12px 0 0;color:#d6d7dc}
+.final{text-align:center;background:radial-gradient(60% 80% at 50% 100%,#3a1d16 0,var(--bg) 70%)}
+.final p{margin-inline:auto}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+/* fenêtres */
+dialog{border:0;padding:0;border-radius:28px;max-width:min(680px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--dark);box-shadow:0 40px 100px rgba(0,0,0,.5)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+dialog::backdrop{background:rgba(8,9,12,.7);backdrop-filter:blur(6px)}
+@keyframes pop{from{transform:scale(.92) translateY(16px);opacity:.4}}
+.dlg{padding:clamp(24px,4vw,40px);max-height:84vh;overflow:auto}
+.dlg h2{font-size:clamp(26px,3.4vw,36px)}
+.dlg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#e9e4dc;cursor:pointer;font:700 20px Inter,sans-serif;color:var(--dark)}
+.dlg ul{padding-left:20px}.dlg li{margin-bottom:8px}
+.dlg pre{white-space:pre-wrap;background:#1d2129;color:#e9e7e1;border-radius:16px;padding:18px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.dlg .copy{margin:-4px 0 10px}
+.sheet{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:start}
+.sheet img{border-radius:18px;background:radial-gradient(80% 60% at 50% 40%,#36404f,#1a1e26)}
+.sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}.sheet dt{font-weight:600}.sheet dd{margin:0;color:#3c3f47}
+.agree{display:grid;gap:12px;margin:18px 0}
+.agree label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:15px;cursor:pointer}
+.agree input{width:22px;height:22px;accent-color:var(--acc)}
+.err{color:#c8321a;font-weight:600;min-height:1.4em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{transform:none;transition:none}.ticker div{animation:none}dialog[open]{animation:none}}
 </style>
 </head>
 <body>
-<nav><div class="in">
-  <a class="logo" href="#top">Dans ma ville</a>
-  <div class="lk"><a href="#formule">La formule</a><a href="#methode">La méthode</a><a href="#contenu">Contenu</a><a href="#faq">FAQ</a></div>
-  <a class="btn dark" href="#offres">Les offres</a>
+<nav id="nav"><div class="in">
+  <a class="logo" href="#top"><i></i>Dans ma ville</a>
+  <div class="lk"><a href="#studio">Le studio</a><a href="#inclus">La formation</a><a href="#programme">Programme</a><a href="#avis">Avis</a><a href="#faq">FAQ</a></div>
+  <a class="btn main" href="#offres">Commencer</a>
 </div></nav>
 
-<header class="band hero" id="top"><div class="in">
-  <div class="txt">
-    <h1>Une histoire animée en 3D, chaque jour, faite par toi.</h1>
-    <p class="lead">Choisis un décor, une ambiance, un ton, et rencontre tes personnages : c'est exactement comme ça qu'on fabrique un épisode. La méthode complète pour écrire, animer et sonoriser des histoires verticales, avec des voix gratuites et Claude Code.</p>
-    <div class="ctl" id="ctl">
-      <fieldset><legend>Décor</legend><button class="chip" data-k="decor" data-v="rue">La rue</button><button class="chip" data-k="decor" data-v="salon">Le salon</button><button class="chip" data-k="decor" data-v="port">Le port</button><button class="chip" data-k="decor" data-v="boulangerie">La boulangerie</button></fieldset>
-      <fieldset><legend>Ambiance</legend><button class="chip" data-k="mood" data-v="jour">Jour</button><button class="chip" data-k="mood" data-v="crepuscule">Crépuscule</button><button class="chip" data-k="mood" data-v="nuit">Nuit</button></fieldset>
-      <fieldset><legend>Ton de l'histoire</legend><button class="chip" data-k="mode" data-v="rires">Rires</button><button class="chip" data-k="mode" data-v="larmes">Larmes</button><button class="chip" data-k="mode" data-v="frissons">Frissons</button></fieldset>
-      <div class="who"><button class="btn dark" id="recast">Nouveaux personnages</button><span id="moi">Moi, c'est…</span></div>
+<header class="band hero" id="top">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="in">
+    <span class="kick">Formation · Histoires animées en 3D</span>
+    <h1>Ta ville. Tes personnages. Une histoire par jour.</h1>
+    <p class="lead">Apprends à écrire, animer et sonoriser de courtes histoires en 3D pour TikTok, Reels et Shorts. Sans logiciel 3D à maîtriser, sans abonnement : des outils gratuits et Claude Code font le travail technique.</p>
+    <div class="cta"><a class="btn main" href="#offres">Découvrir les offres</a><a class="btn line" href="#studio">Essayer le studio 3D</a></div>
+    <div class="trust"><span>Paiement unique</span><span>Accès immédiat</span><span>Voix et outils gratuits</span><span>En français</span></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<section class="band" id="studio"><div class="in">
+  <span class="kick">Le studio</span>
+  <h2 class="rv">Compose ton épisode, là, maintenant.</h2>
+  <p class="lead rv">Choisis un lieu, un personnage, une ambiance, la météo et le ton : la scène se construit en direct, avec la règle de la ville en sous-titres. C'est exactement ce que tu fabriqueras avec la méthode, en vidéo.</p>
+  <div class="studio">
+    <div class="phone">
+      <canvas id="studio3d" aria-label="Aperçu 3D d'une scène qui change selon tes choix"></canvas>
+      <div class="hint">Glisse pour tourner autour</div>
+      <div class="cap" id="cap"></div>
+      <div class="ep"><b id="who">Dans ma ville</b>Épisode du jour</div>
     </div>
-    <div class="cta"><a class="btn dark" href="#offres">Voir les offres</a><a class="btn ghost" href="#episode">Voir un vrai épisode</a></div>
+    <div class="opts">
+      <div class="opt"><h3>Lieux <small>7 décors prêts</small></h3><div class="rail" id="r-lieux"></div></div>
+      <div class="opt"><h3>Personnages <small>12 fiches, et autant d'inconnus que tu veux</small></h3><div class="rail" id="r-persos"></div></div>
+      <div class="opt"><h3>Ambiance</h3><div class="chips" id="c-mood"></div></div>
+      <div class="opt"><h3>Météo</h3><div class="chips" id="c-weather"></div></div>
+      <div class="opt"><h3>Ton de l'histoire</h3><div class="chips" id="c-tone"></div></div>
+      <div class="dice"><button class="btn line" id="dice">Surprends-moi</button></div>
+    </div>
   </div>
-  <div class="screen">
-    <canvas id="studio" aria-label="Aperçu 3D d'une scène : décor, personnages et sous-titre changent selon tes choix"></canvas>
-    <div class="hint">Glisse pour tourner autour</div>
-    <div class="cap" id="cap" aria-live="off"></div>
-    <div class="ep"><b>Dans ma ville</b>Épisode du jour</div>
-  </div>
-</div></header>
-
-<section class="band" id="formule"><div class="in">
-  <h2>Une formule qui se répète. Des histoires qui ne se répètent jamais.</h2>
-  <p>Chaque épisode suit la même mécanique en six temps. C'est elle qui permet d'écrire vite, tous les jours, sans page blanche.</p>
-  <div class="beats" id="beats"></div>
-  <div class="ex">Exemple de règle : <q>Dans ma ville, au-dessus de chaque porte, il y a une lampe. Elle reste allumée tant que quelqu'un, quelque part, pense à ceux qui vivent derrière.</q></div>
+  <div class="stats" id="stats"></div>
 </div></section>
 
-<section class="band cast" id="casting"><div class="in">
-  <h2>Chaque jour, de nouveaux habitants.</h2>
-  <p>Enfants, voisins, commerçants, grands-parents : chaque épisode invente sa propre distribution, avec ses couleurs, ses coiffures et ses têtes. Fais tourner le plateau, ou tire un nouveau casting.</p>
-  <div class="stage"><canvas id="casting3d" aria-label="Plateau tournant en 3D avec cinq personnages"></canvas></div>
-  <div class="names" id="names"></div>
-  <button class="btn" id="recast2">Nouveau casting</button>
+<section class="band paper" id="inclus"><div class="in">
+  <span class="kick">Dans la formation</span>
+  <h2 class="rv">Tout ce qu'il faut pour sortir ton premier épisode cette semaine.</h2>
+  <p class="lead rv">Clique sur chaque élément pour voir ce qu'il contient vraiment.</p>
+  <div class="bento" id="bento"></div>
 </div></section>
 
-<section class="band" id="episode"><div class="in real">
+<section class="band" id="programme"><div class="in">
+  <span class="kick">Programme</span>
+  <h2 class="rv">Dix chapitres, de l'idée à la vidéo automatique.</h2>
+  <div class="prog" id="prog"></div>
+</div></section>
+
+<section class="band" id="episode" style="background:var(--s1)"><div class="in real">
   <video src="media/episode.mp4" poster="media/extrait.jpg" controls playsinline preload="none"></video>
   <div>
-    <h2>Un vrai épisode, du début.</h2>
-    <p>Les 30 premières secondes de « La lampe du perron », l'épisode 001, avec la voix et la musique. Tout est fabriqué avec la méthode : histoire, voix off gratuite, animation 3D image par image, sous-titres et mixage.</p>
-    <p>Pas de génération d'images par IA : les personnages sont construits en 3D, donc ils restent identiques d'un plan à l'autre.</p>
+    <span class="kick">Un vrai épisode</span>
+    <h2>« La lampe du perron », épisode 001.</h2>
+    <p class="lead">Les 30 premières secondes, avec la voix et la musique. Histoire, voix off gratuite, animation 3D image par image, sous-titres et mixage : tout est fait avec la méthode.</p>
+    <p class="mute">Pas de génération d'images par IA : les personnages sont construits en 3D, donc ils restent identiques d'un plan à l'autre et d'un épisode à l'autre.</p>
   </div>
 </div></section>
 
-<section class="band" id="methode"><div class="in">
-  <h2>De l'idée à la vidéo prête à poster.</h2>
-  <p>Tu écris l'histoire. Le reste est automatisé : une fois en place, une vidéo complète sort d'une seule commande.</p>
-  <div class="steps" id="steps"></div>
+<section class="band" id="avis"><div class="in">
+  <span class="kick">Avis</span>
+  <h2 class="rv">Ce qu'en disent les élèves.</h2>
+  <div class="reviews" id="reviews"></div>
 </div></section>
 
-<section class="band" id="contenu" style="background:var(--soft)"><div class="in two">
-  <div>
-    <h2>Ce que tu reçois.</h2>
-    <p>Une formation pensée pour quelqu'un qui n'a jamais fait de 3D ni de code : chaque étape est expliquée, avec les commandes à copier.</p>
-    <p class="note">Les vidéos que tu crées avec la méthode t'appartiennent. Pense à créditer les voix selon leur licence : c'est expliqué dans le guide.</p>
-  </div>
-  <ul class="check" id="contents"></ul>
-</div></section>
-
-<section class="band offers" id="offres"><div class="in">
-  <h2>Choisis ta formule.</h2>
-  <p>Paiement unique, accès immédiat : le PDF et les fichiers arrivent par e-mail juste après l'achat.</p>
+<section class="band paper" id="offres"><div class="in">
+  <span class="kick">Offres</span>
+  <h2 class="rv">Un paiement, et c'est à toi.</h2>
+  <p class="lead">Accès immédiat : les fichiers arrivent par e-mail juste après l'achat.</p>
   <div class="cards" id="cards"></div>
-  <p class="pay">Paiement sécurisé par carte ou PayPal via Payhip, qui gère aussi la TVA européenne et l'envoi des fichiers. Aucun résultat d'audience n'est garanti : le nombre de vues dépend de l'algorithme de chaque plateforme, de ta régularité et de tes histoires.</p>
+  <div class="secure">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé par carte ou PayPal (Payhip)</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>Fichiers envoyés par e-mail</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>Mises à jour incluses</span>
+  </div>
+  <p class="mute" style="color:#5a5d66;margin-top:18px;font-size:14.5px">Aucun résultat d'audience n'est garanti : le nombre de vues dépend des plateformes, de ta régularité et de tes histoires.</p>
 </div></section>
 
 <section class="band" id="faq"><div class="in">
+  <span class="kick">FAQ</span>
   <h2>Questions fréquentes.</h2>
   <div id="faqs"></div>
 </div></section>
 
-<footer class="band"><div class="in">
+<section class="band final"><div class="in">
+  <h2>Ta première histoire commence par trois mots.</h2>
+  <p class="lead">« Dans ma ville… » La suite, c'est toi qui l'écris.</p>
+  <a class="btn main" href="#offres">Je commence</a>
+</div></section>
+
+<footer class="band" style="padding-block:36px"><div class="in">
   <span>Dans ma ville, la méthode</span>
   <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">Conditions générales de vente</a></span>
 </div></footer>
 
+<dialog id="dlg"><div class="dlg"><button class="x" aria-label="Fermer" data-close>×</button><div id="dlgBody"></div></div></dialog>
+
 <script>
 {
-  // Liens de paiement Payhip : coller ici les liens d'achat de chaque produit.
-  const PAYHIP = { guide: '', kit: '' };
+  // ---------------------------------------------------------------- réglages
+  // Liens de paiement Payhip (un par offre). Vides = bouton « bientôt disponible ».
+  window.PAYHIP = { guide: '', kit: '' };
+  // Avis : uniquement de vrais acheteurs. Exemple d'entrée :
+  // { nom: 'Prénom N.', note: 5, texte: 'Ce que la personne a écrit.', date: '2027-01-12', source: 'Payhip' }
+  window.REVIEWS = [];
 
-  const beats = [
-    ['La règle', 'Une loi surnaturelle de la ville, posée dès la première phrase.'],
-    ['Les vignettes', 'Trois situations absurdes qui montrent la règle en action.'],
-    ['« Moi, c\'est… »', 'Le narrateur se présente : enfant, voisin, commerçant…'],
-    ['Le problème', 'La règle touche sa vie, et ce qu\'il essaie échoue.'],
-    ['Le retournement', 'Un détail fait relire la règle autrement.', 'turn'],
-    ['L\'écho', 'Une dernière phrase courte qui reprend la règle.']
-  ];
-  document.getElementById('beats').innerHTML = beats.map(([h, p, c], i) =>
-    `<div class="beat ${c || ''}"><b>Temps ${i + 1}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const steps = [
-    ['Écrire l\'histoire', 'La règle, les personnages, les décors et les plans, dans un seul fichier texte guidé.', '20 min'],
-    ['La voix off', 'Deux voix françaises gratuites et open source, générées sur ton ordinateur, calées au mot près.', 'Automatique'],
-    ['L\'animation 3D', 'Décors, personnages, cadrages, expressions et sous-titres construits à partir de ton fichier.', 'Automatique'],
-    ['Musique et mixage', 'Une musique originale selon le ton (émotion, humour, frissons) et un son au niveau des plateformes.', 'Automatique'],
-    ['Publier', 'Un fichier vertical 1080 × 1920 prêt à poster, avec une description à copier.', '2 min']
-  ];
-  document.getElementById('steps').innerHTML = steps.map(([h, p, t], i) =>
-    `<div class="step"><div class="n">${i + 1}</div><div><h3>${h}</h3><p>${p}</p></div><span class="t">${t}</span></div>`).join('');
+  // nav opaque au défilement
+  const nav = $('#nav'); const onScroll = () => nav.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // apparitions (mouvement seulement : le contenu est déjà visible)
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  $$('.rv').forEach((el) => io.observe(el));
 
-  const contents = [
-    'Le guide PDF pas à pas : installation, écriture, production, publication',
-    'La formule des six temps, avec des exemples commentés',
-    '50 idées de règles « Dans ma ville » pour démarrer',
-    'Les fiches personnages et décors : couleurs, coiffures, tenues, ambiances',
-    'Les prompts pour faire écrire et vérifier tes histoires par Claude',
-    'La mise en place d\'une vidéo automatique par jour'
-  ];
-  document.getElementById('contents').innerHTML = contents.map((c) => `<li>${c}</li>`).join('');
+  // ---------------------------------------------------------------- règles (ticker + sous-titres)
+  window.RULES = {
+    rue: { rires: "Dans ma ville, au-dessus de chaque porte, il y a une lampe. Celle du maire éblouit les avions.", larmes: "Dans ma ville, chaque lampe reste allumée tant que quelqu'un pense à toi.", frissons: "Dans ma ville, une lampe s'est allumée chez quelqu'un qui n'existe pas.", tendresse: "Dans ma ville, les voisins s'échangent leurs rêves par la boîte aux lettres." },
+    salon: { rires: "Dans ma ville, les canapés racontent tes secrets aux invités.", larmes: "Dans ma ville, un canapé garde la forme de ceux qui sont partis.", frissons: "Dans ma ville, quelqu'un s'assoit sur ton canapé chaque nuit à trois heures.", tendresse: "Dans ma ville, chaque maison a un fauteuil qui attend quelqu'un." },
+    port: { rires: "Dans ma ville, les mouettes rendent la monnaie.", larmes: "Dans ma ville, le phare cherche les gens qui se sont perdus.", frissons: "Dans ma ville, un bateau rentre au port tous les soirs. Sans personne à bord.", tendresse: "Dans ma ville, les bateaux portent le prénom de ceux qui les attendent." },
+    boulangerie: { rires: "Dans ma ville, le pain a le goût de ton souvenir préféré. Sauf le mardi.", larmes: "Dans ma ville, la boulangère garde une baguette pour ceux qui ne viendront plus.", frissons: "Dans ma ville, la boulangerie ouvre à minuit. Et le pain est encore chaud.", tendresse: "Dans ma ville, le premier croissant du matin est pour celui qui se sent seul." },
+    ecole: { rires: "Dans ma ville, les élèves notent les profs. Et les profs pleurent.", larmes: "Dans ma ville, chaque tableau garde le dernier mot écrit par chaque élève.", frissons: "Dans ma ville, il y a toujours une chaise de trop dans la classe.", tendresse: "Dans ma ville, la maîtresse connaît le rêve de chaque élève par cœur." },
+    plage: { rires: "Dans ma ville, la mer renvoie tout ce qu'on y jette. Avec un petit mot.", larmes: "Dans ma ville, les vagues ramènent les lettres jamais envoyées.", frissons: "Dans ma ville, il y a des traces de pas qui sortent de la mer.", tendresse: "Dans ma ville, les châteaux de sable tiennent jusqu'à ce que tu sois grand." },
+    foret: { rires: "Dans ma ville, les arbres votent. Et ils votent toujours non.", larmes: "Dans ma ville, chaque arbre porte le nom d'un enfant devenu grand.", frissons: "Dans ma ville, la forêt avance d'un pas quand personne ne regarde.", tendresse: "Dans ma ville, les lucioles raccompagnent les enfants qui ont peur du noir." }
+  };
+  const all = Object.values(RULES).flatMap((o) => Object.values(o));
+  const tk = all.map((r) => `<span><b>Dans ma ville,</b>${esc(r.slice(14))}</span>`).join('');
+  $('#ticker').innerHTML = tk + tk;
 
-  const offers = [
-    { id: 'guide', name: 'Le guide', price: '29', items: ['Le guide PDF complet', 'La formule des six temps', '50 idées de règles', 'Les prompts d\'écriture'] },
-    { id: 'kit', name: 'Le kit complet', price: '49', main: true, tag: 'Le plus complet', items: ['Tout le guide', 'Les modèles d\'histoires prêts à remplir', 'Les fiches personnages et décors', 'Les scripts voix, musique et production', 'La vidéo automatique quotidienne'] }
+  // ---------------------------------------------------------------- chiffres
+  const STATS = [[7, 'décors prêts à l\'emploi'], [20, 'fiches personnages'], [30, 'prompts à copier-coller'], [50, 'règles « Dans ma ville »']];
+  $('#stats').innerHTML = STATS.map(([n, l]) => `<div><strong data-n="${n}">${n}</strong><span>${l}</span></div>`).join('');
+  const cio = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting || reduce) return; cio.unobserve(e.target); const el = e.target, n = +el.dataset.n, t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }), { threshold: 0.6 });
+  $$('#stats strong').forEach((el) => cio.observe(el));
+
+  // ---------------------------------------------------------------- formation (bento + fenêtres)
+  const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICONS = {
+    book: ic('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/>'),
+    chat: ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+    house: ic('<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+    user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+    spark: ic('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+    wave: ic('<path d="M3 12h2l2-5 3 10 3-14 3 12 2-3h3"/>'),
+    clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    check: ic('<path d="M4 12.5 9 17 20 6"/>')
+  };
+  const PROMPT = `Tu es mon co-auteur pour la série « Dans ma ville ».
+Écris l'épisode suivant en respectant la formule en six temps :
+1. La règle : une loi surnaturelle de la ville, en une phrase qui commence par « Dans ma ville, ».
+2. Trois vignettes absurdes qui montrent la règle en action (une phrase chacune).
+3. « Moi, c'est … » : le narrateur se présente (prénom, âge ou métier).
+4. Le problème : la règle touche sa vie ; il essaie quelque chose et ça échoue.
+5. Le retournement : un détail qui fait relire la règle autrement.
+6. L'écho : une dernière phrase courte qui reprend la règle.
+
+Contraintes : phrases de 8 à 18 mots, langage parlé, tout public, 140 à 350 mots.
+Ton : [rires / larmes / frissons / tendresse]. Lieu principal : [lieu].
+Donne ensuite la liste des personnages (prénom, âge, une couleur de vêtement, un détail physique).`;
+  const BENTO = [
+    { k: 'guide', cls: 'big', icon: 'book', t: 'Le guide complet', d: 'Dix chapitres pas à pas, de la première règle à la vidéo qui se fabrique toute seule. Chaque commande est donnée mot pour mot.', pages: true,
+      body: () => `<h2>Le guide complet</h2><p>Un guide PDF illustré, pensé pour quelqu'un qui n'a jamais fait de 3D ni de code.</p><ul>${CHAPTERS.flatMap((p) => p.c).map(([n, s], i) => `<li><b>Chapitre ${i + 1} · ${esc(n)}.</b> ${esc(s)}</li>`).join('')}</ul>` },
+    { k: 'prompts', icon: 'chat', t: '30 prompts', d: 'Pour écrire, vérifier et corriger tes histoires avec Claude.',
+      body: () => `<h2>30 prompts prêts à coller</h2><p>Écriture, relecture, personnages, plans, descriptions TikTok… Voici le premier, en entier :</p><button class="btn dark copy" data-copy>Copier le prompt</button><pre id="pr">${esc(PROMPT)}</pre>` },
+    { k: 'decors', icon: 'house', t: '7 décors prêts', d: 'Rue, salon, port, boulangerie, école, plage, forêt.',
+      body: () => `<h2>7 décors prêts à l'emploi</h2><p>Chaque décor est un modèle à remplir : lieux de placement, objets, ambiances jour, aube, crépuscule et nuit.</p><ul>${[['La rue', 'maisons, perrons et leurs lampes, lampadaires, boîte aux lettres'], ['Le salon', 'canapé, tapis, lampe suspendue, fenêtre sur la ville'], ['Le port', 'quai, bateaux qui tanguent, phare avec faisceau'], ['La boulangerie', 'comptoir, étagères de pains, enseigne'], ['L\'école', 'tableau, pupitres, globe, fenêtre'], ['La plage', 'cabines rayées, parasol, château de sable'], ['La forêt', 'pins, cabane, champignons, feu de camp']].map(([a, b]) => `<li><b>${a}</b> : ${b}</li>`).join('')}</ul><p>Essaie-les tous dans le studio, plus haut sur cette page.</p>` },
+    { k: 'fiches', icon: 'user', t: '20 fiches personnages', d: 'Silhouettes, couleurs, coiffures, expressions.',
+      body: () => `<h2>20 fiches personnages</h2><p>Chaque fiche donne tout ce qu'il faut pour que le personnage soit reconnaissable en tout petit sur un téléphone. Exemple :</p><div class="sheet"><img id="sheetImg" alt="Mamie Odette en 3D" width="140" height="175"><dl><dt>Nom</dt><dd>Mamie Odette</dd><dt>Âge</dt><dd>83 ans</dd><dt>Silhouette</dt><dd>petite, épaules rondes</dd><dt>Couleurs</dt><dd>gilet violet, écharpe rouge</dd><dt>Détail</dt><dd>chignon blanc, lunettes rondes</dd><dt>Voix</dt><dd>lente, douce</dd><dt>Tics</dt><dd>appelle tout le monde « ma grande »</dd></dl></div>` },
+    { k: 'son', icon: 'wave', t: 'Voix et musique gratuites', d: 'Deux voix françaises, quatre musiques originales, mixage automatique.',
+      body: () => `<h2>Voix et musique, sans abonnement</h2><ul><li><b>Deux voix françaises open source</b>, générées sur ton ordinateur : une très naturelle, une instantanée. Calées au mot près pour les sous-titres.</li><li><b>Quatre musiques originales</b> selon le ton : rires, larmes, frissons, tendresse.</li><li><b>Mixage automatique</b> au niveau sonore des plateformes, la musique baisse quand la voix parle.</li><li>Les licences de chaque voix et comment les créditer.</li></ul>` },
+    { k: 'regles', icon: 'spark', t: '50 règles « Dans ma ville »', d: 'De quoi publier pendant des semaines.', cls: 'wide',
+      body: () => `<h2>50 règles pour démarrer</h2><p>Classées par ton. Un aperçu :</p><ul>${all.slice(0, 10).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` },
+    { k: 'auto', icon: 'clock', t: 'Une vidéo par jour, automatique', d: 'Tu reçois la vidéo prête à poster.',
+      body: () => `<h2>Une vidéo par jour, sans y penser</h2><p>Le dernier chapitre montre comment confier la fabrication quotidienne à Claude : chaque nuit, une nouvelle histoire est écrite avec de nouveaux personnages, la voix est générée, la vidéo est rendue et mixée, puis envoyée sur ton téléphone avec sa description.</p><ul><li>Un journal des épisodes pour ne jamais répéter une règle ou un personnage.</li><li>Alternance automatique des voix et des tons.</li><li>Tu gardes la main : tu relis et tu postes.</li></ul>` },
+    { k: 'publier', icon: 'check', t: 'Kit de publication', d: 'Descriptions, hashtags, miniatures, horaires.',
+      body: () => `<h2>Kit de publication</h2><ul><li>Modèles de descriptions et d'accroches.</li><li>Choisir la bonne image de couverture.</li><li>La checklist avant de poster (format, son, sous-titres, durée).</li><li>Lire tes statistiques et corriger une seule chose à la fois.</li></ul>` }
   ];
-  document.getElementById('cards').innerHTML = offers.map((o) => `
-    <div class="card ${o.main ? 'main' : ''}">
-      ${o.tag ? `<span class="tag">${o.tag}</span>` : ''}
-      <h3>${o.name}</h3>
-      <div class="price">${o.price} €<span> TTC</span></div>
-      <ul>${o.items.map((i) => `<li>${i}</li>`).join('')}</ul>
-      <a class="btn ${o.main ? '' : 'dark'}" data-offer="${o.id}" href="#offres">Acheter ${o.name.toLowerCase()}</a>
-      <span class="later" id="later-${o.id}">Le paiement ouvre très bientôt.</span>
-    </div>`).join('');
-  for (const a of document.querySelectorAll('[data-offer]')) {
-    const url = PAYHIP[a.dataset.offer];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
-    else a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('later-' + a.dataset.offer).style.display = 'block'; });
+  const CHAPTERS = [
+    { p: 'Écrire', c: [['La règle qui accroche', 'Ce qui fait une bonne règle, et cinq façons d\'en trouver.'], ['Le script en six temps', 'La formule, un épisode complet décortiqué.'], ['Personnages et ville', 'Créer des habitants reconnaissables en un coup d\'œil.']] },
+    { p: 'Animer', c: [['Préparer l\'atelier', 'Installer Claude Code et les outils gratuits, vérifier ton ordinateur.'], ['Décrire un épisode', 'Décors, plans, cadrages et expressions dans un seul fichier.'], ['La voix off', 'Choisir la voix, corriger les mots mal prononcés.'], ['Rendu, musique, mixage', 'Lancer la fabrication et vérifier le résultat.']] },
+    { p: 'Diffuser', c: [['Publier', 'Format, description, couverture, horaires.'], ['Progresser', 'Lire tes statistiques et améliorer un épisode à la fois.']] },
+    { p: 'Automatiser', c: [['Une vidéo par jour', 'Programmer la fabrication quotidienne et recevoir tes vidéos.']] }
+  ];
+  let num = 0;
+  $('#prog').innerHTML = CHAPTERS.map((ph) => `<div class="phase rv"><h3>${ph.p}</h3>${ph.c.map(([n, s]) => `<div class="ch"><i>${++num}</i><div><b>${esc(n)}</b><span>${esc(s)}</span></div></div>`).join('')}</div>`).join('');
+  $$('#prog .rv').forEach((el) => io.observe(el));
+  $('#bento').innerHTML = BENTO.map((b) => `<button class="tile ${b.cls || ''}" data-tile="${b.k}"><div><div class="ic">${ICONS[b.icon]}</div></div><div><h3>${b.t}</h3><p>${b.d}</p>${b.pages ? '<div class="pages"><i></i><i></i><i></i></div>' : ''}</div><span class="more">Voir le détail →</span></button>`).join('');
+  const dlg = $('#dlg'), body = $('#dlgBody');
+  const open = (html) => { body.innerHTML = html; dlg.showModal(); };
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  $('#bento').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tile]'); if (!t) return;
+    const b = BENTO.find((x) => x.k === t.dataset.tile); open(b.body());
+    if (b.k === 'fiches' && window.THUMB_ODETTE) $('#sheetImg').src = window.THUMB_ODETTE;
+  });
+  body.addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-copy]'); if (!c) return;
+    try { await navigator.clipboard.writeText(PROMPT); c.textContent = 'Copié'; } catch { c.textContent = 'Sélectionne le texte pour le copier'; }
+  });
+  // inclinaison au survol
+  if (!reduce) $$('.tile').forEach((t) => {
+    t.addEventListener('pointermove', (e) => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; t.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg) translateY(-4px)`; });
+    t.addEventListener('pointerleave', () => { t.style.transform = ''; });
+  });
+
+  // ---------------------------------------------------------------- avis
+  const star = (f) => `<svg viewBox="0 0 24 24" fill="${f ? '#ffb020' : 'none'}" stroke="#ffb020" stroke-width="1.6"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`;
+  const stars = (n) => `<div class="stars" aria-label="${n} sur 5">${[1, 2, 3, 4, 5].map((i) => star(i <= Math.round(n))).join('')}</div>`;
+  const R = window.REVIEWS;
+  if (R.length) {
+    const avg = R.reduce((a, r) => a + r.note, 0) / R.length;
+    $('#reviews').innerHTML = `<div class="score"><strong>${avg.toFixed(1).replace('.', ',')}</strong><span class="mute"> / 5</span>${stars(avg)}<p class="mute">${R.length} avis d'acheteurs vérifiés</p></div><div class="rlist">${R.map((r) => `<article class="rcard"><header><b>${esc(r.nom)}</b><small>${esc(r.source || '')} · ${esc(r.date || '')}</small></header>${stars(r.note)}<p>${esc(r.texte)}</p></article>`).join('')}</div>`;
+  } else {
+    $('#reviews').innerHTML = `<div class="score"><span class="mute">Note moyenne</span><div class="stars" aria-hidden="true">${[1, 2, 3, 4, 5].map(() => star(false)).join('')}</div><p class="mute">La formation vient d'ouvrir : les premières notes arrivent.</p></div><div class="empty"><h3>Aucun avis pour l'instant.</h3><p>Ici, seuls de vrais acheteurs pourront donner leur avis, vérifiés via la plateforme de paiement. Pas de témoignage inventé, pas de note gonflée.</p><p style="margin:0">Tu as suivi la formation ? Laisse ton avis depuis l'e-mail de ta commande : il apparaîtra sur cette page.</p></div>`;
   }
 
-  const faqs = [
-    ['Faut-il savoir coder ?', 'Non. Le code est écrit par Claude Code ; toi, tu écris des histoires et tu lances des commandes que le guide te donne mot pour mot.'],
-    ['Quel ordinateur faut-il ?', 'Un ordinateur récent sous Windows, macOS ou Linux. Sans carte graphique, le rendu d\'une vidéo de deux minutes prend environ une heure ; avec une carte graphique, beaucoup moins. Tu peux faire autre chose pendant ce temps.'],
-    ['Les voix sont-elles vraiment gratuites ?', 'Oui : ce sont des modèles de synthèse vocale open source qui tournent sur ton ordinateur, sans abonnement. Le guide indique la licence de chaque voix et comment la créditer.'],
-    ['Combien de vues vais-je faire ?', 'Personne ne peut le promettre honnêtement. La méthode t\'aide à publier régulièrement des histoires soignées ; l\'audience dépend ensuite de tes histoires, de ta régularité et des plateformes.'],
-    ['Comment je reçois la formation ?', 'Juste après le paiement, Payhip t\'envoie un e-mail avec le lien de téléchargement. Tu peux retélécharger les fichiers à tout moment depuis ce lien.'],
-    ['Puis-je être remboursé ?', 'Il s\'agit d\'un contenu numérique livré immédiatement : les conditions sont détaillées dans les conditions générales de vente. En cas de problème de téléchargement, écris-nous et on règle ça.']
+  // ---------------------------------------------------------------- offres + achat
+  const OFFERS = [
+    { id: 'guide', name: 'Le guide', price: 29, items: ['Le guide complet (10 chapitres)', 'La formule des six temps', '50 règles « Dans ma ville »', '30 prompts à copier-coller'] },
+    { id: 'kit', name: 'Le kit complet', price: 49, top: true, tag: 'Le plus choisi pour démarrer', items: ['Tout le guide', '7 décors prêts à l\'emploi', '20 fiches personnages', 'Les scripts voix, musique et mixage', 'La vidéo automatique quotidienne', 'Le kit de publication'] }
   ];
-  document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('#cards').innerHTML = OFFERS.map((o) => `<article class="offer ${o.top ? 'top' : ''}">${o.tag ? `<span class="tag">${o.tag}</span>` : ''}<h3>${o.name}</h3><div class="price">${o.price} €<span> TTC</span></div><ul>${o.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><button class="btn ${o.top ? 'main' : 'dark'}" data-buy="${o.id}">Choisir ${o.name.toLowerCase()}</button></article>`).join('');
+  $('#cards').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-buy]'); if (!b) return;
+    const o = OFFERS.find((x) => x.id === b.dataset.buy), url = window.PAYHIP[o.id];
+    open(`<h2>${o.name} · ${o.price} €</h2><p>Paiement unique, fichiers envoyés par e-mail juste après l'achat.</p>${url ? `<div class="agree"><label><input type="checkbox" id="a1"><span>Je demande l'accès immédiat au contenu numérique et je reconnais perdre mon droit de rétractation dès le téléchargement.</span></label><label><input type="checkbox" id="a2"><span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label></div><p class="err" id="aerr"></p><button class="btn main" id="pay" style="width:100%">Payer ${o.price} €</button>` : `<p><b>Le paiement ouvre très bientôt.</b> Reviens dans quelques jours : la page de paiement sécurisée sera disponible ici.</p>`}`);
+    const pay = $('#pay'); if (pay) pay.onclick = () => { if (!$('#a1').checked || !$('#a2').checked) { $('#aerr').textContent = 'Coche les deux cases pour continuer.'; return; } location.href = url; };
+  });
+
+  // ---------------------------------------------------------------- FAQ
+  const FAQ = [
+    ['Faut-il savoir coder ou faire de la 3D ?', 'Non. Le code est écrit par Claude Code ; toi, tu écris des histoires et tu lances des commandes que le guide te donne mot pour mot.'],
+    ['Quel ordinateur faut-il ?', 'Un ordinateur récent sous Windows, macOS ou Linux. Sans carte graphique, une vidéo de deux minutes prend environ une heure à se fabriquer ; avec une carte graphique, beaucoup moins. Un téléphone seul ne suffit pas.'],
+    ['Faut-il payer des abonnements ?', 'Les voix, la musique et les outils de fabrication sont gratuits. Il faut un accès à Claude (Claude Code), qui a ses propres formules.'],
+    ['Les voix sont-elles vraiment gratuites ?', 'Oui : ce sont des modèles de synthèse vocale open source qui tournent sur ton ordinateur. Le guide indique la licence de chaque voix et comment la créditer.'],
+    ['Combien de vues vais-je faire ?', 'Personne ne peut le promettre honnêtement. La méthode t\'aide à publier régulièrement des histoires soignées ; l\'audience dépend ensuite de tes histoires, de ta régularité et des plateformes.'],
+    ['Comment je reçois la formation ?', 'Juste après le paiement, tu reçois un e-mail avec le lien de téléchargement, valable pour retélécharger les fichiers.'],
+    ['Puis-je être remboursé ?', 'C\'est un contenu numérique livré immédiatement : les conditions sont détaillées dans les conditions générales de vente. En cas de problème de téléchargement, écris-nous et on règle ça.']
+  ];
+  $('#faqs').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
 </script>
 <script type="module">
-import { createStudio, randomPerson } from './studio3d.js';
+import { createStudio, randomPerson, renderThumbs, PRESETS, DECOR_LIST, MOOD_LIST, TONE_LIST, WEATHER_LIST } from './studio3d.js';
 {
-  const RULES = {
-    rue: { rires: "Dans ma ville, au-dessus de chaque porte, il y a une lampe. Celle du maire éblouit les avions.", larmes: "Dans ma ville, chaque lampe reste allumée tant que quelqu'un pense à toi.", frissons: "Dans ma ville, une lampe s'est allumée chez quelqu'un qui n'existe pas." },
-    salon: { rires: "Dans ma ville, les canapés racontent tes secrets aux invités.", larmes: "Dans ma ville, un canapé garde la forme de ceux qui sont partis.", frissons: "Dans ma ville, quelqu'un s'assoit sur ton canapé chaque nuit à trois heures." },
-    port: { rires: "Dans ma ville, les mouettes rendent la monnaie.", larmes: "Dans ma ville, le phare cherche les gens qui se sont perdus.", frissons: "Dans ma ville, un bateau rentre au port tous les soirs. Sans personne à bord." },
-    boulangerie: { rires: "Dans ma ville, le pain a le goût de ton souvenir préféré. Sauf le mardi.", larmes: "Dans ma ville, la boulangère garde une baguette pour ceux qui ne viendront plus.", frissons: "Dans ma ville, la boulangerie ouvre à minuit. Et le pain est encore chaud." }
-  };
-  const KEY = new Set(['lampe', 'lampes', 'canapé', 'canapés', 'phare', 'bateau', 'mouettes', 'pain', 'baguette', 'boulangerie', 'secrets', 'minuit', 'avions', 'monnaie']);
-  const GLUE = new Set(['le', 'la', 'les', 'un', 'une', 'de', 'du', 'au', 'aux', 'à', 'et', 'ma', 'ton', 'tes', 'sa', 'il', 'elle', 'qui', 'que', 'dans', 'pour', 'chaque', 'se', "s'est", 'sur', 'ceux', 'y', 'a', 'est', 'ne', "n'existe", 'quelqu\'un']);
-  const st = { decor: 'rue', mood: 'nuit', mode: 'larmes' };
-  const capEl = document.getElementById('cap'), moi = document.getElementById('moi');
-  const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  let chunks = [], ci = 0, timer;
-  function makeChunks(text) {
-    const w = text.split(' '), out = []; let i = 0;
-    while (i < w.length) { let j = i + 1; while (j < w.length && j - i < 3 && !/[.,]$/.test(w[j - 1]) && GLUE.has(w[j - 1].toLowerCase())) j++; out.push(w.slice(i, j)); i = j; }
-    return out;
-  }
-  function tick() {
-    clearTimeout(timer);
-    if (ci >= chunks.length) { capEl.innerHTML = ''; ci = 0; timer = setTimeout(tick, 1400); return; }
-    const c = chunks[ci++];
-    capEl.innerHTML = c.map((w) => KEY.has(w.toLowerCase().replace(/[.,]/g, '')) ? `<em>${esc(w)}</em>` : esc(w)).join(' ');
-    timer = setTimeout(tick, 260 + c.join(' ').length * 38 + (/[.]$/.test(c[c.length - 1]) ? 450 : 0));
-  }
-  function caption() { chunks = makeChunks(RULES[st.decor][st.mode]); ci = 0; tick(); }
-  function press() { for (const b of document.querySelectorAll('#ctl .chip')) b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v); }
-  let studio;
-  try {
-    studio = createStudio(document.getElementById('studio'), { fov: 46 });
-    studio.setCast([randomPerson('enfant'), randomPerson()]);
-    studio.setDecor(st.decor); studio.setMood(st.mood); studio.setMode(st.mode);
-  } catch (e) { console.warn('3D indisponible', e); }
-  const who = () => { if (studio) moi.textContent = `Moi, c'est ${studio.cast[0].label}.`; };
-  who(); press(); caption();
-  document.getElementById('ctl').addEventListener('click', (e) => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    st[b.dataset.k] = b.dataset.v; press(); caption();
-    if (!studio) return;
-    if (b.dataset.k === 'decor') { studio.setDecor(b.dataset.v); studio.setMode(st.mode); }
-    if (b.dataset.k === 'mood') studio.setMood(b.dataset.v);
-    if (b.dataset.k === 'mode') studio.setMode(b.dataset.v);
-  });
-  document.getElementById('recast').addEventListener('click', () => { if (!studio) return; studio.setCast([randomPerson(Math.random() < 0.6 ? 'enfant' : undefined), randomPerson()]); who(); });
+  const $ = (s) => document.querySelector(s), esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // fond animé
+  try { createStudio($('#bg'), { ambient: true, interactive: false, maxDpr: 1.25, shadows: false, fov: 40 }).ambient('crepuscule'); } catch (e) { console.warn('3D indisponible', e); }
 
-  const names = document.getElementById('names');
-  try {
-    const cs = createStudio(document.getElementById('casting3d'), { fov: 38, height: 1.1, sway: 0.25, maxDpr: 1.75 });
-    const list = () => { const a = [], seen = new Set(); for (const t of ['enfant', 'adulte', 'ancien', 'enfant', 'adulte']) { let p; do { p = randomPerson(t); } while (seen.has(p.name) || seen.has(p.label.split(', ')[1])); seen.add(p.name); if (p.label.includes(', ')) seen.add(p.label.split(', ')[1]); a.push(p); } names.innerHTML = a.map((p) => `<span>${esc(p.label)}</span>`).join(''); return a; };
-    const set = cs.casting(list());
-    document.getElementById('recast2').addEventListener('click', () => set(list()));
-  } catch (e) { console.warn('3D indisponible', e); }
+  // studio
+  const st = { decor: 'rue', mood: 'nuit', weather: 'clair', tone: 'tendresse', hero: PRESETS[0] };
+  const KEY = new Set(['lampe', 'canapé', 'canapés', 'phare', 'bateau', 'bateaux', 'mouettes', 'pain', 'baguette', 'croissant', 'boulangerie', 'secrets', 'minuit', 'avions', 'monnaie', 'fauteuil', 'tableau', 'chaise', 'mer', 'vagues', 'sable', 'arbres', 'arbre', 'forêt', 'lucioles', 'rêves', 'profs']);
+  const GLUE = new Set(['le', 'la', 'les', 'un', 'une', 'de', 'du', 'au', 'aux', 'à', 'et', 'ma', 'ton', 'tes', 'sa', 'il', 'elle', 'qui', 'que', 'dans', 'pour', 'chaque', 'se', "s'est", 'sur', 'ceux', 'y', 'a', 'est', 'ne', 'leurs', 'des', 'tout', 'ce', 'par', 'on']);
+  const cap = $('#cap'); let chunks = [], ci = 0, timer;
+  const tick = () => {
+    clearTimeout(timer);
+    if (ci >= chunks.length) { cap.innerHTML = ''; ci = 0; timer = setTimeout(tick, 1300); return; }
+    const c = chunks[ci++];
+    cap.innerHTML = c.map((w) => KEY.has(w.toLowerCase().replace(/[.,]/g, '')) ? `<em>${esc(w)}</em>` : esc(w)).join(' ');
+    timer = setTimeout(tick, 260 + c.join(' ').length * 38 + (/[.]$/.test(c[c.length - 1]) ? 450 : 0));
+  };
+  const caption = () => { const w = RULES[st.decor][st.tone].split(' '); chunks = []; let i = 0; while (i < w.length) { let j = i + 1; while (j < w.length && j - i < 3 && !/[.,]$/.test(w[j - 1]) && GLUE.has(w[j - 1].toLowerCase())) j++; chunks.push(w.slice(i, j)); i = j; } ci = 0; tick(); };
+
+  let S;
+  try { S = createStudio($('#studio3d'), { fov: 46 }); } catch (e) { console.warn('3D indisponible', e); }
+  const companion = () => randomPerson(st.hero.type === 'enfant' ? (Math.random() < 0.5 ? 'ancien' : 'adulte') : 'enfant');
+  if (S) { S.setCast([st.hero, companion()]); S.setDecor(st.decor); S.setMood(st.mood); S.setMode(st.tone); S.setWeather(st.weather); }
+  const who = () => { $('#who').textContent = `Moi, c'est ${st.hero.label}`; };
+
+  // bandes de choix
+  const lieux = $('#r-lieux'), persos = $('#r-persos');
+  lieux.innerHTML = DECOR_LIST.map(([id, n]) => `<button class="card" data-decor="${id}"><img class="th" alt="" width="150" height="188"><span>${n}</span></button>`).join('');
+  const people = [...PRESETS];
+  const drawPeople = () => { persos.innerHTML = people.map((p, i) => `<button class="card p" data-person="${i}"><img class="th" alt="" width="150" height="188"><span>${esc(p.label)}</span></button>`).join('') + `<button class="card p" data-person="new"><span style="padding:60px 12px;text-align:center">+ Un inconnu au hasard</span></button>`; };
+  drawPeople();
+  const chips = (el, list, k, sw) => { el.innerHTML = list.map(([id, n]) => `<button class="chip" data-k="${k}" data-v="${id}"><i style="background:${sw[id]}"></i>${n}</button>`).join(''); };
+  chips($('#c-mood'), MOOD_LIST, 'mood', { aube: 'linear-gradient(#8fb0e8,#ffd1c4)', jour: 'linear-gradient(#6fb6ea,#d6efff)', crepuscule: 'linear-gradient(#4e64b0,#f7a47c)', nuit: 'linear-gradient(#0a1433,#283d78)' });
+  chips($('#c-weather'), WEATHER_LIST, 'weather', { clair: 'radial-gradient(circle,#ffe08a 40%,#ffb020)', pluie: 'repeating-linear-gradient(110deg,#8fc7ff 0 2px,#24485e 2px 7px)', neige: 'radial-gradient(circle at 30% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 70% 60%,#fff 0 3px,transparent 4px),#6b7c96', lucioles: 'radial-gradient(circle at 35% 40%,#e8ff7a 0 3px,transparent 6px),radial-gradient(circle at 65% 65%,#e8ff7a 0 2px,transparent 5px),#1d2b1d' });
+  chips($('#c-tone'), TONE_LIST, 'tone', { rires: '#ffb020', larmes: '#5ab4ff', frissons: '#6b5a8a', tendresse: '#ff8fa3' });
+  const press = () => {
+    document.querySelectorAll('[data-decor]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.decor === st.decor));
+    document.querySelectorAll('[data-person]').forEach((b) => b.setAttribute('aria-pressed', people[b.dataset.person] === st.hero));
+    document.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v));
+  };
+  press(); who(); caption();
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-decor]'), p = e.target.closest('[data-person]'), c = e.target.closest('.chip[data-k]');
+    if (d) { st.decor = d.dataset.decor; S?.setDecor(st.decor); S?.setMode(st.tone); caption(); }
+    if (p) {
+      if (p.dataset.person === 'new') { const n = randomPerson(); people.unshift(n); drawPeople(); thumbsPeople([0]); st.hero = n; persos.scrollTo({ left: 0, behavior: 'smooth' }); }
+      else st.hero = people[+p.dataset.person];
+      S?.setCast([st.hero, companion()]); who();
+    }
+    if (c) { st[c.dataset.k] = c.dataset.v; if (c.dataset.k === 'mood') S?.setMood(st.mood); if (c.dataset.k === 'weather') S?.setWeather(st.weather); if (c.dataset.k === 'tone') { S?.setMode(st.tone); caption(); } }
+    if (d || p || c) press();
+  });
+  $('#dice').addEventListener('click', () => {
+    const r = (a) => a[Math.floor(Math.random() * a.length)][0];
+    st.decor = r(DECOR_LIST); st.mood = r(MOOD_LIST); st.weather = r(WEATHER_LIST); st.tone = r(TONE_LIST); st.hero = people[Math.floor(Math.random() * people.length)];
+    if (S) { S.setCast([st.hero, companion()]); S.setDecor(st.decor); S.setMood(st.mood); S.setMode(st.tone); S.setWeather(st.weather); }
+    press(); who(); caption();
+  });
+
+  // défilement automatique des bandes (s'arrête dès qu'on y touche)
+  for (const rail of [lieux, persos]) {
+    let auto = !reduce, x = 0, vis = false;
+    for (const ev of ['pointerdown', 'wheel', 'touchstart', 'focusin']) rail.addEventListener(ev, () => { auto = false; }, { passive: true });
+    rail.addEventListener('mouseenter', () => { auto = false; }); rail.addEventListener('mouseleave', () => { auto = !reduce; x = rail.scrollLeft; });
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; x = rail.scrollLeft; }).observe(rail);
+    const step = () => { if (auto && vis) { x += 0.35; if (x >= rail.scrollWidth - rail.clientWidth - 1) x = 0; rail.scrollLeft = x; } requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  // vignettes 3D, générées une fois la page affichée
+  async function thumbsPeople(idx) {
+    const imgs = await renderThumbs(idx.map((i) => ({ person: people[i] })), 240, 300);
+    idx.forEach((i, k) => { const im = document.querySelector(`[data-person="${i}"] img`); if (im) im.src = imgs[k]; });
+  }
+  const MOODS_FOR = { rue: 'nuit', salon: 'nuit', port: 'crepuscule', boulangerie: 'jour', ecole: 'jour', plage: 'jour', foret: 'crepuscule' };
+  setTimeout(async () => {
+    try {
+      const d = await renderThumbs(DECOR_LIST.map(([id]) => ({ decor: id, mood: MOODS_FOR[id] })), 240, 300);
+      DECOR_LIST.forEach(([id], k) => { document.querySelector(`[data-decor="${id}"] img`).src = d[k]; });
+      await thumbsPeople(people.map((_, i) => i));
+      window.THUMB_ODETTE = (await renderThumbs([{ person: PRESETS[1], expr: 'tendre' }], 280, 350))[0];
+    } catch (e) { console.warn('vignettes indisponibles', e); }
+  }, 900);
 }
 </script>
 </body>
