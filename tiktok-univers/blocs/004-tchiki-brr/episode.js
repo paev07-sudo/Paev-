@@ -15,7 +15,7 @@ const tchiki = t => ({ base: 'repos', bg: [50, 24, 0, 96], bd: [50, 24, 0, 96], 
 const huss = (t0, k = 1) => [[0, { bd: [162, 16, 0, 52], bg: [16, 24, 0, 56], torse: [-9 * k, -12 * k, 0], tete: [-7, 0, 0], y: .02 }], [t0, { bd: [64, 4, 0, 4], bg: [-22, 26, 0, 44], torse: [19 * k, 14 * k, 0], tete: [-13, -5, 0], y: -.1, jg: [13, 12, 22], jd: [9, 13, 22] }, .11]];
 const huss2 = (a, b) => { const [p, q] = huss(a), g = { bg: q[1].bd, bd: q[1].bg, torse: [19, -14, 0], tete: [-13, 5, 0], y: -.1, jg: q[1].jd, jd: q[1].jg }, h = { bg: p[1].bd, bd: q[1].bd, torse: [-6, 12, 0], tete: [-7, 0, 0], y: .0 }; return [p, q, [b - .16, h, .1], [b, g, .09]]; };
 const ETREINTE = { base: 'repos', mg: [.48, .14, .54], md: [0, .2, .4], cg: [1, -.4, .3], cd: [-1, -.4, .3], torse: [4, 0, -4], tete: [3, 0, -9] };
-const COUP = k => [['souffle', Math.max(0, k - .17), .5, { d: .2 }], ['impact', k + .02, .85], ['chute', k + .03, .6]];
+const COUP = k => [['souffle', Math.max(0, k - .17), .5, { d: .2 }], ['impact', k + .02, .66], ['chute', k + .03, .42]];
 const CRI = { base: 'cri', bo: 1.15, bl: .26, bc: -.15 }, poseSaute = t => POSES.saute(t);
 
 const peauL = '#f4c39d', brun = '#4a2a35', ROUGE = '#ff4657', JAUNE = '#ffd034', GLACE = '#3fb4f2';
@@ -170,7 +170,7 @@ export default {
     puree: [['assiette', .14, .4], ['glacon', .3, .3, { f: 1100, lourd: .5 }]],
     pingouin: [['coin', .22, .5], ['neige', .05, .45], ['neige', .33, .45], ['neige', .61, .45]],
     valise: [['neige', .1, .35], ['neige', .36, .35], ['pop', .36, .4], ['coin', 1.0, .5]],
-    moins20: [['impact', .02, .6], ['craque', .12, .4]],
+    moins20: [['impact', .02, .4], ['craque', .12, .3]],
     mardi: [['@vent']],
     remede: s => [['montee', s.d - .8, .3, { d: .78 }]],
     huss: s => COUP(Math.min(.2, s.d * .3)),

@@ -1,7 +1,8 @@
 # Production quotidienne — « Dans ma ville », nouveau style (à partir de l'épisode 005)
 
 Une histoire improbable par jour, en 3D façon blocs, avec de belles scènes : gros plans, lumières qui changent avec
-l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèle : `tiktok-univers/blocs/005-souvenirs/`.
+l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/005-souvenirs/` (émotion) et
+`tiktok-univers/blocs/004-tchiki-brr/` (rires, tendance).
 Références du style (à ne jamais copier : ni personnages, ni histoires, ni phrases) : @novembreville et @cityofmoussa.
 
 ## 0. Règles qui ne bougent jamais
@@ -27,11 +28,13 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
 | 60-80 s | le **retournement** : on comprend autrement tout le début. La règle elle-même donne la solution |
 | fin | une phrase courte qui **reprend une blague ou un objet du début**. Jamais de morale expliquée |
 
-- 230 à 310 mots, 75 à 105 s, phrases de 3 à 12 mots, langage parlé, au présent. 170 à 200 mots/min.
+- 230 à 310 mots, 75 à 105 s, phrases de 3 à 12 mots, langage parlé, au présent. 170 à 210 mots/min.
 - Un nouveau plan toutes les 1,5 à 2 s (45 à 65 plans). Jamais deux plans de suite avec le même cadrage.
 - 40 % de gros plans, 8 à 12 plans « objet » (ticket, écran, panneau, boîte) où **on lit** quelque chose.
 - La lumière raconte : clair et coloré → doré → violet/froid au plus bas → chaud à la fin. Flash-back en ambiance `souvenir`.
 - Les répliques des personnages sont rares (4 à 6) et très courtes ; elles tombent sur un gros plan.
+- Une tendance TikTok (« tchiki brr », « huss ») ne s'ajoute pas en décoration : elle **devient la règle** de la ville.
+- Un chiffre qui bouge à l'image (degrés, âge, argent) tient le spectateur : on veut voir où il s'arrête.
 - Test avant d'écrire les images : si on retire la dernière phrase, l'histoire perd-elle son sens ? Sinon, changer la fin.
 
 ## 2. Fabriquer l'épisode NNN
@@ -43,7 +46,8 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
    (dans une copie du dossier si on continue à modifier le texte ; seules les phrases changées sont refaites).
 4. Écrire `episode.js` (copier les plans de l'épisode modèle qui conviennent et changer personnages, décors, angles).
    Ajouter au moins **un décor ou un objet nouveau** par épisode pour que la ville grandisse.
-5. Planches : `node …/rendu.mjs <ep> planche --u .1,.5,.95 --cols 9 --vw 222 --jobs 2`. **Regarder toutes les pages**, corriger, recommencer.
+5. Planches : `node …/rendu.mjs <ep> planche --u .1,.5,.95 --cols 9 --vw 222 --lignes 4 --jobs 4`. **Regarder toutes les pages**, corriger, recommencer.
+   Puis `node …/rendu.mjs <ep> constance --jobs 4` (« chaque image est indépendante ») et `node …/sons.mjs <ep>` (liste des sons sans erreur).
 6. `bash tiktok-univers/moteur/blocs/produire.sh <ep>` en tâche de fond suivie (délai maximum 7200000 ms ; relancer si elle s'arrête, elle reprend).
 7. Contrôler la vidéo : `python3 …/controle.py <ep>` (images manquantes, noires, figées, sauts + planche), durée, son (≈ -14 LUFS), la première et la dernière image en grand.
    Faire réécouter `rendu/son.wav` à Whisper sans indice : chaque phrase clé doit être comprise malgré les bruitages.

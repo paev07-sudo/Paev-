@@ -6,7 +6,7 @@ Tout est original : aucun avatar, logo ou fichier d'un jeu existant.
 
 ```
 bash tiktok-univers/moteur/blocs/installer.sh                      # une fois par machine
-bash tiktok-univers/moteur/blocs/produire.sh tiktok-univers/blocs/NNN-titre   # tout, relançable (≈ 45 min à 1 h 15)
+bash tiktok-univers/moteur/blocs/produire.sh tiktok-univers/blocs/NNN-titre   # tout, relançable (≈ 30 min quand la voix est prête)
 ```
 
 ## Fichiers d'un épisode (`tiktok-univers/blocs/NNN-titre/`)
@@ -21,7 +21,8 @@ bash tiktok-univers/moteur/blocs/produire.sh tiktok-univers/blocs/NNN-titre   # 
 ### `texte.txt`
 
 `{plan}` ouvre un plan (placé juste avant le mot où l'image change) · `{+repere}` note un instant · `[0.5]` = silence ·
-`nom:` en début de ligne = un personnage parle. En-tête : `@nom voix vitesse=1.1 hauteur=-2 emotion=0.6 volume=1 pause=0.1`.
+`nom:` en début de ligne = un personnage parle. En-tête : `@nom voix vitesse=1.1 hauteur=-2 emotion=0.6 volume=1 pause=0.1 echo=0.5 silence=0.2`
+(`echo` = haut-parleur, `silence` = longueur maximale des silences entre deux phrases d'une même ligne : débit plus vif).
 Voix : `02` (narrateur Chatterbox, timbre Pierre), `04` (Pierre en Piper, rapide), `02-siwis` (dame), `02-jessica` (femme),
 `02-gilles` (homme) ; `hauteur` (demi-tons) vieillit ou rajeunit. Enfant : `02-jessica hauteur=4`.
 
@@ -33,6 +34,8 @@ python3 voix.py <episode> --verifie     # réécoute aussi les prises déjà fai
 
 `voix.py` réécoute chaque phrase (Whisper), compare la prononciation au texte, refait jusqu'à 3 fois ce qui est mal dit et coupe
 ce que le modèle ajoute parfois après la phrase. Il affiche les phrases douteuses : si l'une reste mauvaise, la reformuler.
+Mots de tendance mal lus par les voix : ajouter leur orthographe parlée dans `PRONONCE` (huss → housse, brr → brrr, seven → sévène).
+Un cri seul (« Huss ! ») : le laisser sur sa propre ligne, `voix.py` ne garde alors que le cri et enlève le souffle qui suit.
 
 ### `episode.js`
 
@@ -52,17 +55,20 @@ export default {
 - **jeu** : `{ lea: { pos, rot, poses: [[0,'repos'],[.4,'saute']], mimes: [[0,'neutre'],[.4,'joie']], vers: 'autre'|'objet'|'camera', versF: .6, voix: s.voix('lea') } }`.
   `mouv: t => ({ pos, rot })` pour se déplacer. Mains guidées : `{ base: 'repos', md: [x,y,z], cd: [coude] }`.
 - **objets** : `{ v: ['velo', { noeud: true }, { pos, rot: [degrés], ech, mouv: t => ({...}) }] }` ou tenu : `{ tenu: 'lea.d' }` (`.g`, `.d`, `.deux`).
+- **dessus** : `(x, W, H, t) => …` dessine à plat par-dessus l'image (compteur, givre au bord, « +50° » qui saute). Outils prêts dans `src/hiver.js` :
+  `compteur`, `givre`, `impact` (traits de choc), `saute` (texte qui bondit). Tout doit dépendre de `t` seulement, jamais du hasard ni de l'image d'avant.
 - **etal** : `{ sat: .8, vign: .5 }` pour refroidir une image triste. **st** : hauteur du sous-titre (.635 par défaut, .8 si un texte est à l'image).
 
-**Ambiances** : jour matin dore crepuscule nuit orage interieur interieur_froid interieur_soir souvenir (flash-back rêveur).
-**Décors** : rue({nuit, neige, graine, boutiques}) ecole({nuit}) boulangerie boutique({nom, panneau}) cuisine({nuit, fete, boite, table, lampe}) salon chambre docteur chateau plage studio.
+**Ambiances** : jour matin dore crepuscule nuit orage interieur interieur_froid interieur_soir souvenir (flash-back rêveur) neige (jour froid et clair) gel (bleu glacé, au plus bas).
+**Décors** : rue({nuit, neige, graine, boutiques}) ecole({nuit, neige}) boulangerie boutique({nom, panneau}) cuisine({nuit, fete, boite, table, lampe}) salon chambre docteur chateau plage studio classe hopital piscine({glace}).
 **Mimiques** : neutre content joie rire doux surpris choc triste pleure emu colere cri inquiet peur malin blase dort gene confus perdu concentre parle.
-**Poses** : repos droit hanches bras_croises fier pointe pointe_g pointe_haut tend tend_g tend_deux porte porte_haut lit coeur joues tete_mains pense bouche sursaut recule hausse bras_ouverts victoire poing triste penche caresse vieux canne accroupi genoux assis assis_droit assis_lit assis_table assis_raconte assis_triste couche couche_bras marche marche_vite court traine marche_porte petits_pas salue parle saute tremble danse rit sanglote tape non_doigt tempe tempe_sort tient_orbe donne lance lance2 guidon assis_sol sol_raconte calin calin_haut enlace.
+**Poses** : repos droit hanches bras_croises fier pointe pointe_g pointe_haut tend tend_g tend_deux porte porte_haut lit coeur joues tete_mains pense bouche sursaut recule hausse bras_ouverts victoire poing triste penche caresse vieux canne accroupi genoux assis assis_droit assis_lit assis_table assis_raconte assis_triste couche couche_bras lit_malade marche marche_vite court traine marche_porte petits_pas salue parle saute tremble danse rit sanglote tape non_doigt tempe tempe_sort tient_orbe donne lance lance2 guidon assis_sol sol_raconte calin calin_haut enlace.
 **Cheveux** : court ras frange epis boucles afro carre long couettes queue chignon chauve tresses pointe houppe.
 **Têtes** : toque hautdeforme casquette bonnet beret couronne kepi paille fete serretete lunettes soleil moustache barbe bouc boucles_oreilles noeud_cheveux casque.
-**Corps** : echarpe noeud tablier echarpe_maire sac stethoscope collier badge cape ventre. **Hauts** : tshirt pull chemise salopette veste manteau blouse costume gilet robe.
-**Objets** : souvenir baguette miche croissant donut gateau tasse assiette boite_biscuits biscuit ticket papier paquet velo telescope chien ballon voiture pancarte terminal caisse tableau_cadre table chaise fauteuil lit lampe lampadaire arbre sapin buisson banc nuage bulle etincelles confettis guirlande canne main billet boule_neige flocons dedans cles poele crepe.
-**Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent`.
+**Corps** : echarpe noeud tablier echarpe_maire sac stethoscope collier badge cape ventre. **Froid et maladie** : scotch glacons({nez}) cache_nez({couleur, second}) thermo. **Hauts** : tshirt pull chemise salopette veste manteau blouse costume gilet robe.
+**Objets** : souvenir baguette miche croissant donut gateau tasse assiette boite_biscuits biscuit ticket papier paquet velo telescope chien ballon voiture pancarte terminal caisse tableau_cadre table chaise fauteuil lit lampe lampadaire arbre sapin buisson banc nuage bulle etincelles confettis guirlande canne main billet boule_neige flocons dedans cles poele crepe carte reveil telephone fiche prise sonnette_mur calendrier_mur pizza boite_pizza scooter moniteur landau demi_gateau photo cadre_photo.
+**Objets d'hiver** (`src/hiver.js`) : thermometre({v, neige, fissure}) mot_gele({txt, h, fond}) tas_mots({mots, vus, fond}) pingouin({valise, bonnet, lunettes, marche, salue}) frigo({ouvert}) micro haut_parleur({onde}) pelle lait_gele puree_gelee buee brume onde glacon stalactites. `bulle` accepte aussi `dessin: (x, w) => …`.
+**Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent`.
 Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { nom: (g, o) => ({ amb }) }` (importer `/src/outils.js`).
 
 ## Vérifier avant le rendu complet
@@ -73,13 +79,16 @@ node rendu.mjs <episode> planche --plans a,b --u 0,.12,.25,.37,.5,.62,.75,.87,1 
 node rendu.mjs <episode> image --plan nom --u .5 --f essai.jpg        # une image en 1080x1920
 ```
 À corriger : visage coupé ou caché par les cheveux d'un autre, objet important derrière le sous-titre, texte illisible, personnage de dos sans raison.
+`node rendu.mjs <episode> constance` : chaque image doit être la même quel que soit l'ordre de calcul (sinon : images qui sautent). À lancer **toujours** avant le rendu.
 Angles utiles : personnages tournés de 15 à 35° vers la caméra ; à deux, ≥ 0,7 m entre les têtes.
 
 ## Le rendu
 
-≈ 0,7 s par image (4 cœurs, rien d'autre en cours), 30 images/s : ≈ 35 à 45 min pour 90 s. Le rendu **reprend** où il s'est arrêté.
+≈ 0,45 à 0,55 s par image (4 cœurs, 3 en parallèle, rien d'autre en cours), 30 images/s : ≈ 20 à 25 min pour 90 s. Le rendu **reprend** où il s'est arrêté.
+Ne pas toucher à `src/*.js` ni aux plans d'`episode.js` pendant un rendu : les pages sont rechargées en route. La liste `sons`, elle, peut changer.
+`GARDER=1 bash produire.sh …` garde les images déjà faites (après avoir effacé à la main celles d'un plan corrigé).
 Toujours le lancer en tâche de fond suivie (la machine s'endort quand la conversation est inactive).
-Ensuite `python3 controle.py <episode>` : images manquantes, noires, figées, sauts, et une planche avec une image par plan (`rendu/controle-N.jpg`).
+Ensuite `python3 controle.py <episode>` : images manquantes, noires, figées, flashs d'une image, sauts, et une planche avec une image par plan (`rendu/controle-N.jpg`).
 
 ## Droits
 
