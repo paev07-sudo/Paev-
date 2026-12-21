@@ -11,6 +11,8 @@ Une histoire par jour, en personnages blocs façon Roblox, construite autour d'u
 3. **Pas de musique ni de son protégé dans la vidéo** (« Allô doudou », extraits de chansons, voix d'influenceurs) :
    la voix les **dit**, et le vrai son s'ajoute dans l'application TikTok (bibliothèque de sons, sous licence).
    Les phrases cultes courtes (« six seven », « huss », « tchiki brr ») peuvent être dites par notre voix.
+   **Musique de fond choisie : « Numbers » de TEMPOREX**, ajoutée dans l'app TikTok (volume du son ≈ 15-20 %,
+   « son original » ≈ 100 %). La vidéo sort donc sans musique (voix + bruitages) pour laisser la place.
 4. Pas de personnes réelles, pas de personnages de marques, pas de logo Roblox. Les avatars du moteur restent dans
    le moteur (jamais copiés dans ce dépôt, jamais vendus dans le kit).
 5. Structure qui marche (observée sur les références de juillet-décembre 2026) :
