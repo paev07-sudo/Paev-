@@ -395,7 +395,10 @@
    "decor": "salon",
    "cadre": "objet",
    "camera": "avance",
-   "objet": "ficus"
+   "objet": "ficus",
+   "distance": 1.25,
+   "objetHauteur": 0.12,
+   "plongee": 0.12
   },
   {
    "phrases": [
@@ -494,7 +497,10 @@
    "cadre": "objet",
    "camera": "recule",
    "objet": "ficus",
-   "transition": "fondu"
+   "transition": "fondu",
+   "distance": 1.25,
+   "objetHauteur": 0.12,
+   "plongee": 0.12
   },
   {
    "phrases": [
@@ -634,8 +640,11 @@
    ],
    "decor": "salon_jour",
    "cadre": "objet",
-   "camera": "recule",
-   "objet": "ficus"
+   "camera": "avance",
+   "objet": "ficus",
+   "distance": 8.0,
+   "objetHauteur": 1.1,
+   "plongee": -0.06
   },
   {
    "phrases": [
