@@ -28,7 +28,11 @@ Voix : `02` (narrateur Chatterbox, timbre Pierre), `04` (Pierre en Piper, rapide
 ```
 python3 voix.py <episode> --brouillon   # instantané, pour caler les images
 python3 voix.py <episode>               # vraie voix (≈ 30 s par phrase), les prises ratées sont refaites toutes seules
+python3 voix.py <episode> --verifie     # réécoute aussi les prises déjà faites et refait celles qu'on comprend mal
 ```
+
+`voix.py` réécoute chaque phrase (Whisper), compare la prononciation au texte, refait jusqu'à 3 fois ce qui est mal dit et coupe
+ce que le modèle ajoute parfois après la phrase. Il affiche les phrases douteuses : si l'une reste mauvaise, la reformuler.
 
 ### `episode.js`
 
@@ -75,6 +79,7 @@ Angles utiles : personnages tournés de 15 à 35° vers la caméra ; à deux, �
 
 ≈ 0,7 s par image (4 cœurs, rien d'autre en cours), 30 images/s : ≈ 35 à 45 min pour 90 s. Le rendu **reprend** où il s'est arrêté.
 Toujours le lancer en tâche de fond suivie (la machine s'endort quand la conversation est inactive).
+Ensuite `python3 controle.py <episode>` : images manquantes, noires, figées, sauts, et une planche avec une image par plan (`rendu/controle-N.jpg`).
 
 ## Droits
 

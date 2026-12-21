@@ -26,20 +26,20 @@ femme: {femme} Je suis ta femme !
 mamie: Bonjour mon grand.
 [0.2]
 mamie: {qui} Tu es qui ?
-{vide} [1.1]
+{vide} [1.2]
 {ouvre} Alors Nino a ouvert la boîte. {tickets} Dedans, il n'y avait que des tickets de caisse.
 {t1} Vélo rouge : {mer} payé avec leurs vacances à la mer.
 {t2} Télescope : {neige} payé avec la bataille de neige.
 {t3} Le chien : {crepe} payé avec la crêpe collée au plafond.
 {dernier} Et le dernier, daté du matin… {t4} payé avec {+prenom} son prénom.
-{t4b} [0.7]
+{t4b} [0.95]
 {larme} Mamie ne perdait pas la mémoire. {depense} Elle la dépensait.
 [0.25]
 {pourlui} Pour lui.
 [0.45]
 {rapporte} Nino a tout rapporté au magasin. {comptoir} Même le gros {+pose} paquet, sans l'ouvrir.
 vendeur: {vendeur} Ni repris, ni échangé.
-{seul} [0.5]
+{seul} [0.95]
 {detail} Sauf que la caisse avait oublié un détail. {deux} Ces souvenirs-là, {+lueur} ils étaient deux dedans.
 [0.15]
 {raconte} Alors chaque soir, Nino raconte. {rmer} La mer. {rneige} La neige. {rcrepe} La crêpe collée au {+plafond} plafond.

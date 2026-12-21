@@ -56,12 +56,35 @@ def coupe(x, seuil=.006):
 norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower().replace('œ', 'oe')).encode('ascii', 'ignore').decode())
 
 
-def whisper(x, amorce):
+def whisper(x, amorce=None):
     from faster_whisper import WhisperModel
     global _W
-    if '_W' not in globals(): _W = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=3)
+    if '_W' not in globals(): _W = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4)
     a = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32); a = np.concatenate([a, np.zeros(8000, np.float32)])
     return [w for s in _W.transcribe(a, language='fr', word_timestamps=True, initial_prompt=amorce, condition_on_previous_text=False)[0] for w in s.words]
+
+
+def phon(t):
+    """prononciation (API), pour que « ni échangé » et « n'y changez » soient jugés pareils"""
+    global _P
+    if '_P' not in globals():
+        from piper.phonemize_espeak import EspeakPhonemizer
+        _P = EspeakPhonemizer()
+    return re.sub(r'[^a-zà-ÿœɑɔəɛɡɥɲŋʁʃʒʀøœ̃]', '', unicodedata.normalize('NFC', ''.join(c for q in _P.phonemize('fr', re.sub(r'[…«»—–]', ' ', t)) for c in q)).lower())
+
+
+def nettoie(x, txt):
+    """coupe ce que le modèle ajoute après la phrase (mot répété, souffle, bafouillage)"""
+    try: h = whisper(x)
+    except Exception: return x
+    A, B = [norm(m) for m in txt.split() if norm(m)], [norm(w.word) for w in h]; b = [q for q in difflib.SequenceMatcher(None, A, B, False).get_matching_blocks() if q.size]
+    if not b: return x
+    f = h[b[-1].b + b[-1].size - 1].end if b[-1].a + b[-1].size >= len(A) - 1 else h[-1].end
+    if len(B) > len(A) and A == B[:len(A)]: f = h[len(A) - 1].end
+    e = np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, 'same')); i = max(0, int((f - .06) * SR)); calme = e < max(.008, .06 * e.max()); n = int(.11 * SR); c = np.cumsum(np.concatenate([[0], calme.astype(int)]))
+    for k in range(i, len(x) - n, 240):
+        if c[k + n] - c[k] >= n * .97: return x[:k + int(.05 * SR)]
+    return x
 
 
 def cale(mots, x):
@@ -87,13 +110,14 @@ def cale(mots, x):
     r[0][0] = min(r[0][0], .06); return r
 
 
-_notes = {}
+_notes, SEUIL = {}, .93
 def note(txt, f):
-    """0 à 1 : la prise dit-elle bien le texte, sans longueur anormale ?"""
+    """0 à 1 : la prise dit-elle bien le texte, sans longueur anormale ? (écoutée sans indice)"""
     k = (f, os.path.getmtime(f))
     if k in _notes: return _notes[k]
-    try: x = coupe(lire(f)); d = len(x) / SR; h = whisper(x, txt); a, b = norm(txt), norm(' '.join(w.word for w in h)); s = difflib.SequenceMatcher(None, a, b, False).ratio(); attendu = .35 + len(a) * .062; s -= max(0, d / attendu - 1.7) * .4; e = np.sqrt(np.convolve(x ** 2, np.ones(2400) / 2400, 'same'))[::2400]; trou = max((len(t) for t in re.findall('0+', ''.join('0' if v < .012 else '1' for v in e))), default=0) * .05; s -= max(0, trou - .7) * .3
-    except Exception as e: print('  note impossible :', e, file=sys.stderr); s = .9
+    try: x = coupe(nettoie(lire(f), txt)); d = len(x) / SR; h = ' '.join(w.word for w in whisper(x)); s = max(difflib.SequenceMatcher(None, u(txt), u(h), False).ratio() for u in (phon, norm)); s -= max(0, d / (.35 + len(norm(txt)) * .062) - 1.6) * .4
+    except Exception as e: print('  note impossible :', e, file=sys.stderr); s = .95; h = '?'
+    if s < SEUIL: print(f'  {s:.2f} « {txt} » entendu « {h.strip()} »', file=sys.stderr)
     _notes[k] = s; return s
 
 
@@ -103,7 +127,7 @@ def prises(ep, roles, lignes, brouillon, verifie=False):
         if not l['mots']: res.append(None); continue
         r = roles[l['qui']]; txt = ' '.join(l['mots']).replace('\u202f', ' ').replace('«', '').replace('»', '').strip(); txt = ' '.join(PRONONCE.get(m, m) for m in txt.split()); txt = r.get('avant', '') + txt
         v = r['v'] if not (brouillon and r['v'][:2] == '02') else r['v'][3:] or '04'; emo = r.get('emotion', .5); cle = hashlib.md5(json.dumps([v, txt, emo if v[:2] == '02' else 0, r.get('prise', 0)]).encode()).hexdigest()[:10]; f = os.path.join(dos, f'{v}-{cle}.wav'); res.append(f)
-        if os.path.exists(f) and not (verifie and v[:2] == '02' and note(txt, f) < .84): continue
+        if os.path.exists(f) and not (verifie and v[:2] == '02' and note(txt, f) < SEUIL): continue
         if v[:2] == '02': cb.setdefault((emo, v[3:] or 'pierre'), []).append((txt, f))
         else:
             m, s = PIPER[v]; c = [sys.executable, '-m', 'piper', '-m', os.path.join(MOD, m + '.onnx')] + (['-s', str(s)] if s is not None else []) + ['-f', f]; subprocess.run(c, input=txt.encode(), check=True, capture_output=True)
@@ -117,10 +141,20 @@ def prises(ep, roles, lignes, brouillon, verifie=False):
                 if os.path.exists(b): best = note(a, b)
                 if n > best: os.replace(b + f'.e{essai}.wav', b)
                 else: os.remove(b + f'.e{essai}.wav')
-                if max(n, best) < .84: reste.append((a, b)); print(f'  à refaire ({max(n, best):.2f}) : {a}', file=sys.stderr)
+                if max(n, best) < SEUIL: reste.append((a, b))
             l = reste
             if not l: break
     return res
+
+
+def propre(f, mots):
+    """version sans ajout parasite d'une prise Chatterbox, mise en cache"""
+    if not os.path.basename(f).startswith('02-'): return f
+    g = f[:-4] + '.net.wav'
+    if not os.path.exists(g) or os.path.getmtime(g) < os.path.getmtime(f):
+        x = nettoie(lire(f), ' '.join(mots).replace('\u202f', ' '))
+        with wave.open(g, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+    return g
 
 
 def main():
@@ -133,11 +167,11 @@ def main():
                 elif g == 'evt': evts[v] = T
                 else: T += v
             continue
-        r = roles[l['qui']]; vit, ht = r.get('vitesse', 1), r.get('hauteur', 0); flt = [f'rubberband=tempo={vit}:pitch={2 ** (ht / 12):.5f}:formant={"shifted" if r.get("formant", 1) else "preserved"}'] if vit != 1 or ht else []; x = coupe(lire(f, ','.join(flt) or None))
+        r = roles[l['qui']]; vit, ht = r.get('vitesse', 1), r.get('hauteur', 0); flt = [f'rubberband=tempo={vit}:pitch={2 ** (ht / 12):.5f}:formant={"shifted" if r.get("formant", 1) else "preserved"}'] if vit != 1 or ht else []; x = coupe(lire(propre(f, l['mots']), ','.join(flt) or None))
         rms = np.sqrt(np.mean(x[np.abs(x) > .01] ** 2) + 1e-9); x = x * (.115 * r.get('volume', 1) / rms); x = np.tanh(x * 1.1) / 1.1
         for i, g, v in l['marques']:
             if g == 'silence' and i == 0: T += v
-        cc = f[:-4] + f'-{hashlib.md5(json.dumps([vit, ht, l["mots"]]).encode()).hexdigest()[:6]}.json'
+        cc = f[:-4] + f'-{int(os.path.getmtime(f)) % 100000}{hashlib.md5(json.dumps([vit, ht, l["mots"]]).encode()).hexdigest()[:6]}.json'
         if os.path.exists(cc): w = json.load(open(cc))
         else: w = cale(l['mots'], x); json.dump(w, open(cc, 'w'))
         i0 = int(T * SR); piste[i0:i0 + len(x)] += x; s = [(T + a, T + b) for a, b in w]

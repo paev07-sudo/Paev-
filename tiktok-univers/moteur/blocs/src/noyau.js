@@ -13,7 +13,7 @@ export class Noyau {
     const dt = new THREE.DepthTexture(W, H, THREE.UnsignedIntType); dt.minFilter = dt.magFilter = THREE.NearestFilter;
     this.scn = rt(W, H, THREE.HalfFloatType, { depthBuffer: true, samples: msaa, depthTexture: dt });
     this.aoT = rt(w2, h2, THREE.UnsignedByteType); this.aoB = rt(w2, h2, THREE.UnsignedByteType);
-    this.pre = rt(w2, h2); this.dof = rt(w2, h2);
+    this.pre = rt(w2, h2); this.dof = rt(w2, h2); this.dof2 = rt(w2, h2);
     this.b1 = rt(w2 >> 1, h2 >> 1); this.b2 = rt(w2 >> 2, h2 >> 2); this.b3 = rt(w2 >> 3, h2 >> 3); this.b4 = rt(w2 >> 4, h2 >> 4); this.u3 = rt(w2 >> 3, h2 >> 3); this.u2 = rt(w2 >> 2, h2 >> 2); this.u1 = rt(w2 >> 1, h2 >> 1);
     const cam = this.uCam = { near: { value: .1 }, far: { value: 200 }, px: { value: new THREE.Vector2() }, inv: { value: new THREE.Vector2(1 / W, 1 / H) } };
     const LIN = `uniform float near, far; float lin(float d){ return near*far/(far-d*(far-near)); }\n`;
@@ -35,6 +35,8 @@ export class Noyau {
       void main(){ vec4 c=texture(img,vUv); float cs=abs(c.a), tot=1., fg=0.; vec3 col=c.rgb; float r=PAS; float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831;
         for(int i=0;i<200;i++){ if(r>maxi) break; vec2 u=vUv+vec2(cos(a),sin(a))*pas*r; vec4 s=textureLod(img,u,0.); float ss=abs(s.a); if(s.a>c.a) ss=min(ss,cs*2.); float m=smoothstep(r-.75,r+.75,ss); col+=mix(col/tot,s.rgb,m); if(s.a<-1. && s.a<c.a-1.) fg+=m; tot+=1.; a+=2.39996323; r+=PAS/r; }
         o=vec4(col/tot, max(smoothstep(.55,2.2,cs), clamp(fg/tot*2.6,0.,1.))); }`, { img: { value: this.pre.texture }, pas: { value: new THREE.Vector2(1 / w2, 1 / h2) }, maxi: { value: 15 } }, { PAS: '2.6' });
+    // lisse le grain du flou (les zones nettes voisines ne bavent pas)
+    this.mLisse = passe(`uniform sampler2D img; uniform vec2 pas; void main(){ vec4 c=texture(img,vUv); vec3 s=vec3(0.); float w=0.; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ vec4 q=texture(img,vUv+vec2(x,y)*pas*1.15); float k=(x==0?2.:1.)*(y==0?2.:1.)*(q.a+.015); s+=q.rgb*k; w+=k; } o=vec4(mix(c.rgb,s/w,min(c.a*1.5,1.)),c.a); }`, { img: { value: this.dof.texture }, pas: { value: new THREE.Vector2(1 / w2, 1 / h2) } });
     this.mBas = passe(`uniform sampler2D img; uniform vec2 pas; uniform float seuil; void main(){ vec3 c=vec3(0.); for(int y=-1;y<2;y+=2)for(int x=-1;x<2;x+=2) c+=texture(img,vUv+vec2(x,y)*pas*.5).rgb; c*=.25; if(seuil>0.){ float l=max(c.r,max(c.g,c.b)); c*=smoothstep(seuil,seuil*2.2,l); } o=vec4(c,1.); }`, { img: { value: null }, pas: { value: new THREE.Vector2() }, seuil: { value: 0 } });
     this.mHaut = passe(`uniform sampler2D img, plus; uniform vec2 pas; uniform float k; void main(){ vec3 c=texture(img,vUv).rgb*4.; c+=(texture(img,vUv+vec2(pas.x,0.)).rgb+texture(img,vUv-vec2(pas.x,0.)).rgb+texture(img,vUv+vec2(0.,pas.y)).rgb+texture(img,vUv-vec2(0.,pas.y)).rgb)*2.; c+=texture(img,vUv+pas).rgb+texture(img,vUv-pas).rgb+texture(img,vUv+vec2(pas.x,-pas.y)).rgb+texture(img,vUv+vec2(-pas.x,pas.y)).rgb; o=vec4(c/16.*k+texture(plus,vUv).rgb,1.); }`, { img: { value: null }, plus: { value: null }, pas: { value: new THREE.Vector2() }, k: { value: 1 } });
     this.mFin = passe(`uniform sampler2D img, dof, ao, halo; uniform float expo, sat, contr, vign, haloF, t, fondu, flash; uniform vec3 omb, lum, aoC, fonduC;
@@ -44,7 +46,7 @@ export class Noyau {
         float l0=dot(c,vec3(.2126,.7152,.0722)); c*=mix(omb,lum,smoothstep(.02,.75,l0)); c=neutre(c);
         c=pow(max(c,0.),vec3(1./2.2)); c=mix(c,c*c*(3.-2.*c),contr); float l=dot(c,vec3(.299,.587,.114)); c=max(mix(vec3(l),c,sat),0.);
         vec2 q=vUv-.5; float v=1.-vign*smoothstep(.28,.86,length(q*vec2(.86,1.))); c*=v; c=mix(c,vec3(1.),flash); c=mix(c,fonduC,fondu); c+=(h(gl_FragCoord.xy+t)-.5)*.014; o=vec4(c,1.); }`,
-      { img: { value: this.scn.texture }, dof: { value: this.dof.texture }, ao: { value: this.aoB.texture }, halo: { value: this.u1.texture }, expo: { value: 1 }, sat: { value: 1.08 }, contr: { value: .25 }, vign: { value: .35 }, haloF: { value: .5 }, t: { value: 0 }, fondu: { value: 0 }, flash: { value: 0 }, fonduC: { value: new THREE.Color(0, 0, 0) }, omb: { value: new THREE.Color(1, 1, 1) }, lum: { value: new THREE.Color(1, 1, 1) }, aoC: { value: new THREE.Color(.25, .2, .3) } });
+      { img: { value: this.scn.texture }, dof: { value: this.dof2.texture }, ao: { value: this.aoB.texture }, halo: { value: this.u1.texture }, expo: { value: 1 }, sat: { value: 1.08 }, contr: { value: .25 }, vign: { value: .35 }, haloF: { value: .5 }, t: { value: 0 }, fondu: { value: 0 }, flash: { value: 0 }, fonduC: { value: new THREE.Color(0, 0, 0) }, omb: { value: new THREE.Color(1, 1, 1) }, lum: { value: new THREE.Color(1, 1, 1) }, aoC: { value: new THREE.Color(.25, .2, .3) } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); g.setDrawRange(0, 3);
     this.q = new THREE.Mesh(g, null); this.q.frustumCulled = false; this.qs = new THREE.Scene(); this.qs.add(this.q); this.qc = new THREE.Camera();
   }
@@ -57,7 +59,7 @@ export class Noyau {
     const net = !(f.ouv > 0); // pas de flou
     this.mPre.uniforms.foyer.value = f.foyer ?? 5; this.mPre.uniforms.ouv.value = f.ouv ?? 0;
     this._p(this.mPre, this.pre);
-    if (net) { const k = r.getClearColor(new THREE.Color()), a = r.getClearAlpha(); r.setRenderTarget(this.dof); r.setClearColor(0, 0); r.clear(); r.setClearColor(k, a); } else this._p(this.mDof, this.dof);
+    if (net) { const k = r.getClearColor(new THREE.Color()), a = r.getClearAlpha(); r.setRenderTarget(this.dof2); r.setClearColor(0, 0); r.clear(); r.setClearColor(k, a); } else { this._p(this.mDof, this.dof); this._p(this.mLisse, this.dof2); }
     const bas = (s, d, seuil = 0) => { const u = this.mBas.uniforms; u.img.value = s.texture; u.pas.value.set(1 / s.width, 1 / s.height); u.seuil.value = seuil; this._p(this.mBas, d); };
     bas(this.pre, this.b1, f.seuil ?? 1.05); bas(this.b1, this.b2); bas(this.b2, this.b3); bas(this.b3, this.b4);
     const haut = (s, plus, d, k) => { const u = this.mHaut.uniforms; u.img.value = s.texture; u.plus.value = plus.texture; u.pas.value.set(1 / s.width, 1 / s.height); u.k.value = k; this._p(this.mHaut, d); };
