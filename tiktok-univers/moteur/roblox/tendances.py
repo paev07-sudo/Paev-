@@ -35,34 +35,36 @@ def danse(a, s, e, tempo=0.42, face="joy"):
 
 
 def six_seven(a, s, e, face="smug"):
-    """Le geste « six seven » : deux mains paumes vers le haut devant soi, qui montent et descendent en alternance."""
+    """Le geste « six seven » : les deux mains devant soi (paumes vers le haut), qui montent et descendent en
+    alternance comme une balance. Bras R6 sans coude : bras tendus vers l'avant, légèrement écartés."""
     a.face(s, face)
-    a.move(s, 3 * F, {"larm.swing": 75, "rarm.swing": 75, "larm.twist": -70, "rarm.twist": 70,
-                      "larm.raise": 12, "rarm.raise": 12, "head.tilt": 8})
+    a.move(s, 3 * F, {"larm.swing": 70, "rarm.swing": 70, "larm.twist": 0, "rarm.twist": 0,
+                      "larm.raise": 14, "rarm.raise": 14, "head.tilt": 8})
     t, k = s + 3 * F, 0
     per = 7 * F
     while t < e - per:
         g = 1 if k % 2 == 0 else -1
-        a.move(t, per * 0.8, {"larm.swing": 75 + 22 * g, "rarm.swing": 75 - 22 * g, "head.tilt": 8 * g,
-                              "torso.roll": 3 * g})
+        a.move(t, per * 0.8, {"larm.swing": 70 + 28 * g, "rarm.swing": 70 - 28 * g, "head.tilt": 8 * g,
+                              "torso.roll": 3 * g, "head.nod": -4})
         t += per
         k += 1
     _end(a, t)
 
 
 def huss(a, s, e, face="angry"):
-    """« Huss ! » : bras armé puis coup de poing vers le bas avec un petit saut, à répéter (un par « huss »)."""
+    """« Huss ! » : poing droit levé bien haut, puis frappé vers le bas avec un petit saut (lisible en 0,5 s)."""
     a.face(s, face)
-    a.move(s, 3 * F, {"rarm.swing": 150, "rarm.raise": -10, "torso.pitch": -6, "head.nod": -8})
-    a.move(s + 3 * F, 3 * F, {"rarm.swing": 20, "rarm.raise": 4, "torso.pitch": 14, "head.nod": 12}, ease="out")
+    a.move(s, 4 * F, {"rarm.swing": 175, "rarm.raise": -8, "larm.swing": 20, "torso.pitch": -8, "head.nod": -10})
+    a.hold(s + 7 * F, ["rarm.swing", "rarm.raise", "torso.pitch", "head.nod"])
+    a.move(s + 7 * F, 3 * F, {"rarm.swing": 35, "rarm.raise": 4, "torso.pitch": 16, "head.nod": 14}, ease="out")
 
     @a.layer
     def hop(actor, tt):
-        if tt < s or tt > s + 8 * F:
+        if tt < s + 5 * F or tt > s + 13 * F:
             return {}
-        u = (tt - s) / (8 * F)
-        return {"root.z": 0.6 * 4 * u * (1 - u)}
-    _end(a, max(e, s + 9 * F))
+        u = (tt - s - 5 * F) / (8 * F)
+        return {"root.z": 0.7 * 4 * u * (1 - u)}
+    _end(a, max(e, s + 16 * F))
 
 
 def tchiki(a, s, e, face="joy"):

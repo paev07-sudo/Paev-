@@ -5,7 +5,7 @@
 #  - moteur cloné hors du dépôt : ~/cocajolaoffical/town-story-engine (version figée ci-dessous)
 #  - Blender 5.0 en module Python (bpy, PyPI) dans /opt/tse311 + une commande « blender » qui l'appelle
 #  - rendu EEVEE logiciel (Mesa) : lent mais sans carte graphique
-#  - nos ajouts : gestes de tendances (tendances.py) + verbes dans plan_story.py (plan_story.patch)
+#  - nos ajouts : gestes de tendances (tendances.py) + verbes dans plan_story.py (moteur.patch)
 # Les avatars fournis avec le moteur appartiennent à Roblox et à leurs créateurs : ne jamais les copier dans ce dépôt.
 set -e
 ICI="$(cd "$(dirname "$0")" && pwd)"
@@ -36,7 +36,7 @@ printf '#!/bin/bash\nexec %s/bin/python %s/shim/blender_shim.py "$@"\n' "$VENV" 
 chmod +x "$VENV/shim/blender"
 
 cp "$ICI/tendances.py" "$TSE/bounce/moves/tendances.py"
-( cd "$TSE" && (git apply --check "$ICI/plan_story.patch" 2>/dev/null && git apply "$ICI/plan_story.patch") || grep -q '"six_seven"' bounce/tools/plan_story.py )
+( cd "$TSE" && (git apply --check "$ICI/moteur.patch" 2>/dev/null && git apply "$ICI/moteur.patch") || grep -q '"six_seven"' bounce/tools/plan_story.py )
 
 "$VENV/bin/python" - "$TSE" <<'EOF'
 import json, os, sys

@@ -1,0 +1,67 @@
+diff --git a/bounce/render/maze_kit.py b/bounce/render/maze_kit.py
+index c3cb8b1..cb0244e 100644
+--- a/bounce/render/maze_kit.py
++++ b/bounce/render/maze_kit.py
+@@ -269,4 +269,4 @@ def tiny_door_wall(B, m, y0, y1, x_extent=262.0, face=1, sign=True):
+         B.box((0, yf + face * 0.2, DOOR_H + 1.9), (4.6, 0.25, 1.5), red)
+         B.box((0, yf + face * 0.12, DOOR_H + 1.9), (4.9, 0.12, 1.8), mat("mz_sign_rim", "#f8fafc", 0.5))
+         rot = (1.5708, 0, 3.14159) if face > 0 else (1.5708, 0, 0)
+-        K.text("NO RUNNING", (0, yf + face * 0.36, DOOR_H + 1.9), 0.62, "#ffffff", rot=rot)
++        K.text("NE PAS COURIR", (0, yf + face * 0.36, DOOR_H + 1.9), 0.62, "#ffffff", rot=rot)
+diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
+index 2b04b22..e706423 100644
+--- a/bounce/render/sets_school.py
++++ b/bounce/render/sets_school.py
+@@ -615,7 +615,7 @@ def school_front(rng, lk):
+         B.box((0, Y0 + 1.0 + k * 1.0, 0.25 + k * 0.4), (14.0 - k * 0.0, 2.0, 0.5 + k * 0.8), concrete)
+     B.box((0, Y0 + 0.3, 15.0), (30.0, 0.3, 4.0), mat("school_sign", "#1d4ed8", 0.5))
+     B.build()
+-    text("MAPLE HILL SCHOOL", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
++    text("ÉCOLE DES TILLEULS", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
+     # grounds between the road and the school: hedges, flagpole, sign, trees, bike rack, bus
+     flag = Batch("flag")
+     flag.box((-22.0, -29.0, 9.0), (0.35, 0.35, 18.0), mat("pole", "#d9dde5", 0.3))
+@@ -627,7 +627,7 @@ def school_front(rng, lk):
+     for k in range(6):
+         flag.box((-40.0 + k * 1.4, -29.5, 1.0), (0.15, 2.4, 2.0), mat("rack", "#64748b", 0.4))
+     flag.build()
+-    text("WELCOME BACK!", (24.0, -27.15, 3.0), 1.1, "#fde047", rot=(math.radians(90), 0, math.radians(180)))
++    text("BONNE RENTRÉE !", (24.0, -27.15, 3.0), 1.1, "#fde047", rot=(math.radians(90), 0, math.radians(180)))
+     for x in (-62.0, -48.0, 46.0, 62.0):
+         place("hedge", (x, -30.0, 0.1), yaw=0, scale=0.6)
+     school_bus((58.0, -18.0, 0.06), yaw=180)            # parked bus at the curb, far right
+@@ -705,7 +705,7 @@ def school_bus(loc=(0, 0, 0), yaw=0.0):
+             h = bpy.context.active_object
+             h.data.materials.append(chrome)
+             h.parent = root
+-    t = text("SCHOOL BUS", (14.2, 0, z0 + H - 0.4), 1.0, "#111111", rot=(math.radians(90), 0, math.radians(90)))
++    t = text("BUS SCOLAIRE", (14.2, 0, z0 + H - 0.4), 1.0, "#111111", rot=(math.radians(90), 0, math.radians(90)))
+     t.parent = root
+     root.location = loc
+     root.rotation_euler = (0, 0, math.radians(yaw))
+diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
+index 5d795e3..ec2c483 100644
+--- a/bounce/tools/plan_story.py
++++ b/bounce/tools/plan_story.py
+@@ -615,6 +615,12 @@ def build_beat(plan, i):
+                 S.effect(t + 0.1, "sparkle", pos=(tg.value("root.x", t), tg.value("root.y", t), 4.5), n=1)
+                 S.effect(t + 0.1, "sfx", name="rise", gain=0.4)
+             reactions.append((t, a))
++        elif verb in ("danse", "six_seven", "huss", "tchiki"):   # gestes de tendances (moves/tendances.py)
++            import tendances as TD
++            fin = at(d["until"]) if "until" in d else t + d.get("dur", {"huss": 0.4}.get(verb, 1.6))
++            getattr(TD, verb)(a, t, min(fin, dur), **({"face": d["face"]} if "face" in d else {}))
++            if verb != "danse":
++                reactions.append((t, a))
+         elif verb == "loop":                         # repeated arm motion: scrub / stir / sharpen
+             A.loop(a, t, at(d["until"]) if "until" in d else dur, kind=d.get("kind", "scrub"))
+         elif verb == "sit":                          # {"on": "chair2" | "bench1" | "bed" | "swing1" | "floor", "h"}
+@@ -774,7 +780,7 @@ def build_beat(plan, i):
+             U.alive_layer(a, 0.0, dur)               # busy characters never freeze between actions
+     # held reaction poses relax back to rest after ~1.6 s unless something else moves the arms first
+     UPPER = ("pose", "point", "wave", "shock", "selfie", "photo", "hold", "eat", "give", "sit", "lie", "sleep",
+-             "ride", "loop", "fall", "drop", "fall_back")
++             "ride", "loop", "fall", "drop", "fall_back", "danse", "six_seven", "huss", "tchiki")
+     evs = [(at(d.get("at", 0.0)), d) for d in b.get("do", []) if d.get("do") in UPPER and "who" in d]
+     for t_, d in evs:
+         if d["do"] != "pose" or d.get("keep"):
