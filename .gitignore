@@ -16,3 +16,8 @@ out/metamorphose/beats/
 out/metamorphose/scan.json
 out/metamorphose/render.log
 out/metamorphose/music.wav
+
+# Fichiers de vente Payhip : gardés hors du dépôt public
+formation/payhip/*.pdf
+formation/payhip/*.jpg
+formation/payhip/build/
