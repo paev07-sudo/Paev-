@@ -5,9 +5,12 @@
 
 texte.txt : « {plan} » ouvre un nouveau plan, « {+repere} » note un instant, « [0.5] » ajoute un silence,
 « nom: » en début de ligne fait parler un personnage. En-tête : « @nom voix clé=valeur… »
-(voix : 02 Chatterbox, 04 Pierre, jessica, siwis, gilles ; vitesse, hauteur en demi-tons, emotion, volume).
+(voix : 02 Chatterbox timbre Pierre, 02-siwis / 02-gilles / 02-jessica Chatterbox avec un autre timbre,
+04 Pierre, jessica, siwis, gilles en Piper ; vitesse, hauteur en demi-tons, emotion, volume).
+Les prises Chatterbox sont relues par Whisper : une prise mal prononcée est refaite, la meilleure est gardée.
 Chaque ligne est une prise gardée dans <episode>/prises/ : seules les lignes modifiées sont refaites.
 --brouillon : tout en Piper (instantané), pour caler les images avant la vraie voix.
+--verifie : réécoute aussi les prises déjà faites et refait les mauvaises.
 """
 import difflib, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata, wave
 import numpy as np
@@ -53,15 +56,19 @@ def coupe(x, seuil=.006):
 norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower().replace('œ', 'oe')).encode('ascii', 'ignore').decode())
 
 
+def whisper(x, amorce):
+    from faster_whisper import WhisperModel
+    global _W
+    if '_W' not in globals(): _W = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=3)
+    a = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32); a = np.concatenate([a, np.zeros(8000, np.float32)])
+    return [w for s in _W.transcribe(a, language='fr', word_timestamps=True, initial_prompt=amorce, condition_on_previous_text=False)[0] for w in s.words]
+
+
 def cale(mots, x):
     """début et fin de chaque mot : Whisper, recollé au texte ; les mots manquants sont répartis entre leurs voisins"""
     n, d = len(mots), len(x) / SR; t = [None] * n
     try:
-        from faster_whisper import WhisperModel
-        global _W
-        if '_W' not in globals(): _W = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=3)
-        a = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32); a = np.concatenate([a, np.zeros(8000, np.float32)])
-        h = [w for s in _W.transcribe(a, language='fr', word_timestamps=True, initial_prompt=' '.join(mots), condition_on_previous_text=False)[0] for w in s.words]
+        h = whisper(x, ' '.join(mots))
         A, B = [norm(m) for m in mots], [norm(w.word) for w in h]
         for i, j, k in difflib.SequenceMatcher(None, A, B, False).get_matching_blocks():
             for q in range(k): t[i + q] = (h[j + q].start, h[j + q].end)
@@ -80,23 +87,44 @@ def cale(mots, x):
     r[0][0] = min(r[0][0], .06); return r
 
 
-def prises(ep, roles, lignes, brouillon):
+_notes = {}
+def note(txt, f):
+    """0 à 1 : la prise dit-elle bien le texte, sans longueur anormale ?"""
+    k = (f, os.path.getmtime(f))
+    if k in _notes: return _notes[k]
+    try: x = coupe(lire(f)); d = len(x) / SR; h = whisper(x, txt); a, b = norm(txt), norm(' '.join(w.word for w in h)); s = difflib.SequenceMatcher(None, a, b, False).ratio(); attendu = .35 + len(a) * .062; s -= max(0, d / attendu - 1.7) * .4; e = np.sqrt(np.convolve(x ** 2, np.ones(2400) / 2400, 'same'))[::2400]; trou = max((len(t) for t in re.findall('0+', ''.join('0' if v < .012 else '1' for v in e))), default=0) * .05; s -= max(0, trou - .7) * .3
+    except Exception as e: print('  note impossible :', e, file=sys.stderr); s = .9
+    _notes[k] = s; return s
+
+
+def prises(ep, roles, lignes, brouillon, verifie=False):
     dos = os.path.join(ep, 'prises'); os.makedirs(dos, exist_ok=True); cb, res = {}, []
     for l in lignes:
         if not l['mots']: res.append(None); continue
         r = roles[l['qui']]; txt = ' '.join(l['mots']).replace('\u202f', ' ').replace('«', '').replace('»', '').strip(); txt = ' '.join(PRONONCE.get(m, m) for m in txt.split()); txt = r.get('avant', '') + txt
-        v = r['v'] if not (brouillon and r['v'] == '02') else '04'; emo = r.get('emotion', .5); cle = hashlib.md5(json.dumps([v, txt, emo if v == '02' else 0, r.get('prise', 0)]).encode()).hexdigest()[:10]; f = os.path.join(dos, f'{v}-{cle}.wav'); res.append(f)
-        if os.path.exists(f): continue
-        if v == '02': cb.setdefault(emo, []).append((txt, f))
+        v = r['v'] if not (brouillon and r['v'][:2] == '02') else r['v'][3:] or '04'; emo = r.get('emotion', .5); cle = hashlib.md5(json.dumps([v, txt, emo if v[:2] == '02' else 0, r.get('prise', 0)]).encode()).hexdigest()[:10]; f = os.path.join(dos, f'{v}-{cle}.wav'); res.append(f)
+        if os.path.exists(f) and not (verifie and v[:2] == '02' and note(txt, f) < .84): continue
+        if v[:2] == '02': cb.setdefault((emo, v[3:] or 'pierre'), []).append((txt, f))
         else:
             m, s = PIPER[v]; c = [sys.executable, '-m', 'piper', '-m', os.path.join(MOD, m + '.onnx')] + (['-s', str(s)] if s is not None else []) + ['-f', f]; subprocess.run(c, input=txt.encode(), check=True, capture_output=True)
-    for emo, l in cb.items():
-        j = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(dict(texts=[a for a, _ in l], outs=[b for _, b in l], ref=REF, emo=emo), j); j.close(); subprocess.run([CB_PY, '-I', os.path.join(MOTEUR, 'chatterbox_job.py'), j.name], check=True)
+    for (emo, timbre), l in cb.items():
+        ref = os.path.join(MOD, f'reference-{timbre}.wav'); assert os.path.exists(ref), ref
+        for essai in range(3):  # une prise ratée (mots manquants, souffle, bafouillage) est refaite, on garde la meilleure
+            j = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(dict(texts=[a for a, _ in l], outs=[b + f'.e{essai}.wav' for _, b in l], ref=ref, emo=emo, graine=100 + essai), j); j.close(); subprocess.run([CB_PY, '-I', os.path.join(MOTEUR, 'chatterbox_job.py'), j.name], check=True)
+            reste = []
+            for a, b in l:
+                n, best = note(a, b + f'.e{essai}.wav'), -1
+                if os.path.exists(b): best = note(a, b)
+                if n > best: os.replace(b + f'.e{essai}.wav', b)
+                else: os.remove(b + f'.e{essai}.wav')
+                if max(n, best) < .84: reste.append((a, b)); print(f'  à refaire ({max(n, best):.2f}) : {a}', file=sys.stderr)
+            l = reste
+            if not l: break
     return res
 
 
 def main():
-    ep = os.path.abspath(sys.argv[1]); brouillon = '--brouillon' in sys.argv; roles, lignes = analyse(os.path.join(ep, 'texte.txt')); fs = prises(ep, roles, lignes, brouillon)
+    ep = os.path.abspath(sys.argv[1]); brouillon = '--brouillon' in sys.argv; roles, lignes = analyse(os.path.join(ep, 'texte.txt')); fs = prises(ep, roles, lignes, brouillon, '--verifie' in sys.argv)
     pause = roles['voix'].get('pause', .16); T = .12; piste = np.zeros(int(400 * SR), np.float32); mots, coupes, evts, env = [], [], {}, {}; fin_prec = 0.
     for l, f in zip(lignes, fs):
         if f is None:

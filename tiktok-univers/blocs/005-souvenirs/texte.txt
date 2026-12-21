@@ -1,9 +1,9 @@
 # {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
-@voix 02 vitesse=1.1 pause=0.14
-@homme gilles vitesse=1.1 hauteur=1
-@femme jessica vitesse=1.12 hauteur=1
-@mamie siwis vitesse=0.9 hauteur=-2.2
-@vendeur gilles vitesse=1.05 hauteur=-1.5
+@voix 02 vitesse=1.16 pause=0.1
+@homme 02-gilles vitesse=1.08 hauteur=1
+@femme 02-jessica vitesse=1.1 hauteur=1 emotion=0.8
+@mamie 02-siwis vitesse=0.95 hauteur=-1.8
+@vendeur 02-gilles vitesse=1.05 hauteur=-1.5
 
 {ville} Dans ma ville, {argent} on ne paye pas avec de l'argent.
 {temple} On paye avec {+sort} des souvenirs.

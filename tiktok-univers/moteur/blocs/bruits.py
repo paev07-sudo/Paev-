@@ -1,0 +1,133 @@
+"""Bruitages originaux fabriqués par calcul (aucun enregistrement). Chaque fonction rend un signal mono à 48 kHz.
+Les bruits de pas, portes et tissus viennent de sons/ (Kenney, CC0)."""
+import os, wave
+import numpy as np
+from scipy.signal import butter, sosfilt, fftconvolve
+
+SR = 48000
+ICI = os.path.dirname(os.path.abspath(__file__))
+_g = np.random.default_rng(5)
+
+
+def T(d): return np.arange(int(d * SR)) / SR
+def bruit(d, g=None): return (g or _g).standard_normal(int(d * SR))
+def filtre(x, genre, f, o=2): return sosfilt(butter(o, f, genre, fs=SR, output='sos'), x)
+def bas(x, f, o=2): return filtre(x, 'low', f, o)
+def haut(x, f, o=2): return filtre(x, 'high', f, o)
+def bande(x, a, b, o=2): return filtre(x, 'band', (a, b), o)
+def dec(d, tau, att=.002): t = T(d); return np.minimum(t / att, 1) * np.exp(-t / tau)
+def bosse(d, a=.3, p=1.): u = T(d) / d; return (np.where(u < a, u / a, (1 - u) / (1 - a))) ** p
+def sinus(f, ph=0.): return np.sin(2 * np.pi * np.cumsum(f) / SR + ph)
+def pose(*l):
+    """assemble des (instant, son, volume)"""
+    n = max(int(t * SR) + len(x) for t, x, _ in l); r = np.zeros(n)
+    for t, x, v in l: i = int(t * SR); r[i:i + len(x)] += x * v
+    return r
+def salle(x, d=.5, mouille=.25, ton=5200, graine=2):
+    g = np.random.default_rng(graine); r = bas(g.standard_normal(int(d * SR)) * np.exp(-T(d) / (d / 5)), ton); r /= np.sqrt((r ** 2).sum()); y = fftconvolve(x, r); y[:len(x)] = y[:len(x)] * mouille + x; y[len(x):] *= mouille; return y
+def norme(x, c=.9): return x * c / max(1e-9, np.abs(x).max())
+
+
+def cloche(f, d=1.2, tau=.35, part=((1, 1), (2.01, .5), (2.99, .28), (4.2, .16), (5.43, .1))):
+    t = T(d); return sum(a * np.sin(2 * np.pi * f * k * t + k) * np.exp(-t / (tau / k ** .8)) for k, a in part) * np.minimum(t / .001, 1)
+def corde(f, d=1., brillant=.5):  # corde pincée (Karplus-Strong)
+    n = int(SR / f); b = _g.uniform(-1, 1, n); b = bas(b, 1500 + 7000 * brillant, 1); m = int(d * SR); y = np.zeros(m); y[:n] = b
+    k = n
+    while k < m: s = y[k - n:k]; p = np.concatenate([[y[k - n - 1] if k > n else 0], s[:-1]]); q = min(n, m - k); y[k:k + q] = (.5 * (s + p) * .996)[:q]; k += n
+    return y * np.minimum(1, (m - np.arange(m)) / 2000)
+
+
+def magie():
+    r = pose(*[(i * .055, cloche(f, 1.4, .42), v) for i, (f, v) in enumerate([(1318.5, .7), (1661.2, .75), (1975.5, .8), (2637, .9)])], (.02, haut(bruit(1.1), 7000) * bosse(1.1, .15, 2) * .05, 1)); return norme(salle(r, .9, .5))
+def pling(f=2093): return norme(salle(cloche(f, .9, .26), .6, .35))
+def descend(): return norme(salle(pose(*[(i * .075, cloche(f, .8, .22), 1 - i * .12) for i, f in enumerate([2637, 2093, 1568, 1174.7, 880])]), .7, .4))
+def harpe(): return norme(salle(pose(*[(i * .042, corde(f, 1.3, .7), .5 + i * .04) for i, f in enumerate([261.6, 329.6, 392, 440, 523.3, 659.3, 784, 880, 1046.5, 1318.5, 1568, 1760])]), 1., .5))
+def caisse():
+    k = pose((0, bande(bruit(.03), 1500, 6000) * dec(.03, .006), .8), (.07, sum(cloche(f, .9, .3, ((1, 1), (1.5, .6), (2.76, .45), (4.1, .3))) for f in (2350, 3136)), .55), (.13, sum(cloche(f, 1., .34, ((1, 1), (1.5, .6), (2.76, .45))) for f in (2637, 3520)), .6), (.2, bande(bruit(.16), 180, 900) * bosse(.16, .2), 1.1), (.33, bas(bruit(.05), 500) * dec(.05, .012), 2.2)); return norme(salle(k, .4, .2))
+def ding(): return norme(salle(cloche(2093, 1.5, .55, ((1, 1), (2.0, .35), (3.01, .3), (4.22, .2), (6.1, .1))), .8, .3))
+def clochette(): return norme(salle(pose((0, cloche(2489, .8, .2), .8), (.09, cloche(3136, .8, .2), .7), (.2, cloche(2489, .8, .2), .4)), .5, .3))
+def klaxon():
+    t = T(.15); b = lambda f: sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, 9)); n = bas((b(392) + b(494)) * np.minimum(t / .008, 1) * np.minimum((.15 - t) / .02, 1), 2600); return norme(salle(pose((0, n, 1), (.21, n, 1)), .35, .18))
+def sonnette():
+    t = T(.62); m = .5 + .5 * np.sign(np.sin(2 * np.pi * 21 * t)) * np.exp(-((t * 21) % 1) * 2.2); r = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((2410, 1), (3180, .7), (4870, .45), (6350, .2))) * m * np.exp(-t / .42); return norme(salle(r, .4, .2))
+def aboie(f0=520, d=.15):
+    t = T(d); f = f0 * (1 + .55 * np.exp(-t / .02)) * (1 - .45 * t / d); s = sum(sinus(f * k) / k ** .9 for k in range(1, 14)) + bruit(d) * .5; e = np.minimum(t / .006, 1) * np.exp(-t / .055); return norme(salle(bande(s * e, 380, 2600, 1) + bande(s * e, 900, 1500) * 1.2, .25, .15))
+def ouaf(): return norme(pose((0, aboie(540), 1), (.23, aboie(610, .13), .85)))
+def splat():
+    a = bas(bruit(.22), 1400) * dec(.22, .04) * 1.6 + sinus(150 * np.exp(-T(.22) / .05) + 55) * dec(.22, .06); g = [(.03 + _g.uniform(0, .13), bande(bruit(.03), 600, 3200) * dec(.03, .007), _g.uniform(.2, .6)) for _ in range(7)]; return norme(salle(pose((0, a, 1), *g), .25, .15))
+def boing(f=210):
+    t = T(.6); return norme(sinus(f * (1 + .9 * np.exp(-t / .06)) * (1 + .13 * np.sin(2 * np.pi * 15 * t) * np.exp(-t / .22))) * np.exp(-t / .16) * np.minimum(t / .003, 1))
+def pop(f=420): t = T(.09); return norme(sinus(f + 900 * (t / .09) ** 1.6) * np.minimum(t / .003, 1) * np.exp(-t / .028))
+def bisou(): t = T(.12); return norme(salle(pose((0, bande(bruit(.07), 1500, 4500) * bosse(.07, .7, 2), .35), (.065, sinus(700 + 1700 * (t / .12)) * np.exp(-t / .02), 1)), .2, .15))
+def souffle(d=.34, a=350, b=3600):
+    n, k = bruit(d), 24; u = T(d) / d; r = np.zeros(len(n)); L = len(n) // k + 1
+    for i in range(6): fa = a * (b / a) ** (i / 5); r += bande(n, fa * .8, fa * 1.25, 1) * np.exp(-((u - .15 - i * .14) / .16) ** 2)
+    return norme(r * bosse(d, .55, 1.4))
+def montee(d=.8):
+    u = T(d) / d; n = haut(bruit(d), 900) * u ** 2.6 * .5 + sinus(180 * 4.2 ** u) * u ** 2 * .35 + sinus(271 * 4.2 ** u) * u ** 2 * .2; e = int(.02 * SR); n[-e:] *= np.linspace(1, 0, e); return norme(n)
+def impact(): return norme(salle(pose((0, sinus(38 + 70 * np.exp(-T(1.1) / .05)) * dec(1.1, .32), 1.), (0, bas(bruit(.3), 900) * dec(.3, .05), .5)), 1.1, .35, 1800))
+def chute(): return norme(salle(pose((0, sinus(48 + 120 * np.exp(-T(.5) / .03)) * dec(.5, .1), 1.), (0, bas(bruit(.16), 1500) * dec(.16, .025), .9), (.09, bas(bruit(.1), 900) * dec(.1, .02), .3)), .35, .2, 2500))
+def coeur(): b = lambda f: sinus(f + 45 * np.exp(-T(.22) / .02)) * dec(.22, .055); return norme(bas(pose((0, b(48), 1), (.19, b(42), .7)), 260))
+def tictac(d): return pose(*[(i * .5, bande(bruit(.03), 1800 if i % 2 else 2500, 5200) * dec(.03, .004), .9 if i % 2 else 1) for i in range(int(d * 2) + 1)])[:int(d * SR)]
+def papier(d=.26): g = [(_g.uniform(0, d), haut(bruit(.02), 2600) * dec(.02, .004), _g.uniform(.25, 1)) for _ in range(int(d * 75))]; return norme(pose(*g, (0, haut(bruit(d), 3200) * bosse(d, .4) * .22, 1)))
+def imprime(d=.34): t = T(d); return norme(bande(bruit(d) * (.4 + .6 * (np.sin(2 * np.pi * 62 * t) > 0)), 900, 5200) * np.minimum(1, (d - t) / .02) + .25 * np.sin(2 * np.pi * 124 * t) * (np.sin(2 * np.pi * 15.5 * t) > -.3))
+def grince(d=.42): t = T(d); f = 640 + 210 * np.sin(2 * np.pi * 1.4 * t + .4) + 60 * bas(bruit(d), 12) * 20; return norme(salle(bande(sum(sinus(f * k) / k for k in range(1, 7)) * (.5 + .5 * np.sin(2 * np.pi * 46 * t)) * bosse(d, .5), 700, 4200), .3, .2))
+def boite_ouvre(): return norme(pose((0, grince(.38), .34), (.36, cloche(720, .5, .09, ((1, 1), (1.72, .8), (2.65, .6), (3.9, .5))), .8), (.36, bas(bruit(.05), 1800) * dec(.05, .01), .8)))
+def cles(): return norme(salle(pose(*[(_g.uniform(0, .36), cloche(_g.uniform(3100, 6200), .3, .06, ((1, 1), (1.47, .7), (2.3, .4))), _g.uniform(.4, 1)) for _ in range(11)]), .3, .15))
+def neige(): return norme(pose(*[(_g.uniform(0, .14), bande(bruit(.03), 1200, 6500) * dec(.03, .006), _g.uniform(.4, 1)) for _ in range(16)], (0, bas(bruit(.12), 700) * dec(.12, .025), 1.6)))
+def confettis(): return norme(salle(pose((0, bas(bruit(.09), 2600) * dec(.09, .014), 2.4), (0, sinus(120 + 500 * np.exp(-T(.12) / .012)) * dec(.12, .03), .8), *[(.05 + _g.uniform(0, .8) ** 1.5, haut(bruit(.012), 4200) * dec(.012, .003), _g.uniform(.05, .3)) for _ in range(70)]), .4, .25))
+def frotte(d=.3): t = T(d); return norme(bande(sum(sinus((900 + 260 * np.sin(2 * np.pi * 3.2 * t) + 90 * np.sin(2 * np.pi * 31 * t)) * k) / k for k in range(1, 6)), 700, 5200) * bosse(d, .4))
+def mouette(): c = lambda d: (lambda t: bande(sum(sinus((1250 + 750 * np.sin(np.pi * np.minimum(t / d, 1)) ** .8) * k) / k for k in (1, 2, 3)), 900, 5200) * bosse(d, .25))(T(d)); return norme(salle(pose((0, c(.32), 1), (.4, c(.22), .7), (.68, c(.2), .5)), 1., .4))
+def eclair(): return norme(souffle(.2, 900, 6500))
+def cloche_ecole(): return norme(salle(pose(*[(i * .62, cloche(659.3, 1.6, .6, ((.5, .4), (1, 1), (1.19, .5), (1.5, .35), (2, .5), (2.74, .3))), 1 - i * .25) for i in range(2)]), 1.6, .5, 3000))
+
+
+# ------------------------------------------------------------ ambiances (durée libre)
+def _onde(d, f, ph=0.): return .5 + .5 * np.sin(2 * np.pi * f * T(d) + ph)
+def amb_rue(d):
+    g = np.random.default_rng(11); x = bas(haut(bruit(d, g), 120), 700) * (.7 + .3 * _onde(d, .13)) * .5; n = int(d / 1.15) + 1
+    for i in range(n):
+        t0 = g.uniform(0, max(d - .4, .01)); f0 = g.uniform(2700, 4300)
+        for j in range(int(g.integers(2, 5))):
+            q = T(.075); c = sinus(f0 * (1 + g.uniform(-.12, .16) * np.sin(np.pi * q / .075))) * np.sin(np.pi * q / .075) ** 1.5; a = int((t0 + j * .105) * SR); m = min(len(c), len(x) - a)
+            if m > 0: x[a:a + m] += c[:m] * g.uniform(.1, .3)
+    return x
+def amb_nuit(d): t = T(d); g = np.random.default_rng(12); x = bas(bruit(d, g), 420) * .35; gr = np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 27 * t) > .1) * (((t % 1.15) < .55)) * .05; return x + bande(gr, 3500, 5200) + vent(d) * .35
+def amb_piece(d): g = np.random.default_rng(13); return bas(bruit(d, g), 260) * .6 + bande(bruit(d, g), 300, 900) * .06
+def amb_soir(d):  # pièce calme, petit feu qui crépite
+    g = np.random.default_rng(14); x = bas(bruit(d, g), 240) * .5; k = haut(bruit(.01, g), 1500) * dec(.01, .002)
+    for a in g.integers(0, max(1, len(x) - 600), int(d * 5)): x[a:a + len(k)] += k * g.uniform(.1, .5)
+    return x
+def amb_mer(d): g = np.random.default_rng(15); t = T(d); e = (.5 + .5 * np.sin(2 * np.pi * t / 3.4 - .6)) ** 2; return bas(bruit(d, g), 900) * (.25 + e) * .9 + haut(bruit(d, g), 2500) * e ** 2 * .22
+def vent(d, graine=16): g = np.random.default_rng(graine); n = bruit(d, g); a = bande(n, 260, 520) * _onde(d, .21); b = bande(n, 480, 980) * _onde(d, .17, 2.1); return (a + b * .7) * 1.4
+def amb_neige(d): return vent(d, 18) * .6
+
+
+AMBIANCES = dict(rue=(amb_rue, -30), nuit=(amb_nuit, -31), piece=(amb_piece, -38), soir=(amb_soir, -36), mer=(amb_mer, -24), neige=(amb_neige, -32), vent=(vent, -30))
+_c = {}
+
+
+def fichier(n):
+    w = wave.open(os.path.join(ICI, 'sons', n + '.wav')); return np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(1) / 32768
+
+
+FICHIERS = {'pas_rue': ['step_concrete_0', 'step_concrete_1', 'step_concrete_2', 'step_concrete_3'], 'pas_bois': ['step_wood_0', 'step_wood_1', 'step_wood_2'], 'pas_carrelage': ['step_tile_0', 'step_tile_1', 'step_tile_2'], 'porte': ['door_close_1'], 'porte_ouvre': ['door_open_0'], 'tissu': ['cloth_0', 'cloth_1', 'cloth_2'], 'metal': ['metal_1'], 'metal_lourd': ['metal_heavy_0'], 'toc': ['wood_knock_1'], 'assiette': ['plate_2'], 'choc': ['hit_soft_1']}
+
+
+def son(nom, i=0, **o):
+    """rend un bruitage par son nom ; i fait varier les pas"""
+    if nom in FICHIERS: l = FICHIERS[nom]; return norme(fichier(l[i % len(l)]))
+    k = nom + repr(sorted(o.items()))
+    if k not in _c:
+        f = globals().get(nom)
+        if f is None: raise KeyError('bruitage inconnu : ' + nom)
+        _c[k] = f(**o)
+    return _c[k]
+
+
+if __name__ == '__main__':  # python3 bruits.py : essaie tous les sons
+    import inspect
+    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole'.split():
+        x = son(n); assert np.isfinite(x).all() and .5 < np.abs(x).max() <= 1, n; print(f'{n:13s} {len(x) / SR:.2f} s')
+    for n, (f, v) in AMBIANCES.items(): x = f(6.); assert np.isfinite(x).all(), n; print(f'ambiance {n:7s} rms {20 * np.log10(np.sqrt((x ** 2).mean())):.1f} dB')
+    for n in FICHIERS: son(n)

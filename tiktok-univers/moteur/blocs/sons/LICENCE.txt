@@ -1,0 +1,2 @@
+Ces fichiers viennent des packs « Impact Sounds » et « RPG Audio » de Kenney (kenney.nl), licence CC0 1.0 (domaine public).
+Tous les autres bruitages de la série sont fabriqués par bruits.py.

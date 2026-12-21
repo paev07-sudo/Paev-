@@ -1,0 +1,85 @@
+# Moteur « blocs » — « Dans ma ville » en 3D façon jeu de construction
+
+Moteur maison (three.js, sans carte graphique). Personnages en blocs arrondis, visages dessinés, décors, caméra de cinéma
+(gros plans, flou d'arrière-plan, lumière qui change avec l'émotion), sous-titres un mot à la fois, voix à plusieurs, bruitages.
+Tout est original : aucun avatar, logo ou fichier d'un jeu existant.
+
+```
+bash tiktok-univers/moteur/blocs/installer.sh                      # une fois par machine
+bash tiktok-univers/moteur/blocs/produire.sh tiktok-univers/blocs/NNN-titre   # tout, relançable (≈ 45 min à 1 h 15)
+```
+
+## Fichiers d'un épisode (`tiktok-univers/blocs/NNN-titre/`)
+
+| fichier | rôle |
+|---|---|
+| `texte.txt` | le récit, découpé en plans : **à écrire en premier** |
+| `episode.js` | personnages, un plan d'image par repère du texte, bruitages |
+| `timings.json`, `voix.wav` | fabriqués par `voix.py` |
+| `prises/`, `rendu/` | fabriqués (ignorés par git) |
+
+### `texte.txt`
+
+`{plan}` ouvre un plan (placé juste avant le mot où l'image change) · `{+repere}` note un instant · `[0.5]` = silence ·
+`nom:` en début de ligne = un personnage parle. En-tête : `@nom voix vitesse=1.1 hauteur=-2 emotion=0.6 volume=1 pause=0.1`.
+Voix : `02` (narrateur Chatterbox, timbre Pierre), `04` (Pierre en Piper, rapide), `02-siwis` (dame), `02-jessica` (femme),
+`02-gilles` (homme) ; `hauteur` (demi-tons) vieillit ou rajeunit. Enfant : `02-jessica hauteur=4`.
+
+```
+python3 voix.py <episode> --brouillon   # instantané, pour caler les images
+python3 voix.py <episode>               # vraie voix (≈ 30 s par phrase), les prises ratées sont refaites toutes seules
+```
+
+### `episode.js`
+
+```js
+export default {
+  persos: { lea: { taille: .74, tete: 1.24, peau: '#c98956', cheveux: { type: 'boucles', couleur: '#3a2218' }, haut: { type: 'pull', couleur: '#ffb52e' }, bas: '#3d6cc0', access: ['noeud'] } },
+  plans: { nom_du_plan: s => ({ decor: 'rue', amb: 'jour', cam: {...}, jeu: {...}, objets: {...}, lampes: [...], etal: {...}, st: .8 }) },
+  sons: { nom_du_plan: s => [['magie', s.e('repere'), .8]] },
+};
+```
+`s.d` = durée du plan, `s.e('repere')` = instant d'un `{+repere}` dans le plan, `s.voix('nom')` = bouche qui suit la voix.
+
+- **cam** : `{ sur: 'lea', plan: 'gros', a: 12, e: 2, x: .6, c: .4 }` — plans `tres_gros gros poitrine moyen plein large tres_large` ;
+  `a` angle autour du personnage, `e` plongée (+) ou contre-plongée (−), `x`/`c` place de la tête dans l'image (0 à 1), `p` taille de la tête.
+  Ou caméra libre : `{ de: [x,y,z], vers: [x,y,z], de2, vers2, fov, ouv, foyer: 'lea' }` (`ouv` = flou, 6 à 16).
+  Communs : `coup: .12` (petit zoom d'arrivée), `mouv: { av: .08, orb: 6 }`, `secousse: [[instant, force]]`, `roulis`.
+- **jeu** : `{ lea: { pos, rot, poses: [[0,'repos'],[.4,'saute']], mimes: [[0,'neutre'],[.4,'joie']], vers: 'autre'|'objet'|'camera', versF: .6, voix: s.voix('lea') } }`.
+  `mouv: t => ({ pos, rot })` pour se déplacer. Mains guidées : `{ base: 'repos', md: [x,y,z], cd: [coude] }`.
+- **objets** : `{ v: ['velo', { noeud: true }, { pos, rot: [degrés], ech, mouv: t => ({...}) }] }` ou tenu : `{ tenu: 'lea.d' }` (`.g`, `.d`, `.deux`).
+- **etal** : `{ sat: .8, vign: .5 }` pour refroidir une image triste. **st** : hauteur du sous-titre (.635 par défaut, .8 si un texte est à l'image).
+
+**Ambiances** : jour matin dore crepuscule nuit orage interieur interieur_froid interieur_soir souvenir (flash-back rêveur).
+**Décors** : rue({nuit, neige, graine, boutiques}) ecole({nuit}) boulangerie boutique({nom, panneau}) cuisine({nuit, fete, boite, table, lampe}) salon chambre docteur chateau plage studio.
+**Mimiques** : neutre content joie rire doux surpris choc triste pleure emu colere cri inquiet peur malin blase dort gene confus perdu concentre parle.
+**Poses** : repos droit hanches bras_croises fier pointe pointe_g pointe_haut tend tend_g tend_deux porte porte_haut lit coeur joues tete_mains pense bouche sursaut recule hausse bras_ouverts victoire poing triste penche caresse vieux canne accroupi genoux assis assis_droit assis_lit assis_table assis_raconte assis_triste couche couche_bras marche marche_vite court traine marche_porte petits_pas salue parle saute tremble danse rit sanglote tape non_doigt tempe tempe_sort tient_orbe donne lance lance2 guidon assis_sol sol_raconte calin calin_haut enlace.
+**Cheveux** : court ras frange epis boucles afro carre long couettes queue chignon chauve tresses pointe houppe.
+**Têtes** : toque hautdeforme casquette bonnet beret couronne kepi paille fete serretete lunettes soleil moustache barbe bouc boucles_oreilles noeud_cheveux casque.
+**Corps** : echarpe noeud tablier echarpe_maire sac stethoscope collier badge cape ventre. **Hauts** : tshirt pull chemise salopette veste manteau blouse costume gilet robe.
+**Objets** : souvenir baguette miche croissant donut gateau tasse assiette boite_biscuits biscuit ticket papier paquet velo telescope chien ballon voiture pancarte terminal caisse tableau_cadre table chaise fauteuil lit lampe lampadaire arbre sapin buisson banc nuage bulle etincelles confettis guirlande canne main billet boule_neige flocons dedans cles poele crepe.
+**Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent`.
+Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { nom: (g, o) => ({ amb }) }` (importer `/src/outils.js`).
+
+## Vérifier avant le rendu complet
+
+```
+node rendu.mjs <episode> planche --u .1,.5,.95 --cols 9 --vw 222      # toutes les images clés -> rendu/planche-N.jpg
+node rendu.mjs <episode> planche --plans a,b --u 0,.12,.25,.37,.5,.62,.75,.87,1 --nom mouv   # le mouvement d'un plan
+node rendu.mjs <episode> image --plan nom --u .5 --f essai.jpg        # une image en 1080x1920
+```
+À corriger : visage coupé ou caché par les cheveux d'un autre, objet important derrière le sous-titre, texte illisible, personnage de dos sans raison.
+Angles utiles : personnages tournés de 15 à 35° vers la caméra ; à deux, ≥ 0,7 m entre les têtes.
+
+## Le rendu
+
+≈ 0,7 s par image (4 cœurs, rien d'autre en cours), 30 images/s : ≈ 35 à 45 min pour 90 s. Le rendu **reprend** où il s'est arrêté.
+Toujours le lancer en tâche de fond suivie (la machine s'endort quand la conversation est inactive).
+
+## Droits
+
+Code et modèles 3D : maison. Police Poppins (OFL). Bruitages : calculés, sauf `sons/` (Kenney, CC0).
+Voix de synthèse : Chatterbox (MIT) et Piper (MIT). Données d'entraînement des timbres : « gilles » CC0 ;
+« pierre » et « jessica » (upmc-pierre-data / upmc-jessica-data, MaryTTS) **CC BY-SA 4.0** ; « siwis » (corpus SIWIS, Université d'Édimbourg)
+**CC BY 4.0**. Créditer ces trois sources partout où les voix ou les modèles sont redistribués (kit, page « crédits »).
+Pas de musique dans le fichier : le son de TikTok s'ajoute dans l'application.
