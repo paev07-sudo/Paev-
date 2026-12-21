@@ -1,0 +1,1270 @@
+{
+ "titre": "Tchiki brr",
+ "voix": "04",
+ "cast": {
+  "lily": "lily",
+  "milo": "milo",
+  "ben": "ben",
+  "zoe": "zoe",
+  "pizza": "pizza_guy",
+  "directeur": "principal",
+  "docteur": "doctor",
+  "cantine": "lunchlady",
+  "jax": "jax",
+  "nora": "nora",
+  "theo": "theo",
+  "maire": "mayor",
+  "mamie": "grandma"
+ },
+ "beats": [
+  {
+   "text": "Dans ma ville, chaque tchiki brr fait baisser la température d'un degré.",
+   "set": "school_front",
+   "place": {
+    "ben": [
+     -9,
+     1.5,
+     -90
+    ],
+    "zoe": [
+     6.5,
+     -2,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "run",
+     "to": [
+      -3,
+      2
+     ],
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "tchiki",
+     "at": "@tchiki",
+     "until": "@température"
+    },
+    {
+     "who": "ben",
+     "do": "fall",
+     "at": "@baisser",
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "slide",
+     "at": "@baisser+0.1",
+     "dist": 2
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "on": "ben",
+     "size": "wide",
+     "height": "chest",
+     "az": -30,
+     "at": 0
+    },
+    {
+     "on": "zoe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@tchiki"
+    },
+    {
+     "on": "ben",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": "@baisser"
+    }
+   ],
+   "signs": [
+    {
+     "text": "-1°",
+     "show": "@degré",
+     "color": "#7dd3fc",
+     "size": 0.55,
+     "over": "zoe"
+    }
+   ]
+  },
+  {
+   "text": "Le livreur de pizza? Tchiki brr.",
+   "set": "driveway",
+   "place": {
+    "pizza": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pizza",
+     "do": "hold",
+     "item": "pizza_slice",
+     "at": 0,
+     "until": "@tchiki"
+    },
+    {
+     "who": "pizza",
+     "do": "tchiki",
+     "at": "@tchiki",
+     "dur": 1.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "pizza",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "-2°",
+     "show": "@tchiki",
+     "color": "#7dd3fc",
+     "size": 0.55,
+     "over": "pizza"
+    }
+   ]
+  },
+  {
+   "text": "Le directeur? Tchiki brr.",
+   "set": "school_hall",
+   "place": {
+    "directeur": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "directeur",
+     "do": "tchiki",
+     "at": "@tchiki",
+     "dur": 1.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "directeur",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "-3°",
+     "show": "@tchiki",
+     "color": "#7dd3fc",
+     "size": 0.55,
+     "over": "directeur"
+    }
+   ]
+  },
+  {
+   "text": "Même le docteur. Tchiki brr.",
+   "set": "doctor_office",
+   "place": {
+    "docteur": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "docteur",
+     "do": "tchiki",
+     "at": "@tchiki",
+     "dur": 1.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "docteur",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "-4°",
+     "show": "@tchiki",
+     "color": "#7dd3fc",
+     "size": 0.55,
+     "over": "docteur"
+    }
+   ]
+  },
+  {
+   "text": "Moi, c'est Lily, et je déteste le froid.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "wave",
+     "at": "@lily"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "cover",
+     "at": "@déteste",
+     "face": "angry",
+     "keep": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": "@déteste"
+    }
+   ]
+  },
+  {
+   "text": "Mon petit frère Milo, lui, adore ça.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -3.5,
+     0.5,
+     10
+    ],
+    "milo": [
+     3,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "joy",
+     "at": "@milo"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "tada",
+     "at": "@adore"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "lily",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@adore"
+    }
+   ]
+  },
+  {
+   "text": "Tchiki brr! Tchiki brr! Tchiki brr!",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -3.5,
+     0.5,
+     10
+    ],
+    "milo": [
+     3,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "tchiki",
+     "at": 0,
+     "until": "@brr#3"
+    },
+    {
+     "who": "lily",
+     "do": "shock",
+     "at": "@tchiki#2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": [
+      "lily",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@tchiki#3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "-10°",
+     "show": "@brr#3",
+     "color": "#38bdf8",
+     "size": 0.55,
+     "over": "milo"
+    }
+   ]
+  },
+  {
+   "text": "Au petit-déjeuner, le lait a gelé.",
+   "set": "dining_room",
+   "place": {
+    "lily": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "hold",
+     "item": "mug",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "shock",
+     "at": "@gelé"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "@gelé"
+    }
+   ]
+  },
+  {
+   "text": "À la cantine, la purée a gelé.",
+   "set": "cafeteria",
+   "place": {
+    "cantine": [
+     0,
+     0.5,
+     0
+    ],
+    "lily": [
+     4.8,
+     0.8,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "cantine",
+     "do": "hold",
+     "item": "tray",
+     "at": 0
+    },
+    {
+     "who": "cantine",
+     "do": "tchiki",
+     "at": "@gelé",
+     "dur": 1.0
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "@gelé"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "cantine",
+      "lily"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "À la récré, tout le monde glissait.",
+   "set": "park",
+   "place": {
+    "jax": [
+     -9,
+     1.5,
+     -90
+    ],
+    "nora": [
+     5.5,
+     0.5,
+     0
+    ],
+    "theo": [
+     1,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "run",
+     "to": [
+      -3.5,
+      1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "fall",
+     "at": "@monde"
+    },
+    {
+     "who": "jax",
+     "do": "slide",
+     "at": "@monde+0.1",
+     "dist": 1.5
+    },
+    {
+     "who": "nora",
+     "do": "fall_back",
+     "at": "@glissait"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "jax",
+     "size": "wide",
+     "height": "chest",
+     "az": -20,
+     "at": 0
+    },
+    {
+     "on": "jax",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "at": "@monde"
+    },
+    {
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@glissait"
+    }
+   ]
+  },
+  {
+   "text": "Il faisait moins vingt, et on était seulement mardi.",
+   "set": "park",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "tchiki",
+     "at": 0,
+     "dur": 1.6,
+     "face": "worried"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "-20°",
+     "show": "@vingt",
+     "color": "#38bdf8",
+     "size": 0.55,
+     "over": "lily"
+    }
+   ]
+  },
+  {
+   "text": "Alors j'ai trouvé la seule chose plus forte qu'un tchiki brr.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "think",
+     "at": "@trouvé"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "smug",
+     "at": "@forte"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": "@forte"
+    }
+   ]
+  },
+  {
+   "text": "Un huss.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "HUSS !",
+     "show": 0,
+     "color": "#facc15",
+     "size": 0.45,
+     "over": "lily"
+    }
+   ]
+  },
+  {
+   "text": "Chaque huss remonte la température d'un degré.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": "@huss"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "happy",
+     "at": "@degré"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "+1°",
+     "show": "@degré",
+     "color": "#ff6b4a",
+     "size": 0.55,
+     "over": "lily"
+    }
+   ]
+  },
+  {
+   "text": "Problème: Milo faisait dix tchiki brr par minute.",
+   "set": "driveway",
+   "place": {
+    "milo": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "tchiki",
+     "at": "@milo",
+     "until": "@minute"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "milo",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": "@dix"
+    }
+   ]
+  },
+  {
+   "text": "Alors moi, je faisais dix huss par minute.",
+   "set": "driveway",
+   "place": {
+    "lily": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": "@faisais"
+    },
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": "@huss"
+    },
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": "@minute"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Tchiki brr! Huss! Tchiki brr! Huss!",
+   "set": "park",
+   "place": {
+    "lily": [
+     -3.5,
+     0.5,
+     15
+    ],
+    "milo": [
+     3.5,
+     0.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "tchiki",
+     "at": 0,
+     "dur": 0.6
+    },
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": "@huss"
+    },
+    {
+     "who": "milo",
+     "do": "tchiki",
+     "at": "@tchiki#2",
+     "dur": 0.6
+    },
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": "@huss#2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "lily",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@tchiki#2"
+    },
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@huss#2"
+    }
+   ]
+  },
+  {
+   "text": "Toute la ville est venue regarder.",
+   "set": "park",
+   "place": {
+    "lily": [
+     -3.5,
+     1.5,
+     15
+    ],
+    "milo": [
+     3.5,
+     1.5,
+     -15
+    ],
+    "maire": [
+     0,
+     -4,
+     0
+    ],
+    "mamie": [
+     -7,
+     -2,
+     10
+    ],
+    "pizza": [
+     9.5,
+     -1,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "maire",
+     "do": "face",
+     "face": "shock",
+     "at": "@ville"
+    },
+    {
+     "who": "mamie",
+     "do": "wave",
+     "at": "@venue"
+    },
+    {
+     "who": "pizza",
+     "do": "point",
+     "xy": [
+      0,
+      1.5
+     ],
+     "at": "@regarder"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "mamie",
+      "maire",
+      "pizza"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Au bout d'une heure, Milo était tout rouge.",
+   "set": "park",
+   "place": {
+    "milo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "tchiki",
+     "at": 0,
+     "until": "@heure"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "worried",
+     "at": "@rouge"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "@rouge"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Il a ouvert la bouche, et rien n'est sorti.",
+   "set": "park",
+   "place": {
+    "milo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "shock",
+     "at": "@bouche"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "@rien",
+     "face": "confused"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "milo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Il ne me restait qu'un huss à faire.",
+   "set": "park",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "smug",
+     "at": "@restait"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": "@huss"
+    }
+   ],
+   "signs": [
+    {
+     "text": "-1°",
+     "show": 0,
+     "color": "#38bdf8",
+     "size": 0.55,
+     "over": "lily"
+    }
+   ]
+  },
+  {
+   "text": "Huss!",
+   "set": "park",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "huss",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "0°",
+     "show": 0,
+     "color": "#facc15",
+     "size": 0.5,
+     "over": "lily"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w0",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Zéro degré pile, et toute la ville a applaudi.",
+   "set": "park",
+   "place": {
+    "lily": [
+     0,
+     1.5,
+     0
+    ],
+    "maire": [
+     -4,
+     -1,
+     10
+    ],
+    "mamie": [
+     4,
+     -1,
+     -10
+    ],
+    "milo": [
+     8.5,
+     -2,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "pose",
+     "pose": "tada",
+     "at": "@pile",
+     "face": "joy"
+    },
+    {
+     "who": "maire",
+     "do": "pose",
+     "pose": "tada",
+     "at": "@applaudi"
+    },
+    {
+     "who": "mamie",
+     "do": "danse",
+     "at": "@ville",
+     "until": "@applaudi+0.8"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "angry",
+     "at": "@zéro"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "maire",
+      "lily",
+      "mamie"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@applaudi"
+    }
+   ]
+  },
+  {
+   "text": "Le soir, Milo m'a chuchoté: tchiki.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -3,
+     0.5,
+     15
+    ],
+    "milo": [
+     3,
+     0.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "smug",
+     "at": "@chuchoté"
+    },
+    {
+     "who": "milo",
+     "do": "tchiki",
+     "at": "@tchiki",
+     "dur": 0.8
+    },
+    {
+     "who": "lily",
+     "do": "shock",
+     "at": "@tchiki"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "lily",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "lily",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": "@tchiki"
+    }
+   ]
+  }
+ ]
+}
