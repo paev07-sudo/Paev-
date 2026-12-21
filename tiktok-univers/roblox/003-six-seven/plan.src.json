@@ -1,0 +1,1191 @@
+{
+ "titre": "Six seven",
+ "voix": "04",
+ "cast": {
+  "noe": "kai",
+  "mia": "mia",
+  "jax": "jax",
+  "boulangere": "lunchlady",
+  "facteur": "fogg",
+  "mamie": "grandma",
+  "maitresse": "teacher",
+  "docteur": "doctor",
+  "papa": "dad",
+  "maman": "mom",
+  "maire": "mayor",
+  "theo": "theo"
+ },
+ "beats": [
+  {
+   "text": "Dans ma ville, si quelqu'un dit six seven et que tu ne fais pas le geste, tu tombes.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     -9,
+     0.8,
+     -90
+    ],
+    "mia": [
+     4.5,
+     -2,
+     -20
+    ],
+    "theo": [
+     8.5,
+     -1,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "run",
+     "to": [
+      -2.5,
+      1.8
+     ],
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "six_seven",
+     "at": "@six",
+     "until": "@tombes"
+    },
+    {
+     "who": "theo",
+     "do": "six_seven",
+     "at": "@seven",
+     "until": "@tombes"
+    },
+    {
+     "who": "jax",
+     "do": "fall",
+     "at": "@tombes",
+     "face": "shock"
+    }
+   ],
+   "signs": [
+    {
+     "text": "6 7",
+     "over": "mia",
+     "show": "@six",
+     "hide": "@geste",
+     "color": "#facc15",
+     "size": 0.55
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "on": "jax",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "at": 0,
+     "follow": true
+    },
+    {
+     "on": [
+      "mia",
+      "theo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@six"
+    },
+    {
+     "on": "jax",
+     "size": "wide",
+     "height": "ground",
+     "az": -35,
+     "at": "@tu#2"
+    }
+   ]
+  },
+  {
+   "text": "La boulangère? Six seven.",
+   "set": "cafeteria",
+   "place": {
+    "boulangere": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boulangere",
+     "do": "six_seven",
+     "at": "@six",
+     "dur": 1.2
+    }
+   ],
+   "life": [
+    1,
+    1
+   ]
+  },
+  {
+   "text": "Le facteur? Six seven.",
+   "set": "driveway",
+   "place": {
+    "facteur": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "facteur",
+     "do": "six_seven",
+     "at": "@six",
+     "dur": 1.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Même mamie. Six seven.",
+   "set": "park",
+   "place": {
+    "mamie": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mamie",
+     "do": "six_seven",
+     "at": "@six",
+     "dur": 1.2,
+     "face": "joy"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Moi, c'est Noé, et mes bras ne savent faire qu'une chose.",
+   "set": "school_front",
+   "place": {
+    "noe": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "noe",
+     "do": "wave",
+     "at": "@noé"
+    },
+    {
+     "who": "noe",
+     "do": "face",
+     "face": "worried",
+     "at": "@bras"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "on": "noe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "noe",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "at": "w5"
+    }
+   ]
+  },
+  {
+   "text": "Huss!",
+   "set": "school_front",
+   "place": {
+    "noe": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "noe",
+     "do": "huss",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w0",
+     0.5
+    ]
+   ],
+   "signs": [
+    {
+     "text": "HUSS !",
+     "over": "noe",
+     "show": "w0",
+     "color": "#facc15",
+     "size": 0.55
+    }
+   ],
+   "shots": [
+    {
+     "on": "noe",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Et huss, ça ne compte pas.",
+   "set": "school_front",
+   "place": {
+    "noe": [
+     -1.5,
+     0.8,
+     0
+    ],
+    "mia": [
+     3.5,
+     -1.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@compte"
+    },
+    {
+     "who": "noe",
+     "do": "fall",
+     "at": "@pas"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "on": [
+      "noe",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "À l'école? Par terre.",
+   "set": "school_hall",
+   "place": {
+    "noe": [
+     -2,
+     0.5,
+     30
+    ],
+    "maitresse": [
+     2.5,
+     0.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "maitresse",
+     "do": "six_seven",
+     "at": 0,
+     "dur": 1.0
+    },
+    {
+     "who": "noe",
+     "do": "fall",
+     "at": "@terre"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Chez le docteur? Par terre.",
+   "set": "doctor_office",
+   "place": {
+    "noe": [
+     -1.5,
+     0.5,
+     20
+    ],
+    "docteur": [
+     2.5,
+     0.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "docteur",
+     "do": "six_seven",
+     "at": 0,
+     "dur": 1.0
+    },
+    {
+     "who": "noe",
+     "do": "fall",
+     "at": "@terre"
+    }
+   ]
+  },
+  {
+   "text": "Au repas de famille? Par terre, dans la purée.",
+   "set": "dining_room",
+   "place": {
+    "noe": [
+     0,
+     1.5,
+     0
+    ],
+    "papa": [
+     -4.5,
+     1.5,
+     20
+    ],
+    "maman": [
+     4.5,
+     1.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "papa",
+     "do": "six_seven",
+     "at": 0,
+     "dur": 1.2
+    },
+    {
+     "who": "maman",
+     "do": "six_seven",
+     "at": "@famille",
+     "dur": 1.0
+    },
+    {
+     "who": "noe",
+     "do": "fall",
+     "at": "@terre"
+    }
+   ]
+  },
+  {
+   "text": "Un jour, le maire a annoncé un grand discours au parc.",
+   "set": "park",
+   "place": {
+    "maire": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maire",
+     "do": "wave",
+     "at": "@maire"
+    },
+    {
+     "who": "maire",
+     "do": "pose",
+     "pose": "tada",
+     "at": "@discours",
+     "face": "happy"
+    }
+   ],
+   "signs": [
+    {
+     "text": "GRAND DISCOURS",
+     "over": "maire",
+     "show": "@discours",
+     "color": "#facc15",
+     "size": 0.55
+    }
+   ],
+   "life": [
+    3,
+    2
+   ]
+  },
+  {
+   "text": "Soixante-sept fois six seven dans le même discours.",
+   "set": "park",
+   "place": {
+    "maire": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maire",
+     "do": "six_seven",
+     "at": "@six",
+     "dur": 1.4
+    }
+   ],
+   "signs": [
+    {
+     "text": "67 FOIS",
+     "over": "maire",
+     "show": 0,
+     "color": "#ff6b4a",
+     "size": 0.55
+    }
+   ],
+   "life": [
+    3,
+    2
+   ],
+   "shots": [
+    {
+     "on": "maire",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "maire",
+     "size": "close",
+     "height": "chest",
+     "az": -20,
+     "at": "w3"
+    }
+   ]
+  },
+  {
+   "text": "Pour moi, ça faisait soixante-sept chutes.",
+   "set": "bedroom",
+   "place": {
+    "noe": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "noe",
+     "do": "shock",
+     "at": "@soixante-sept"
+    },
+    {
+     "who": "noe",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "@chutes",
+     "face": "worried"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Alors j'ai lu le règlement de la ville jusqu'à la dernière ligne.",
+   "set": "bedroom",
+   "place": {
+    "noe": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "noe",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "noe",
+     "do": "face",
+     "face": "confused",
+     "at": "@règlement"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": "noe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "noe",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": "@règlement"
+    }
+   ]
+  },
+  {
+   "text": "Celui qui danse est protégé.",
+   "set": "bedroom",
+   "place": {
+    "noe": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "noe",
+     "do": "face",
+     "face": "smug",
+     "at": "@danse"
+    },
+    {
+     "who": "noe",
+     "do": "danse",
+     "at": "@protégé",
+     "dur": 1.2
+    }
+   ],
+   "signs": [
+    {
+     "text": "QUI DANSE EST PROTÉGÉ",
+     "over": "noe",
+     "show": "@danse",
+     "color": "#facc15",
+     "size": 0.44
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Le jour du discours, le maire a pris le micro.",
+   "set": "park",
+   "place": {
+    "maire": [
+     0,
+     -4,
+     0
+    ],
+    "noe": [
+     -9,
+     2,
+     10
+    ],
+    "mia": [
+     -3.5,
+     1.5,
+     0
+    ],
+    "mamie": [
+     3.5,
+     1.5,
+     0
+    ],
+    "facteur": [
+     7.5,
+     1.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "maire",
+     "do": "pose",
+     "pose": "point",
+     "at": "@micro",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "maire",
+      "mia",
+      "mamie"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "maire",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@maire"
+    }
+   ]
+  },
+  {
+   "text": "Six seven!",
+   "set": "park",
+   "place": {
+    "maire": [
+     0,
+     -4,
+     0
+    ],
+    "mia": [
+     -3.5,
+     1.5,
+     0
+    ],
+    "mamie": [
+     3.5,
+     1.5,
+     0
+    ],
+    "facteur": [
+     7.5,
+     1.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "maire",
+     "do": "six_seven",
+     "at": 0,
+     "dur": 1.2
+    },
+    {
+     "who": "mia",
+     "do": "six_seven",
+     "at": "w0+0.1",
+     "dur": 1.2
+    },
+    {
+     "who": "mamie",
+     "do": "six_seven",
+     "at": "w0+0.15",
+     "dur": 1.2
+    },
+    {
+     "who": "facteur",
+     "do": "six_seven",
+     "at": "w0+0.05",
+     "dur": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "maire",
+      "mia",
+      "mamie"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Et moi, j'ai dansé.",
+   "set": "park",
+   "place": {
+    "noe": [
+     -9,
+     2,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "noe",
+     "do": "danse",
+     "at": 0,
+     "until": "@dansé+0.6"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "on": "noe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Six seven, six seven, six seven!",
+   "set": "park",
+   "place": {
+    "maire": [
+     0,
+     -4,
+     0
+    ],
+    "noe": [
+     -9,
+     2,
+     10
+    ],
+    "mia": [
+     -3.5,
+     1.5,
+     0
+    ],
+    "mamie": [
+     3.5,
+     1.5,
+     0
+    ],
+    "facteur": [
+     7.5,
+     1.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "maire",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@seven#3"
+    },
+    {
+     "who": "mia",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@seven#3"
+    },
+    {
+     "who": "mamie",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@seven#3"
+    },
+    {
+     "who": "facteur",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@seven#3"
+    },
+    {
+     "who": "noe",
+     "do": "danse",
+     "at": 0,
+     "until": "@seven#3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "maire",
+      "mia",
+      "mamie"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "noe",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": "@six#2"
+    },
+    {
+     "on": [
+      "mia",
+      "mamie"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@six#3"
+    }
+   ]
+  },
+  {
+   "text": "Au bout de vingt fois, tout le monde avait mal aux bras.",
+   "set": "park",
+   "place": {
+    "mia": [
+     -4,
+     0.5,
+     10
+    ],
+    "mamie": [
+     0,
+     1,
+     0
+    ],
+    "facteur": [
+     4,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@monde"
+    },
+    {
+     "who": "mamie",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@monde"
+    },
+    {
+     "who": "facteur",
+     "do": "six_seven",
+     "at": 0,
+     "until": "@monde"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "worried",
+     "at": "@mal"
+    },
+    {
+     "who": "mamie",
+     "do": "face",
+     "face": "worried",
+     "at": "@mal"
+    },
+    {
+     "who": "facteur",
+     "do": "face",
+     "face": "worried",
+     "at": "@bras"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "mamie",
+      "facteur"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Les bras sont tombés, et donc tout le monde est tombé.",
+   "set": "park",
+   "place": {
+    "mia": [
+     -4,
+     0.5,
+     10
+    ],
+    "mamie": [
+     0,
+     1,
+     0
+    ],
+    "facteur": [
+     4,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "fall",
+     "at": "@tout"
+    },
+    {
+     "who": "mamie",
+     "do": "fall_back",
+     "at": "@monde"
+    },
+    {
+     "who": "facteur",
+     "do": "fall",
+     "at": "@tombé"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "mamie",
+      "facteur"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "mamie",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@monde"
+    }
+   ]
+  },
+  {
+   "text": "Même le maire.",
+   "set": "park",
+   "place": {
+    "maire": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maire",
+     "do": "fall",
+     "at": "@maire",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Il ne restait que moi, debout, en train de danser.",
+   "set": "park",
+   "place": {
+    "noe": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     -4.5,
+     2,
+     0
+    ],
+    "facteur": [
+     4.5,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "lie",
+     "at": 0,
+     "x": -4.5,
+     "y": 2,
+     "yaw": 80
+    },
+    {
+     "who": "facteur",
+     "do": "lie",
+     "at": 0,
+     "x": 4.5,
+     "y": 2.5,
+     "yaw": -80
+    },
+    {
+     "who": "noe",
+     "do": "danse",
+     "at": "@moi"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "on": [
+      "noe",
+      "mia",
+      "facteur"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0
+    },
+    {
+     "on": "noe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": "@danser"
+    }
+   ]
+  },
+  {
+   "text": "Le lendemain, nouvelle règle dans ma ville.",
+   "set": "school_front",
+   "place": {
+    "noe": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "noe",
+     "do": "face",
+     "face": "smug",
+     "at": "@règle"
+    }
+   ],
+   "signs": [
+    {
+     "text": "NOUVELLE RÈGLE",
+     "over": "noe",
+     "show": "@nouvelle",
+     "color": "#ff6b4a",
+     "size": 0.55
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Si quelqu'un dit six seven, tu fais huss.",
+   "set": "school_front",
+   "place": {
+    "noe": [
+     0,
+     0.8,
+     0
+    ],
+    "mia": [
+     -3.5,
+     0.3,
+     20
+    ],
+    "jax": [
+     3.5,
+     0.3,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "huss",
+     "at": "@huss"
+    },
+    {
+     "who": "jax",
+     "do": "huss",
+     "at": "@huss+0.05"
+    },
+    {
+     "who": "noe",
+     "do": "huss",
+     "at": "@huss"
+    }
+   ],
+   "signs": [
+    {
+     "text": "HUSS !",
+     "over": "noe",
+     "show": "@huss",
+     "color": "#facc15",
+     "size": 0.55
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  }
+ ]
+}
