@@ -1,0 +1,650 @@
+{
+ "titre": "Le ficus de Gaspard",
+ "registre": "rires",
+ "voix": "04",
+ "emotion": 0.6,
+ "motsCles": [
+  "mensonge",
+  "ficus",
+  "plante",
+  "pousser",
+  "poussé",
+  "gaspard",
+  "lucie",
+  "beau",
+  "délicieux",
+  "plafond",
+  "cheminée"
+ ],
+ "phrases": [
+  "Dans ma ville, chaque mensonge fait pousser la plante la plus proche.",
+  "Un petit mensonge, un centimètre. Un gros mensonge, une branche entière.",
+  "Alors l'agence immobilière ressemble à une forêt tropicale.",
+  "À l'école, le lundi matin, on ne voit plus le tableau. Les chiens ont encore mangé les devoirs.",
+  "Et le fleuriste ne vend rien. Il demande juste aux clients si sa coupe de cheveux lui va bien.",
+  "Moi, c'est Gaspard. Trente-huit ans, comptable. Et je ne sais pas mentir.",
+  "Dans notre salon, il y a un ficus. Il fait la taille d'une tasse depuis dix ans.",
+  "Ma femme Lucie rêve d'un jardin d'hiver.",
+  "Pour son anniversaire, j'ai voulu lui offrir une jungle.",
+  "Alors je me suis entraîné. Tous les soirs, devant le ficus.",
+  "« J'ai gagné un concours de danse. » Rien.",
+  "« Je parle couramment le japonais. » Une feuille est tombée. Par pitié.",
+  "Le jour de l'anniversaire, le ficus faisait toujours la taille d'une tasse.",
+  "J'ai avoué à Lucie : « Je voulais te mentir. Je n'y arrive pas. »",
+  "Lucie a regardé le ficus. Puis elle m'a regardé, moi.",
+  "« Gaspard, en dix ans, il n'a jamais poussé. Pas d'un millimètre. »",
+  "« Et tous les matins, je te dis que tu es beau. »",
+  "Il m'a fallu une seconde. Puis j'ai rougi jusqu'aux oreilles.",
+  "Ensuite, elle a goûté mon gâteau. Elle a dit : « Délicieux. »",
+  "Le ficus a traversé le plafond.",
+  "Dans ma ville, chaque mensonge fait pousser une plante. Chez nous, il n'y en a qu'une. Elle sort par la cheminée."
+ ],
+ "silences": [
+  14,
+  19
+ ],
+ "personnages": {
+  "gaspard": {
+   "age": "adulte",
+   "haut": "#4a7bb7",
+   "haut2": "#ffffff",
+   "bas": "#3b3b45",
+   "cheveux": "#6b4a2e",
+   "cheveux2": "#8a6440",
+   "coiffure": "mess",
+   "tenue": "shirt",
+   "silhouette": "slim",
+   "lunettes": true
+  },
+  "lucie": {
+   "age": "adulte",
+   "haut": "#c94f6d",
+   "cheveux": "#1e1410",
+   "cheveux2": "#3a2418",
+   "coiffure": "curly",
+   "tenue": "dress",
+   "silhouette": "average"
+  },
+  "agent": {
+   "age": "adulte",
+   "haut": "#e0b040",
+   "haut2": "#ffffff",
+   "bas": "#2a2a2a",
+   "cheveux": "#101010",
+   "coiffure": "side",
+   "tenue": "vest",
+   "silhouette": "tall",
+   "accessoires": [
+    "sunglasses"
+   ]
+  },
+  "eleve": {
+   "age": "enfant",
+   "haut": "#3fa36b",
+   "haut2": "#ffffff",
+   "bas": "#384a70",
+   "cheveux": "#e0b060",
+   "cheveux2": "#f0c878",
+   "coiffure": "spiky",
+   "tenue": "stripes"
+  },
+  "fleuriste": {
+   "age": "adulte",
+   "haut": "#5a8a3a",
+   "haut2": "#f0e8d8",
+   "bas": "#5a4030",
+   "cheveux": "#c0c0c0",
+   "cheveux2": "#e0e0e0",
+   "coiffure": "flattop",
+   "tenue": "overalls",
+   "silhouette": "stout"
+  },
+  "gaspard_rouge": {
+   "age": "adulte",
+   "haut": "#4a7bb7",
+   "haut2": "#ffffff",
+   "bas": "#3b3b45",
+   "cheveux": "#6b4a2e",
+   "cheveux2": "#8a6440",
+   "coiffure": "mess",
+   "tenue": "shirt",
+   "silhouette": "slim",
+   "lunettes": true,
+   "accessoires": [
+    "blush"
+   ]
+  }
+ },
+ "decors": {
+  "rue_jour": {
+   "type": "rue",
+   "seed": 17,
+   "ambiance": "day",
+   "etages": 2,
+   "facade": "#d8ecd0",
+   "porte": "#8a3a2a",
+   "objets": {
+    "p1": {
+     "type": "plante",
+     "ancre": "lawn",
+     "x": -1.2,
+     "z": 0,
+     "echelle": 3.2
+    },
+    "p2": {
+     "type": "plante",
+     "ancre": "porch",
+     "x": 1.3,
+     "z": 0.3,
+     "echelle": 2.2
+    }
+   }
+  },
+  "agence": {
+   "type": "interieur",
+   "piece": "office",
+   "ambiance": "day",
+   "mur": "#f0e6c8",
+   "sol": "carpet",
+   "panneau": "AGENCE",
+   "seed": 12,
+   "objets": {
+    "a": {
+     "type": "plante",
+     "x": -2.2,
+     "z": -2.8,
+     "echelle": 3.5
+    },
+    "b": {
+     "type": "plante",
+     "x": 2.2,
+     "z": -2.8,
+     "echelle": 3.5
+    },
+    "c": {
+     "type": "plante",
+     "x": -1.6,
+     "z": -0.6,
+     "echelle": 2.6
+    },
+    "d": {
+     "type": "plante",
+     "x": 1.7,
+     "z": -0.7,
+     "echelle": 2.8
+    },
+    "e": {
+     "type": "plante",
+     "x": 0.9,
+     "z": -3.6,
+     "echelle": 3.2
+    }
+   }
+  },
+  "ecole": {
+   "type": "interieur",
+   "piece": "office",
+   "ambiance": "day",
+   "mur": "#cfe0f0",
+   "sol": "wood",
+   "panneau": "ÉCOLE",
+   "seed": 14,
+   "objets": {
+    "a": {
+     "type": "plante",
+     "x": -1.0,
+     "z": -3.6,
+     "echelle": 3.2
+    },
+    "b": {
+     "type": "plante",
+     "x": 0.3,
+     "z": -3.7,
+     "echelle": 3.4
+    },
+    "c": {
+     "type": "plante",
+     "x": 1.5,
+     "z": -3.6,
+     "echelle": 3.0
+    },
+    "d": {
+     "type": "plante",
+     "x": -2.2,
+     "z": -2.0,
+     "echelle": 2.4
+    }
+   }
+  },
+  "fleuriste": {
+   "type": "interieur",
+   "piece": "shop",
+   "ambiance": "dusk",
+   "mur": "#f2d9e6",
+   "sol": "tile",
+   "panneau": "FLEURS",
+   "seed": 15,
+   "objets": {
+    "a": {
+     "type": "plante",
+     "x": -2.0,
+     "z": -2.5,
+     "echelle": 0.6
+    },
+    "b": {
+     "type": "plante",
+     "x": 2.0,
+     "z": -2.5,
+     "echelle": 0.6
+    }
+   }
+  },
+  "salon": {
+   "type": "interieur",
+   "piece": "living",
+   "ambiance": "night",
+   "mur": "#f0e0c8",
+   "sol": "wood",
+   "seed": 16,
+   "objets": {
+    "ficus": {
+     "type": "plante",
+     "x": 1.1,
+     "z": -0.9,
+     "echelle": 0.22
+    }
+   }
+  },
+  "salon_jour": {
+   "type": "interieur",
+   "piece": "living",
+   "ambiance": "dusk",
+   "mur": "#f0e0c8",
+   "sol": "wood",
+   "seed": 16,
+   "objets": {
+    "ficus": {
+     "type": "plante",
+     "x": 1.1,
+     "z": -0.9,
+     "echelle": 4.5
+    }
+   }
+  },
+  "maison_soir": {
+   "type": "rue",
+   "seed": 19,
+   "ambiance": "dusk",
+   "etages": 1,
+   "facade": "#f0d8b0",
+   "porte": "#2f6a4a",
+   "objets": {
+    "arbre": {
+     "type": "plante",
+     "ancre": "porch",
+     "x": 0.9,
+     "z": -0.6,
+     "echelle": 6.5
+    }
+   }
+  }
+ },
+ "plans": [
+  {
+   "phrases": [
+    0
+   ],
+   "decor": "rue_jour",
+   "cadre": "decor",
+   "camera": "avance"
+  },
+  {
+   "phrases": [
+    1
+   ],
+   "decor": "rue_jour",
+   "cadre": "objet",
+   "camera": "recule",
+   "objet": "p1"
+  },
+  {
+   "phrases": [
+    2
+   ],
+   "decor": "agence",
+   "cadre": "plan",
+   "camera": "glisse_d",
+   "persos": [
+    {
+     "id": "agent",
+     "bras": "wave",
+     "expr": "grin"
+    }
+   ],
+   "parle": "agent"
+  },
+  {
+   "phrases": [
+    3
+   ],
+   "decor": "ecole",
+   "cadre": "plan",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "eleve",
+     "bras": "shrug",
+     "expr": "innocent"
+    }
+   ],
+   "parle": "eleve"
+  },
+  {
+   "phrases": [
+    4
+   ],
+   "decor": "fleuriste",
+   "cadre": "plan",
+   "camera": "glisse_g",
+   "persos": [
+    {
+     "id": "fleuriste",
+     "bras": "neck",
+     "expr": [
+      [
+       "smug",
+       0
+      ],
+      [
+       "worried",
+       0.6
+      ]
+     ]
+    }
+   ],
+   "parle": "fleuriste"
+  },
+  {
+   "phrases": [
+    5
+   ],
+   "decor": "salon",
+   "cadre": "gros",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "gaspard",
+     "bras": "wave",
+     "expr": [
+      [
+       "calm",
+       0
+      ],
+      [
+       "innocent",
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "phrases": [
+    6
+   ],
+   "decor": "salon",
+   "cadre": "objet",
+   "camera": "avance",
+   "objet": "ficus"
+  },
+  {
+   "phrases": [
+    7
+   ],
+   "decor": "salon",
+   "cadre": "plan",
+   "camera": "glisse_d",
+   "persos": [
+    {
+     "id": "lucie",
+     "pose": "assis",
+     "expr": "grin",
+     "regarde": "droite"
+    }
+   ]
+  },
+  {
+   "phrases": [
+    8
+   ],
+   "decor": "maison_soir",
+   "cadre": "large",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "gaspard",
+     "bras": "point",
+     "expr": "grin"
+    }
+   ],
+   "lieu": "centre"
+  },
+  {
+   "phrases": [
+    9
+   ],
+   "decor": "salon",
+   "cadre": "plan",
+   "camera": "glisse_g",
+   "persos": [
+    {
+     "id": "gaspard",
+     "bras": "cross",
+     "expr": "stern",
+     "regarde": "droite"
+    }
+   ],
+   "transition": "fondu"
+  },
+  {
+   "phrases": [
+    10
+   ],
+   "decor": "salon",
+   "cadre": "gros",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "gaspard",
+     "bras": "up",
+     "expr": "grit"
+    }
+   ],
+   "parle": "gaspard"
+  },
+  {
+   "phrases": [
+    11
+   ],
+   "decor": "salon",
+   "cadre": "tresgros",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "gaspard",
+     "expr": [
+      [
+       "grit",
+       0
+      ],
+      [
+       "dazed",
+       0.6
+      ]
+     ]
+    }
+   ],
+   "parle": "gaspard"
+  },
+  {
+   "phrases": [
+    12
+   ],
+   "decor": "salon",
+   "cadre": "objet",
+   "camera": "recule",
+   "objet": "ficus",
+   "transition": "fondu"
+  },
+  {
+   "phrases": [
+    13
+   ],
+   "decor": "salon",
+   "cadre": "duo",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "gaspard",
+     "pos": "gauche",
+     "pose": "assis",
+     "regarde": "autre",
+     "expr": "worried",
+     "bras": "shrug"
+    },
+    {
+     "id": "lucie",
+     "pos": "droite",
+     "pose": "assis",
+     "regarde": "autre",
+     "expr": "calm"
+    }
+   ],
+   "parle": "gaspard"
+  },
+  {
+   "phrases": [
+    14
+   ],
+   "decor": "salon",
+   "cadre": "gros",
+   "camera": "glisse_d",
+   "persos": [
+    {
+     "id": "lucie",
+     "pose": "assis",
+     "expr": [
+      [
+       "calm",
+       0
+      ],
+      [
+       "smug",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "phrases": [
+    15
+   ],
+   "decor": "salon",
+   "cadre": "plan",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "lucie",
+     "pose": "assis",
+     "expr": "smug",
+     "bras": "point"
+    }
+   ],
+   "parle": "lucie"
+  },
+  {
+   "phrases": [
+    16
+   ],
+   "decor": "salon",
+   "cadre": "tresgros",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "lucie",
+     "pose": "assis",
+     "expr": "grin"
+    }
+   ],
+   "parle": "lucie"
+  },
+  {
+   "phrases": [
+    17
+   ],
+   "decor": "salon",
+   "cadre": "gros",
+   "camera": "avance",
+   "persos": [
+    {
+     "id": "gaspard_rouge",
+     "pose": "assis",
+     "expr": [
+      [
+       "dazed",
+       0
+      ],
+      [
+       "shock",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "phrases": [
+    18
+   ],
+   "decor": "salon_jour",
+   "cadre": "duo",
+   "camera": "glisse_g",
+   "persos": [
+    {
+     "id": "gaspard",
+     "pos": "gauche",
+     "regarde": "autre",
+     "expr": "worried"
+    },
+    {
+     "id": "lucie",
+     "pos": "droite",
+     "regarde": "autre",
+     "expr": "grin",
+     "bras": "hips"
+    }
+   ],
+   "parle": "lucie",
+   "transition": "fondu"
+  },
+  {
+   "phrases": [
+    19
+   ],
+   "decor": "salon_jour",
+   "cadre": "objet",
+   "camera": "recule",
+   "objet": "ficus"
+  },
+  {
+   "phrases": [
+    20
+   ],
+   "decor": "maison_soir",
+   "cadre": "decor",
+   "camera": "recule",
+   "transition": "fondu"
+  }
+ ]
+}
