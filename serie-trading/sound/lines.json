@@ -27,99 +27,99 @@
   {
    "id": "l01",
    "who": "sacha",
-   "text": "Tu peux gagner sept trades sur dix, et quand même perdre.",
-   "say": "Tu peux gagner sept trèdes sur dix, et quand même perdre.",
+   "text": "Avec 1 000 $, Bertrand vient de jouer 100 000 $.",
+   "say": "Avec mille dollars, Bertrand vient de jouer cent mille dollars.",
    "pause": 0.3
   },
   {
    "id": "l02",
-   "who": "nino",
-   "text": "Impossible. Moi, je gagne presque à chaque fois !",
-   "say": "Impossible. Moi, je gagne presque à chaque fois !",
+   "who": "bertrand",
+   "text": "Levier 100 ! Comme ça, je gagne plus vite.",
+   "say": "Levier cent ! Comme ça, je gagne plus vite.",
    "pause": 0.25
   },
   {
    "id": "l03",
-   "who": "sacha",
-   "text": "Montre-moi ton dernier trade.",
-   "say": "Montre-moi ton dernier trède.",
-   "pause": 0.25
+   "who": "nino",
+   "text": "Malin. Moi aussi, je mets le max.",
+   "say": "Malin. Moi aussi, je mets le max.",
+   "pause": 0.3
   },
   {
    "id": "l04",
-   "who": "nino",
-   "text": "Je risque 100 $ pour en gagner 20 $. Facile !",
-   "say": "Je risque cent dollars pour en gagner vingt. Facile !",
-   "pause": 0.35
+   "who": "sacha",
+   "text": "Le marché baisse de 1 %. Un seul.",
+   "say": "Le marché baisse de un pour cent. Un seul.",
+   "pause": 0.25
   },
   {
    "id": "l05",
    "who": "sacha",
-   "text": "Sur dix trades, tu en gagnes sept. Ça fait +140 $.",
-   "say": "Sur dix trèdes, tu en gagnes sept. Ça fait plus cent quarante dollars.",
-   "pause": 0.25
+   "text": "Sur 100 000 $, ça fait −1 000 $.",
+   "say": "Sur cent mille dollars, ça fait moins mille dollars.",
+   "pause": 0.2
   },
   {
    "id": "l06",
-   "who": "sacha",
-   "text": "Tu en perds trois. Ça fait −300 $.",
-   "say": "Tu en perds trois. Ça fait moins trois cents dollars.",
+   "who": "bertrand",
+   "text": "Mais attends… c'est tout mon compte !",
+   "say": "Mais attends… c'est tout mon compte !",
    "pause": 0.35
   },
   {
    "id": "l07",
-   "who": "nino",
-   "text": "Attends… je gagne souvent, mais je perds plus ?",
-   "say": "Attends… je gagne souvent, mais je perds plus ?",
-   "pause": 0.2
+   "who": "sacha",
+   "text": "Voilà. Le levier multiplie les gains… et les pertes.",
+   "say": "Voilà. Le levier multiplie les gains… et les pertes.",
+   "pause": 0.3
   },
   {
    "id": "l08",
-   "who": "bertrand",
-   "text": "Ah, ça, c'est les maths, mon grand.",
-   "say": "Ah, ça, c'est les maths, mon grand.",
-   "pause": 0.4
+   "who": "nino",
+   "text": "Donc le levier, c'est mal ?",
+   "say": "Donc le levier, c'est mal ?",
+   "pause": 0.25
   },
   {
    "id": "l09",
    "who": "sacha",
-   "text": "La règle : vise au moins deux fois ce que tu risques.",
-   "say": "La règle : vise au moins deux fois ce que tu risques.",
+   "text": "Non. Ce qui compte, c'est la taille de ta position.",
+   "say": "Non. Ce qui compte, c'est la taille de ta position.",
    "pause": 0.25
   },
   {
    "id": "l10",
    "who": "sacha",
-   "text": "Tu risques 100 $, tu vises 200 $.",
-   "say": "Tu risques cent dollars, tu vises deux cents dollars.",
-   "pause": 0.3
+   "text": "Tu risques 1 % : 10 $, pas plus.",
+   "say": "Tu risques un pour cent : dix dollars, pas plus.",
+   "pause": 0.25
   },
   {
    "id": "l11",
    "who": "sacha",
-   "text": "Même en gagnant quatre trades sur dix, tu finis à +200 $.",
-   "say": "Même en gagnant quatre trèdes sur dix, tu finis à plus deux cents dollars.",
-   "pause": 0.4
+   "text": "Ton stop est à 2 % ? Ta position fait 500 $.",
+   "say": "Ton stop est à deux pour cent ? Ta position fait cinq cents dollars.",
+   "pause": 0.3
   },
   {
    "id": "l12",
    "who": "bertrand",
-   "text": "Donc on peut avoir tort plus souvent, et gagner ?",
-   "say": "Donc on peut avoir tort plus souvent, et gagner ?",
+   "text": "500 ? Alors pas besoin de levier !",
+   "say": "Cinq cents ? Alors pas besoin de levier !",
    "pause": 0.25
   },
   {
    "id": "l13",
    "who": "sacha",
-   "text": "Exactement. Ce qui compte, c'est combien tu gagnes quand tu as raison.",
-   "say": "Exactement. Ce qui compte, c'est combien tu gagnes quand tu as raison.",
+   "text": "Exactement. On calcule la taille, pas le levier.",
+   "say": "Exactement. On calcule la taille, pas le levier.",
    "pause": 0.35
   },
   {
    "id": "l14",
    "who": "nino",
-   "text": "Compris. Je vais avoir raison deux fois plus souvent !",
-   "say": "Compris. Je vais avoir raison deux fois plus souvent !",
+   "text": "Compris. Je baisse mon levier… à 99 !",
+   "say": "Compris. Je baisse mon levier… à quatre-vingt-dix-neuf !",
    "pause": 0.45
   },
   {

@@ -1,0 +1,59 @@
+1
+00:00:00,150 --> 00:00:03,794
+Avec 1 000 $, Bertrand vient de jouer 100 000 $.
+
+2
+00:00:04,094 --> 00:00:06,568
+Levier 100 ! Comme ça, je gagne plus vite.
+
+3
+00:00:06,818 --> 00:00:09,015
+Malin. Moi aussi, je mets le max.
+
+4
+00:00:09,315 --> 00:00:12,171
+Le marché baisse de 1 %. Un seul.
+
+5
+00:00:12,421 --> 00:00:14,785
+Sur 100 000 $, ça fait −1 000 $.
+
+6
+00:00:14,985 --> 00:00:17,008
+Mais attends… c'est tout mon compte !
+
+7
+00:00:17,358 --> 00:00:20,281
+Voilà. Le levier multiplie les gains… et les pertes.
+
+8
+00:00:20,581 --> 00:00:22,517
+Donc le levier, c'est mal ?
+
+9
+00:00:22,767 --> 00:00:25,515
+Non. Ce qui compte, c'est la taille de ta position.
+
+10
+00:00:25,765 --> 00:00:28,464
+Tu risques 1 % : 10 $, pas plus.
+
+11
+00:00:28,714 --> 00:00:32,301
+Ton stop est à 2 % ? Ta position fait 500 $.
+
+12
+00:00:32,601 --> 00:00:34,838
+500 ? Alors pas besoin de levier !
+
+13
+00:00:35,088 --> 00:00:38,094
+Exactement. On calcule la taille, pas le levier.
+
+14
+00:00:38,444 --> 00:00:41,467
+Compris. Je baisse mon levier… à 99 !
+
+15
+00:00:41,917 --> 00:00:45,212
+Tu veux la méthode complète ? Ma formation, c'est le lien en bio !
