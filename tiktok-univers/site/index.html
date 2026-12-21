@@ -152,6 +152,16 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .offer .btn{width:100%}
 .secure{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:14.5px;color:#3c3f47}
 .secure span{display:flex;gap:8px;align-items:center}.secure svg{width:18px;height:18px;color:#d8492c}
+/* compte à rebours */
+.launch{display:inline-flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:0 0 26px;padding:14px 18px;border-radius:20px;background:rgba(14,16,21,.55);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.launch .lbl{font:600 14px Inter,sans-serif;color:#e7e5df;line-height:1.35;white-space:nowrap}
+.launch .lbl b{display:block;color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif}
+.cd{display:flex;gap:8px}
+.cd div{min-width:62px;padding:8px 6px 6px;border-radius:14px;background:rgba(255,255,255,.08);text-align:center}
+.cd strong{display:block;font:800 28px/1 "Plus Jakarta Sans",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.cd span{font:600 11.5px Inter,sans-serif;color:#c9cbd2;text-transform:uppercase;letter-spacing:.04em}
+.launch.paperl{background:var(--dark);margin:26px 0 0}
+@media(max-width:420px){.cd div{min-width:54px}.cd strong{font-size:24px}}
 /* faq */
 details{border-bottom:1px solid var(--line);padding:20px 0}
 summary{font:700 18px "Plus Jakarta Sans",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
@@ -198,6 +208,7 @@ dialog::backdrop{background:rgba(8,9,12,.7);backdrop-filter:blur(6px)}
     <h1>Ta ville. Tes personnages. Une histoire par jour.</h1>
     <p class="lead">Apprends à écrire, animer et sonoriser de courtes histoires en 3D pour TikTok, Reels et Shorts. Sans logiciel 3D à maîtriser, sans abonnement : des outils gratuits et Claude Code font le travail technique.</p>
     <div class="cta"><a class="btn main" href="#offres">Découvrir les offres</a><a class="btn line" href="#studio">Essayer le studio 3D</a></div>
+    <div class="launch" data-launch></div>
     <div class="trust"><span>Paiement unique</span><span>Accès immédiat</span><span>Voix et outils gratuits</span><span>En français</span></div>
   </div>
 </header>
@@ -260,6 +271,7 @@ dialog::backdrop{background:rgba(8,9,12,.7);backdrop-filter:blur(6px)}
   <span class="kick">Offres</span>
   <h2 class="rv">Un paiement, et c'est à toi.</h2>
   <p class="lead">Accès immédiat : les fichiers arrivent par e-mail juste après l'achat. Avec l'accompagnement, tu reçois aussi le lien pour réserver ta première séance.</p>
+  <div class="launch paperl" data-launch></div>
   <div class="cards" id="cards"></div>
   <div class="secure">
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé par carte ou PayPal (Payhip)</span>
@@ -295,6 +307,9 @@ dialog::backdrop{background:rgba(8,9,12,.7);backdrop-filter:blur(6px)}
   window.PAYHIP = { guide: 'https://payhip.com/b/1M78I', kit: 'https://payhip.com/b/kSVJm', coaching: 'https://payhip.com/b/HSCDx' };
   // Passe à true quand les vrais fichiers de la formation sont dans Payhip et que les produits sont visibles.
   window.VENTES_OUVERTES = false;
+  // Date d'ouverture annoncée (heure suisse). Le compte à rebours disparaît dès que les ventes sont ouvertes.
+  window.OUVERTURE = new Date('2027-01-05T18:00:00+01:00');
+  window.OUVERTURE_TEXTE = '5\u00a0janvier 2027 à 18\u00a0h (heure suisse)';
   // Avis : uniquement de vrais acheteurs. Exemple d'entrée :
   // { nom: 'Prénom N.', note: 5, texte: 'Ce que la personne a écrit.', date: '2027-01-12', source: 'Payhip' }
   window.REVIEWS = [];
@@ -415,6 +430,21 @@ Donne ensuite la liste des personnages (prénom, âge, une couleur de vêtement,
     $('#reviews').innerHTML = `<div class="score"><span class="mute">Note moyenne</span><div class="stars" aria-hidden="true">${[1, 2, 3, 4, 5].map(() => star(false)).join('')}</div><p class="mute">La formation vient d'ouvrir : les premières notes arrivent.</p></div><div class="empty"><h3>Aucun avis pour l'instant.</h3><p>Ici, seuls de vrais acheteurs pourront donner leur avis, vérifiés via la plateforme de paiement. Pas de témoignage inventé, pas de note gonflée.</p><p style="margin:0">Tu as suivi la formation ? Laisse ton avis depuis l'e-mail de ta commande : il apparaîtra sur cette page.</p></div>`;
   }
 
+  // ---------------------------------------------------------------- compte à rebours
+  const left = () => Math.max(0, window.OUVERTURE - Date.now());
+  window.launchLeft = () => { const d = Math.floor(left() / 864e5); return d >= 1 ? `Plus que ${d} jour${d > 1 ? 's' : ''}.` : left() > 0 ? 'Plus que quelques heures.' : 'Encore un peu de patience.'; };
+  const launches = $$('[data-launch]');
+  if (window.VENTES_OUVERTES) launches.forEach((el) => el.remove());
+  else {
+    launches.forEach((el) => { el.innerHTML = `<div class="lbl"><b>Ouverture des ventes</b>le ${window.OUVERTURE_TEXTE.replace(' (heure suisse)', '')}</div><div class="cd" role="timer" aria-label="Temps avant l'ouverture des ventes">${['jours', 'heures', 'min', 'sec'].map((u) => `<div><strong>00</strong><span>${u}</span></div>`).join('')}</div>`; });
+    const tickCd = () => {
+      const ms = left(), v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+      launches.forEach((el) => el.querySelectorAll('.cd strong').forEach((n, i) => { n.textContent = String(v[i]).padStart(2, '0'); }));
+      if (ms <= 0) launches.forEach((el) => { el.querySelector('.lbl').innerHTML = '<b>Ouverture imminente</b>les ventes ouvrent d\'un instant à l\'autre'; });
+    };
+    tickCd(); setInterval(tickCd, 1000);
+  }
+
   // ---------------------------------------------------------------- offres + achat
   const OFFERS = [
     { id: 'guide', name: 'Le guide', price: 35, items: ['Le guide complet (10 chapitres)', 'La formule des six temps', '50 règles « Dans ma ville »', '30 prompts à copier-coller'] },
@@ -425,7 +455,7 @@ Donne ensuite la liste des personnages (prénom, âge, une couleur de vêtement,
   $('#cards').addEventListener('click', (e) => {
     const b = e.target.closest('[data-buy]'); if (!b) return;
     const o = OFFERS.find((x) => x.id === b.dataset.buy), url = window.VENTES_OUVERTES ? window.PAYHIP[o.id] : '';
-    open(`<h2>${o.name} · ${o.price} €</h2><p>Paiement unique, fichiers envoyés par e-mail juste après l'achat.${o.id === 'coaching' ? ' Tu reçois aussi le lien pour réserver ta première séance.' : ''}</p>${url ? `<div class="agree"><label><input type="checkbox" id="a1"><span>${o.id === 'coaching' ? `Je demande l'accès immédiat aux fichiers et je reconnais perdre mon droit de rétractation sur ceux-ci. Pour l'accompagnement, je garde 14 jours pour me rétracter ; si je commence une séance avant, je paie la part déjà réalisée.` : `Je demande l'accès immédiat au contenu numérique et je reconnais perdre mon droit de rétractation dès le téléchargement.`}</span></label><label><input type="checkbox" id="a2"><span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label></div><p class="err" id="aerr"></p><button class="btn main" id="pay" style="width:100%">Payer ${o.price} €</button>` : `<p><b>Le paiement ouvre très bientôt.</b> Reviens dans quelques jours : la page de paiement sécurisée sera disponible ici.</p>`}`);
+    open(`<h2>${o.name} · ${o.price} €</h2><p>Paiement unique, fichiers envoyés par e-mail juste après l'achat.${o.id === 'coaching' ? ' Tu reçois aussi le lien pour réserver ta première séance.' : ''}</p>${url ? `<div class="agree"><label><input type="checkbox" id="a1"><span>${o.id === 'coaching' ? `Je demande l'accès immédiat aux fichiers et je reconnais perdre mon droit de rétractation sur ceux-ci. Pour l'accompagnement, je garde 14 jours pour me rétracter ; si je commence une séance avant, je paie la part déjà réalisée.` : `Je demande l'accès immédiat au contenu numérique et je reconnais perdre mon droit de rétractation dès le téléchargement.`}</span></label><label><input type="checkbox" id="a2"><span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label></div><p class="err" id="aerr"></p><button class="btn main" id="pay" style="width:100%">Payer ${o.price} €</button>` : `<p><b>Les ventes ouvrent le ${window.OUVERTURE_TEXTE}.</b> ${launchLeft()} Reviens à ce moment-là : la page de paiement sécurisée sera disponible ici.</p>`}`);
     const pay = $('#pay'); if (pay) pay.onclick = () => { if (!$('#a1').checked || !$('#a2').checked) { $('#aerr').textContent = 'Coche les deux cases pour continuer.'; return; } location.href = url; };
   });
 
