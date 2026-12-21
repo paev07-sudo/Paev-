@@ -11,7 +11,7 @@ Chaque ligne : thème · l'erreur que joue l'élève · la règle que Sacha fait
 |---|---|---|---|
 | 1 | Les 3 erreurs qui vident un compte | pas de stop, se refaire, tout miser | stop avant d'entrer, 1 % max, jamais de revanche (FAIT, 001) |
 | 2 | Le ratio risque/rendement | Nino vise +20 $ en risquant 100 $ | viser au moins 2 fois ce qu'on risque (1:2) (FAIT, 002) |
-| 3 | Le levier expliqué simplement | Bertrand prend un levier 1:100 « pour gagner plus vite » | le levier multiplie aussi les pertes ; on calcule la taille, pas le levier |
+| 3 | Le levier expliqué simplement | Bertrand prend un levier 1:100 « pour gagner plus vite » | le levier multiplie aussi les pertes ; on calcule la taille, pas le levier (FAIT, 003 — vidéo livrée le 21/12, fichiers pas dans le dépôt) |
 | 4 | Calculer sa taille de position | Nino met « 1 lot parce que c'est rond » | taille = risque en $ ÷ distance du stop |
 | 5 | Le FOMO | Nino achète une bougie verte géante | si tu as raté le départ, tu attends le prochain point d'entrée |
 | 6 | Le plan de trading | Bertrand « sent le marché » | écrire entrée, stop, objectif AVANT de cliquer |
