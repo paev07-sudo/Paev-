@@ -17,4 +17,4 @@ tim.plans.forEach((p, i) => {
   plans.push({ id: p.id, debut: p.debut, fin: p.fin, amb });
 });
 for (const k in E.sons || {}) if (!tim.plans.some(p => p.id === k)) { console.error('sons pour un plan absent :', k); erreurs++; }
-fs.writeFileSync(path.join(ep, 'rendu', 'sons.json'), JSON.stringify({ duree: tim.duree, plans, sons })); console.log(`${sons.length} bruitages, ${plans.length} plans`); if (erreurs) process.exit(1);
+fs.mkdirSync(path.join(ep, 'rendu'), { recursive: true }); fs.writeFileSync(path.join(ep, 'rendu', 'sons.json'), JSON.stringify({ duree: tim.duree, plans, sons })); console.log(`${sons.length} bruitages, ${plans.length} plans`); if (erreurs) process.exit(1);

@@ -1,5 +1,5 @@
 # {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
-@voix 04 vitesse=1.08 pause=0.1
+@voix 04 vitesse=1.1 pause=0.09 silence=0.26
 @gamin jessica vitesse=1.05 hauteur=4
 @lou 02-jessica vitesse=1.05 hauteur=4 emotion=0.8
 @leo 02-gilles vitesse=0.95 hauteur=-2.5
@@ -32,7 +32,7 @@ lou: {jamais} Je veux jamais grandir.
 leo: {dise} Tu veux que je te le dise ?
 {non} Lou a réfléchi. En retard, ça rattrape. {avance} Mais personne n'avait jamais essayé… en avance.
 lou: {bon} Bon anniversaire en avance !
-{a67} Soixante-sept ans. {a50} Cinquante. {a30} Trente. {soir} Elle l'a répété jusqu'au soir.
+{a67} Soixante-sept ans. {a50} Cinquante ans. {a30} Trente ans. {soir} Elle l'a répété jusqu'au soir.
 [0.2]
 {compte} Le lendemain, la maîtresse a compté un élève de trop.
 {heure} Et l'année d'après, ils se le sont souhaité. À l'heure. {cm1} Direction le CM1. {deux} Tous les deux.
