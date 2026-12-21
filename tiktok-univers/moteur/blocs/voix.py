@@ -6,7 +6,8 @@
 texte.txt : « {plan} » ouvre un nouveau plan, « {+repere} » note un instant, « [0.5] » ajoute un silence,
 « nom: » en début de ligne fait parler un personnage. En-tête : « @nom voix clé=valeur… »
 (voix : 02 Chatterbox timbre Pierre, 02-siwis / 02-gilles / 02-jessica Chatterbox avec un autre timbre,
-04 Pierre, jessica, siwis, gilles en Piper ; vitesse, hauteur en demi-tons, emotion, volume).
+04 Pierre, jessica, siwis, gilles en Piper ; vitesse, hauteur en demi-tons, emotion, volume, echo=0.5 haut-parleur, silence=0.2 longueur
+maximale des silences entre les phrases d'une même ligne : le débit devient plus vif).
 Les prises Chatterbox sont relues par Whisper : une prise mal prononcée est refaite, la meilleure est gardée.
 Chaque ligne est une prise gardée dans <episode>/prises/ : seules les lignes modifiées sont refaites.
 --brouillon : tout en Piper (instantané), pour caler les images avant la vraie voix.
@@ -20,6 +21,7 @@ SR, HZ = 48000, 30
 PIPER = {'04': ('fr_FR-upmc-medium', 1), 'pierre': ('fr_FR-upmc-medium', 1), 'jessica': ('fr_FR-upmc-medium', 0), 'siwis': ('fr_FR-siwis-medium', None), 'gilles': ('fr_FR-gilles-low', None)}
 CB_PY = os.environ.get('CHATTERBOX_PY', os.path.expanduser('~/.venvs/chatterbox/bin/python')); REF = os.path.join(MOD, 'reference-pierre.wav')
 PRONONCE = {'seven': 'sévène', 'huss': 'housse', 'brr': 'brrr'}
+prononce = lambda t: re.sub(r'\b(' + '|'.join(PRONONCE) + r')\b', lambda m: PRONONCE[m[1].lower()].capitalize() if m[1][0].isupper() else PRONONCE[m[1].lower()], t, flags=re.I)
 
 
 def lire(p, filtre=None):
@@ -73,8 +75,29 @@ def phon(t):
     return re.sub(r'[^a-zà-ÿœɑɔəɛɡɥɲŋʁʃʒʀøœ̃]', '', unicodedata.normalize('NFC', ''.join(c for q in _P.phonemize('fr', re.sub(r'[…«»—–]', ' ', t)) for c in q)).lower())
 
 
+def trous(x, mini=.11):
+    """silences d'au moins « mini » secondes : [(début, fin)…] ; le silence final compte aussi"""
+    e = np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, 'same')); calme = np.concatenate([[False], e < max(.004, .07 * e.max()), [False]]); d = np.flatnonzero(np.diff(calme.astype(int))); return [(a / SR, b / SR) for a, b in zip(d[::2], d[1::2]) if (b - a) / SR >= mini]
+
+
+def serre(x, maxi):
+    """raccourcit les silences intérieurs de plus de « maxi » secondes, pour un débit vif"""
+    d = len(x) / SR; l, p = [], 0; n = int(.004 * SR)
+    for a, b in trous(x, maxi + .03):
+        if a < .05 or b > d - .05: continue
+        i, j = int((a + maxi * .45) * SR), int((b - maxi * .55) * SR); m = x[p:i].copy(); m[-n:] *= np.linspace(1, 0, n)
+        if l: m[:n] *= np.linspace(0, 1, n)
+        l.append(m); p = j
+    m = x[p:].copy()
+    if l: m[:n] *= np.linspace(0, 1, n)
+    return np.concatenate(l + [m])
+
+
 def nettoie(x, txt):
     """coupe ce que le modèle ajoute après la phrase (mot répété, souffle, bafouillage)"""
+    if len([m for m in txt.split() if norm(m)]) == 1:
+        g = [(a, b) for a, b in trous(x, .22) if a > .12]
+        if g: return x[:int((g[0][0] + .06) * SR)]
     try: h = whisper(x)
     except Exception: return x
     A, B = [norm(m) for m in txt.split() if norm(m)], [norm(w.word) for w in h]; b = [q for q in difflib.SequenceMatcher(None, A, B, False).get_matching_blocks() if q.size]
@@ -88,10 +111,45 @@ def nettoie(x, txt):
 
 
 def cale(mots, x):
-    """début et fin de chaque mot : Whisper, recollé au texte ; les mots manquants sont répartis entre leurs voisins"""
+    """début et fin de chaque mot : jusqu'à trois écoutes, on garde celle dont les durées de mots sont les plus vraisemblables"""
+    L = np.array([max(2, len(norm(m))) for m in mots], float); ess = []
+    for amorce in (' '.join(mots), None, 'Voici la phrase : ' + ' '.join(mots)):
+        r = _phrases(mots, x, _cale(mots, x, amorce)); D = np.array([b - a for a, b in r]); c = float(np.mean(np.abs(np.log(np.maximum(D, .02) / (D.sum() * L / L.sum()))))) + max(0, D.max() - 1.1); ess.append((c, r))
+        if c < .55: break
+    c, r = min(ess, key=lambda q: q[0])
+    if c > .9: print(f'  calage douteux ({c:.2f}) : {" ".join(mots)}', file=sys.stderr)
+    return r
+
+
+def _phrases(mots, x, r):
+    """recale chaque début de phrase sur la fin du silence qui la précède, et étale les mots de la phrase entre les deux silences"""
+    n, d = len(mots), len(x) / SR; B = [i for i in range(1, n) if re.search(r'[.!?…]\W*$', mots[i - 1])]; G = [g for g in trous(x, .16) if g[0] > .05 and g[1] < d - .05]
+    if not B or not G: return r
+    INF = 1e9; C = [[INF] * (len(G) + 1) for _ in range(len(B) + 1)]; V = {}
+    for j in range(len(G) + 1): C[0][j] = 0
+    for i, b in enumerate(B, 1):
+        for j in range(len(G) + 1):
+            ch = [(C[i - 1][j] + .8, 0)]
+            if j: ch += [(C[i][j - 1], 1), (C[i - 1][j - 1] + min(abs(G[j - 1][1] - r[b][0]), .9) - .5 * min(.5, G[j - 1][1] - G[j - 1][0]), 2)]
+            C[i][j], V[i, j] = min(ch)
+    i, j, pris = len(B), len(G), {}
+    while i:
+        v = V[i, j]
+        if v == 2: pris[B[i - 1]] = G[j - 1]; i -= 1; j -= 1
+        elif v == 1: j -= 1
+        else: i -= 1
+    bornes = sorted(pris); deb = [0] + bornes; fin = bornes + [n]; q = [list(w) for w in r]
+    for a, b in zip(deb, fin):
+        s0, s1 = r[a][0], r[b - 1][1]; t0 = pris[a][1] - .015 if a in pris else s0; t1 = pris[b][0] + .03 if b in pris else max(s1, t0 + .1); k = (t1 - t0) / max(.05, s1 - s0)
+        for w in range(a, b): q[w] = [t0 + (r[w][0] - s0) * k, t0 + (r[w][1] - s0) * k]
+    return q
+
+
+def _cale(mots, x, amorce):
+    """Whisper, recollé au texte ; les mots manquants sont répartis entre leurs voisins"""
     n, d = len(mots), len(x) / SR; t = [None] * n
     try:
-        h = whisper(x, ' '.join(mots))
+        h = whisper(x, amorce)
         A, B = [norm(m) for m in mots], [norm(w.word) for w in h]
         for i, j, k in difflib.SequenceMatcher(None, A, B, False).get_matching_blocks():
             for q in range(k): t[i + q] = (h[j + q].start, h[j + q].end)
@@ -125,10 +183,12 @@ def prises(ep, roles, lignes, brouillon, verifie=False):
     dos = os.path.join(ep, 'prises'); os.makedirs(dos, exist_ok=True); cb, res = {}, []
     for l in lignes:
         if not l['mots']: res.append(None); continue
-        r = roles[l['qui']]; txt = ' '.join(l['mots']).replace('\u202f', ' ').replace('«', '').replace('»', '').strip(); txt = ' '.join(PRONONCE.get(m, m) for m in txt.split()); txt = r.get('avant', '') + txt
+        r = roles[l['qui']]; txt = ' '.join(l['mots']).replace('\u202f', ' ').replace('«', '').replace('»', '').strip(); txt = prononce(' '.join(txt.split())); txt = r.get('avant', '') + txt
         v = r['v'] if not (brouillon and r['v'][:2] == '02') else r['v'][3:] or '04'; emo = r.get('emotion', .5); cle = hashlib.md5(json.dumps([v, txt, emo if v[:2] == '02' else 0, r.get('prise', 0)]).encode()).hexdigest()[:10]; f = os.path.join(dos, f'{v}-{cle}.wav'); res.append(f)
         if os.path.exists(f) and not (verifie and v[:2] == '02' and note(txt, f) < SEUIL): continue
-        if v[:2] == '02': cb.setdefault((emo, v[3:] or 'pierre'), []).append((txt, f))
+        if v[:2] == '02':
+            q = cb.setdefault((emo, v[3:] or 'pierre'), [])
+            if (txt, f) not in q: q.append((txt, f))
         else:
             m, s = PIPER[v]; c = [sys.executable, '-m', 'piper', '-m', os.path.join(MOD, m + '.onnx')] + (['-s', str(s)] if s is not None else []) + ['-f', f]; subprocess.run(c, input=txt.encode(), check=True, capture_output=True)
     for (emo, timbre), l in cb.items():
@@ -141,7 +201,7 @@ def prises(ep, roles, lignes, brouillon, verifie=False):
                 if os.path.exists(b): best = note(a, b)
                 if n > best: os.replace(b + f'.e{essai}.wav', b)
                 else: os.remove(b + f'.e{essai}.wav')
-                if max(n, best) < SEUIL: reste.append((a, b))
+                if max(n, best) < (.7 if re.search(r'brr|housse', a, re.I) else SEUIL): reste.append((a, b))
             l = reste
             if not l: break
     return res
@@ -150,7 +210,7 @@ def prises(ep, roles, lignes, brouillon, verifie=False):
 def propre(f, mots):
     """version sans ajout parasite d'une prise Chatterbox, mise en cache"""
     if not os.path.basename(f).startswith('02-'): return f
-    g = f[:-4] + '.net.wav'
+    g = f[:-4] + '.net2.wav'
     if not os.path.exists(g) or os.path.getmtime(g) < os.path.getmtime(f):
         x = nettoie(lire(f), ' '.join(mots).replace('\u202f', ' '))
         with wave.open(g, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -168,13 +228,15 @@ def main():
                 else: T += v
             continue
         r = roles[l['qui']]; vit, ht = r.get('vitesse', 1), r.get('hauteur', 0); flt = [f'rubberband=tempo={vit}:pitch={2 ** (ht / 12):.5f}:formant={"shifted" if r.get("formant", 1) else "preserved"}'] if vit != 1 or ht else []; x = coupe(lire(propre(f, l['mots']), ','.join(flt) or None))
-        rms = np.sqrt(np.mean(x[np.abs(x) > .01] ** 2) + 1e-9); x = x * (.115 * r.get('volume', 1) / rms); x = np.tanh(x * 1.1) / 1.1
+        x = serre(x, r['silence']) if r.get('silence') else x; rms = np.sqrt(np.mean(x[np.abs(x) > .01] ** 2) + 1e-9); x = x * (.115 * r.get('volume', 1) / rms); x = np.tanh(x * 1.1) / 1.1
         for i, g, v in l['marques']:
             if g == 'silence' and i == 0: T += v
-        cc = f[:-4] + f'-{int(os.path.getmtime(f)) % 100000}{hashlib.md5(json.dumps([vit, ht, l["mots"]]).encode()).hexdigest()[:6]}.json'
+        cc = f[:-4] + f'-{int(os.path.getmtime(f)) % 100000}{hashlib.md5(json.dumps([vit, ht, l["mots"], r.get("silence", 0), 4]).encode()).hexdigest()[:6]}.json'
         if os.path.exists(cc): w = json.load(open(cc))
         else: w = cale(l['mots'], x); json.dump(w, open(cc, 'w'))
         i0 = int(T * SR); piste[i0:i0 + len(x)] += x; s = [(T + a, T + b) for a, b in w]
+        if r.get('echo'):  # haut-parleur : trois retours de plus en plus faibles, sous la suite
+            for k in (1, 2, 3): j = i0 + int(k * .24 * SR); piste[j:j + len(x)] += x * r['echo'] ** k
         for i, g, v in l['marques']:
             if g == 'evt': evts[v] = s[i][0] if i < len(s) else T + len(x) / SR
             elif g == 'plan':

@@ -6,6 +6,9 @@ import { Perso } from './perso.js';
 import { cadre } from './camera.js';
 import { DECORS } from './decors.js';
 import { OBJETS } from './objets.js';
+import './objets2.js';
+import './decors2.js';
+import './hiver.js';
 
 export class Monde {
   constructor(W, H, o = {}) {

@@ -79,6 +79,36 @@ def confettis(): return norme(salle(pose((0, bas(bruit(.09), 2600) * dec(.09, .0
 def frotte(d=.3): t = T(d); return norme(bande(sum(sinus((900 + 260 * np.sin(2 * np.pi * 3.2 * t) + 90 * np.sin(2 * np.pi * 31 * t)) * k) / k for k in range(1, 6)), 700, 5200) * bosse(d, .4))
 def mouette(): c = lambda d: (lambda t: bande(sum(sinus((1250 + 750 * np.sin(np.pi * np.minimum(t / d, 1)) ** .8) * k) / k for k in (1, 2, 3)), 900, 5200) * bosse(d, .25))(T(d)); return norme(salle(pose((0, c(.32), 1), (.4, c(.22), .7), (.68, c(.2), .5)), 1., .4))
 def eclair(): return norme(souffle(.2, 900, 6500))
+# --- froid
+def dents(d=.6):  # dents qui claquent
+    g = np.random.default_rng(31); l = []; t = 0.
+    while t < d: l.append((t, bande(bruit(.03, g), 1700, 5200) * dec(.03, .0035) + .7 * cloche(g.uniform(1500, 1900), .03, .006, ((1, 1), (2.3, .5))), g.uniform(.55, 1))); t += g.uniform(.055, .085)
+    return norme(pose(*l))
+def craque(d=.5):  # glace qui se fend
+    g = np.random.default_rng(32); l = [(0, haut(bruit(.05, g), 1500) * dec(.05, .008), 1.), (0, sinus(90 + 200 * np.exp(-T(.2) / .015)) * dec(.2, .04), .7)]
+    for _ in range(26): l.append((g.uniform(0, 1) ** 1.7 * d, bande(bruit(.02, g), 1800, 9000) * dec(.02, g.uniform(.0015, .005)), g.uniform(.1, .55)))
+    for _ in range(5): l.append((g.uniform(0, d * .6), cloche(g.uniform(2600, 5200), .3, .05, ((1, 1), (1.53, .6), (2.41, .4))), g.uniform(.05, .16)))
+    return norme(salle(pose(*l), .5, .28))
+def gele(d=.55):  # givre qui se forme : pluie de petits cristaux qui monte
+    g = np.random.default_rng(33); l = [(u * d, cloche(2300 + 4200 * u + g.uniform(-300, 300), .28, .05, ((1, 1), (2.76, .35))), .25 + .5 * u) for u in np.sort(g.uniform(0, 1, 22))] + [(g.uniform(0, d), haut(bruit(.012, g), 4500) * dec(.012, .002), g.uniform(.1, .35)) for _ in range(30)]
+    return norme(salle(pose(*l), .7, .3))
+def glacon(f=880, lourd=1.):  # bloc de glace qui tombe par terre
+    g = np.random.default_rng(34); c = lambda k: cloche(f * k, .4, .05, ((1, 1), (1.61, .7), (2.43, .5), (3.9, .3)))
+    return norme(salle(pose((0, sinus(62 + 170 * np.exp(-T(.35) / .02)) * dec(.35, .07), 1.1 * lourd), (0, bas(bruit(.1, g), 2600) * dec(.1, .014), .8), (0, c(1), .5), (.13, c(1.12), .22), (.13, bas(bruit(.05, g), 1800) * dec(.05, .01), .25), (.21, c(1.21), .1)), .35, .2, 6000))
+def goutte(f=620): t = T(.16); return norme(salle(sinus(f * (1 + 1.5 * (t / .16) ** 1.8)) * np.exp(-t / .035) * np.minimum(t / .002, 1), .5, .35))
+def fonte(d=1.1):  # la glace fond : gouttes et petit ruissellement
+    g = np.random.default_rng(35); return norme(pose(*[(g.uniform(0, 1) ** .8 * d, goutte(g.uniform(420, 980)), g.uniform(.2, .8)) for _ in range(int(d * 15))], (0, bande(bruit(d, g), 900, 3600) * bosse(d, .6) * _onde(d, 9.) * .1, 1)))
+def splotch(): return norme(salle(pose((0, bas(bruit(.16), 1900) * dec(.16, .03), 1.2), (.02, goutte(380), .6), (.08, goutte(560), .5), (.15, goutte(820), .3)), .3, .2))
+def coin(f=430):  # cri de pingouin
+    def c(d, k): t = T(d); return bande(sum(sinus(f * k * (1 + .22 * np.sin(np.pi * t / d)) * (1 + .03 * np.sin(2 * np.pi * 42 * t)) * n) / n ** .7 for n in range(1, 14)), 650, 3600) * bosse(d, .3, .7)
+    return norme(salle(pose((0, c(.17, 1.), 1), (.21, c(.12, 1.12), .8)), .3, .18))
+def ronfle(d=1.5):
+    t = T(d); u = np.mod(t, .95) / .95; e = np.where(u < .52, np.maximum(0, np.sin(np.pi * u / .52)) ** 1.3, .35 * np.clip(np.sin(np.pi * (u - .52) / .48), 0, 1)); r = .5 + .5 * np.sign(np.sin(2 * np.pi * (31 + 5 * np.sin(2 * np.pi * .9 * t)) * t)); return norme(bande(bruit(d, np.random.default_rng(36)), 160, 900) * e * (.3 + .7 * np.where(u < .52, r, .6)))
+def larsen(d=.5): t = T(d); return norme(salle(sinus(1750 + 240 * (t / d) + 18 * np.sin(2 * np.pi * 7 * t)) * bosse(d, .55, 1.6) + .3 * sinus(3500 + 480 * (t / d)) * bosse(d, .6, 2), .5, .3))
+def frigo_ouvre(): return norme(pose((0, bas(bruit(.07), 1200) * dec(.07, .014), 1.), (.03, souffle(.42, 500, 5200), .4), (.02, sinus(74 + 0 * T(.7)) * bosse(.7, .25) * .25, 1)))
+def telephone(d=.9):
+    t = T(d); m = .5 + .5 * np.sign(np.sin(2 * np.pi * 20 * t)); return norme(salle(sum(a * np.sin(2 * np.pi * f * t) for f, a in ((1180, 1), (1490, .8), (2360, .45), (2980, .4), (4400, .15))) * (.35 + .65 * m) * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .02), .35, .2))
+def foule(d=.9): g = np.random.default_rng(37); t = T(d); return norme(salle(sum(bande(sum(sinus(f * (1 + .02 * np.sin(2 * np.pi * g.uniform(3, 6) * t + g.uniform(0, 6)) + .1 * np.sin(np.pi * t / d)) * k) / k for k in range(1, 12)), 380, 1500, 1) * bosse(d, g.uniform(.25, .5)) for f in g.uniform(125, 330, 9)), .5, .3))  # « ooooh »
 def cloche_ecole(): return norme(salle(pose(*[(i * .62, cloche(659.3, 1.6, .6, ((.5, .4), (1, 1), (1.19, .5), (1.5, .35), (2, .5), (2.74, .3))), 1 - i * .25) for i in range(2)]), 1.6, .5, 3000))
 
 
@@ -127,7 +157,7 @@ def son(nom, i=0, **o):
 
 if __name__ == '__main__':  # python3 bruits.py : essaie tous les sons
     import inspect
-    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole'.split():
+    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule'.split():
         x = son(n); assert np.isfinite(x).all() and .5 < np.abs(x).max() <= 1, n; print(f'{n:13s} {len(x) / SR:.2f} s')
     for n, (f, v) in AMBIANCES.items(): x = f(6.); assert np.isfinite(x).all(), n; print(f'ambiance {n:7s} rms {20 * np.log10(np.sqrt((x ** 2).mean())):.1f} dB')
     for n in FICHIERS: son(n)

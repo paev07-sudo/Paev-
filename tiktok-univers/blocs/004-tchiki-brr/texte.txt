@@ -1,0 +1,51 @@
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 04 vitesse=1.17 pause=0.08 silence=0.2
+@milo 02-jessica vitesse=1.05 hauteur=5.5 emotion=0.9
+@lily 02-jessica vitesse=1.08 hauteur=2.5 emotion=0.9
+@directeur 02-gilles vitesse=1.05 hauteur=-2 echo=0.55
+@dame 02-siwis vitesse=1.1 hauteur=1 pause=0
+@monsieur 02-gilles vitesse=1.15 hauteur=-1
+
+{ville} Dans ma ville, chaque « tchiki brr » {degre} fait tomber la température d'un degré.
+{nageur} Le maître-nageur l'a dit trente fois. {plongeur} Le plongeur {+aie} n'était pas au courant.
+{micro} Le directeur l'a dit au micro.
+directeur: {echo} Tchiki brr !
+{ecole} École fermée.
+{docteur} Et le docteur le prescrit {fievre} contre la fièvre.
+[0.15]
+{lily} Lily déteste le froid. {milo} Son petit frère Milo, lui, adore ça. {hier} Et hier, il a appris à le dire.
+milo: {m1} Tchiki brr ! {m2} Tchiki brr ! {m3} Tchiki brr !
+{lait} Au petit-déjeuner, le lait a gelé. {puree} À midi, la purée. {pingouin} Et à quatre heures, {valise} un pingouin a emménagé au numéro douze.
+{moins20} Moins vingt. {mardi} Et on était seulement mardi.
+{remede} Heureusement, il existe un remède.
+lily: {huss} Huss !! [0.2]
+{plus} Un huss, {+un} un degré de plus.
+{minute} Sauf que Milo, lui, {mitraille} faisait dix tchiki brr à la minute. {dix} Alors Lily a fait dix huss.
+milo: {d1} Tchiki brr !
+lily: {d2} Huss !!! [0.1]
+milo: {d3} Tchiki brr !!
+lily: {d4} Huss {+hb} huss !
+{foule} Toute la ville est venue regarder.
+{trente} Et à moins trente, {truc} il s'est passé un truc {truc2} que personne n'avait prévu.
+{gel} Les mots {+pouf} ont gelé.
+[0.15]
+{bonjour} On disait bonjour, {clonk} et le bonjour tombait par terre.
+{discours} Le directeur a voulu faire un discours. {pelle} Il a fallu une pelle.
+{essaie} Lily a crié huss. {tombe} [0.75]
+{bloque} Plus de mots, plus de huss. {toujours} Moins trente, pour toujours.
+[0.25]
+{petit} Et là, Milo a dit un tout petit mot. {main} Il est tombé dans la main de sa sœur.
+{garde} Elle l'a gardé contre elle. {fond} [0.35] Et le mot a fondu.
+[0.2]
+milo: {froid} J'ai froid.
+{regard} [0.75]
+{bienfait} Elle aurait pu répondre « bien fait ». {gele} Mais ça aurait gelé. {calin} Alors elle l'a pris dans ses bras.
+{cinquante} Et un câlin, {monte} ça vaut cinquante huss.
+{fonte} Tous les mots ont fondu d'un coup.
+dame: {b1} Bonjour ! [0.15]
+monsieur: {b2} Bonjour !
+{jeudi} Le discours du directeur a duré jusqu'à jeudi.
+{vingt} Depuis, il fait vingt degrés toute l'année. {frigo} Le pingouin, lui, vit dans leur frigo. {bien} Et tout va bien.
+{nuit} Sauf la nuit, {reve} quand Milo rêve.
+milo: {chut} Tchiki…
+{fin} [1.15]
