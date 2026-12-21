@@ -1,0 +1,41 @@
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 04 vitesse=1.08 pause=0.1
+@gamin jessica vitesse=1.05 hauteur=4
+@lou 02-jessica vitesse=1.05 hauteur=4 emotion=0.8
+@leo 02-gilles vitesse=0.95 hauteur=-2.5
+
+{ville} Dans ma ville, si personne ne te souhaite ton anniversaire, {jeune} tu ne vieillis pas.
+{tante} Ma tante a vingt-neuf ans. {depuis} Depuis trente ans.
+{telephone} La veille, elle débranche le téléphone, {sonnette} la sonnette, {voisin} et le voisin.
+{maire} Madame la maire, elle, {mars} a supprimé le mois de mars.
+{retard} Mais attention. Un souhait en retard, {coup} ça rattrape tout. D'un coup.
+{livreur} Un gamin l'a crié au livreur de pizzas, pour rire.
+gamin: {cri} Bon anniversaire !
+{retraite} Il est parti à la retraite. {pizza} La pizza était encore chaude.
+[0.15]
+{lou} Lou, elle, a huit ans. {soixante} Depuis soixante ans.
+{classe} Soixante ans de CE2. {dictee} C'est elle qui corrige la maîtresse.
+{copains} Ses copains grandissent. {change} Elle, elle change juste de copains.
+{ose} Et personne n'ose lui souhaiter. {imagine} Soixante ans d'un coup, tu imagines ?
+{banc} Et puis, il y a le vieux du banc. {gateau} Chaque année, le même jour, il vient avec un gâteau. {moitie} Il en mange la moitié. {repart} Et il repart sans un mot.
+{radin} Lou le trouve bizarre. Et un peu radin.
+[0.2]
+{vide} Cette année, le banc est vide.
+{reste} Il n'y a que le gâteau. {photo} Et une photo de deux bébés. {dos} « Lou et Léo, nés le même jour. »
+{choc} [0.65]
+{jumeau} Le vieux du banc, c'était son jumeau.
+{promesse} À huit ans, Lou lui avait dit :
+lou: {jamais} Je veux jamais grandir.
+{tait} Alors il s'est tu. {tait2} Soixante ans.
+[0.3]
+{court} Lou a couru jusqu'à l'hôpital.
+leo: {dise} Tu veux que je te le dise ?
+{non} Lou a réfléchi. En retard, ça rattrape. {avance} Mais personne n'avait jamais essayé… en avance.
+lou: {bon} Bon anniversaire en avance !
+{a67} Soixante-sept ans. {a50} Cinquante. {a30} Trente. {soir} Elle l'a répété jusqu'au soir.
+[0.2]
+{compte} Le lendemain, la maîtresse a compté un élève de trop.
+{heure} Et l'année d'après, ils se le sont souhaité. À l'heure. {cm1} Direction le CM1. {deux} Tous les deux.
+[0.25]
+{exagere} Ma tante, elle, a un peu exagéré.
+{fin} [1.4]

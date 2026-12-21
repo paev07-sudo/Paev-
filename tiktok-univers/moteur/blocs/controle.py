@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Contrôle d'un épisode rendu : images manquantes, noires ou figées, sauts dans un plan, et planche finale (une image par plan).
+"""Contrôle d'un épisode rendu : images manquantes, noires, figées, flashs d'une image, et planche finale (une image par plan).
 
     python3 controle.py <episode> [dossier d'images]      -> texte + rendu/controle-1.jpg…
 """
-import json, os, sys
+import json, os, re, sys
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont
@@ -17,7 +17,8 @@ def lire(f, c=8):
 
 
 with ThreadPoolExecutor(3) as ex: V = np.stack(list(ex.map(lire, fs)))
-ix = [int(f[:5]) for f in fs]; d = np.abs(V[1:] - V[:-1]).mean((1, 2, 3)); lum = V.mean((1, 2, 3)); alertes = []
+ix = [int(f[:5]) for f in fs]; d = np.abs(V[1:] - V[:-1]).mean((1, 2, 3)); lum = V.mean((1, 2, 3)); alertes, vifs = [], []
+SECOUSSES = set(re.findall(r'^ +(\w+): (?:s => )?\(?\{[^\n]*\bsecousse: \[\[', open(os.path.join(ep, 'episode.js')).read(), re.M))
 for i, l in zip(ix, lum):
     if l < 12 or l > 243: alertes.append(f'{i / FPS:6.2f} s : image presque {"noire" if l < 12 else "blanche"} ({l:.0f})')
 for p in T['plans']:
@@ -25,9 +26,13 @@ for p in T['plans']:
     if len(q) < 5: continue
     m = np.median(d[q])
     if m < .05: alertes.append(f"{p['debut']:6.2f} s : plan {p['id']} presque figé")
-    for k in q:
-        if d[k] > 9 and d[k] > 4 * m + 3: alertes.append(f"{ix[k + 1] / FPS:6.2f} s : saut dans {p['id']} à {(ix[k + 1] - a) / FPS:.2f} s (écart {d[k]:.0f}, normal {m:.1f})")
-print('\n'.join(alertes) or 'aucune anomalie'); print(f'mouvement moyen {np.median(d):.1f}')
+    if p['id'] in SECOUSSES: continue  # tremblement de caméra voulu
+    # flash : une image très différente de ses deux voisines, qui se ressemblent entre elles = défaut certain
+    for k in q[1:]:
+        if min(d[k - 1], d[k]) > 7 and np.abs(V[k + 1] - V[k - 1]).mean() < .35 * min(d[k - 1], d[k]): alertes.append(f"{ix[k] / FPS:6.2f} s : FLASH d'une image dans {p['id']}")
+    v = [k for k in q if d[k] > 9 and d[k] > 4 * m + 3]
+    if v: vifs.append(f"{p['id']} {'/'.join(f'{(ix[k + 1] - a) / FPS:.2f}' for k in v[:1] + v[-1:])} s")
+print('\n'.join(alertes) or 'aucune anomalie'); print('mouvements vifs (zoom, secousse, geste : à vérifier seulement si ce n\'est pas voulu) :', ', '.join(vifs) or 'aucun'); print(f'mouvement moyen {np.median(d):.1f}')
 try: ft = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 14)
 except OSError: ft = ImageFont.load_default()
 vw, vh, cols, par = 182, 324, 11, 33

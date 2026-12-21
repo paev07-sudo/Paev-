@@ -25,7 +25,7 @@ duck = np.interp(np.arange(N), np.arange(len(e)) * 64, e)
 # bruitages
 fx = np.zeros((2, N + SR * 5)); pas = {}
 for s in J['sons']:
-    i = pas[s['n']] = pas.get(s['n'], -1) + 1; o = dict(s['o']); pan = o.pop('pan', 0); x = B.son(s['n'], i, **o) * .3 * s['v']; t = max(0, int(s['t'] * SR)); g, d = np.cos((pan + 1) * np.pi / 4) * 1.414, np.sin((pan + 1) * np.pi / 4) * 1.414
+    i = pas[s['n']] = pas.get(s['n'], -1) + 1; o = dict(s['o']); pan = o.pop('pan', 0); x = B.son(s['n'], i, **o) * .35 * s['v']; t = max(0, int(s['t'] * SR)); g, d = np.cos((pan + 1) * np.pi / 4) * 1.414, np.sin((pan + 1) * np.pi / 4) * 1.414
     m = min(len(x), fx.shape[1] - t); fx[0, t:t + m] += x[:m] * g; fx[1, t:t + m] += x[:m] * d
 fx = fx[:, :N]
 

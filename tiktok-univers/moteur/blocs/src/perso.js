@@ -151,7 +151,7 @@ export class Perso {
   }
   _mel(a, b, u) { const v = (p, q) => p.map((x, i) => lerp(x, q[i] ?? 0, u)); return { y: lerp(a.y, b.y, u), x: lerp(a.x, b.x, u), z: lerp(a.z, b.z, u), co: v(a.co, b.co), to: v(a.to, b.to), te: v(a.te, b.te), g: { q: a.g.q.clone().slerp(b.g.q, u), e: lerp(a.g.e, b.g.e, u) }, d: { q: a.d.q.clone().slerp(b.d.q, u), e: lerp(a.d.e, b.d.e, u) }, jg: v(a.jg, b.jg), jd: v(a.jd, b.jd) }; }
   /** jeu = {pos, rot, poses:[[t,'pose',duree?]], mimes:[[t,'mimique']], regard, tete, voix(t)->ouverture, vie} ; t = temps dans le plan, T = temps global */
-  joue(jeu, t, T, monde) {
+  joue(jeu, t, T, monde, sansVisage) {
     const ks = jeu.poses || [[0, 'repos']]; let r = this._res(ks[0][1], t);
     for (let i = 1; i < ks.length; i++) { const [t0, p, d = .26] = ks[i]; if (t < t0) break; const u = (t - t0) / d; r = u >= 1.6 ? this._res(p, t) : this._mel(r, this._res(p, t), d > .5 ? lisse(u) : elan(u, 1.15)); }
     const vie = jeu.vie ?? 1, a = T + this.dt, res = Math.sin(a * 2.1), bal = Math.sin(a * .93) * vie;
@@ -169,7 +169,7 @@ export class Perso {
     const rg = typeof jeu.regard === 'function' ? jeu.regard(t) : jeu.regard; if (rg) { v.rg += rg[0]; v.rh += rg[1]; } else if (vise) { v.rg += vise[0]; v.rh += vise[1]; }
     let cl = 0; if (v.blanc < .5 && Math.abs(v.arc) < .4) for (const x of this.clins) { const u = (T - x) / .13; if (u > 0 && u < 1) cl = Math.sin(u * Math.PI); if (x > T) break; } if (t - chg < .09 && t >= chg) cl = Math.max(cl, 1 - (t - chg) / .09);
     if (jeu.voix) { const o = borne(jeu.voix(t)); if (o > .06) { v.bo = Math.max(v.bo * .5, .12 + o * .75); v.bl = Math.max(.09, v.bl * (1 - .25 * o)); v.bc *= .6; } else v.bo = Math.min(v.bo, .02); }
-    this.visage.dessine(v, cl, T);
+    if (!sansVisage) this.visage.dessine(v, cl, T);
   }
   /** point du monde : 'tete', 'yeux', 'torse', 'mainG', 'mainD', 'pieds' */
   point(n = 'tete') { this.g.updateWorldMatrix(true, true); const v = new THREE.Vector3(); const o = { tete: this.tete, yeux: this.tete, torse: this.torse, mainG: this.b.g.m, mainD: this.b.d.m, pieds: this.g }[n]; o.getWorldPosition(v); if (n === 'torse') v.y += .3 * this.T; return v; }

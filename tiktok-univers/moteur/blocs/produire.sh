@@ -6,7 +6,9 @@ set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"; EP="$(cd "$1" && pwd)"; J="${2:-3}"; NOM="$(basename "$EP")"; R="$EP/rendu"; mkdir -p "$R"
 if [ ! -f "$EP/voix.wav" ] || [ "$EP/texte.txt" -nt "$EP/voix.wav" ]; then python3 "$ICI/voix.py" "$EP"; fi
 # les images dépendent de la mise en scène et du calage : si l'un change, on repart de zéro
-CLE="$(cat "$EP/episode.js" "$EP/timings.json" "$ICI"/src/*.js | md5sum | cut -c1-12)"
+# (la liste « sons » n'y change rien ; GARDER=1 garde les images existantes : utile après avoir effacé à la main celles d'un plan corrigé)
+CLE="$({ awk '/^  sons: \{/{x=1} !x{print} x&&/^  \},?$/{x=0}' "$EP/episode.js"; cat "$EP/timings.json" "$ICI"/src/*.js; } | md5sum | cut -c1-12)"
+if [ -n "${GARDER:-}" ]; then echo "$CLE" > "$R/images.cle"; fi
 if [ "$(cat "$R/images.cle" 2>/dev/null || true)" != "$CLE" ]; then rm -rf "$R/images"; echo "$CLE" > "$R/images.cle"; fi
 for essai in 1 2 3; do node "$ICI/rendu.mjs" "$EP" rendu --jobs "$J" && break; [ "$essai" = 3 ] && exit 1; sleep 3; done
 python3 "$ICI/son.py" "$EP"

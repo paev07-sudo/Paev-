@@ -45,7 +45,8 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
    Ajouter au moins **un décor ou un objet nouveau** par épisode pour que la ville grandisse.
 5. Planches : `node …/rendu.mjs <ep> planche --u .1,.5,.95 --cols 9 --vw 222 --jobs 2`. **Regarder toutes les pages**, corriger, recommencer.
 6. `bash tiktok-univers/moteur/blocs/produire.sh <ep>` en tâche de fond suivie (délai maximum 7200000 ms ; relancer si elle s'arrête, elle reprend).
-7. Contrôler la vidéo : durée, son (≈ -14 LUFS), 8 images au hasard + la première + la dernière.
+7. Contrôler la vidéo : `python3 …/controle.py <ep>` (images manquantes, noires, figées, sauts + planche), durée, son (≈ -14 LUFS), la première et la dernière image en grand.
+   Faire réécouter `rendu/son.wav` à Whisper sans indice : chaque phrase clé doit être comprise malgré les bruitages.
 
 ## 3. Livrer
 
@@ -55,8 +56,11 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
 
 ## 4. Banque d'idées (à cocher quand elles sont prises)
 
-- [ ] **Anniversaires** : si personne ne te souhaite ton anniversaire, tu ne vieillis pas. Un souhait en retard rattrape toutes les années
-  d'un coup (la tante qui a 29 ans depuis 30 ans, le facteur qui prend sa retraite dans l'après-midi, Lou qui a 8 ans depuis 60 ans).
+- [ ] **Anniversaires** → **texte déjà écrit : `blocs/006-anniversaires/texte.txt`** (épisode 006, voix 04). Si personne ne te souhaite ton anniversaire,
+  tu ne vieillis pas ; un souhait en retard rattrape tout d'un coup. La tante qui a 29 ans depuis 30 ans, le livreur de pizzas parti à la retraite
+  « la pizza était encore chaude », Lou qui a 8 ans depuis 60 ans. Retournement : le vieux du banc est son jumeau, il s'est tu 60 ans parce qu'elle
+  avait dit « je veux jamais grandir ». Solution : un souhait **en avance** rajeunit. Dernière image : la tante a exagéré, bébé à lunettes de soleil dans un landau.
+  À créer : landau, gros téléphone, calendrier sans mars, photo de deux bébés, scooter à pizzas ; ages qui défilent en gros à l'image.
 - [ ] **Taille** : ta taille dépend de ta moyenne à l'école.
 - [ ] **Poignet** : tout le monde naît avec ses derniers mots écrits sur le poignet.
 - [ ] **Ombre** : chacun peut prêter son ombre, et l'ombre prêtée raconte tout ce qu'elle a vu.

@@ -31,10 +31,12 @@ export class Monde {
   /** dessine l'image du temps T (secondes) */
   image(T, { sousTitres = true } = {}) {
     const i = this.indice(T); if (i !== this.plan) this.prepare(i); const p = this.tim.plans[i], P = this.P, S = { t: T - p.debut, T, d: p.fin - p.debut, i, monde: this, o: this.objets, cam: this.cam };
-    this.scene.updateMatrixWorld(true); for (const id in this.jeu) this.perso(id).joue(this.jeu[id], S.t, T, this);
+    // quelqu'un regarde un objet ou la caméra : on les place d'abord pour CETTE image, puis on tourne les têtes (sinon le regard aurait une image de retard)
+    const vise = Object.values(this.jeu).some(j => j.vers && (typeof j.vers === 'function' || !this.jeu[j.vers])), acteurs = regard => { for (const id in this.jeu) this.perso(id).joue(this.jeu[id], S.t, T, regard ? this : null, vise && !regard); };
+    this.scene.updateMatrixWorld(true); acteurs(!vise); this.scene.updateMatrixWorld(true);
     for (const n in this.objets) { const g = this.objets[n], pl = g.userData.pl; if (pl.mouv) { const m = pl.mouv(S.t, T, S); if (m.pos) g.position.set(...m.pos); if (m.rot) g.rotation.set(...m.rot.map(rad)); if (m.ech != null) typeof m.ech === 'number' ? g.scale.setScalar(Math.max(m.ech, 1e-4)) : g.scale.set(...m.ech); if (m.visible != null) g.visible = m.visible; } g.userData.maj?.(S.t, T, S); if (pl.tenu) this.tenir(g, pl); }
     this.dg?.userData.maj?.(S.t, T, S); P.maj?.(S.t, S); for (const l of this.lum.ext.children) if (l.userData.vacille) l.intensity = (l.userData.i ?? 6) * (1 + Math.sin(T * 9) * .04 + Math.sin(T * 23) * .03);
-    this.scene.updateMatrixWorld(true); const f = cadre(this.cam, typeof P.cam === 'function' ? P.cam(S.t, S) : P.cam, S, this); this.lum.suit(this.cam); this.lum.dome.position.copy(this.cam.position); this.lum.etoiles.position.copy(this.cam.position);
+    this.scene.updateMatrixWorld(true); const place = () => cadre(this.cam, typeof P.cam === 'function' ? P.cam(S.t, S) : P.cam, S, this); let f = place(); if (vise) { acteurs(true); this.scene.updateMatrixWorld(true); f = place(); } this.lum.suit(this.cam); this.lum.dome.position.copy(this.cam.position); this.lum.etoiles.position.copy(this.cam.position);
     const e = this.A.etal, z = typeof P.etal === 'function' ? P.etal(S.t, S) : P.etal || {}; this.n.rendre(this.scene, this.cam, { ...e, ...z, ...f, t: T });
     this.x.imageSmoothingEnabled = true; this.x.imageSmoothingQuality = 'high'; this.x.drawImage(this.gl, 0, 0, this.out.width, this.out.height); P.dessus?.(this.x, this.out.width, this.out.height, S.t, S); if (sousTitres) this.sousTitre(T); return p.id;
   }

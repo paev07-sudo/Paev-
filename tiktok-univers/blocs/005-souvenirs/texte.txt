@@ -15,7 +15,7 @@ femme: {femme} Je suis ta femme !
 {tiroir} Et un souvenir dépensé, c'est fini. {panneau} Ni repris, ni échangé.
 {mamie} Nino, lui, vit avec sa mamie. {trous} Elle a un manteau avec plus de trous que de manteau.
 {boite} Et une vieille boîte à biscuits. {interdit} Interdit d'y toucher. {blase} Évidemment, dedans, il n'y a jamais eu de biscuits.
-{fete} Mais à chaque anniversaire, Nino a le plus beau cadeau de la rue.
+{fete} Mais à chaque anniversaire, {cadeau} Nino a le plus beau cadeau de la rue.
 {velo} Un vélo rouge. {telescope} Un télescope. {chien} Un chien !
 [0.15]
 {oublie} Et puis mamie a commencé à oublier.
