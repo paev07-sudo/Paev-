@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>moteur-blocs</title>
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2)}@font-face{font-family:Poppins;font-weight:800;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}@font-face{font-family:Poppins;font-weight:900;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}body{margin:0;background:#111}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","blocs/":"/src/"}}</script></head>
+<body><script type="module">
+import '/src/main.js';
+window.demarre = async (o) => {
+  await Promise.all([700, 800, 900].map(g => document.fonts.load(`${g} 40px Poppins`, 'éàçœ0')));
+  const ep = (await import('/ep/episode.js?' + Date.now())).default; const tim = await (await fetch('/ep/' + (o.timings || 'timings.json') + '?' + Date.now())).json();
+  const m = window.M = new Monde(o.W, o.H, o); m.charge(ep, tim); return { plans: tim.plans, duree: tim.duree };
+};
+window.pret = true;
+</script></body></html>

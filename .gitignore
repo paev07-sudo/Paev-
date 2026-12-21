@@ -18,3 +18,7 @@ out/metamorphose/render.log
 out/metamorphose/music.wav
 tiktok-univers/roblox/*/rendu/
 tiktok-univers/roblox/*/check.txt
+tiktok-univers/moteur/blocs/node_modules/
+tiktok-univers/blocs/*/prises/
+tiktok-univers/blocs/*/rendu/
+tiktok-univers/blocs/*/*.wav
