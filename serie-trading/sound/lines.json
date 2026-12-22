@@ -27,99 +27,99 @@
   {
    "id": "l01",
    "who": "sacha",
-   "text": "Avec 1 000 $, Bertrand vient de jouer 100 000 $.",
-   "say": "Avec mille dollars, Bertrand vient de jouer cent mille dollars.",
+   "text": "Nino vient de risquer 10 % de son compte. Sans le savoir.",
+   "say": "Nino vient de risquer dix pour cent de son compte. Sans le savoir.",
    "pause": 0.3
   },
   {
    "id": "l02",
-   "who": "bertrand",
-   "text": "Levier 100 ! Comme ça, je gagne plus vite.",
-   "say": "Levier cent ! Comme ça, je gagne plus vite.",
+   "who": "nino",
+   "text": "J'ai mis un lot. C'est rond, c'est propre !",
+   "say": "J'ai mis un lot. C'est rond, c'est propre !",
    "pause": 0.25
   },
   {
    "id": "l03",
-   "who": "nino",
-   "text": "Malin. Moi aussi, je mets le max.",
-   "say": "Malin. Moi aussi, je mets le max.",
-   "pause": 0.3
+   "who": "bertrand",
+   "text": "Un lot, c'est combien en dollars, au juste ?",
+   "say": "Un lot, c'est combien en dollars, au juste ?",
+   "pause": 0.25
   },
   {
    "id": "l04",
-   "who": "sacha",
-   "text": "Le marché baisse de 1 %. Un seul.",
-   "say": "Le marché baisse de un pour cent. Un seul.",
-   "pause": 0.25
+   "who": "nino",
+   "text": "Ben… un lot, c'est un lot, non ?",
+   "say": "Ben… un lot, c'est un lot, non ?",
+   "pause": 0.3
   },
   {
    "id": "l05",
    "who": "sacha",
-   "text": "Sur 100 000 $, ça fait −1 000 $.",
-   "say": "Sur cent mille dollars, ça fait moins mille dollars.",
-   "pause": 0.2
+   "text": "Sur l'euro-dollar, un lot, c'est 10 $ par pip.",
+   "say": "Sur l'euro dollar, un lot, c'est dix dollars par pip.",
+   "pause": 0.25
   },
   {
    "id": "l06",
-   "who": "bertrand",
-   "text": "Mais attends… c'est tout mon compte !",
-   "say": "Mais attends… c'est tout mon compte !",
-   "pause": 0.35
+   "who": "sacha",
+   "text": "Ton stop est à 20 pips. Ça fait 200 $ de risque.",
+   "say": "Ton stop est à vingt pips. Ça fait deux cents dollars de risque.",
+   "pause": 0.25
   },
   {
    "id": "l07",
-   "who": "sacha",
-   "text": "Voilà. Le levier multiplie les gains… et les pertes.",
-   "say": "Voilà. Le levier multiplie les gains… et les pertes.",
-   "pause": 0.3
+   "who": "nino",
+   "text": "200 ? Mais j'ai que 2 000 $ !",
+   "say": "Deux cents ? Mais j'ai que deux mille dollars !",
+   "pause": 0.35
   },
   {
    "id": "l08",
-   "who": "nino",
-   "text": "Donc le levier, c'est mal ?",
-   "say": "Donc le levier, c'est mal ?",
+   "who": "sacha",
+   "text": "La règle : tu risques 1 %. 20 $.",
+   "say": "La règle : tu risques un pour cent. Vingt dollars.",
    "pause": 0.25
   },
   {
    "id": "l09",
    "who": "sacha",
-   "text": "Non. Ce qui compte, c'est la taille de ta position.",
-   "say": "Non. Ce qui compte, c'est la taille de ta position.",
-   "pause": 0.25
+   "text": "20 $ divisé par 20 pips à 10 $ : 0,1 lot.",
+   "say": "Vingt dollars, divisé par vingt pips à dix dollars : zéro virgule un lot.",
+   "pause": 0.3
   },
   {
    "id": "l10",
-   "who": "sacha",
-   "text": "Tu risques 1 % : 10 $, pas plus.",
-   "say": "Tu risques un pour cent : dix dollars, pas plus.",
+   "who": "bertrand",
+   "text": "Et si le stop est plus loin ?",
+   "say": "Et si le stop est plus loin ?",
    "pause": 0.25
   },
   {
    "id": "l11",
    "who": "sacha",
-   "text": "Ton stop est à 2 % ? Ta position fait 500 $.",
-   "say": "Ton stop est à deux pour cent ? Ta position fait cinq cents dollars.",
-   "pause": 0.3
-  },
-  {
-   "id": "l12",
-   "who": "bertrand",
-   "text": "500 ? Alors pas besoin de levier !",
-   "say": "Cinq cents ? Alors pas besoin de levier !",
+   "text": "40 pips ? Alors 0,05 lot. Le risque reste 20 $.",
+   "say": "Quarante pips ? Alors zéro virgule zéro cinq lot. Le risque reste vingt dollars.",
    "pause": 0.25
   },
   {
-   "id": "l13",
+   "id": "l12",
    "who": "sacha",
-   "text": "Exactement. On calcule la taille, pas le levier.",
-   "say": "Exactement. On calcule la taille, pas le levier.",
-   "pause": 0.35
+   "text": "La taille change. Le risque, jamais.",
+   "say": "La taille change. Le risque, jamais.",
+   "pause": 0.3
+  },
+  {
+   "id": "l13",
+   "who": "bertrand",
+   "text": "Donc la taille, on ne la choisit pas : on la calcule.",
+   "say": "Donc la taille, on ne la choisit pas : on la calcule.",
+   "pause": 0.3
   },
   {
    "id": "l14",
    "who": "nino",
-   "text": "Compris. Je baisse mon levier… à 99 !",
-   "say": "Compris. Je baisse mon levier… à quatre-vingt-dix-neuf !",
+   "text": "Parfait. 0,1 lot… c'est rond aussi, non ?",
+   "say": "Parfait. Zéro virgule un lot… c'est rond aussi, non ?",
    "pause": 0.45
   },
   {

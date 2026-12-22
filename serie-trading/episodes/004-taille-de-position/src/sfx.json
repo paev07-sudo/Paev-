@@ -1,0 +1,10 @@
+[
+ {"line": "l01", "word": "savoir", "fx": "down", "gain": 0.26},
+ {"line": "l02", "word": "lot", "fx": "click", "gain": 0.28},
+ {"line": "l06", "word": "fait", "fx": "down", "gain": 0.3},
+ {"line": "l07", "word": "mais", "fx": "thud", "gain": 0.5},
+ {"line": "l08", "word": "règle", "fx": "ding", "gain": 0.25},
+ {"line": "l09", "word": "lot", "fx": "pop:1175", "gain": 0.26},
+ {"line": "l11", "word": "alors", "fx": "pop:988", "gain": 0.22},
+ {"line": "l12", "word": "jamais", "fx": "pop:784", "gain": 0.22}
+]

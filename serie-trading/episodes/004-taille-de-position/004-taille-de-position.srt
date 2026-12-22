@@ -1,0 +1,59 @@
+1
+00:00:00,150 --> 00:00:03,745
+Nino vient de risquer 10 % de son compte. Sans le savoir.
+
+2
+00:00:04,045 --> 00:00:06,318
+J'ai mis un lot. C'est rond, c'est propre !
+
+3
+00:00:06,568 --> 00:00:08,978
+Un lot, c'est combien en dollars, au juste ?
+
+4
+00:00:09,228 --> 00:00:11,029
+Ben… un lot, c'est un lot, non ?
+
+5
+00:00:11,329 --> 00:00:14,900
+Sur l'euro-dollar, un lot, c'est 10 $ par pip.
+
+6
+00:00:15,150 --> 00:00:18,275
+Ton stop est à 20 pips. Ça fait 200 $ de risque.
+
+7
+00:00:18,525 --> 00:00:20,939
+200 ? Mais j'ai que 2 000 $ !
+
+8
+00:00:21,289 --> 00:00:24,290
+La règle : tu risques 1 %. 20 $.
+
+9
+00:00:24,540 --> 00:00:28,920
+20 $ divisé par 20 pips à 10 $ : 0,1 lot.
+
+10
+00:00:29,220 --> 00:00:30,779
+Et si le stop est plus loin ?
+
+11
+00:00:31,029 --> 00:00:36,247
+40 pips ? Alors 0,05 lot. Le risque reste 20 $.
+
+12
+00:00:36,497 --> 00:00:38,855
+La taille change. Le risque, jamais.
+
+13
+00:00:39,155 --> 00:00:42,658
+Donc la taille, on ne la choisit pas : on la calcule.
+
+14
+00:00:42,958 --> 00:00:45,989
+Parfait. 0,1 lot… c'est rond aussi, non ?
+
+15
+00:00:46,439 --> 00:00:49,734
+Tu veux la méthode complète ? Ma formation, c'est le lien en bio !

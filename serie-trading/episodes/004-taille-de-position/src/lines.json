@@ -1,0 +1,134 @@
+{
+ "start": 0.15,
+ "voices": {
+  "sacha": {
+   "ref": "ref_sacha.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "nino": {
+   "ref": "ref_nino.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "bertrand": {
+   "ref": "ref_bertrand.wav",
+   "ex": 0.55,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": -1.5
+  }
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "who": "sacha",
+   "text": "Nino vient de risquer 10 % de son compte. Sans le savoir.",
+   "say": "Nino vient de risquer dix pour cent de son compte. Sans le savoir.",
+   "pause": 0.3
+  },
+  {
+   "id": "l02",
+   "who": "nino",
+   "text": "J'ai mis un lot. C'est rond, c'est propre !",
+   "say": "J'ai mis un lot. C'est rond, c'est propre !",
+   "pause": 0.25
+  },
+  {
+   "id": "l03",
+   "who": "bertrand",
+   "text": "Un lot, c'est combien en dollars, au juste ?",
+   "say": "Un lot, c'est combien en dollars, au juste ?",
+   "pause": 0.25
+  },
+  {
+   "id": "l04",
+   "who": "nino",
+   "text": "Ben… un lot, c'est un lot, non ?",
+   "say": "Ben… un lot, c'est un lot, non ?",
+   "pause": 0.3
+  },
+  {
+   "id": "l05",
+   "who": "sacha",
+   "text": "Sur l'euro-dollar, un lot, c'est 10 $ par pip.",
+   "say": "Sur l'euro dollar, un lot, c'est dix dollars par pip.",
+   "pause": 0.25
+  },
+  {
+   "id": "l06",
+   "who": "sacha",
+   "text": "Ton stop est à 20 pips. Ça fait 200 $ de risque.",
+   "say": "Ton stop est à vingt pips. Ça fait deux cents dollars de risque.",
+   "pause": 0.25
+  },
+  {
+   "id": "l07",
+   "who": "nino",
+   "text": "200 ? Mais j'ai que 2 000 $ !",
+   "say": "Deux cents ? Mais j'ai que deux mille dollars !",
+   "pause": 0.35
+  },
+  {
+   "id": "l08",
+   "who": "sacha",
+   "text": "La règle : tu risques 1 %. 20 $.",
+   "say": "La règle : tu risques un pour cent. Vingt dollars.",
+   "pause": 0.25
+  },
+  {
+   "id": "l09",
+   "who": "sacha",
+   "text": "20 $ divisé par 20 pips à 10 $ : 0,1 lot.",
+   "say": "Vingt dollars, divisé par vingt pips à dix dollars : zéro virgule un lot.",
+   "pause": 0.3
+  },
+  {
+   "id": "l10",
+   "who": "bertrand",
+   "text": "Et si le stop est plus loin ?",
+   "say": "Et si le stop est plus loin ?",
+   "pause": 0.25
+  },
+  {
+   "id": "l11",
+   "who": "sacha",
+   "text": "40 pips ? Alors 0,05 lot. Le risque reste 20 $.",
+   "say": "Quarante pips ? Alors zéro virgule zéro cinq lot. Le risque reste vingt dollars.",
+   "pause": 0.25
+  },
+  {
+   "id": "l12",
+   "who": "sacha",
+   "text": "La taille change. Le risque, jamais.",
+   "say": "La taille change. Le risque, jamais.",
+   "pause": 0.3
+  },
+  {
+   "id": "l13",
+   "who": "bertrand",
+   "text": "Donc la taille, on ne la choisit pas : on la calcule.",
+   "say": "Donc la taille, on ne la choisit pas : on la calcule.",
+   "pause": 0.3
+  },
+  {
+   "id": "l14",
+   "who": "nino",
+   "text": "Parfait. 0,1 lot… c'est rond aussi, non ?",
+   "say": "Parfait. Zéro virgule un lot… c'est rond aussi, non ?",
+   "pause": 0.45
+  },
+  {
+   "id": "cta",
+   "who": "sacha",
+   "text": "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !",
+   "say": "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !",
+   "pause": 0,
+   "fixed": "sound/fixed/cta_sacha.wav"
+  }
+ ]
+}

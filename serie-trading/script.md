@@ -4,37 +4,36 @@ ratio: 9:16
 wpm: 195
 max_shot: 48
 facts: facts.md
-viewer: débutants qui prennent le levier maximum en pensant gagner plus vite
-promise: pourquoi un levier 100 peut vider un compte sur une baisse de 1 %, et la règle : on calcule la taille, pas le levier
+viewer: débutants en forex qui choisissent leur lot au hasard (« 1 lot, c'est rond »)
+promise: comment calculer en 10 secondes la taille de position qui ne risque que 1 % du compte
 strategy: open-loop
 cta: formation, lien en bio (fin fixe de la série)
 
 | # | time | spoken | on screen | visual | sound |
 |---|---|---|---|---|---|
-| 1 | 0:00-0:04 | SACHA: "Avec mille dollars, Bertrand vient de jouer cent mille dollars." | 1 000 $ → 100 000 $ | Sacha regard caméra ; en bas, la barre du compte s'étire ×100 | whoosh |
-| 2 | 0:04-0:07 | BERTRAND: "Levier cent ! Comme ça, je gagne plus vite." | LEVIER × 100 | Bertrand fier, bras croisés ; jauge du levier au maximum | clic |
-| 3 | 0:07-0:09 | NINO: "Malin. Moi aussi, je mets le max." | | Nino lève le téléphone | |
-| 4 | 0:09-0:12 | SACHA: "Le marché baisse d'un pour cent. Un seul." | −1 % | une bougie rouge, petite | |
-| 5 | 0:12-0:16 | SACHA: "Sur cent mille dollars, ça fait moins mille dollars." | 100 000 × 1 % = −1 000 $ | ligne de calcul, la perte compte jusqu'à −1 000 | descente |
-| 6 | 0:16-0:18 | BERTRAND: "Mais attends… c'est tout mon compte !" | COMPTE : 0 $ | la barre du compte se vide, tampon rouge | impact |
-| 7 | 0:18-0:22 | SACHA: "Voilà. Le levier multiplie les gains… et les pertes." | | Sacha mains à plat | |
-| 8 | 0:22-0:24 | NINO: "Donc le levier, c'est mal ?" | | Nino inquiet, baisse le téléphone | |
-| 9 | 0:24-0:27 | SACHA: "Non. Ce qui compte, c'est la taille de ta position." | LA TAILLE | Sacha lève un doigt ; le calculateur apparaît | ding |
-| 10 | 0:27-0:30 | SACHA: "Tu risques un pour cent : dix dollars, pas plus." | RISQUE : 10 $ | case risque = 10 $ | |
-| 11 | 0:30-0:34 | SACHA: "Ton stop est à deux pour cent ? Ta position fait cinq cents dollars." | 10 $ ÷ 2 % = 500 $ | la taille compte jusqu'à 500 $ | pop |
-| 12 | 0:34-0:37 | BERTRAND: "Cinq cents ? Alors pas besoin de levier !" | LEVIER : AUCUN | jauge du levier retombe à zéro | |
-| 13 | 0:37-0:40 | SACHA: "Exactement. On calcule la taille, pas le levier." | | carte récap : levier 100 → −1 000 $ ; taille calculée → −10 $ max | |
-| 14 | 0:40-0:43 | NINO: "Compris. Je baisse mon levier… à quatre-vingt-dix-neuf !" | | Sacha ferme les yeux, Bertrand se tient la tête | |
-| 15 | 0:43-0:48 | SACHA: "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !" | MA FORMATION · LIEN EN BIO | carte formation, tap sur « Lien en bio » | tap |
+| 1 | 0:00-0:03 | SACHA: "Nino vient de risquer 10 % de son compte. Sans le savoir." | 10 % DU COMPTE ? | Sacha regard caméra ; jauge de risque qui monte dans le rouge | whoosh |
+| 2 | 0:03-0:06 | NINO: "J'ai mis un lot. C'est rond, c'est propre !" | 1 LOT | Nino fier, téléphone levé ; grosse pastille « 1 LOT » | clic |
+| 3 | 0:06-0:09 | BERTRAND: "Un lot, c'est combien en dollars, au juste ?" | 1 LOT = ? $ | Bertrand sourcil levé | |
+| 4 | 0:09-0:11 | NINO: "Ben… un lot, c'est un lot, non ?" | | Nino se fige | |
+| 5 | 0:11-0:15 | SACHA: "Sur l'euro-dollar, un lot, c'est 10 $ par pip." | 1 LOT = 10 $ / PIP | règle graduée en pips, 10 $ par cran | |
+| 6 | 0:15-0:19 | SACHA: "Ton stop est à 20 pips. Ça fait 200 $ de risque." | 20 × 10 $ = 200 $ | la règle s'étire à 20 pips, le compteur monte à 200 $ | descente |
+| 7 | 0:19-0:22 | NINO: "200 ? Mais j'ai que 2 000 $ !" | 10 % DU COMPTE | tampon rouge 10 % | impact |
+| 8 | 0:22-0:25 | SACHA: "La règle : tu risques 1 %. 20 $." | RISQUE : 20 $ | Sacha lève un doigt ; calculateur | ding |
+| 9 | 0:25-0:30 | SACHA: "20 $ divisé par 20 pips à 10 $ : 0,1 lot." | 20 ÷ 200 = 0,1 LOT | la taille compte jusqu'à 0,1 | pop |
+| 10 | 0:30-0:32 | BERTRAND: "Et si le stop est plus loin ?" | | Bertrand pointe le panneau | |
+| 11 | 0:32-0:37 | SACHA: "40 pips ? Alors 0,05 lot. Le risque reste 20 $." | 40 PIPS → 0,05 LOT | deux lignes : 20 pips / 0,1 lot ; 40 pips / 0,05 lot ; risque 20 $ sur les deux | pop |
+| 12 | 0:37-0:39 | SACHA: "La taille change. Le risque, jamais." | | Sacha mains à plat | |
+| 13 | 0:39-0:42 | BERTRAND: "Donc la taille, on ne la choisit pas : on la calcule." | TAILLE = RISQUE ÷ STOP | carte formule | |
+| 14 | 0:42-0:45 | NINO: "Parfait. 0,1 lot… c'est rond aussi, non ?" | | Sacha ferme les yeux, Bertrand se tient la tête | |
+| 15 | 0:45-0:49 | SACHA: "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !" | MA FORMATION · LIEN EN BIO | carte formation, tap sur « Lien en bio » | tap |
 
 ## Hooks
 
-1. SACHA: "Avec mille dollars, Bertrand vient de jouer cent mille dollars." (retenu : chiffre choc visible tout de suite, boucle ouverte sur la suite)
-2. SACHA: "Une baisse de un pour cent, et ton compte est à zéro." (fort, mais donne la fin trop tôt)
-3. BERTRAND: "Levier cent, c'est cent fois plus de gains !" (drôle, mais l'erreur arrive sans enjeu)
+1. SACHA: "Nino vient de risquer 10 % de son compte. Sans le savoir." (retenu : chiffre choc, boucle ouverte sur le « comment »)
+2. NINO: "Un lot, parce que c'est rond." (drôle mais sans enjeu au départ)
+3. SACHA: "Ton lot, tu le choisis ou tu le calcules ?" (question abstraite)
 
 ## Sources
 
-- Calculs des exemples A et B : voir facts.md (arithmétique, montants fictifs, frais ignorés).
-- Plafonds de levier pour particuliers dans l'UE : ESMA, 27 mars 2018 (voir facts.md) ; le levier 100 de l'exemple est fictif.
+- Valeur du pip et calculs des exemples A, B et C : voir facts.md (arithmétique, montants fictifs, frais ignorés).
 - Mention à l'écran : « Exemple fictif, pas un conseil en investissement. » + statistique ESMA 2018.
