@@ -8,7 +8,7 @@ async function charge(f) {
   return (await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'))).default;
 }
 const ep = path.resolve(process.argv[2]), tim = JSON.parse(fs.readFileSync(path.join(ep, process.argv[3] || 'timings.json'))), E = await charge(path.join(ep, 'episode.js'));
-const AMB = (d, o, a) => d === 'plage' ? 'mer' : d === 'espace' ? 'espace' : d === 'place' ? 'neige' : d === 'route_annee' ? 'rue' : d === 'salon' || d === 'chambre' && o.nuit ? 'soir' : ['rue', 'ecole', 'chateau', 'piscine'].includes(d) ? (o.neige ? 'neige' : o.nuit || ['nuit', 'crepuscule', 'orage'].includes(a) ? 'nuit' : 'rue') : d === 'studio' ? null : 'piece';
+const AMB = (d, o, a) => d === 'plage' ? 'mer' : d === 'espace' ? 'espace' : d === 'place' ? 'neige' : d === 'route_annee' ? 'rue' : d === 'facade' ? (o.nuit ? 'neige' : (o.saison || 'hiver') === 'hiver' ? 'neige' : 'rue') : d === 'salon' || d === 'chambre' && o.nuit ? 'soir' : ['rue', 'ecole', 'chateau', 'piscine'].includes(d) ? (o.neige ? 'neige' : o.nuit || ['nuit', 'crepuscule', 'orage'].includes(a) ? 'nuit' : 'rue') : d === 'studio' ? null : 'piece';
 const plans = [], sons = []; let erreurs = 0;
 tim.plans.forEach((p, i) => {
   const s = { d: p.fin - p.debut, i, id: p.id, e: (n, def) => { const v = tim.evts?.[n]; if (v == null) { if (def != null) return def; throw new Error('repère inconnu : ' + n); } return v - p.debut; }, voix: () => () => 0, monde: { persos: {}, objets: {} } };

@@ -6,11 +6,11 @@ import { vivant, portrait } from './objets2.js';
 
 const pi = Math.PI, val = (v, t) => typeof v === 'function' ? v(t) : v;
 /** halo de lumière qui regarde toujours la caméra */
-const halo = (c, k, pos, dans, op = .8) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: c, transparent: true, depthWrite: false, opacity: op, blending: THREE.AdditiveBlending })); m.scale.setScalar(k); m.position.set(...pos); m.renderOrder = 6; dans.add(m); return m; };
+export const halo = (c, k, pos, dans, op = .8) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: c, transparent: true, depthWrite: false, opacity: op, blending: THREE.AdditiveBlending })); m.scale.setScalar(k); m.position.set(...pos); m.renderOrder = 6; dans.add(m); return m; };
 const COULEURS = ['#ff4657', '#ffd034', '#4fb8ff', '#5fd08a', '#ff8fd0'];
 const etoile = (r, q = .45, n = 5) => Array.from({ length: n * 2 }, (_, i) => { const a = i / (n * 2) * pi * 2 + pi / 2, k = i % 2 ? r * q : r; return [Math.cos(a) * k, Math.sin(a) * k]; });
 /** guirlande d'ampoules entre deux points, qui pend ; clignote doucement */
-function ampoules(dans, a, b, o = {}) {
+export function ampoules(dans, a, b, o = {}) {
   const n = o.n ?? 12, l = [], P = u => [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - Math.sin(u * pi) * (o.creux ?? .4), lerp(a[2], b[2], u)]; const f = groupe({ dans });
   for (let i = 0; i < 16; i++) { const p = P(i / 16), q = P((i + 1) / 16), d = new THREE.Vector3(...q).sub(new THREE.Vector3(...p)), m = cyl(.008, .008, d.length() + .01, '#3b4058', { b: .003, seg: 6, pos: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], dans: f, ombre: false }); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); }
   for (let i = 0; i < n; i++) { const p = P((i + .5) / n), c = o.couleurs ? o.couleurs[i % o.couleurs.length] : COULEURS[i % 5]; sphere(o.r ?? .065, c, { pos: [p[0], p[1] - .06, p[2]], seg: 12, dans: f, emis: o.emis ?? 1.8, ombre: false }); }

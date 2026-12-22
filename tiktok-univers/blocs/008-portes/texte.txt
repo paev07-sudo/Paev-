@@ -3,39 +3,46 @@
 @papi 02-gilles vitesse=0.95 hauteur=-2.5 mur=1100
 
 {ville} Dans ma ville, quand tu claques une porte, {+pouf} elle disparaît. {mur} Et à la place, il y a un mur.
+[0.1]
 {voisin} Mon voisin a claqué la porte des toilettes. {dedans} Il était dedans.
-[0.2]
+[0.25]
 {prof} Ma prof de maths a claqué la sienne un lundi. {jeudi} On est sortis le jeudi.
-[0.15]
+[0.2]
 {oncle} Et mon oncle a claqué le frigo. {pleure} Depuis, on évite le sujet.
 [0.2]
 {genoux} Pour la faire revenir, il faut demander pardon. {casque} Mais il faut que l'autre t'entende.
-[0.15]
+[0.2]
 {anouk} Chez Anouk, c'est la porte d'entrée qui manque. {echelle} Depuis un an, tout passe par la fenêtre. {canape} Même le canapé.
-[0.2]
-{papi} C'est son papi qui l'a claquée, le soir de Noël. {buche} Une dispute pour une bûche. {gout} Lui voulait café, {gout2} elle voulait chocolat.
-{vertige} Et papi a le vertige. {seul} Alors il n'est jamais revenu.
-{vaisselle} Maman dit qu'il n'a même pas demandé pardon. {assiette} Mais tous les soirs, elle met une assiette de trop. {compte} Elle dit qu'elle compte mal.
-[0.15]
-{horloge} Et tous les soirs, à sept heures, {tuyaux} les tuyaux font toc, toc, toc. {plombier} Le plombier est venu trois fois. {rien} Il n'a rien trouvé.
-[0.3]
-{noel} Ce soir, c'est encore Noël. {cafe} Maman a pris une bûche au café. {aime} Pourtant, ici, personne n'aime le café.
-[0.2]
-{sept} Sept heures. {toc} [1.3]
-{oreille} Anouk colle son oreille contre le mur.
-papi: {pardon} Pardon, ma fille. {moi} C'est encore moi.
-{encore} [0.9]
-{pas} Ce n'était pas les tuyaux.
-[0.2]
-{pluie} Il venait tous les soirs. {saisons} Tous les soirs, depuis un an. {marque} Mais les murs, ça n'écoute pas.
 [0.25]
-{court} Anouk a couru chercher maman. {ecoute} Et maman a entendu.
+{papi} C'est son papi qui l'a claquée, le soir de Noël. {buche} Une dispute pour une bûche. {gout} Lui voulait café, {gout2} sa maman voulait chocolat.
+[0.1]
+{vertige} Et papi a le vertige. {seul} Alors il n'est jamais revenu.
+[0.2]
+{vaisselle} Maman dit qu'il n'a même pas demandé pardon. {assiette} Mais tous les soirs, elle met une assiette de trop. {compte} Elle dit qu'elle compte mal.
+[0.2]
+{horloge} Et tous les soirs, à sept heures, {tuyaux} les tuyaux font {+t1} toc, {+t2} toc, {+t3} toc. {plombier} Le plombier est venu trois fois. {rien} Il n'a rien trouvé.
 [0.35]
-{revient} [1.0]
+{noel} Ce soir, c'est encore Noël. {cafe} Maman a pris une bûche au café. {aime} Pourtant, ici, personne n'aime le café.
+[0.3]
+{sept} Sept heures. {toc} [1.35]
+{oreille} Anouk colle son oreille contre le mur.
+[0.2]
+papi: {pardon} Pardon, ma fille. {moi} C'est encore moi.
+{encore} [1.0]
+{pas} Ce n'était pas les tuyaux.
+[0.25]
+{pluie} Il venait tous les soirs. {ete} Tous les soirs, {automne} depuis un an. {marque} Mais les murs, ça n'écoute pas.
+[0.3]
+{court} Anouk a couru chercher maman.
+papi: {ecoute} Pardon pour la porte.
+[0.2]
+{entendu} Cette fois, maman a entendu.
+[0.3]
+{revient} [1.1]
 {ouvre} Papi était là, dans la neige. {choco} Avec une bûche au chocolat.
 [0.5]
-{deux} Maman a regardé la sienne. {calin} [1.9]
+{deux} Maman a regardé la sienne. {calin} [2.0]
 {table} Ce soir-là, maman avait bien compté.
-[0.5]
+[0.6]
 {fleurs} Mon oncle, lui, a demandé pardon à son frigo. {attend} Il attend toujours.
-{fin} [1.2]
+{fin} [1.6]
