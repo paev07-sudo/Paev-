@@ -6,35 +6,50 @@
 
 {ville} Dans ma ville, plus tu penses à quelqu'un, {lourd} plus ton cadeau est lourd.
 {bonnet} Ma concierge a tricoté un bonnet pendant six mois. {grue} Il a fallu une grue.
+[0.2]
 {veille} Et un cadeau acheté la veille ? {vole} Il s'envole.
+[0.25]
 {patron} Mon patron en a reçu quarante. {plafond} Ils sont tous au plafond.
+[0.2]
 {carte} Quelqu'un a même offert une carte cadeau. {nuage} On l'a perdue dans les nuages.
+[0.2]
 {place} Et le vingt-quatre décembre, on pèse tout sur la place. {foule} Devant tout le monde.
 [0.15]
 {nour} Nour, elle, attend son papa. {routier} Il est routier. {absent} Il n'est jamais là.
 {retard} Et quand il rentre, il est toujours en retard. {camion} Son camion roule à dix à l'heure. {escargot} Il s'est fait doubler par un escargot.
+[0.2]
 {enzo} Enzo, lui, a eu un cadeau de douze kilos. {fois} Il l'a déjà dit sept fois.
 enzo: {douze} Douze kilos !
 {huit} Et de huit.
-[0.15]
+[0.4]
 {minuit} Minuit moins cinq. {phares} Le camion arrive enfin. {etat} Les pneus à plat, le moteur qui fume.
 papa: {pardon} Pardon ma puce, la route était longue.
 {paquet} Et il sort… un tout petit paquet. {allumettes} Comme une boîte d'allumettes.
+[0.15]
 enzo: {rire} Tout ça pour ça ?
-{pose} Papa l'a posé sur la balance. {zero} Elle affiche… {+zero} zéro.
+{pose} Papa le pose sur la balance. {zero} Elle affiche… {+zero} zéro.
 {silence} [1.0]
 nour: {grave} C'est pas grave, papa.
 [0.35]
-{crac} Et là, la balance a craqué. {trou} Puis la place. {cave} Le paquet a traversé la cave, {parking} le parking, {metro} et le métro.
+{crac} Et là, la balance craque. {trou} Puis la place.
+[0.15]
+{cave} Le paquet traverse la cave, [0.1] {parking} le parking, [0.25] {metro} et le métro.
+[0.45]
 {abandon} La balance ne disait pas zéro. {+drapeau} Elle avait abandonné.
 [0.2]
-{regard} Alors tout le monde a regardé le camion. {pneus} Les pneus à plat. {moteur} Le moteur qui fume.
-{lent} Ce camion n'a jamais été lent. {charge} Il portait ça.
-[0.3]
-{route} Un an de route. {km} Et à chaque kilomètre, il pensait à elle.
-{calin} [1.0]
+{regard} Alors tout le monde regarde le camion. {pneus} Les pneus à plat. {moteur} Le moteur qui fume.
+[0.2]
+{lent} Ce camion n'a jamais été lent. [0.15] {charge} Il portait ça.
+[0.75]
+{route} Un an de route.
+[0.55]
+nour: {tu} Tu pensais à moi ?
+[0.25]
+papa: {km} À chaque kilomètre.
+[0.25]
+{calin} [1.9]
 {remonte} Personne n'a jamais réussi à le remonter. {penche} Depuis, la ville penche un peu.
 {sait} Nour ne sait toujours pas ce qu'il y a dedans. {pese} Mais elle sait ce qu'il pèse.
-[0.4]
+[0.6]
 {etcarte} Et la carte cadeau ? {fin} Elle vient de dépasser la lune.
-{fin2} [1.2]
+{fin2} [1.4]

@@ -9,6 +9,7 @@ import { OBJETS } from './objets.js';
 import './objets2.js';
 import './decors2.js';
 import './hiver.js';
+import './noel.js';
 
 export class Monde {
   constructor(W, H, o = {}) {

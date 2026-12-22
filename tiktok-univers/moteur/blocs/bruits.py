@@ -111,6 +111,20 @@ def telephone(d=.9):
 def foule(d=.9): g = np.random.default_rng(37); t = T(d); return norme(salle(sum(bande(sum(sinus(f * (1 + .02 * np.sin(2 * np.pi * g.uniform(3, 6) * t + g.uniform(0, 6)) + .1 * np.sin(np.pi * t / d)) * k) / k for k in range(1, 12)), 380, 1500, 1) * bosse(d, g.uniform(.25, .5)) for f in g.uniform(125, 330, 9)), .5, .3))  # « ooooh »
 def cloche_ecole(): return norme(salle(pose(*[(i * .62, cloche(659.3, 1.6, .6, ((.5, .4), (1, 1), (1.19, .5), (1.5, .35), (2, .5), (2.74, .3))), 1 - i * .25) for i in range(2)]), 1.6, .5, 3000))
 
+# --- camion, pierre, foule, balance
+def moteur(d=1., v=10.5):  # vieux moteur qui peine : coups réguliers, grondement, tôle qui vibre
+    g = np.random.default_rng(38); t = T(d); u = np.mod(t * v * (1 + .02 * np.sin(2 * np.pi * .7 * t)), 1); e = np.exp(-u / .26); x = bas(bruit(d, g), 240, 2) * e * 2.2 + sum(sinus(f0 + 0 * t) * a for f0, a in ((46, .5), (92, .32), (138, .16))) * (.35 + .65 * e) + bande(bruit(d, g), 900, 2400) * e ** 4 * .12
+    return norme(x * np.minimum(1, t / .06) * np.minimum(1, (d - t) / .12))
+def fuite(d=.9): t = T(d); return norme(haut(bruit(d, np.random.default_rng(39)), 2600) * np.minimum(1, t / .015) * np.exp(-t / (d * .36)) + bande(bruit(d, np.random.default_rng(40)), 900, 2200) * np.exp(-t / (d * .22)) * .3)  # pneu qui se dégonfle
+def pierre(d=.8):  # dalles qui cassent et morceaux qui retombent
+    g = np.random.default_rng(41); l = [(0, bas(bruit(.18, g), 1500) * dec(.18, .03), 1.2), (0, sinus(70 + 150 * np.exp(-T(.3) / .02)) * dec(.3, .06), .8)]
+    for _ in range(int(34 * d)): q = g.uniform(0, 1) ** 1.4; f = g.uniform(260, 1500); l.append((q * d, bande(bruit(.05, g), f, f * 2.6) * dec(.05, g.uniform(.006, .016)), g.uniform(.15, .7) * (1 - .6 * q)))
+    return norme(salle(pose(*l), .5, .22, 5000))
+def applaudit(d=1.2):
+    g = np.random.default_rng(42); l = [(g.uniform(0, d), bande(bruit(.03, g), g.uniform(700, 1200), g.uniform(2200, 4200)) * dec(.03, g.uniform(.004, .009)), g.uniform(.2, .8)) for _ in range(int(d * 60))]; x = pose(*l); t = np.arange(len(x)) / SR; return norme(salle(x * np.minimum(1, t / .15) * np.clip((d + .1 - t) / .4, 0, 1), .4, .22))
+def bip(f=1180, d=.09): t = T(d); return norme((np.sin(2 * np.pi * f * t) + .3 * np.sin(2 * np.pi * 2 * f * t) + .18 * np.sin(2 * np.pi * 3 * f * t)) * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .012))
+def clocher(f=196.): return norme(salle(cloche(f * 2, 3.2, 1.1, ((.5, .5), (1, 1), (1.2, .55), (1.5, .4), (2, .5), (2.52, .25), (3.01, .2))), 2.2, .45, 2600))
+
 
 # ------------------------------------------------------------ ambiances (durée libre)
 def _onde(d, f, ph=0.): return .5 + .5 * np.sin(2 * np.pi * f * T(d) + ph)
@@ -133,7 +147,11 @@ def vent(d, graine=16): g = np.random.default_rng(graine); n = bruit(d, g); a = 
 def amb_neige(d): return vent(d, 18) * .6
 
 
-AMBIANCES = dict(rue=(amb_rue, -30), nuit=(amb_nuit, -31), piece=(amb_piece, -38), soir=(amb_soir, -36), mer=(amb_mer, -24), neige=(amb_neige, -32), vent=(vent, -30))
+def amb_espace(d):  # nappe grave et lente
+    t = T(d); return sum(a * np.sin(2 * np.pi * f * t + p) * (.6 + .4 * np.sin(2 * np.pi * v * t + p)) for f, a, v, p in ((65.4, 1, .11, 0), (98.1, .7, .17, 1.3), (130.9, .4, .13, 2.2), (196.4, .2, .23, .7), (294, .09, .19, 3)))
+
+
+AMBIANCES = dict(espace=(amb_espace, -29), rue=(amb_rue, -30), nuit=(amb_nuit, -31), piece=(amb_piece, -38), soir=(amb_soir, -36), mer=(amb_mer, -24), neige=(amb_neige, -32), vent=(vent, -30))
 _c = {}
 
 
@@ -157,7 +175,7 @@ def son(nom, i=0, **o):
 
 if __name__ == '__main__':  # python3 bruits.py : essaie tous les sons
     import inspect
-    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule'.split():
+    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher'.split():
         x = son(n); assert np.isfinite(x).all() and .5 < np.abs(x).max() <= 1, n; print(f'{n:13s} {len(x) / SR:.2f} s')
     for n, (f, v) in AMBIANCES.items(): x = f(6.); assert np.isfinite(x).all(), n; print(f'ambiance {n:7s} rms {20 * np.log10(np.sqrt((x ** 2).mean())):.1f} dB')
     for n in FICHIERS: son(n)
