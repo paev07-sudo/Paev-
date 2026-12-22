@@ -54,4 +54,5 @@ re-synthétisée avec `cb_voice.py`). Il doit se distinguer de Sacha au premier 
 
 Écran : bureau des personnages en haut (y 0-820), panneau d'appli en bas (UI claire), pastille titre
 sur la jointure, sous-titres mot à mot jaunes (Montserrat 800), mention « Exemple fictif, pas un conseil
-en investissement » toujours en bas. Chiffres fictifs et ronds. Tout fait juridique cité a une source dans `facts.md`.
+en investissement » toujours affichée sous le panneau. Caméra : plans larges, moyens et gros plans sur le même
+décor (à partir de l'épisode 005) ; la fin fixe toujours en plan large. Chiffres fictifs et ronds. Tout fait juridique cité a une source dans `facts.md`.

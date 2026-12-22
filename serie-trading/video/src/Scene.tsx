@@ -5,6 +5,8 @@ import {CAST, CastId} from './rig/cast';
 import {Desk, DeskProps, DESK_Y, OfficeBack, SEATS} from './scene/Office';
 import {blinkAt, hash, sampleTrack} from './rig/anim';
 import {BASES, buildKeys} from './episode/acting';
+import {SHOTS} from './episode/camera';
+import {viewAt} from './scene/camera';
 import {energyAt, speakingAt, visemeAt} from './data/time';
 import {theme} from './theme';
 
@@ -57,11 +59,13 @@ export const Scene: React.FC = () => {
 		};
 	});
 
+	const v = viewAt(SHOTS, t);
+
 	return (
-		<svg viewBox="0 0 1080 820" width={1080} height={820} style={{position: 'absolute', left: 0, top: 0}}>
+		<svg viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} width={1080} height={820} style={{position: 'absolute', left: 0, top: 0}}>
 			<defs>
 				<clipPath id="aboveDesk">
-					<rect x={-200} y={-400} width={1480} height={DESK_Y + 416} />
+					<rect x={-600} y={-400} width={2280} height={DESK_Y + 416} />
 				</clipPath>
 			</defs>
 			<OfficeBack />

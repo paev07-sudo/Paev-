@@ -7,6 +7,9 @@ export type Candle = {o: number; h: number; l: number; c: number};
 import {BASE_POSE, Character, EMO} from '../rig/Character';
 import {CAST, CastId} from '../rig/cast';
 
+// Where content is allowed: centred, clear of the TikTok buttons (right 120 px) and of the post text (bottom).
+export const SAFE = {left: 120, right: 960, width: 840, top: 892, bottom: 1480} as const;
+
 export const GEIST = UI_FONT;
 export const C = theme.color;
 export const E = theme.ease;
@@ -83,28 +86,29 @@ export const Card: React.FC<{who: CastId; title: string; sub: React.ReactNode; v
 	<div
 		style={{
 			position: 'absolute',
-			left: 60,
-			right: 60,
-			top: 892,
+			left: SAFE.left,
+			width: SAFE.width,
+			boxSizing: 'border-box',
+			top: SAFE.top,
 			height: 138,
 			background: C.card,
 			borderRadius: 28,
 			boxShadow: '0 10px 30px rgba(40,30,20,0.10), 0 2px 0 rgba(40,30,20,0.06)',
 			display: 'flex',
 			alignItems: 'center',
-			padding: '0 32px',
-			gap: 22,
+			padding: '0 28px',
+			gap: 20,
 			fontFamily: GEIST,
 			...style,
 		}}
 	>
 		<Avatar id={who} size={88} />
 		<div style={{flex: 1, minWidth: 0}}>
-			<div style={{fontSize: 38, fontWeight: 700, color: C.text}}>{title}</div>
-			<div style={{fontSize: 28, fontWeight: 500, color: C.muted, marginTop: 4}}>{sub}</div>
+			<div style={{fontSize: 38, fontWeight: 700, color: C.text, whiteSpace: 'nowrap'}}>{title}</div>
+			<div style={{fontSize: 30, fontWeight: 500, color: C.muted, marginTop: 4, whiteSpace: 'nowrap'}}>{sub}</div>
 		</div>
-		<div style={{textAlign: 'right'}}>
-			{label ? <div style={{fontSize: 22, fontWeight: 600, color: C.muted, letterSpacing: '0.06em'}}>{label}</div> : null}
+		<div style={{textAlign: 'right', whiteSpace: 'nowrap'}}>
+			{label ? <div style={{fontSize: 28, fontWeight: 700, color: C.muted, letterSpacing: '0.06em'}}>{label}</div> : null}
 			<div style={{fontSize: 62, fontWeight: 800, color: valueColor, fontVariantNumeric: 'tabular-nums', scale: `${1 + pulse * 0.08}`}}>{value}</div>
 		</div>
 	</div>

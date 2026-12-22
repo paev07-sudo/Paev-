@@ -17,7 +17,20 @@ export const OfficeBack: React.FC = () => (
 				<stop offset="0" stopColor="#FFFFFF" stopOpacity="0.55" />
 				<stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
 			</radialGradient>
+			<radialGradient id="lampOut" gradientUnits="userSpaceOnUse" gradientTransform="scale(1080 820)" cx="0.5" cy="0.25" r="0.75">
+				<stop offset="0" stopColor="#FFFFFF" stopOpacity="0.55" />
+				<stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+			</radialGradient>
 		</defs>
+		{/* outside the wide frame: only seen in side close-ups */}
+		{[-600, 1080].map((x) => (
+			<g key={x}>
+				<rect x={x} y={0} width={600} height={820} fill="url(#wall)" />
+				<rect x={x} y={0} width={600} height={820} fill="url(#lampOut)" />
+				<rect x={x} y={560} width={600} height={160} fill="#C4CEC1" />
+				<path d={`M${x},560 h600`} stroke={INK} strokeWidth={4} opacity={0.25} />
+			</g>
+		))}
 		<rect x={0} y={0} width={1080} height={820} fill="url(#wall)" />
 		<rect x={0} y={0} width={1080} height={820} fill="url(#lamp)" />
 		{/* wainscot line */}
@@ -63,9 +76,9 @@ export const OfficeBack: React.FC = () => (
 // Desk in front of the characters. Arms are drawn after it, clipped above DESK_Y + 16.
 export const Desk: React.FC = () => (
 	<g>
-		<rect x={-20} y={DESK_Y - 14} width={1120} height={30} rx={8} fill={theme.color.deskTop} stroke={INK} strokeWidth={5} />
-		<rect x={-20} y={DESK_Y + 14} width={1120} height={120} fill={theme.color.desk} stroke={INK} strokeWidth={5} />
-		<rect x={-20} y={DESK_Y + 14} width={1120} height={14} fill={theme.color.deskShade} opacity={0.6} />
+		<rect x={-600} y={DESK_Y - 14} width={2280} height={30} rx={8} fill={theme.color.deskTop} stroke={INK} strokeWidth={5} />
+		<rect x={-600} y={DESK_Y + 14} width={2280} height={120} fill={theme.color.desk} stroke={INK} strokeWidth={5} />
+		<rect x={-600} y={DESK_Y + 14} width={2280} height={14} fill={theme.color.deskShade} opacity={0.6} />
 	</g>
 );
 

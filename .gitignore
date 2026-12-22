@@ -21,3 +21,6 @@ out/metamorphose/music.wav
 formation/payhip/*.pdf
 formation/payhip/*.jpg
 formation/payhip/build/
+
+# Plan de contrôle recalculé à chaque montage
+serie-trading/sound/plan.json

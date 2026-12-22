@@ -1,10 +1,16 @@
 # RUNBOOK — produire l'épisode du jour
 
 Pour l'agent qui produit l'épisode quotidien. Suivre les étapes dans l'ordre, sans en sauter.
-Durée visée : 60 à 90 min. Le résultat : une vidéo MP4 9:16 prête à poster, sa légende, ses sous-titres.
+Le résultat : une vidéo MP4 9:16 prête à poster, sa légende, ses sous-titres.
+**La qualité passe avant la vitesse** : refaire une réplique, un plan ou une section autant de fois qu'il le faut.
+Viser une livraison avant 9 h (Paris).
 
-Lis d'abord `serie/BIBLE.md` (règles de la série, mentor verrouillé). Le projet de référence est
-l'épisode 1 (`episodes/001-trois-erreurs/`) : la structure du code d'un épisode est la sienne.
+Lis d'abord `serie/BIBLE.md` (règles de la série, mentor verrouillé), puis `serie/modele/` (le code de
+référence : caméra, moments, panneau). Les épisodes 001 à 004 ont été faits avant la caméra et la zone sûre :
+s'en inspirer pour les idées, pas pour la mise en page. **Ne jamais refaire ni modifier un ancien épisode.**
+
+Lire le `SKILL.md` de chaque skill cité ci-dessous AVANT son étape, à chaque épisode. À la livraison, ne citer
+que les skills réellement relus.
 
 ## 0. Préparer la machine (10-15 min, une fois par session)
 
@@ -28,8 +34,12 @@ Lire `.claude/skills/video-script/SKILL.md` et l'appliquer. Écrire :
 
 - `facts.md` : les faits du thème, avec source pour tout chiffre réel. Montants d'exemple : fictifs et ronds.
 - `script.md` : format du skill (en-tête `format/length/ratio/wpm/…`, tableau des beats, Hooks, Sources).
-  Structure de la BIBLE § 3. 12 à 16 répliques courtes (une respiration chacune), 35 à 45 s de voix
-  avant la fin fixe. Sacha a la bonne méthode, les élèves font l'erreur avec aplomb, une chute drôle.
+  Structure de la BIBLE § 3. 12 à 16 répliques courtes (une respiration chacune, 12 mots au plus), 35 à 45 s
+  de voix avant la fin fixe. Sacha a la bonne méthode, les élèves font l'erreur avec aplomb, une chute drôle.
+  Écrire 3 accroches complètes et 3 chutes, garder la meilleure de chaque et noter pourquoi.
+  Pour chaque réplique, écrire dans la colonne `visual` ce qu'on voit de NOUVEAU : dans le panneau ET chez
+  les personnages (qui réagit, comment). Une réplique sans rien de nouveau à voir se coupe ou se réécrit.
+  Un débutant doit comprendre chaque mot : tout terme technique est expliqué en images quand il est dit.
   `python3 ../.claude/skills/video-script/scripts/check_script.py script.md` → 0 FAIL.
 - `sound/lines.json` : garder le bloc `voices` tel quel (Sacha verrouillé). Une entrée par réplique :
   `id` (l01, l02…), `who`, `text` (affiché, sous-titres), `say` (pour la voix : chiffres en toutes lettres,
@@ -53,37 +63,57 @@ d'orthographe comme « trèdes »/« trades » ou « 4 »/« quatre » sont norm
 est fausse ou contient des mots en trop : `bash tools/produce.sh voices 4 l07` puis relancer `timeline`.
 Ne jamais modifier `sound/refs/ref_sacha.wav` ni les réglages `voices.sacha`.
 
-## 4. Image (skills : `remotion-motion-graphics`, `caption-styles`, `title-design`, `maps-and-data-motion`, `social-overlays`)
+## 4. Image (skills : `remotion-motion-graphics`, `stickman-video` § 4 pour le jeu, `caption-styles`, `title-design`, `maps-and-data-motion`, `social-overlays`, `transition-craft`)
 
-Réécrire les fichiers d'épisode en partant d'un épisode existant (`episodes/*/src/`) : 001 = graphique en
-bougies, cartes P&L, jauge, checklist ; 002 = outil de position (zones risque/objectif), pastilles de trades,
-lignes de calcul, cartes récap. Copier, puis adapter :
+Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pour le thème du jour :
 
-- `video/src/episode/acting.ts` : `BASES` (Sacha = `MENTOR_BASE`, ne pas changer) et `buildKeys()`.
-  Clés ancrées sur les mots (`W('l04', 'mot')`). Une action par beat, rien d'immobile plus de 2,5 s.
+- `beats.ts` : `B`, les moments de l'épisode ancrés sur les mots (`W('l04', 'mot')`), et `SFX`, 4 à 8 sons
+  posés sur ces moments (`{at: B.stamp, fx: 'thud', gain: 0.5}`). Le panneau lit les mêmes `B` : un son ne peut
+  plus être décalé de son image. Le tap de la fin est ajouté tout seul.
+- `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
+  - `wide` : tout le monde. Quand le panneau porte l'information (calcul, graphique).
+  - `medium` (sur quelqu'un) : celui qui parle et ses gestes. `close` : une chute, un choc, une réaction muette.
+  - Couper sur le premier mot d'une réplique ou sur un mot fort. `move: 0.6` = mouvement doux ; `hit: true` =
+    impact, une seule fois par épisode.
+  - 10 à 16 plans, chacun de 1 à 7 s, jamais deux fois de suite le même cadrage sur la même personne.
+    Au moins 3 gros plans, dont une réaction de quelqu'un qui ne parle pas.
+  - La fin (`cta`) est toujours en plan large fixe : le code l'impose.
+- `acting.ts` : `BASES` (Sacha = `MENTOR_BASE`, ne pas changer) et `buildKeys()`. Une action par beat
+  (anticiper, agir vite, tenir), rien d'immobile plus de 2,5 s, celui qui écoute réagit aussi.
   Sacha finit TOUJOURS par `...mentorCTA()`, chaque élève par `...sideCTA()`.
   Helpers : `emo`, `arms`, `both`, `set`, `gaze` (`rig/keys.ts`), poses `ARMS`/`EMO` (`rig/Character.tsx`).
-- `video/src/episode/Panel.tsx` : le panneau du bas, par sections calées sur les répliques (`sections()`).
-  Utiliser le kit `video/src/ui/kit.tsx` (`Card`, `Chart`, `Pill`, `Avatar`, `show`, `ci`, `fmt`, `money`,
-  `reveal`, `priceAt`) ; garder `<FormationCTA …/>` (section finale qui commence à `L('cta').start - 0.3`),
-  la dernière pastille `CTA_PILL` et `<Disclaimer />`. Un visuel nouveau par épisode est bienvenu
-  (jauge, checklist, calculatrice, calendrier, comparatif avant/après) ; chiffres qui comptent (count-up),
-  entrées sur 3 propriétés, jamais d'easing linéaire.
-- `video/src/episode/series.ts` : les bougies fictives (`makeSeries`, voir `episodes/001-*/src/series.ts`) si l'épisode a un graphique.
-- `sound/sfx.json` : 3 à 8 accents sur des événements visibles (le tap de la fin est ajouté tout seul).
+  En plan large, grands gestes avec le bras côté Sacha (Nino `r`, Bertrand `l`) : l'autre sort du cadre.
+- `Panel.tsx` : le panneau du bas, par sections calées sur les répliques. Blocs prêts dans `ui/blocks.tsx`
+  (`Headline`, `Bar`, `Row`, `Recap`, `Stamp`, `Rule`, `Notice`) et `ui/kit.tsx` (`Card`, `Chart`, `Pill`, `show`,
+  `ci`, `fmt`, `money`, `reveal`, `priceAt`). Tout reste dans `SAFE` (x 120 à 960, y 892 à 1480).
+  Garder `<FormationCTA …/>` (section finale qui commence à `L('cta').start - 0.3`), la dernière pastille
+  `CTA_PILL` et `<Notice />` (la mention légale, lisible et au-dessus du texte TikTok ; elle remplace `<Disclaimer />`).
+  **Un visuel nouveau par épisode** (graphique qui se construit, jauge, calculatrice, calendrier, avant/après…) :
+  pas une pile de cartes du début à la fin. Une section ne commence jamais avec la carte du haut toute seule.
+- `series.ts` : les bougies fictives (`makeSeries`, voir `episodes/001-*/src/series.ts`) si l'épisode a un graphique.
 
 Contrôle obligatoire (boucle « rendre puis regarder ») :
 
 ```bash
-cd video && npx tsc --noEmit && cd ..
 bash tools/produce.sh mix
-bash tools/produce.sh stills /tmp/stills 1 4 8 12 16 20 24 28 32 36 40 43
+bash tools/produce.sh draft /tmp/brouillon      # 1 min : vidéo demi-taille, planches à 2 images/s, contrôles automatiques
 ```
 
-Ouvrir `sheet.png` puis les images utiles en grand, et corriger : textes coupés ou qui débordent,
-sous-titres sur une seule ligne, pastille lisible, rien d'important à droite de x=888 ni sous y=1500
-(interface TikTok), personnages qui regardent la bonne personne, panneau jamais vide plus de 2 s.
-Recommencer jusqu'à ce que tout soit propre.
+`tools/qa.py` échoue si : panneau vide plus de 1,5 s, contenu sous les boutons ou le texte TikTok, son sans rien
+qui bouge, plan trop court ou trop long, nombre séparé de son unité dans un sous-titre. Corriger jusqu'à `qa ok`.
+Puis ouvrir TOUTES les planches `sheet_*.png` (et les images utiles en grand : `produce.sh stills <dir> <secondes…>`)
+et vérifier ce qu'un script ne voit pas :
+
+1. sans le son, on comprend l'erreur puis la règle rien qu'avec les images et les sous-titres ;
+2. à chaque instant, l'image montre ce que la voix dit (le mot « pip » arrive avec un pip à l'écran) ;
+3. aucun texte coupé, à la ligne tout seul, ni recouvert par un tampon ou une main ;
+4. pas de main ni de visage coupé de façon gênante par le bord du cadre ;
+5. les personnages regardent la bonne personne et leur émotion colle à la réplique ;
+6. la chute fait sourire : gros plan sur la réaction, tenu au moins 1 s ;
+7. un seul élément attire l'œil à la fois ; les chiffres importants sont les plus gros ;
+8. l'épisode ne ressemble pas au précédent (accroche, visuel principal, chute différents).
+
+Noter chaque défaut avec sa seconde, corriger, refaire le brouillon. Au moins deux passages complets.
 
 ## 5. Rendu et contrôles
 
@@ -92,8 +122,10 @@ bash tools/produce.sh lock                          # doit passer
 bash tools/produce.sh render episodes/NNN-slug      # MP4, .srt, contact.png, checks.json, src/
 ```
 
-`checks.json` : durée 35-55 s, `lufs` entre -15 et -13, `freezes_over_2_5s` = 0. Regarder `contact.png`.
-Juger la vidéo avec la grille du skill `media-judge` (lire son SKILL.md) et corriger ce qui est faible.
+`checks.json` : durée 35-55 s, `lufs` entre -15 et -13, `freezes_over_2_5s` = 0, `qa.ok` = true. Regarder `contact.png`.
+Juger la vidéo avec le skill `media-judge` (lire son SKILL.md, `--platform tiktok --size 1080x1920`) : **ouvrir la preuve
+de chaque alerte**, puis la corriger ou l'écarter avec une raison écrite. Jamais « comme l'épisode d'avant ».
+Une alerte non vérifiée se dit telle quelle à la livraison. Corriger ce qui est faible, puis refaire le rendu.
 
 ## 6. Livrer
 
@@ -104,11 +136,12 @@ Juger la vidéo avec la grille du skill `media-judge` (lire son SKILL.md) et cor
 - `git add` du dossier `episodes/NNN-slug` (MP4 compris, ~10 Mo), des fichiers d'épisode et de tout
   nouveau personnage ; commit `Épisode NNN : <thème>` ; push sur la branche de la session.
 - Envoyer à la personne, avec l'outil d'envoi de fichiers : le MP4 et `post.md`. Message court : le thème,
-  la règle du jour, la durée, ce qui a été vérifié, et ce qu'elle doit écouter elle-même (la voix générée
-  n'est pas écoutée par l'agent, seulement transcrite).
+  la règle du jour, la durée, ce qui a été vérifié, les défauts qui restent s'il y en a, et ce qu'elle doit
+  écouter elle-même (la voix générée n'est pas écoutée par l'agent, seulement transcrite).
 
 ## Interdits
 
+- Refaire ou modifier un épisode déjà livré, sauf si la personne le demande.
 - Toucher au mentor (look, voix, place, réplique et carte de fin) ou re-sceller `serie/lock.json`.
 - Promettre des gains, donner un vrai signal, citer un vrai broker, une vraie personne ou une vraie marque.
 - Copier les personnages ou la marque d'une autre chaîne.

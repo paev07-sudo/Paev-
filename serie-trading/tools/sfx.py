@@ -46,14 +46,15 @@ def down():  # descending blip when the loss lands
     f = 520 * np.exp(-t / 0.18)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.003, 0.09) * 0.6
 
-# Episode cues live in sound/sfx.json: [{"line": "l04", "word": "800", "fx": "down", "gain": 0.28, "offset": 0}, ...]
+# Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
+# (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
 # fx: click | pop | pop:<hz> | thud | ding | down. 3-6 accents per episode on visible events, plus the CTA tap (always).
 FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []
 for c in cues:
-    t0 = (W(c['line'], c['word']) if c.get('word') else L[c['line']]['start']) + c.get('offset', 0)
+    t0 = c['t'] if 't' in c else (W(c['line'], c['word']) if c.get('word') else L[c['line']]['start']) + c.get('offset', 0)
     name, _, arg = c['fx'].partition(':')
     fn = (lambda f=float(arg): pop(f)) if name == 'pop' and arg else FX[name]
     events.append((t0, fn, c.get('gain', 0.3)))

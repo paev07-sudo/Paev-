@@ -1,33 +1,11 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import {CAPTION_FONT} from './fonts';
-import {LINES, Word} from './data/time';
+import {buildPages} from './data/pages';
 import {theme} from './theme';
 
 const fontFamily = CAPTION_FONT;
 
-// caption-styles: active word colour captions, "Yellow outline" preset.
-// Pages of 2-4 words, break on punctuation and on silences over 0.4 s; active word switches 1 frame early.
-type Page = {words: Word[]; s: number; e: number};
-
-const buildPages = (): Page[] => {
-	const pages: Page[] = [];
-	for (const l of LINES) {
-		let cur: Word[] = [];
-		const flush = () => {
-			if (cur.length) pages.push({words: cur, s: cur[0].s, e: cur[cur.length - 1].e});
-			cur = [];
-		};
-		l.words.forEach((w, i) => {
-			const prev = l.words[i - 1];
-			if (cur.length && (cur.length >= 4 || cur.map((c) => c.w).join(' ').length + w.w.length + 1 > 17 || /,$/.test(prev?.w ?? '') || (prev && w.s - prev.e > 0.4) || /[.?!]$/.test(prev?.w ?? ''))) flush();
-			cur.push(w);
-		});
-		flush();
-	}
-	// each page stays until the next one starts (no flicker in short gaps), at most 0.5 s after its last word
-	return pages.map((p, i) => ({...p, e: Math.min(p.e + 0.5, pages[i + 1]?.s ?? p.e + 0.5)}));
-};
 const PAGES = buildPages();
 
 export const Captions: React.FC<{y: number}> = ({y}) => {

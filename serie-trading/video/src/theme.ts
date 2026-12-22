@@ -14,9 +14,11 @@ export const theme = {
 		ui: '#F3F1EC', // app background (bottom half)
 		card: '#FFFFFF',
 		text: '#16130F',
-		muted: '#857D72',
+		muted: '#665F54', // small text: 5.6:1 on the panel, 6.3:1 on a card
 		red: '#E0433A',
 		green: '#1FA971',
+		redText: '#C9332B', // red and green when they are text on the panel (4.5:1 or more)
+		greenText: '#147A50',
 		blue: '#2F55D4', // bullish candle
 		amber: '#F2B632', // bearish candle
 		capFill: '#FFFFFF',

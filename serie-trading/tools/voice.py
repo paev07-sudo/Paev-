@@ -87,6 +87,22 @@ def norm_words(s):
     return [w for w in re.findall(r"[\wÀ-ÿœ'’−%$]+", s.lower())]
 
 
+def glue(text):
+    """Displayed words. Punctuation, unit signs and thousands stay with their number: "2 000 $ !" is one word."""
+    out = []
+    for tok in text.split():
+        prev_is_number = out and re.search(r'\d$', out[-1])
+        if out and not re.search(r'[\wÀ-ÿ%$€]', tok):
+            out[-1] += '\u00a0' + tok
+        elif prev_is_number and re.match(r'[%$€]', tok):
+            out[-1] += '\u00a0' + tok
+        elif prev_is_number and re.search(r'(^|[^\d,])\d{1,3}(\u202f\d{3})*$', out[-1]) and re.match(r'\d{3}(?!\d)', tok):
+            out[-1] += '\u202f' + tok
+        else:
+            out.append(tok)
+    return out
+
+
 def main():
     wm = WhisperModel(WM, device='cpu', compute_type='int8')
     t = cfg['start']
@@ -139,12 +155,7 @@ def main():
                 i += 1
         # map spoken tokens to displayed words: matched words keep their time, each run of
         # unmatched displayed words ("1 %") takes the time of the unmatched spoken run ("un pour cent")
-        shown = []
-        for tok in line['text'].split(' '):
-            if shown and not re.search(r'[\wÀ-ÿ%$]', tok):
-                shown[-1] += '\u00a0' + tok
-            else:
-                shown.append(tok)
+        shown = glue(line['text'])
         shown_n = [re.sub(r'[^\wÀ-ÿœ\']', '', w.lower()) for w in shown]
         sm2 = difflib.SequenceMatcher(a=shown_n, b=said_tokens, autojunk=False)
         shown_span = [None] * len(shown)
