@@ -60,7 +60,7 @@ export default {
 - **objets** : `{ v: ['velo', { noeud: true }, { pos, rot: [degrés], ech, mouv: t => ({...}) }] }` ou tenu : `{ tenu: 'lea.d' }` (`.g`, `.d`, `.deux`).
 - **dessus** : `(x, W, H, t) => …` dessine à plat par-dessus l'image (compteur, givre au bord, « +50° » qui saute). Outils prêts dans `src/hiver.js` :
   `compteur`, `givre`, `impact` (traits de choc), `saute` (texte qui bondit). Tout doit dépendre de `t` seulement, jamais du hasard ni de l'image d'avant.
-- **etal** : `{ sat: .8, vign: .5 }` pour refroidir une image triste. **st** : hauteur du sous-titre (.635 par défaut, .8 si un texte est à l'image).
+- **etal** : `{ sat: .8, vign: .5 }` pour refroidir une image triste. **st** : hauteur du sous-titre (.635 par défaut, .8 si un texte est à l'image, **jamais plus bas que .8** : la description TikTok le cacherait).
 
 **Tremblements** : si le personnage suivi tremble (`tremble`, `tchiki`), `sur` fait trembler toute l'image avec lui. Poser la caméra avec `fixe: [x, y, z]`
 (hauteur de la tête au repos = pieds + (1.375 + .28 × tete) × taille) : seul le personnage bouge. `controle.py` signale l'oubli (« FLASH d'une image »).
@@ -79,6 +79,10 @@ place({nuit, sapin}) sous_sol({n: 'cave'|'parking'|'metro'}) cabine({nuit}) (cam
 **Objets d'hiver** (`src/hiver.js`) : thermometre({v, neige, fissure}) mot_gele({txt, h, fond}) tas_mots({mots, vus, fond}) pingouin({valise, bonnet, lunettes, marche, salue}) frigo({ouvert}) micro haut_parleur({onde}) pelle lait_gele puree_gelee buee brume onde glacon stalactites. `bulle` accepte aussi `dessin: (x, w) => …`.
 **Objets de Noël et de chantier** (`src/noel.js`) : camion({nom, phares, plat, penche, roule, vibre, guirlande}) grue({h, l, x, cable: t =>, porte: [objet, options, hauteur, échelle]}) balance({txt, taille, ecrase, penche, drapeau}) sapin_noel carte_cadeau cadeau_ballon cadeaux_plafond
 bonnet_laine tricot pelote escargot trou({r, u: t => 0..1}) gravats({t0, n, v}) fissures poussiere bouee parasol siege({ceinture}) bulle_casque balai tas_neige dessin_enfant pot casquette_main corde potence boule_roule lueur fumee coeurs horloge_rue({h}) faux_papa allumettes.
+**Portes et maisons** (`src/portes.js`) : porte_magique({couleur, numero, plaque, couronne, ouvre: t => degrés, la: t => 0..1}) (claque, disparaît, revient) bouchon({couleur, soub, sh, se}) (le mur à la place) poignee couronne pouf({t0, d, n, r, couleur}) buche({gout: 'CAFÉ'|'CHOCOLAT'}) echelle
+canape({jambes}) couvert({couleur, verre, seule, sans}) tuyaux({toc: [instants]}) frigo_lisse({mot, t0, pas, y}) cle_molette boite_outils cuvette rouleau journal({titre}) portemanteau horloge_mur({h, m, r}) parapluie pluie feuilles notes creux bouquet_fleurs.
+Décors du même fichier : couloir({mur, panneau, trou, fond, wc, tableaux}) toilettes({batons}) entree({nuit, trou, craie, noel}) facade({saison, nuit, trou, echelle, porte, couleur, numero}) **coupe**({jour, gauche, droite, noel}) (la maison coupée en deux : mur en x = 0) salle_noel({table}).
+Une porte entière en une ligne : `claque(instant, disparition, options, position, mur)` dans `blocs/008-portes/episode.js`.
 **Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur({d, v}) fuite pierre({d}) applaudit({d}) bip({f, d}) clocher pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent @espace`.
 Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { nom: (g, o) => ({ amb }) }` (importer `/src/outils.js`).
 
@@ -86,6 +90,11 @@ Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { 
 (`neigeF` dans `blocs/007-cadeaux/episode.js`) dès qu'un visage est au centre.
 **Manteaux** : une jambe pliée de plus de ≈ 8° traverse le manteau ; garder les jambes presque droites sur les personnages en manteau vus de face.
 **Pastille chiffrée** : `pastille(valeur, couleur, …)` dans le même fichier (poids, vitesse) ; elle tient le regard quand un nombre change.
+**Étiquette, panneau, gâteau tenu** : toujours plus bas que le menton (objet au ventre, caméra un peu au-dessus), sinon il cache le visage.
+**Contre un mur** : le personnage garde `rot` ≈ 60, l'épaule gauche au mur (`ECOUTE` = l'oreille, `AU_MUR` = le front, `TOQUE` = la main qui frappe, dans l'épisode 008) : on voit son visage. À 80° ou plus, on ne voit que des cheveux.
+**Même cadre, plusieurs moments** (`COTE` + `ICI`, épisode 008) : trois ou quatre plans d'une seconde, caméra identique, seuls le décor et le costume changent. C'est le moyen le plus court de dire « tous les soirs depuis un an ».
+**Câlin à trois** : adultes à ± .41, l'enfant devant au centre, caméra haute (y ≥ 2,3) : les trois visages restent visibles.
+**Lampe** : à plus d'un mètre des têtes, sinon une tache blanche apparaît sur les cheveux. **Compter** : `nombre('1', x, y, instant)` (épisode 008) fait sauter un numéro au-dessus des choses à compter.
 
 ## Vérifier avant le rendu complet
 

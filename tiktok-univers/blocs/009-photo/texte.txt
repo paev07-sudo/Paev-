@@ -1,0 +1,47 @@
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 02 vitesse=1.16 pause=0.1
+@basile 02-gilles vitesse=1.1 hauteur=9 emotion=0.8
+@romy 02-jessica vitesse=0.9 hauteur=-6 emotion=0.6
+@basile_geant 02-gilles vitesse=0.9 hauteur=-3 emotion=0.6
+@romy_mini 02-jessica vitesse=1.05 hauteur=9 emotion=0.7
+
+{ville} Dans ma ville, ta taille dépend de ta dernière note. {plafond} Dix-huit, tu te cognes au plafond. {trousse} Deux, tu dors dans ta trousse.
+[0.15]
+{bulletins} Le jour des bulletins, {chaussures} tout le monde achète des chaussures.
+[0.1]
+{cousin} Mon cousin a raté son contrôle d'anglais. {pantalon} Il a perdu son pantalon.
+[0.25]
+{adultes} Les adultes gardent leur dernière note. {papa} Mon père fait un mètre dix. {famille} Il dit que c'est de famille.
+[0.25]
+{romy} La plus grande du collège, c'est Romy. {metres} Trois mètres quatre-vingts. {cantine} La cantine est trop basse, {toit} alors elle mange seule, sur le toit.
+[0.15]
+{basile} Et le plus petit, c'est Basile. {regle} Douze centimètres.
+[0.15]
+{escalier} Un midi, il est monté manger avec elle. {huit} Il est parti à huit heures. {dessert} Il est arrivé au dessert.
+[0.15]
+basile: {salut} Salut !
+romy: {bonjour} Salut.
+[0.3]
+{pois} Depuis, elle lui coupe ses petits pois. {rire} Et quand elle rit, il s'accroche.
+[0.2]
+{photo} Leur seul problème, c'est la photo de classe. {genoux} D'elle, on voit les genoux. {tache} Lui, on dirait une tache.
+[0.3]
+{reve} Ils voulaient juste être sur la même photo.
+[0.35]
+{veille} Alors, la veille du contrôle, {revise} Basile a révisé toute la nuit. {page} Pour lire une page, il fallait la traverser.
+[0.15]
+{faux} Et Romy, elle, a tout répondu faux. {expres} Exprès.
+[0.4]
+{matin} Le lendemain, {+grand} Basile faisait trois mètres quatre-vingts. [0.35] {petite} Et Romy, douze centimètres.
+[0.7]
+basile_geant: {main} T'as fait exprès ?
+romy_mini: {aussi} Toi aussi.
+[0.6]
+{midi} Ce midi-là, Basile a mangé sur le toit. {marches} Romy est partie à huit heures. {arrive} Elle est arrivée au dessert.
+[0.4]
+{controle} Au contrôle suivant, {copie} ils ont rendu la même copie. {prof} La prof leur a mis zéro. {deux} À tous les deux.
+[0.4]
+{mini} Maintenant, ils font deux millimètres.
+[0.3]
+{enfin} Et sur la photo de classe, ils sont enfin ensemble. [0.3] {loupe} Il faut juste une loupe.
+{fin} [1.8]

@@ -1,8 +1,8 @@
 # Production quotidienne — « Dans ma ville », nouveau style (à partir de l'épisode 005)
 
 Une histoire improbable par jour, en 3D façon blocs, avec de belles scènes : gros plans, lumières qui changent avec
-l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/005-souvenirs/` (émotion) et
-`tiktok-univers/blocs/004-tchiki-brr/` (rires, tendance).
+l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/008-portes/` (le plus récent : rires puis émotion),
+`005-souvenirs/` (émotion) et `004-tchiki-brr/` (rires, tendance).
 Références du style (à ne jamais copier : ni personnages, ni histoires, ni phrases) : @novembreville et @cityofmoussa.
 
 **Un jour d'avance** : la nuit, on fabrique l'épisode du **lendemain**. Le JOURNAL porte la date de publication prévue ; s'il a déjà une ligne pour demain,
@@ -67,18 +67,21 @@ il n'y a rien à fabriquer.
 
 - [x] **Anniversaires** → épisode 006, livré.
 - [x] **Cadeaux** → épisode 007, livré pour le 24 décembre.
-- [ ] **Portes (pour le 25 décembre)** → **texte déjà écrit : `blocs/008-portes/texte.txt`** (« La maison sans porte », voix 04, ≈ 85 s ; relancer
-  `voix.py --brouillon` avant de caler les images). Une porte claquée disparaît et laisse un mur ; elle revient si on demande pardon **et** que l'autre entend.
-  Papi a claqué celle d'Anouk le soir de Noël, pour une bûche (lui café, elle chocolat). Depuis un an, les « tuyaux » font toc toc toc à sept heures et maman met
-  une assiette de trop : c'était lui, derrière le mur, tous les soirs. Il arrive avec une bûche au chocolat, elle en avait acheté une au café.
-  Images à trouver : la poignée qui reste dans la main quand la porte disparaît ; les élèves barbus le jeudi ; l'oncle qui serre son frigo lisse dans ses bras ;
-  le canapé coincé dans la fenêtre avec deux jambes qui dépassent ; le plombier trois fois dans la même image ; **la maison vue en coupe** (Anouk au chaud,
-  le mur, papi dans la neige) sur « C'est encore moi » ; papi avec parapluie, puis chapeau de paille, puis feuilles mortes ; le petit creux dans le mur là où il frappe ;
-  la porte qui revient avec une couronne de Noël ; papi assis devant l'assiette de trop ; l'oncle endormi au pied du frigo, un bouquet à la main.
-  À créer : porte qui claque et disparaît (nuage de fumée), façade sans porte avec échelle, entrée, coupe du mur, toilettes, bûches étiquetées, tuyaux qui tremblent.
-  Voix de papi derrière le mur : réglage `mur=1100` dans l'en-tête `@papi` (déjà prêt dans `voix.py`) ; vérifier à l'écoute qu'on comprend « C'est encore moi ».
-- [ ] **Taille** : ta taille dépend de ta moyenne à l'école.
+- [x] **Portes** → épisode 008, livré pour le 25 décembre.
+- [ ] **Taille (pour le 26 décembre)** → **texte déjà écrit : `blocs/009-photo/texte.txt`** (« La photo de classe », voix 02 ; relancer `voix.py --brouillon` avant de caler
+  les images). Ta taille dépend de ta dernière note. Romy, 3 m 80, mange seule sur le toit ; Basile, 12 cm, met toute la matinée à la rejoindre. Ils voudraient une
+  photo ensemble : lui révise toute la nuit pour la rattraper, elle répond tout faux exprès pour le rejoindre. Le lendemain, ils ont échangé leurs tailles.
+  Alors ils rendent la même copie, zéro tous les deux : deux millimètres, enfin sur la même photo, « il faut juste une loupe ».
+  **Le truc des tailles** : ne pas rétrécir Basile (ombres et flou calculés en mètres), mais agrandir ce qui l'entoure : `taille` 5 à 6 pour Romy loin derrière,
+  trousse, gomme, règle, petit pois, livre et marches géants devant. Les deux dans la même image : lui sur la main de Romy ou sur le rebord, elle floue au fond.
+  Voix : le minuscule est aigu (`hauteur=9`), le géant est grave ; après l'échange, les voix s'échangent aussi (déjà dans l'en-tête). Vérifier « Toi aussi » à l'écoute.
+  Images à trouver : la tête qui cogne le plafond de la classe ; l'élève qui dort entre deux crayons ; la file au magasin de chaussures avec un pied énorme ;
+  le jean du cousin qui reste debout tout seul ; le père sur trois annuaires ; la règle à côté de Basile ; les marches escaladées avec du scotch, l'horloge de 8 h à midi et demi ;
+  le petit pois coupé en quatre au couteau ; le rire qui fait tempête ; la photo encadrée avec deux genoux et une flèche vers la tache ; Basile qui court sur la page ;
+  la copie « 2 + 2 = une frite » ; Basile réveillé avec la tête hors du toit, Romy perdue dans son oreiller ; Romy minuscule qui arrive essoufflée au dessert ;
+  la dernière photo où l'on ne voit rien, puis la loupe : tous les deux, qui font coucou.
 - [ ] **Poignet** : tout le monde naît avec ses derniers mots écrits sur le poignet.
 - [ ] **Ombre** : chacun peut prêter son ombre, et l'ombre prêtée raconte tout ce qu'elle a vu.
 - [ ] **Promesses** : une promesse non tenue devient un caillou dans ta chaussure ; le maire ne marche plus.
+  (Parfait pour le 31 décembre ou le 1er janvier : les bonnes résolutions.)
 - [ ] **Bonjour** : on n'a droit qu'à cent « bonjour » par vie ; le gardien d'immeuble en est à quatre-vingt-dix-neuf.

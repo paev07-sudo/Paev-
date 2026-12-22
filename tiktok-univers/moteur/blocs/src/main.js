@@ -11,6 +11,7 @@ import './decors2.js';
 import './hiver.js';
 import './noel.js';
 import './portes.js';
+import './tailles.js';
 
 export class Monde {
   constructor(W, H, o = {}) {

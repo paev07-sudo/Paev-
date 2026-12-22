@@ -125,6 +125,15 @@ def applaudit(d=1.2):
 def bip(f=1180, d=.09): t = T(d); return norme((np.sin(2 * np.pi * f * t) + .3 * np.sin(2 * np.pi * 2 * f * t) + .18 * np.sin(2 * np.pi * 3 * f * t)) * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .012))
 def clocher(f=196.): return norme(salle(cloche(f * 2, 3.2, 1.1, ((.5, .5), (1, 1), (1.2, .55), (1.5, .4), (2, .5), (2.52, .25), (3.01, .2))), 2.2, .45, 2600))
 
+# --- crayon, appareil photo
+def crayonne(d=.9):  # mine ou feutre qui gratte le papier, par petits traits
+    g = np.random.default_rng(43); l, t = [], 0.
+    while t < d - .03: q = g.uniform(.05, .13); f = g.uniform(1300, 2100); l.append((t, bande(bruit(q, g), f, f * 3.2, 1) * bosse(q, .4, .8), g.uniform(.45, 1))); t += q + g.uniform(.015, .06)
+    return norme(salle(pose(*l), .15, .12))
+def photo():  # déclencheur : miroir qui claque deux fois, puis le petit sifflement du flash
+    g = np.random.default_rng(44); c = lambda f, q: bande(bruit(.03, g), f, f * 3) * dec(.03, q) + .35 * cloche(f * 1.2, .03, .005, ((1, 1), (1.7, .6)))
+    t = T(.7); return norme(salle(pose((0, c(1500, .004), 1), (.03, c(900, .006), .8), (.115, c(2100, .004), .8), (.12, sinus(5200 + 2600 * (t / .7) ** .5) * bosse(.7, .1, 1.6) * .05, 1)), .25, .18))
+
 
 # ------------------------------------------------------------ ambiances (durée libre)
 def _onde(d, f, ph=0.): return .5 + .5 * np.sin(2 * np.pi * f * T(d) + ph)
@@ -175,7 +184,7 @@ def son(nom, i=0, **o):
 
 if __name__ == '__main__':  # python3 bruits.py : essaie tous les sons
     import inspect
-    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher'.split():
+    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher crayonne photo'.split():
         x = son(n); assert np.isfinite(x).all() and .5 < np.abs(x).max() <= 1, n; print(f'{n:13s} {len(x) / SR:.2f} s')
     for n, (f, v) in AMBIANCES.items(): x = f(6.); assert np.isfinite(x).all(), n; print(f'ambiance {n:7s} rms {20 * np.log10(np.sqrt((x ** 2).mean())):.1f} dB')
     for n in FICHIERS: son(n)
