@@ -6,7 +6,7 @@
 texte.txt : « {plan} » ouvre un nouveau plan, « {+repere} » note un instant, « [0.5] » ajoute un silence,
 « nom: » en début de ligne fait parler un personnage. En-tête : « @nom voix clé=valeur… »
 (voix : 02 Chatterbox timbre Pierre, 02-siwis / 02-gilles / 02-jessica Chatterbox avec un autre timbre,
-04 Pierre, jessica, siwis, gilles en Piper ; vitesse, hauteur en demi-tons, emotion, volume, echo=0.5 haut-parleur, silence=0.2 longueur
+04 Pierre, jessica, siwis, gilles en Piper ; vitesse, hauteur en demi-tons, emotion, volume, echo=0.5 haut-parleur, mur=1100 voix à travers un mur (coupure en Hz), silence=0.2 longueur
 maximale des silences entre les phrases d'une même ligne : le débit devient plus vif).
 Les prises Chatterbox sont relues par Whisper : une prise mal prononcée est refaite, la meilleure est gardée.
 Chaque ligne est une prise gardée dans <episode>/prises/ : seules les lignes modifiées sont refaites.
@@ -218,6 +218,12 @@ def propre(f, mots):
     return g
 
 
+def derriere(x, fc):
+    """voix entendue à travers un mur : aigus étouffés à partir de fc (Hz), même force"""
+    F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); y = np.fft.irfft(F * (.94 / np.sqrt(1 + (f / fc) ** 6) + .06), len(x)); e = lambda z: np.sqrt(np.mean(z ** 2) + 1e-12)
+    return (y * e(x) / e(y) * .92).astype(np.float32)
+
+
 def main():
     ep = os.path.abspath(sys.argv[1]); brouillon = '--brouillon' in sys.argv; roles, lignes = analyse(os.path.join(ep, 'texte.txt')); fs = prises(ep, roles, lignes, brouillon, '--verifie' in sys.argv)
     pause = roles['voix'].get('pause', .16); T = .12; piste = np.zeros(int(400 * SR), np.float32); mots, coupes, evts, env = [], [], {}, {}; fin_prec = 0.
@@ -235,7 +241,7 @@ def main():
         cc = f[:-4] + f'-{int(os.path.getmtime(f)) % 100000}{hashlib.md5(json.dumps([vit, ht, l["mots"], r.get("silence", 0), 4]).encode()).hexdigest()[:6]}.json'
         if os.path.exists(cc): w = json.load(open(cc))
         else: w = cale(l['mots'], x); json.dump(w, open(cc, 'w'))
-        i0 = int(T * SR); piste[i0:i0 + len(x)] += x; s = [(T + a, T + b) for a, b in w]
+        i0 = int(T * SR); piste[i0:i0 + len(x)] += derriere(x, r['mur']) if r.get('mur') else x; s = [(T + a, T + b) for a, b in w]
         if r.get('echo'):  # haut-parleur : trois retours de plus en plus faibles, sous la suite
             for k in (1, 2, 3): j = i0 + int(k * .24 * SR); piste[j:j + len(x)] += x * r['echo'] ** k
         for i, g, v in l['marques']:

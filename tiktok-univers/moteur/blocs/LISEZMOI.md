@@ -22,7 +22,7 @@ bash tiktok-univers/moteur/blocs/produire.sh tiktok-univers/blocs/NNN-titre   # 
 
 `{plan}` ouvre un plan (placé juste avant le mot où l'image change) · `{+repere}` note un instant · `[0.5]` = silence ·
 `nom:` en début de ligne = un personnage parle. En-tête : `@nom voix vitesse=1.1 hauteur=-2 emotion=0.6 volume=1 pause=0.1 echo=0.5 silence=0.2`
-(`echo` = haut-parleur, `silence` = longueur maximale des silences entre deux phrases d'une même ligne : débit plus vif).
+(`echo` = haut-parleur, `mur=1100` = voix entendue à travers un mur, `silence` = longueur maximale des silences entre deux phrases d'une même ligne : débit plus vif).
 Voix : `02` (narrateur Chatterbox, timbre Pierre), `04` (Pierre en Piper, rapide), `02-siwis` (dame), `02-jessica` (femme),
 `02-gilles` (homme) ; `hauteur` (demi-tons) vieillit ou rajeunit. Enfant : `02-jessica hauteur=4`.
 
@@ -68,16 +68,24 @@ export default {
 à l'autre : `['salon', { nuit: false }]`, ou une lampe devant le personnage (`lampes: [{ pos: [-.5, 2.3, 1.9], c: '#fff0dc', i: 4.5, d: 6 }]`).
 
 **Ambiances** : jour matin dore crepuscule nuit orage interieur interieur_froid interieur_soir souvenir (flash-back rêveur) neige (jour froid et clair) gel (bleu glacé, au plus bas).
-**Décors** : rue({nuit, neige, graine, boutiques}) ecole({nuit, neige}) boulangerie boutique({nom, panneau}) cuisine({nuit, fete, boite, table, lampe}) salon chambre docteur chateau plage studio classe hopital piscine({glace}).
+**Décors** : rue({nuit, neige, graine, boutiques}) ecole({nuit, neige}) boulangerie boutique({nom, panneau}) cuisine({nuit, fete, boite, table, lampe}) salon chambre docteur chateau plage studio classe hopital piscine({glace})
+place({nuit, sapin}) sous_sol({n: 'cave'|'parking'|'metro'}) cabine({nuit}) (camion vu de l'intérieur) bureau route_annee({duree}) (les quatre saisons défilent) espace.
 **Mimiques** : neutre content joie rire doux surpris choc triste pleure emu colere cri inquiet peur malin blase dort gene confus perdu concentre parle.
 **Poses** : repos droit hanches bras_croises fier pointe pointe_g pointe_haut tend tend_g tend_deux porte porte_haut lit coeur joues tete_mains pense bouche sursaut recule hausse bras_ouverts victoire poing triste penche caresse vieux canne accroupi genoux assis assis_droit assis_lit assis_table assis_raconte assis_triste couche couche_bras lit_malade marche marche_vite court traine marche_porte petits_pas salue parle saute tremble danse rit sanglote tape non_doigt tempe tempe_sort tient_orbe donne lance lance2 guidon assis_sol sol_raconte calin calin_haut enlace.
 **Cheveux** : court ras frange epis boucles afro carre long couettes queue chignon chauve tresses pointe houppe.
-**Têtes** : toque hautdeforme casquette bonnet beret couronne kepi paille fete serretete lunettes soleil moustache barbe bouc boucles_oreilles noeud_cheveux casque.
-**Corps** : echarpe noeud tablier echarpe_maire sac stethoscope collier badge cape ventre. **Froid et maladie** : scotch glacons({nez}) cache_nez({couleur, second}) thermo. **Hauts** : tshirt pull chemise salopette veste manteau blouse costume gilet robe.
+**Têtes** : toque hautdeforme casquette bonnet beret couronne kepi paille fete serretete lunettes soleil moustache barbe (cache la bouche) barbe_courte (la bouche reste visible) bouc boucles_oreilles noeud_cheveux casque rennes.
+**Corps** : echarpe noeud tablier echarpe_maire sac stethoscope collier badge cape ventre. **Froid et maladie** : scotch glacons({nez}) cache_nez({couleur, second}) thermo. **Hauts** : tshirt pull chemise salopette veste manteau blouse costume gilet robe. Rayures : `haut: { type: 'pull', motif: 'rayures', couleur, second, n }`.
 **Objets** : souvenir baguette miche croissant donut gateau tasse assiette boite_biscuits biscuit ticket papier paquet velo telescope chien ballon voiture pancarte terminal caisse tableau_cadre table chaise fauteuil lit lampe lampadaire arbre sapin buisson banc nuage bulle etincelles confettis guirlande canne main billet boule_neige flocons dedans cles poele crepe carte reveil telephone fiche prise sonnette_mur calendrier_mur pizza boite_pizza scooter moniteur landau demi_gateau photo cadre_photo.
 **Objets d'hiver** (`src/hiver.js`) : thermometre({v, neige, fissure}) mot_gele({txt, h, fond}) tas_mots({mots, vus, fond}) pingouin({valise, bonnet, lunettes, marche, salue}) frigo({ouvert}) micro haut_parleur({onde}) pelle lait_gele puree_gelee buee brume onde glacon stalactites. `bulle` accepte aussi `dessin: (x, w) => …`.
-**Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent`.
+**Objets de Noël et de chantier** (`src/noel.js`) : camion({nom, phares, plat, penche, roule, vibre, guirlande}) grue({h, l, x, cable: t =>, porte: [objet, options, hauteur, échelle]}) balance({txt, taille, ecrase, penche, drapeau}) sapin_noel carte_cadeau cadeau_ballon cadeaux_plafond
+bonnet_laine tricot pelote escargot trou({r, u: t => 0..1}) gravats({t0, n, v}) fissures poussiere bouee parasol siege({ceinture}) bulle_casque balai tas_neige dessin_enfant pot casquette_main corde potence boule_roule lueur fumee coeurs horloge_rue({h}) faux_papa allumettes.
+**Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur({d, v}) fuite pierre({d}) applaudit({d}) bip({f, d}) clocher pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent @espace`.
 Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { nom: (g, o) => ({ amb }) }` (importer `/src/outils.js`).
+
+**Neige** : les flocons qui passent devant l'objectif deviennent de grosses boules floues sur les visages. Placer la zone de neige derrière les personnages
+(`neigeF` dans `blocs/007-cadeaux/episode.js`) dès qu'un visage est au centre.
+**Manteaux** : une jambe pliée de plus de ≈ 8° traverse le manteau ; garder les jambes presque droites sur les personnages en manteau vus de face.
+**Pastille chiffrée** : `pastille(valeur, couleur, …)` dans le même fichier (poids, vitesse) ; elle tient le regard quand un nombre change.
 
 ## Vérifier avant le rendu complet
 

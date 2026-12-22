@@ -5,6 +5,9 @@ l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` 
 `tiktok-univers/blocs/004-tchiki-brr/` (rires, tendance).
 Références du style (à ne jamais copier : ni personnages, ni histoires, ni phrases) : @novembreville et @cityofmoussa.
 
+**Un jour d'avance** : la nuit, on fabrique l'épisode du **lendemain**. Le JOURNAL porte la date de publication prévue ; s'il a déjà une ligne pour demain,
+il n'y a rien à fabriquer.
+
 ## 0. Règles qui ne bougent jamais
 
 1. La première phrase commence **exactement** par « Dans ma ville, ».
@@ -63,14 +66,19 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
 ## 4. Banque d'idées (à cocher quand elles sont prises)
 
 - [x] **Anniversaires** → épisode 006, livré.
-- [ ] **Cadeaux (pour le 24 décembre)** → **texte déjà écrit : `blocs/007-cadeaux/texte.txt`** (épisode 007, voix 02). Plus tu penses à quelqu'un, plus ton
-  cadeau est lourd ; acheté la veille, il s'envole. Nour attend son papa routier, toujours en retard, dont le camion roule à dix à l'heure. Il apporte un cadeau
-  minuscule ; la balance affiche zéro… puis craque : le paquet traverse la place, la cave, le parking et le métro. Le camion n'était pas lent, il portait ça.
-  Dernière image : la carte cadeau qui dépasse la lune. À créer : camion (penché côté passager, plaque « NOUR » derrière le pare-brise), grue, balance, escargot,
-  carte cadeau, sous-sols (cave, parking, métro), cabine du camion, espace avec la lune.
+- [x] **Cadeaux** → épisode 007, livré pour le 24 décembre.
+- [ ] **Portes (pour le 25 décembre)** → **texte déjà écrit : `blocs/008-portes/texte.txt`** (« La maison sans porte », voix 04, ≈ 85 s ; relancer
+  `voix.py --brouillon` avant de caler les images). Une porte claquée disparaît et laisse un mur ; elle revient si on demande pardon **et** que l'autre entend.
+  Papi a claqué celle d'Anouk le soir de Noël, pour une bûche (lui café, elle chocolat). Depuis un an, les « tuyaux » font toc toc toc à sept heures et maman met
+  une assiette de trop : c'était lui, derrière le mur, tous les soirs. Il arrive avec une bûche au chocolat, elle en avait acheté une au café.
+  Images à trouver : la poignée qui reste dans la main quand la porte disparaît ; les élèves barbus le jeudi ; l'oncle qui serre son frigo lisse dans ses bras ;
+  le canapé coincé dans la fenêtre avec deux jambes qui dépassent ; le plombier trois fois dans la même image ; **la maison vue en coupe** (Anouk au chaud,
+  le mur, papi dans la neige) sur « C'est encore moi » ; papi avec parapluie, puis chapeau de paille, puis feuilles mortes ; le petit creux dans le mur là où il frappe ;
+  la porte qui revient avec une couronne de Noël ; papi assis devant l'assiette de trop ; l'oncle endormi au pied du frigo, un bouquet à la main.
+  À créer : porte qui claque et disparaît (nuage de fumée), façade sans porte avec échelle, entrée, coupe du mur, toilettes, bûches étiquetées, tuyaux qui tremblent.
+  Voix de papi derrière le mur : réglage `mur=1100` dans l'en-tête `@papi` (déjà prêt dans `voix.py`) ; vérifier à l'écoute qu'on comprend « C'est encore moi ».
 - [ ] **Taille** : ta taille dépend de ta moyenne à l'école.
 - [ ] **Poignet** : tout le monde naît avec ses derniers mots écrits sur le poignet.
 - [ ] **Ombre** : chacun peut prêter son ombre, et l'ombre prêtée raconte tout ce qu'elle a vu.
 - [ ] **Promesses** : une promesse non tenue devient un caillou dans ta chaussure ; le maire ne marche plus.
-- [ ] **Portes** : chaque porte claquée par colère disparaît ; il reste une seule porte chez les voisins du 12.
 - [ ] **Bonjour** : on n'a droit qu'à cent « bonjour » par vie ; le gardien d'immeuble en est à quatre-vingt-dix-neuf.
