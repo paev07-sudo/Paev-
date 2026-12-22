@@ -28,7 +28,7 @@ romy: {bonjour} Salut.
 [0.3]
 {reve} Ils voulaient juste être sur la même photo.
 [0.35]
-{veille} Alors, la veille du contrôle, {revise} Basile a révisé toute la nuit. {page} Pour lire une page, il fallait la traverser.
+{veille} Alors, la veille du contrôle, {revise} Basile a passé la nuit à réviser. {page} Pour lire une page, il fallait la traverser.
 [0.15]
 {faux} Et Romy, elle, a tout répondu faux. {expres} Exprès.
 [0.4]
