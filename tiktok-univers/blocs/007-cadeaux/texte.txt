@@ -1,0 +1,40 @@
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 02 vitesse=1.16 pause=0.1
+@nour 02-jessica vitesse=1.02 hauteur=4 emotion=0.7
+@enzo jessica vitesse=1.05 hauteur=3.5
+@papa 02-gilles vitesse=0.98 hauteur=-1
+
+{ville} Dans ma ville, plus tu penses à quelqu'un, {lourd} plus ton cadeau est lourd.
+{bonnet} Ma concierge a tricoté un bonnet pendant six mois. {grue} Il a fallu une grue.
+{veille} Et un cadeau acheté la veille ? {vole} Il s'envole.
+{patron} Mon patron en a reçu quarante. {plafond} Ils sont tous au plafond.
+{carte} Quelqu'un a même offert une carte cadeau. {nuage} On l'a perdue dans les nuages.
+{place} Et le vingt-quatre décembre, on pèse tout sur la place. {foule} Devant tout le monde.
+[0.15]
+{nour} Nour, elle, attend son papa. {routier} Il est routier. {absent} Il n'est jamais là.
+{retard} Et quand il rentre, il est toujours en retard. {camion} Son camion roule à dix à l'heure. {escargot} Il s'est fait doubler par un escargot.
+{enzo} Enzo, lui, a eu un cadeau de douze kilos. {fois} Il l'a déjà dit sept fois.
+enzo: {douze} Douze kilos !
+{huit} Et de huit.
+[0.15]
+{minuit} Minuit moins cinq. {phares} Le camion arrive enfin. {etat} Les pneus à plat, le moteur qui fume.
+papa: {pardon} Pardon ma puce, la route était longue.
+{paquet} Et il sort… un tout petit paquet. {allumettes} Comme une boîte d'allumettes.
+enzo: {rire} Tout ça pour ça ?
+{pose} Papa l'a posé sur la balance. {zero} Elle affiche… {+zero} zéro.
+{silence} [1.0]
+nour: {grave} C'est pas grave, papa.
+[0.35]
+{crac} Et là, la balance a craqué. {trou} Puis la place. {cave} Le paquet a traversé la cave, {parking} le parking, {metro} et le métro.
+{abandon} La balance ne disait pas zéro. {+drapeau} Elle avait abandonné.
+[0.2]
+{regard} Alors tout le monde a regardé le camion. {pneus} Les pneus à plat. {moteur} Le moteur qui fume.
+{lent} Ce camion n'a jamais été lent. {charge} Il portait ça.
+[0.3]
+{route} Un an de route. {km} Et à chaque kilomètre, il pensait à elle.
+{calin} [1.0]
+{remonte} Personne n'a jamais réussi à le remonter. {penche} Depuis, la ville penche un peu.
+{sait} Nour ne sait toujours pas ce qu'il y a dedans. {pese} Mais elle sait ce qu'il pèse.
+[0.4]
+{etcarte} Et la carte cadeau ? {fin} Elle vient de dépasser la lune.
+{fin2} [1.2]

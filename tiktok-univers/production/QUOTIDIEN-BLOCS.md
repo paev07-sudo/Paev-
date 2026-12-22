@@ -62,11 +62,12 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
 
 ## 4. Banque d'idées (à cocher quand elles sont prises)
 
-- [ ] **Anniversaires** → **texte déjà écrit : `blocs/006-anniversaires/texte.txt`** (épisode 006, voix 04). Si personne ne te souhaite ton anniversaire,
-  tu ne vieillis pas ; un souhait en retard rattrape tout d'un coup. La tante qui a 29 ans depuis 30 ans, le livreur de pizzas parti à la retraite
-  « la pizza était encore chaude », Lou qui a 8 ans depuis 60 ans. Retournement : le vieux du banc est son jumeau, il s'est tu 60 ans parce qu'elle
-  avait dit « je veux jamais grandir ». Solution : un souhait **en avance** rajeunit. Dernière image : la tante a exagéré, bébé à lunettes de soleil dans un landau.
-  À créer : landau, gros téléphone, calendrier sans mars, photo de deux bébés, scooter à pizzas ; ages qui défilent en gros à l'image.
+- [x] **Anniversaires** → épisode 006, livré.
+- [ ] **Cadeaux (pour le 24 décembre)** → **texte déjà écrit : `blocs/007-cadeaux/texte.txt`** (épisode 007, voix 02). Plus tu penses à quelqu'un, plus ton
+  cadeau est lourd ; acheté la veille, il s'envole. Nour attend son papa routier, toujours en retard, dont le camion roule à dix à l'heure. Il apporte un cadeau
+  minuscule ; la balance affiche zéro… puis craque : le paquet traverse la place, la cave, le parking et le métro. Le camion n'était pas lent, il portait ça.
+  Dernière image : la carte cadeau qui dépasse la lune. À créer : camion (penché côté passager, plaque « NOUR » derrière le pare-brise), grue, balance, escargot,
+  carte cadeau, sous-sols (cave, parking, métro), cabine du camion, espace avec la lune.
 - [ ] **Taille** : ta taille dépend de ta moyenne à l'école.
 - [ ] **Poignet** : tout le monde naît avec ses derniers mots écrits sur le poignet.
 - [ ] **Ombre** : chacun peut prêter son ombre, et l'ombre prêtée raconte tout ce qu'elle a vu.
