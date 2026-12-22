@@ -68,7 +68,7 @@ export default {
   },
   plans: {
     // ---- la règle
-    ville: s => ({ decor: 'hopital', cam: { de: [0, 1.5, 2.12], vers: [0, 1.07, -.6], de2: [0, 1.46, 1.98], fov: 30, ouv: 4, foyer: 'bebe' }, jeu: { bebe: { pos: [0, .62, -.6], poses: [[0, 'assis_sol']], mimes: [[0, 'surpris'], [.75, 'joie']] }, jp: { pos: [-.45, -.08, -1.5], rot: 20, poses: [[0, 'penche']], mimes: [[0, 'surpris']], vers: 'bebe', versF: .8 }, jm: { pos: [.45, -.08, -1.5], rot: -20, poses: [[0, 'joues']], mimes: [[0, 'choc']], vers: 'bebe', versF: .8 } }, objets: { b: ['berceau', { nom: ' ' }, { pos: [0, 0, -.6] }], a: bras(1.385, { cote: 1, peau: '#f8cdb0', manche: '#ffffff', txt: ['Attends,', 'je filme.'] }, { k: .66, z: .8, d: 0, x: .035 }) }, st: .8 }),
+    ville: s => ({ decor: 'hopital', cam: { de: [0, 1.5, 2.12], vers: [0, 1.07, -.6], de2: [0, 1.46, 1.98], fov: 30, ouv: 4, foyer: 'bebe' }, jeu: { bebe: { pos: [0, .62, -.6], poses: [[0, 'assis_sol']], mimes: [[0, 'surpris'], [.75, 'joie']] }, jp: { pos: [-.45, -.08, -1.5], rot: 20, poses: [[0, 'penche']], mimes: [[0, 'surpris']], vers: 'bebe', versF: .8 }, jm: { pos: [.45, -.08, -1.5], rot: -20, poses: [[0, 'joues']], mimes: [[0, 'choc']], vers: 'bebe', versF: .8 } }, objets: { b: ['berceau', { nom: false }, { pos: [0, 0, -.6] }], a: bras(1.385, { cote: 1, peau: '#f8cdb0', manche: '#ffffff', txt: ['Attends,', 'je filme.'] }, { k: .66, z: .8, d: -1, x: .035 }) }, st: .8 }),
     mots: s => ({ decor: ['rue', { graine: 4 }], cam: { de: [0, 1.5, 2.6], vers: [0, 1.5, 0], de2: [0, 1.5, 2.54], fov: 30, ouv: 5, foyer: 'b' }, jeu: {}, objets: { a: bras(0, { cote: 1, peau: '#f0c29c', manche: '#58b368', txt: ['C’est quoi,', 'ce bouton ?'] }, { y: 1.7, z: 1.45, d: 0 }), b: bras(0, { cote: -1, peau: '#8a5636', manche: '#ff8fb0', txt: ['Même', 'pas mal.'], encre: CREME }, { y: 1.565, z: 1.45, d: .4 }), c: bras(0, { cote: 1, peau: PM, manche: '#4d7fd6', txt: ['J’ai la', 'priorité.'] }, { y: 1.43, z: 1.45, d: .8 }) }, st: .8 }),
     electricien: s => ({ decor: ['sous_sol', { n: 'cave' }], cam: devant(HA, { foyer: 'electricien', foyer2: 'a', foyerT: .9 }), jeu: { electricien: { pos: [-.04, 0, 0], rot: 4, poses: [[0, 'repos']], mimes: [[0, 'content'], [1.0, 'inquiet']] } }, objets: { t: ['tableau_electrique', {}, { pos: [.74, 1.62, -.9] }], a: bras(HA, { cote: 1, peau: '#8a5636', manche: '#ff9a3c', txt: ['C’est bon,', 'j’ai coupé.'], encre: CREME, t0: 1.0 }, { d: .7 }) }, st: .8 }),
     compteur: s => { const n = t => Math.min(14, 1 + Math.floor(t / (s.d - .3) * 14)); return { decor: ['sous_sol', { n: 'cave' }], cam: { de: [.42, 1.62, 2.9], vers: [-.15, 1.42, -.6], de2: [.38, 1.6, 2.6], fov: 36, ouv: 5, foyer: 't' }, jeu: { electricien: { pos: [-.5, 0, -.25], rot: 128, poses: [[0, t => ({ base: 'repos', bg: null, mg: [.12, .62 + (n(t) % 2 ? .1 : -.06), .5], cg: [1, -.5, 0], torse: [6, 0, 0] })]], mimes: [[0, 'inquiet']], tete: [0, 18, 0] } }, objets: { t: ['tableau_electrique', { coupe: t => n(t) % 2 }, { pos: [.25, 1.5, -.85] }] }, dessus: pastille(t => n(t) + ' ×', .5, .135, .05, ROUGE, 1.25), st: .8 }; },
@@ -123,7 +123,7 @@ export default {
   },
   sons: {
     ville: s => [['@piece'], ['pop', .02, .5], ['souffle', .3, .2], ['pling', .75, .3]],
-    mots: s => [['souffle', .0, .35], ['pop', .1, .5, { f: 380 }], ['souffle', .4, .35], ['pop', .5, .5, { f: 500 }], ['souffle', .8, .35], ['pop', .9, .55, { f: 660 }]],
+    mots: s => [['pop', .1, .26, { f: 380 }], ['pop', .5, .22, { f: 500 }], ['pop', .9, .26, { f: 660 }], ['pling', s.d - .2, .25]],
     electricien: s => [['souffle', .68, .4], ['magie', 1.0, .3], ['eclair', s.d - .28, .22]],
     compteur: s => [...Array(14).keys()].map(i => ['toc', .03 + i * (s.d - .3) / 14, .55]).concat([['bip', s.d - .22, .25]]),
     voisine: s => [['souffle', .43, .4], ['magie', .75, .3]],
@@ -138,7 +138,7 @@ export default {
     nouveau: s => [['pas_bois', .1, .4], ['pas_bois', .42, .4], ['pas_bois', .74, .4], ['pop', s.e('malo'), .5]],
     cornet: s => [['souffle', .48, .4], ['magie', 1.0, .4], ['descend', s.e('frites') + .25, .25]],
     peur: s => { const b = s.d * .42; return [['foule', .02, .25], ['impact', b, .75], ['boing', b + .02, .28], ['dents', b + .5, .4]]; },
-    stand: s => [['@rue'], ...[...Array(6).keys()].map(i => ['bip', .08 + i * .07, .22, { f: 780 + i * 90 }]), ['ding', .55, .4]],
+    stand: s => [['@'], ['ding', .04, .16]],
     place: s => [['pas_bois', .05, .3], ['frotte', .3, .4], ['toc', .55, .4], ['pling', .95, .3]],
     sourd: s => { const m = s.e('mains'); return [['tissu', m - .05, .45], ['tissu', m + .28, .4], ['tissu', m + .6, .4]].filter(q => q[1] < s.d - .15); },
     apprend: s => [['papier', .03, .5], ['craque', .35, .3], ['pop', .12, .4]],

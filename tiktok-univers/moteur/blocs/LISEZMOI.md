@@ -112,6 +112,10 @@ vu par le minuscule, l'autre est un visage immense au fond (`DERRIERE`, `ech: 6.
 **Raccord par la forme** (`geste`, épisode 010) : le dessin de l'objet se pose sur le personnage dans la même pose (`CAL` = place et taille mesurées sur l'image), puis plan suivant sur l'objet. On comprend sans un mot.
 **Saisons** (`SAISON` + `ICI`, épisode 010) : même cadre, même arbre dans le coin, seuls sa couleur, ce qui tombe et les habits changent. Ce qui tombe reste derrière le visage.
 **Tête en arrière** : sur une peau foncée, le front reflète la lumière du plafond (visage blanchi) ; ramener la tête vers l'avant avec `tete`.
+**Première image** : elle doit déjà montrer l'accroche. Ce qui « arrive » dans le premier plan (bras, panneau, pastille) est en place dès l'instant 0 (retard négatif, `d: -1`) ; vérifier avec `planche --u 0`.
+**Bruits sur une phrase clé** : pas de souffle ni de tintement pendant la phrase qui donne la règle, ni sur le dernier mot d'une phrase courte ; `['@']` coupe l'ambiance du plan. Changer seulement `sons` ne refait pas les images :
+`son.py`, puis recoller la bande-son (`ffmpeg … -map 0:v -map 1:a -c:v copy`). Refaire un seul plan : effacer ses images, puis `GARDER=1 bash produire.sh …`.
+**Prénom ou mot tout seul** (« Malo. ») : mal compris à l'oreille ; le mettre dans une phrase (« Il s'appelle Malo. »). « On naît » s'entend « on est » : écrire « chaque bébé naît ».
 **Signes** : aucune main n'a de doigts ; un geste de langue des signes se montre avec le poing et l'objet `pouce`, et seulement si le vrai signe est vérifié.
 
 ## Vérifier avant le rendu complet

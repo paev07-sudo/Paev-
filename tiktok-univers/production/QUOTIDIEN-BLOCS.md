@@ -1,7 +1,7 @@
 # Production quotidienne — « Dans ma ville », nouveau style (à partir de l'épisode 005)
 
 Une histoire improbable par jour, en 3D façon blocs, avec de belles scènes : gros plans, lumières qui changent avec
-l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/009-photo/` (le plus récent : rires puis tendresse), `008-portes/` (rires puis larmes),
+l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/010-poignet/` (le plus récent : rires puis larmes, retournement par l'image), `009-photo/` (géant et minuscule), `008-portes/`,
 `005-souvenirs/` (émotion) et `004-tchiki-brr/` (rires, tendance).
 Références du style (à ne jamais copier : ni personnages, ni histoires, ni phrases) : @novembreville et @cityofmoussa.
 
@@ -69,12 +69,7 @@ il n'y a rien à fabriquer.
 - [x] **Cadeaux** → épisode 007, livré pour le 24 décembre.
 - [x] **Portes** → épisode 008, livré pour le 25 décembre.
 - [x] **Taille** → épisode 009, livré pour le 26 décembre.
-- [ ] **Poignet (pour le 27 décembre, épisode 010, voix 04, rires puis larmes)** → **tout est prêt dans `blocs/010-poignet/`** : texte, voix, les 45 plans (vus un par un sur planche) et les bruitages.
-  Il reste : relire une planche avec les durées définitives, `constance`, `produire.sh`, les contrôles, l'envoi, la ligne du JOURNAL. Objets et décors du même épisode : `src/poignets.js`.
-  L'histoire : on naît avec ses derniers mots sur le poignet. Le narrateur a un dessin que personne ne lit (un pouce sur une joue) ; Malo, qui n'entend pas, a un cornet de frites et en a peur.
-  Double retournement : le dessin est le geste que Malo fait chaque soir, « à demain » ; et le nom que Malo lui a donné en langue des signes, c'est « Frites ».
-  Le geste est le vrai en LSF : le pouce touche la joue, puis part vers l'avant (décrit ainsi par plusieurs sites de vocabulaire LSF trouvés en recherche) ; ne pas en inventer d'autres.
-  Ligne du JOURNAL : personnages = le narrateur aux boucles noires (t-shirt jaune), Malo, sa mère, l'électricien, la voisine et son chihuahua, l'oncle au guidon, le marié « Carrément », le maire, la prof à queue de cheval, les parents de la baraque à frites.
+- [x] **Poignet** → épisode 010, livré pour le 27 décembre.
 - [ ] **Pause (pour le 28 décembre, épisode 011, voix 02, rires puis tendresse)** → **texte déjà écrit : `blocs/011-pause/texte.txt`** (« La pendule de la cuisine » ; relancer `voix.py --brouillon` avant de caler les images).
   Chacun peut mettre le monde en pause une seule fois, une heure ; tout s'arrête sauf lui et ce qu'il touche. Papa a déjà utilisé la sienne et refuse de dire quand. La pendule de la cuisine a une heure d'avance :
   il la tenait dans ses mains à ce moment-là. Au dos, une date. Un mardi. On mangeait des pâtes. « Je me suis assis. Et je vous ai regardés. »
