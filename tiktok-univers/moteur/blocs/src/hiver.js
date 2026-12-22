@@ -106,7 +106,7 @@ export function compteur(x, W, H, v, t, o = {}) {
 }
 /** traits d'impact autour du centre pendant .32 s à partir de t0 */
 export function impact(x, W, H, t, t0, c = '#ffffff', o = {}) {
-  const u = (t - t0) / (o.duree ?? .32); if (u <= 0 || u >= 1) return; const a = alea(Math.floor(u * 5) * 7 + 3), cx = W / 2, cy = H * (o.cy ?? .47), R = Math.hypot(W, H) * .6; x.save(); x.globalAlpha = (1 - u) ** .8 * .92; for (let i = 0; i < 44; i++) { const an = i / 44 * 6.283 + a() * .1, l = R * (.44 + a() * .22 + u * .18), e = .008 + a() * .02; x.fillStyle = i % 3 ? '#ffffff' : c; x.beginPath(); x.moveTo(cx + Math.cos(an) * l, cy + Math.sin(an) * l); x.lineTo(cx + Math.cos(an - e) * R * 1.4, cy + Math.sin(an - e) * R * 1.4); x.lineTo(cx + Math.cos(an + e) * R * 1.4, cy + Math.sin(an + e) * R * 1.4); x.fill(); } x.restore();
+  const u = (t - t0) / (o.duree ?? .32); if (u <= 0 || u >= 1) return; const a = alea(Math.floor(u * 5) * 7 + 3), cx = W * (o.cx ?? .5), cy = H * (o.cy ?? .47), R = Math.hypot(W, H) * .6; x.save(); x.globalAlpha = (1 - u) ** .8 * .92; for (let i = 0; i < 44; i++) { const an = i / 44 * 6.283 + a() * .1, l = R * (.44 + a() * .22 + u * .18), e = .008 + a() * .02; x.fillStyle = i % 3 ? '#ffffff' : c; x.beginPath(); x.moveTo(cx + Math.cos(an) * l, cy + Math.sin(an) * l); x.lineTo(cx + Math.cos(an - e) * R * 1.4, cy + Math.sin(an - e) * R * 1.4); x.lineTo(cx + Math.cos(an + e) * R * 1.4, cy + Math.sin(an + e) * R * 1.4); x.fill(); } x.restore();
 }
 /** « −1° » qui saute : { x, y, taille, couleur } en parts de l'image */
 export function saute(x, W, H, txt, t, t0, o = {}) {
