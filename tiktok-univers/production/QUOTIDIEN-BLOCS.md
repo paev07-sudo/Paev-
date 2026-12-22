@@ -1,7 +1,7 @@
 # Production quotidienne — « Dans ma ville », nouveau style (à partir de l'épisode 005)
 
 Une histoire improbable par jour, en 3D façon blocs, avec de belles scènes : gros plans, lumières qui changent avec
-l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/008-portes/` (le plus récent : rires puis émotion),
+l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/009-photo/` (le plus récent : rires puis tendresse), `008-portes/` (rires puis larmes),
 `005-souvenirs/` (émotion) et `004-tchiki-brr/` (rires, tendance).
 Références du style (à ne jamais copier : ni personnages, ni histoires, ni phrases) : @novembreville et @cityofmoussa.
 
@@ -68,26 +68,13 @@ il n'y a rien à fabriquer.
 - [x] **Anniversaires** → épisode 006, livré.
 - [x] **Cadeaux** → épisode 007, livré pour le 24 décembre.
 - [x] **Portes** → épisode 008, livré pour le 25 décembre.
-- [ ] **Taille (pour le 26 décembre)** → **texte déjà écrit : `blocs/009-photo/texte.txt`** (« La photo de classe », voix 02 ; relancer `voix.py --brouillon` avant de caler
-  les images). Ta taille dépend de ta dernière note. Romy, 3 m 80, mange seule sur le toit ; Basile, 12 cm, met toute la matinée à la rejoindre. Ils voudraient une
-  photo ensemble : lui révise toute la nuit pour la rattraper, elle répond tout faux exprès pour le rejoindre. Le lendemain, ils ont échangé leurs tailles.
-  Alors ils rendent la même copie, zéro tous les deux : deux millimètres, enfin sur la même photo, « il faut juste une loupe ».
-  **Le truc des tailles** : ne pas rétrécir Basile (ombres et flou calculés en mètres), mais agrandir ce qui l'entoure : `taille` 5 à 6 pour Romy loin derrière,
-  trousse, gomme, règle, petit pois, livre et marches géants devant. Les deux dans la même image : lui sur la main de Romy ou sur le rebord, elle floue au fond.
-  Voix : le minuscule est aigu (`hauteur=9`), le géant est grave ; après l'échange, les voix s'échangent aussi (déjà dans l'en-tête). Vérifier « Toi aussi » à l'écoute.
-  Images à trouver : la tête qui cogne le plafond de la classe ; l'élève qui dort entre deux crayons ; la file au magasin de chaussures avec un pied énorme ;
-  le jean du cousin qui reste debout tout seul ; le père sur trois annuaires ; la règle à côté de Basile ; les marches escaladées avec du scotch, l'horloge de 8 h à midi et demi ;
-  le petit pois coupé en quatre au couteau ; le rire qui fait tempête ; la photo encadrée avec deux genoux et une flèche vers la tache ; Basile qui court sur la page ;
-  la copie « 2 + 2 = une frite » ; Basile réveillé avec la tête hors du toit, Romy perdue dans son oreiller ; Romy minuscule qui arrive essoufflée au dessert ;
-  la dernière photo où l'on ne voit rien, puis la loupe : tous les deux, qui font coucou.
-- [ ] **Poignet (pour le 27 décembre, épisode 010, voix 04, rires puis larmes)** → **texte déjà écrit : `blocs/010-poignet/texte.txt`**. On naît avec ses derniers mots sur le poignet.
-  Le narrateur a un dessin que personne ne lit (un pouce sur une joue), Malo, qui n'entend pas, a un cornet de frites et en a peur ; les parents du narrateur en vendent.
+- [x] **Taille** → épisode 009, livré pour le 26 décembre.
+- [ ] **Poignet (pour le 27 décembre, épisode 010, voix 04, rires puis larmes)** → **tout est prêt dans `blocs/010-poignet/`** : texte, voix, les 45 plans (vus un par un sur planche) et les bruitages.
+  Il reste : relire une planche avec les durées définitives, `constance`, `produire.sh`, les contrôles, l'envoi, la ligne du JOURNAL. Objets et décors du même épisode : `src/poignets.js`.
+  L'histoire : on naît avec ses derniers mots sur le poignet. Le narrateur a un dessin que personne ne lit (un pouce sur une joue) ; Malo, qui n'entend pas, a un cornet de frites et en a peur.
   Double retournement : le dessin est le geste que Malo fait chaque soir, « à demain » ; et le nom que Malo lui a donné en langue des signes, c'est « Frites ».
-  Le geste est le vrai en LSF : le pouce touche la joue, puis part vers l'avant (décrit ainsi par plusieurs sites de vocabulaire LSF trouvés en recherche) ; ne pas en inventer d'autres, filmer les mains de loin ou en mouvement.
-  Images : premier plan = plusieurs poignets levés avec des phrases à lire (« Attends, je filme », « C'est quoi, ce bouton ? », « J'ai la priorité ») ; le bras du narrateur en très gros ;
-  la baraque à frites (décor nouveau) dont Malo fait le tour en longeant le mur ; deux élèves qui parlent avec les mains, la prof au tableau ; chaque soir, même cadre au portail, saison
-  différente ; le geste de Malo à gauche, le poignet à droite, même forme ; le poignet de Malo, puis le narrateur devant l'enseigne « FRITES » ; deux vieux messieurs sur un banc, mêmes couleurs
-  d'habits, l'un fait le geste, l'autre garde sa main dans sa poche ; l'oncle à l'arrêt, casque, dix doigts sur le guidon.
+  Le geste est le vrai en LSF : le pouce touche la joue, puis part vers l'avant (décrit ainsi par plusieurs sites de vocabulaire LSF trouvés en recherche) ; ne pas en inventer d'autres.
+  Ligne du JOURNAL : personnages = le narrateur aux boucles noires (t-shirt jaune), Malo, sa mère, l'électricien, la voisine et son chihuahua, l'oncle au guidon, le marié « Carrément », le maire, la prof à queue de cheval, les parents de la baraque à frites.
 - [ ] **Pause (pour le 28 décembre, voix 02, tendresse)** : on peut mettre le monde sur pause, une seule fois dans sa vie, pendant une heure ; seul celui qui appuie s'en souvient.
   Drôle : un monsieur l'a gâchée en éternuant ; une dame a fini les frites de tout le restaurant ; le gardien de but. Objet planté : la pendule de la cuisine a une heure d'avance, papa refuse
   qu'on la règle. Fin : on retrouve la date de sa pause. Pas un mariage, pas une naissance : un mardi, on mangeait des pâtes. Il nous a regardés une heure. « La pendule n'avance pas. Elle se souvient. »

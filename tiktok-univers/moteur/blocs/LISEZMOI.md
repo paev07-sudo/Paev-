@@ -86,6 +86,9 @@ Une porte entière en une ligne : `claque(instant, disparition, options, positio
 **Très grand, très petit** (`src/tailles.js`) : crayon({l, r, couleur}) gomme taille_crayon trousse mouchoir({w, d}) regle({n, rouge}) (1 cm = .141) pois({r, moitie, quart}) couteau_geant cuillere_geante flan barquette livre_geant({titre, surligne})
 copie({nom, q: [[question, réponse]], ecrit: [instants], faux, note, t0, npos}) bulletin({notes}) jean basket({couleur}) main_geante({peau, manche}) oreiller loupe({r, oeil}) trombone maisonnette sac_ecole appareil_photo({h}).
 Décors du même fichier : pupitre({nuit, lampe}) toit({macro, soir}) escalier_geant cantine chausseur photo_classe lit_geant. `ecole` accepte `nom: 'COLLÈGE'`.
+**Écrit sur la peau, frites, mariage** (`src/poignets.js`) : avant_bras({cote: 1|-1, peau, manche, txt: [lignes] | dessin: 'demain'|'frites', t0, encre}) (tendu devant l'objectif, à ≈ 1,1 m) cornet frite flacon pouce({peau}) (à ajouter à une main fermée)
+enseigne({txt, t0, pas}) (les lettres s'allument une par une, `t0: 99` = éteinte) tableau_electrique({coupe}) ampoule chihuahua({tremble, bond, crie, museliere}) feu({c}) berceau({nom}) livre_signes. Sur un personnage : `['poignet', {dessin | txt, main: 'g'|'d'}]` (manches courtes),
+casque_velo calot voile barbe_longue({l}). Décors : friterie({nuit, t0, pas}) mairie. `ecole` accepte `arbres` et `herbe` (couleurs de saison), `feuilles` accepte `couleurs` (pétales).
 **Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur({d, v}) fuite pierre({d}) applaudit({d}) bip({f, d}) clocher crayonne({d}) photo pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent @espace`.
 Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { nom: (g, o) => ({ amb }) }` (importer `/src/outils.js`).
 
@@ -104,6 +107,12 @@ vu par le minuscule, l'autre est un visage immense au fond (`DERRIERE`, `ech: 6.
 **Couché** : en 9:16, caméra au pied du lit et en hauteur (`trousse`) : le corps s'allonge dans la hauteur de l'image. De côté, on ne voit que des jambes.
 **Photo imprimée** (`tirage`, épisode 009) : l'image 3D devient une photo punaisée sur du liège ; `feutre` l'annote (rond rouge, nom, flèche), `verre` passe une loupe dessus. Cadre `FACE` : le groupe doit tenir dans la bande centrale de l'image.
 **Papier tenu devant soi** (bulletin, copie) : au ventre ou à bout de bras sur le côté, sinon il cache la bouche. Texte à lire : la feuille entière dans l'image, réponses qui s'écrivent une par une (`ecrit`).
+
+**Phrase sur l'avant-bras** (`devant` + `bras`, épisode 010) : la personne en gros plan, son bras entre par le côté, l'encre s'allume, la netteté passe du visage au bras (`foyer`, `foyer2`, `foyerT`). Écrit en moins de 0,5 s, sinon le mot brille encore quand le plan finit.
+**Raccord par la forme** (`geste`, épisode 010) : le dessin de l'objet se pose sur le personnage dans la même pose (`CAL` = place et taille mesurées sur l'image), puis plan suivant sur l'objet. On comprend sans un mot.
+**Saisons** (`SAISON` + `ICI`, épisode 010) : même cadre, même arbre dans le coin, seuls sa couleur, ce qui tombe et les habits changent. Ce qui tombe reste derrière le visage.
+**Tête en arrière** : sur une peau foncée, le front reflète la lumière du plafond (visage blanchi) ; ramener la tête vers l'avant avec `tete`.
+**Signes** : aucune main n'a de doigts ; un geste de langue des signes se montre avec le poing et l'objet `pouce`, et seulement si le vrai signe est vérifié.
 
 ## Vérifier avant le rendu complet
 

@@ -45,7 +45,7 @@ const CHEVEUX = {
   aucun: () => { },
 };
 // ---------------------------------------------------------------- chapeaux & accessoires de tête
-const TETIERE = {
+export const TETIERE = {
   toque: g => { cyl(.3, .29, .2, '#fbf7f0', { pos: [0, .34, -.01], dans: g }); sphere(.36, '#fffdf8', { pos: [0, .53, -.01], ech: [1, .6, 1], dans: g }); for (const [x, z] of [[-.2, .12], [.2, .1], [0, -.2], [.05, .24], [-.18, -.12]]) sphere(.17, '#fffdf8', { pos: [x, .55, z], ech: [1, .72, 1], dans: g }); },
   hautdeforme: (g, o) => { const c = o.couleur || '#23202b'; cyl(.5, .5, .045, c, { pos: [0, .25, 0], dans: g, rugo: .3 }); cyl(.36, .325, .5, c, { pos: [0, .49, 0], dans: g, rugo: .3 }); cyl(.337, .334, .1, o.ruban || '#e0b23c', { pos: [0, .32, 0], dans: g }); },
   casquette: (g, o) => { const c = o.couleur || '#e8463c'; coque(th => zone(th, [0, .12], [.8, .11], [1.6, .06], [3.2, -.02]), (t, k) => .05, c, { dans: g }); const v = boite(.5, .035, .3, o.visiere || teinte(c, -.15), { r: .017, pos: [0, .13, .4], rot: [.12, 0, 0], dans: g }); sphere(.035, c, { pos: [0, .335, 0], dans: g }); },
@@ -138,9 +138,9 @@ export class Perso {
     const h = this.tete = groupe({ pos: [0, .045 + TETE.h / 2 * K, 0], ech: K, dans: c }); this.K = K; boite(TETE.w, TETE.h, TETE.d, P, { r: TETE.r, seg: 8, dans: h, rugo: .4, ao: .28, recoit: false }); // visage toujours net : pas d'ombre portée
     const CACHE = ['carre', 'long', 'chignon', 'frange', 'couettes', 'afro']; if (d.oreilles !== false && !CACHE.includes((typeof d.cheveux === 'string' ? d.cheveux : d.cheveux?.type) || 'court')) for (const s of [-1, 1]) { boite(.06, .13, .11, P, { r: .028, pos: [s * .322, -.02, -.01], dans: h, rugo: .4, ao: .4 }); }
     if (d.nez) sphere(.036, teinte(P, -.09), { pos: [0, -.05, .286], ech: [1, .85, .8], dans: h, rugo: .4, ao: .28, recoit: false });
-    const cv = { type: 'court', couleur: '#3a2417', ...(typeof d.cheveux === 'string' ? { type: d.cheveux } : d.cheveux) }; this.poils = groupe({ dans: h }); cv.chapeau = (d.access || []).some(a => ['toque', 'casquette', 'bonnet', 'beret', 'kepi', 'paille', 'hautdeforme'].includes(Array.isArray(a) ? a[0] : a)); CHEVEUX[cv.type](this.poils, cv.couleur, cv);
+    const cv = { type: 'court', couleur: '#3a2417', ...(typeof d.cheveux === 'string' ? { type: d.cheveux } : d.cheveux) }; this.poils = groupe({ dans: h }); cv.chapeau = (d.access || []).some(a => ['toque', 'casquette', 'bonnet', 'beret', 'kepi', 'paille', 'hautdeforme', 'casque_velo', 'calot'].includes(Array.isArray(a) ? a[0] : a)); CHEVEUX[cv.type](this.poils, cv.couleur, cv);
     this.visage = new Visage(TETE, { sourcils: d.sourcils || teinte(cv.couleur, -.25), rides: d.rides, taches: d.taches, cils: d.cils, sansBouche: d.sansBouche }); h.add(this.visage.m);
-    this.acc = {}; for (const a of d.access || []) { const [n, o] = Array.isArray(a) ? a : [a, {}]; if (TETIERE[n]) { const z = this.acc[n] = groupe({ dans: h }); TETIERE[n](z, o); } else if (CORPS[n]) { const z = this.acc[n] = groupe({ dans: t }); CORPS[n](z, o, { W, HT, D, h, P }); } else throw new Error('accessoire inconnu : ' + n); }
+    this.acc = {}; for (const a of d.access || []) { const [n, o] = Array.isArray(a) ? a : [a, {}]; if (TETIERE[n]) { const z = this.acc[n] = groupe({ dans: h }); TETIERE[n](z, o); } else if (CORPS[n]) { const z = this.acc[n] = groupe({ dans: t }); CORPS[n](z, o, { W, HT, D, h, P, b: this.b }); } else throw new Error('accessoire inconnu : ' + n); }
     g.scale.setScalar(T); this.graine = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7); this.hauteurTete = () => (this.HB + .06 + HT + .055 + TETE.h / 2 * K) * T;
     const al = alea(this.graine); this.clins = []; for (let x = al() * 2 + .6; x < 400; x += 1.7 + al() * 2.8) this.clins.push(x);
     this.dt = al() * 10; this.tenus = {};
@@ -186,7 +186,7 @@ export class Perso {
   point(n = 'tete') { this.g.updateWorldMatrix(true, true); const v = new THREE.Vector3(); const o = { tete: this.tete, yeux: this.tete, torse: this.torse, mainG: this.b.g.m, mainD: this.b.d.m, pieds: this.g }[n]; o.getWorldPosition(v); if (n === 'torse') v.y += .3 * this.T; return v; }
 }
 // ---------------------------------------------------------------- accessoires de corps
-const CORPS = {
+export const CORPS = {
   echarpe: (g, o, { D }) => { const c = o.couleur || '#3fb6a8'; tore(.21, .075, c, { pos: [0, .62, .0], rot: [Math.PI / 2, 0, 0], ech: [1.05, .9, 1], dans: g, rugo: .8 }); boite(.14, .36, .06, c, { r: .028, pos: [.12, .42, D / 2 + .05], rot: [-.05, 0, .1], dans: g, rugo: .8 }); },
   noeud: (g, o, { HT, D }) => { const c = o.couleur || '#e8463c'; for (const s of [-1, 1]) boite(.12, .1, .05, c, { r: .024, pos: [s * .075, HT - .06, D / 2 + .02], rot: [0, 0, s * .12], dans: g }); boite(.05, .06, .06, teinte(c, -.15), { r: .02, pos: [0, HT - .06, D / 2 + .024], dans: g }); },
   tablier: (g, o, { W, D }) => { const c = o.couleur || '#ffffff'; boite(W * .66, .36, .03, c, { r: .014, pos: [0, .27, D / 2 + .012], dans: g }); boite(W * .96, .36, .035, c, { r: .016, pos: [0, -.06, D / 2 + .022], dans: g }); boite(W * 1.03, .05, D + .05, teinte(c, -.1), { r: .02, pos: [0, .11, 0], dans: g }); for (const s of [-1, 1]) boite(.045, .26, .03, teinte(c, -.1), { r: .012, pos: [s * W * .26, .5, D / 2 + .008], rot: [0, 0, s * -.16], dans: g }); },
