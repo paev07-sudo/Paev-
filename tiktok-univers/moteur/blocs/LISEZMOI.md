@@ -34,7 +34,10 @@ python3 voix.py <episode> --verifie     # réécoute aussi les prises déjà fai
 
 `voix.py` réécoute chaque phrase (Whisper), compare la prononciation au texte, refait jusqu'à 3 fois ce qui est mal dit et coupe
 ce que le modèle ajoute parfois après la phrase. Il affiche les phrases douteuses : si l'une reste mauvaise, la reformuler.
-Mots de tendance mal lus par les voix : ajouter leur orthographe parlée dans `PRONONCE` (huss → housse, brr → brrr, seven → sévène).
+Mots mal lus par les voix : ajouter leur orthographe parlée dans `PRONONCE` (huss → housse, brr → brrr, seven → sévène, CM1 → « cé aime un » : sinon « centimètre un »).
+`python3 ecoute.py <episode>` réécoute la voix sans indice et note chaque plan : tout ce qui est sous .75 est à corriger (`ecoute.py <episode> son` après le mixage).
+Relire aussi les confusions qui changent le sens : « il s'est tu » s'entend « il s'est tué » → « il n'a rien dit ». Avec la voix 04, une phrase de deux mots
+toute seule (« Moins vingt. ») se comprend mal : écrire « On est à moins vingt ».
 Un cri seul (« Huss ! ») : le laisser sur sa propre ligne, `voix.py` ne garde alors que le cri et enlève le souffle qui suit.
 
 ### `episode.js`
@@ -58,6 +61,11 @@ export default {
 - **dessus** : `(x, W, H, t) => …` dessine à plat par-dessus l'image (compteur, givre au bord, « +50° » qui saute). Outils prêts dans `src/hiver.js` :
   `compteur`, `givre`, `impact` (traits de choc), `saute` (texte qui bondit). Tout doit dépendre de `t` seulement, jamais du hasard ni de l'image d'avant.
 - **etal** : `{ sat: .8, vign: .5 }` pour refroidir une image triste. **st** : hauteur du sous-titre (.635 par défaut, .8 si un texte est à l'image).
+
+**Tremblements** : si le personnage suivi tremble (`tremble`, `tchiki`), `sur` fait trembler toute l'image avec lui. Poser la caméra avec `fixe: [x, y, z]`
+(hauteur de la tête au repos = pieds + (1.375 + .28 × tete) × taille) : seul le personnage bouge. `controle.py` signale l'oubli (« FLASH d'une image »).
+**Le soir par défaut** : `salon` et `chambre` sont en lumière du soir, les peaux y paraissent bien plus foncées qu'en ville. Pour garder le même teint d'un plan
+à l'autre : `['salon', { nuit: false }]`, ou une lampe devant le personnage (`lampes: [{ pos: [-.5, 2.3, 1.9], c: '#fff0dc', i: 4.5, d: 6 }]`).
 
 **Ambiances** : jour matin dore crepuscule nuit orage interieur interieur_froid interieur_soir souvenir (flash-back rêveur) neige (jour froid et clair) gel (bleu glacé, au plus bas).
 **Décors** : rue({nuit, neige, graine, boutiques}) ecole({nuit, neige}) boulangerie boutique({nom, panneau}) cuisine({nuit, fete, boite, table, lampe}) salon chambre docteur chateau plage studio classe hopital piscine({glace}).

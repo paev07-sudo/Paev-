@@ -44,6 +44,7 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
    lit la durée, les mots/min et les plans trop courts. Ajuster `vitesse`, `pause`, le texte.
 3. Lancer la vraie voix en tâche de fond pendant l'écriture des images : `python3 …/voix.py <ep>`
    (dans une copie du dossier si on continue à modifier le texte ; seules les phrases changées sont refaites).
+   Puis `python3 …/ecoute.py <ep>` : « 0 passage à vérifier », et relire les phrases dont l'oreille peut changer le sens.
 4. Écrire `episode.js` (copier les plans de l'épisode modèle qui conviennent et changer personnages, décors, angles).
    Ajouter au moins **un décor ou un objet nouveau** par épisode pour que la ville grandisse.
 5. Planches : `node …/rendu.mjs <ep> planche --u .1,.5,.95 --cols 9 --vw 222 --lignes 4 --jobs 4`. **Regarder toutes les pages**, corriger, recommencer.
@@ -51,7 +52,7 @@ Références du style (à ne jamais copier : ni personnages, ni histoires, ni ph
    Puis `node …/rendu.mjs <ep> constance --jobs 4` (« chaque image est indépendante ») et `node …/sons.mjs <ep>` (liste des sons sans erreur).
 6. `bash tiktok-univers/moteur/blocs/produire.sh <ep>` en tâche de fond suivie (délai maximum 7200000 ms ; relancer si elle s'arrête, elle reprend).
 7. Contrôler la vidéo : `python3 …/controle.py <ep>` (images manquantes, noires, figées, sauts + planche), durée, son (≈ -14 LUFS), la première et la dernière image en grand.
-   Faire réécouter `rendu/son.wav` à Whisper sans indice : chaque phrase clé doit être comprise malgré les bruitages.
+   `python3 …/ecoute.py <ep> son` : chaque phrase clé doit être comprise malgré les bruitages.
 
 ## 3. Livrer
 

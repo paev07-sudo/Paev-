@@ -16,7 +16,7 @@ gamin: {cri} Bon anniversaire !
 {lou} Lou, elle, a huit ans. {soixante} Depuis soixante ans.
 {classe} Soixante ans de CE2. {dictee} C'est elle qui corrige la maîtresse.
 {copains} Ses copains grandissent. {change} Elle, elle change juste de copains.
-{ose} Et personne n'ose lui souhaiter. {imagine} Soixante ans d'un coup, tu imagines ?
+{ose} Et lui souhaiter ? Personne n'ose. {imagine} Soixante ans d'un coup, tu imagines ?
 {banc} Et puis, il y a le vieux du banc. {gateau} Chaque année, le même jour, il vient avec un gâteau. {moitie} Il en mange la moitié. {repart} Et il repart sans un mot.
 {radin} Lou le trouve bizarre. Et un peu radin.
 [0.2]
@@ -26,10 +26,10 @@ gamin: {cri} Bon anniversaire !
 {jumeau} Le vieux du banc, c'était son jumeau.
 {promesse} À huit ans, Lou lui avait dit :
 lou: {jamais} Je veux jamais grandir.
-{tait} Alors il s'est tu. {tait2} Soixante ans.
+{tait} Alors il n'a rien dit. {tait2} Pendant soixante ans.
 [0.3]
 {court} Lou a couru jusqu'à l'hôpital.
-leo: {dise} Tu veux que je te le dise ?
+leo: {dise} Tu veux que je te le souhaite ?
 {non} Lou a réfléchi. En retard, ça rattrape. {avance} Mais personne n'avait jamais essayé… en avance.
 lou: {bon} Bon anniversaire en avance !
 {a67} Soixante-sept ans. {a50} Cinquante ans. {a30} Trente ans. {soir} Elle l'a répété jusqu'au soir.
