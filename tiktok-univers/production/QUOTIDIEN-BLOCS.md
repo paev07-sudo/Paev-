@@ -80,8 +80,22 @@ il n'y a rien à fabriquer.
   le petit pois coupé en quatre au couteau ; le rire qui fait tempête ; la photo encadrée avec deux genoux et une flèche vers la tache ; Basile qui court sur la page ;
   la copie « 2 + 2 = une frite » ; Basile réveillé avec la tête hors du toit, Romy perdue dans son oreiller ; Romy minuscule qui arrive essoufflée au dessert ;
   la dernière photo où l'on ne voit rien, puis la loupe : tous les deux, qui font coucou.
-- [ ] **Poignet** : tout le monde naît avec ses derniers mots écrits sur le poignet.
-- [ ] **Ombre** : chacun peut prêter son ombre, et l'ombre prêtée raconte tout ce qu'elle a vu.
-- [ ] **Promesses** : une promesse non tenue devient un caillou dans ta chaussure ; le maire ne marche plus.
-  (Parfait pour le 31 décembre ou le 1er janvier : les bonnes résolutions.)
-- [ ] **Bonjour** : on n'a droit qu'à cent « bonjour » par vie ; le gardien d'immeuble en est à quatre-vingt-dix-neuf.
+- [ ] **Poignet (pour le 27 décembre, épisode 010, voix 04, rires puis larmes)** → **texte déjà écrit : `blocs/010-poignet/texte.txt`**. On naît avec ses derniers mots sur le poignet.
+  Le narrateur a un dessin que personne ne lit (un pouce sur une joue), Malo, qui n'entend pas, a un cornet de frites et en a peur ; les parents du narrateur en vendent.
+  Double retournement : le dessin est le geste que Malo fait chaque soir, « à demain » ; et le nom que Malo lui a donné en langue des signes, c'est « Frites ».
+  Le geste est le vrai en LSF : le pouce touche la joue, puis part vers l'avant (décrit ainsi par plusieurs sites de vocabulaire LSF trouvés en recherche) ; ne pas en inventer d'autres, filmer les mains de loin ou en mouvement.
+  Images : premier plan = plusieurs poignets levés avec des phrases à lire (« Attends, je filme », « C'est quoi, ce bouton ? », « J'ai la priorité ») ; le bras du narrateur en très gros ;
+  la baraque à frites (décor nouveau) dont Malo fait le tour en longeant le mur ; deux élèves qui parlent avec les mains, la prof au tableau ; chaque soir, même cadre au portail, saison
+  différente ; le geste de Malo à gauche, le poignet à droite, même forme ; le poignet de Malo, puis le narrateur devant l'enseigne « FRITES » ; deux vieux messieurs sur un banc, mêmes couleurs
+  d'habits, l'un fait le geste, l'autre garde sa main dans sa poche ; l'oncle à l'arrêt, casque, dix doigts sur le guidon.
+- [ ] **Pause (pour le 28 décembre, voix 02, tendresse)** : on peut mettre le monde sur pause, une seule fois dans sa vie, pendant une heure ; seul celui qui appuie s'en souvient.
+  Drôle : un monsieur l'a gâchée en éternuant ; une dame a fini les frites de tout le restaurant ; le gardien de but. Objet planté : la pendule de la cuisine a une heure d'avance, papa refuse
+  qu'on la règle. Fin : on retrouve la date de sa pause. Pas un mariage, pas une naissance : un mardi, on mangeait des pâtes. Il nous a regardés une heure. « La pendule n'avance pas. Elle se souvient. »
+- [ ] **Ombres (pour le 29 décembre, voix 04, rires puis tendresse)** : les ombres répètent tout. À midi, elles sont courtes, elles disent la vérité ; le soir, elles sont longues, elles exagèrent.
+  Drôle : le poisson de l'oncle (sardine à midi, requin le soir). Chaque soir, mamie dit « J'ai déjà mangé ». À midi, son ombre a dit non. Fin : l'enfant pousse son assiette, « J'ai plus faim », et son ombre se tait.
+- [ ] **Sommeil (pour le 30 décembre, voix 02)** : le sommeil se prête et se vend. Le plus riche de la ville est un chat. Un étudiant achète trois nuits avant l'examen. Maman, elle, prête toutes les siennes depuis neuf ans ;
+  l'enfant l'apprend en trouvant les reçus. Une nuit, il lui rend tout. Le chat a fait un prix.
+- [ ] **Promesses (pour le 31 décembre, voix 04)** : une promesse non tenue devient un caillou dans ta chaussure ; le maire ne marche plus. Bonnes résolutions de l'an dernier. À écrire.
+- [ ] **Bonjour (pour le 1er janvier, voix 02)** : on n'a que mille « bonjour » par vie ; les « au revoir » sont gratuits. Le gardien de l'immeuble ne salue personne, on le croit méchant ; il a tout donné au même enfant,
+  un par matin. Quand l'enfant revient, il ne lui en reste plus. « Alors il a dit au revoir. Et il est resté. »
+- [ ] **Nuage (voix 04)** : chacun a sa météo au-dessus de la tête. La présentatrice sourit, il pleut sur elle. Tout le monde envie le garçon au grand soleil ; en vrai, à chaque câlin, il prend le nuage de l'autre et le vide seul le soir.

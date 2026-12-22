@@ -83,7 +83,10 @@ bonnet_laine tricot pelote escargot trou({r, u: t => 0..1}) gravats({t0, n, v}) 
 canape({jambes}) couvert({couleur, verre, seule, sans}) tuyaux({toc: [instants]}) frigo_lisse({mot, t0, pas, y}) cle_molette boite_outils cuvette rouleau journal({titre}) portemanteau horloge_mur({h, m, r}) parapluie pluie feuilles notes creux bouquet_fleurs.
 Décors du même fichier : couloir({mur, panneau, trou, fond, wc, tableaux}) toilettes({batons}) entree({nuit, trou, craie, noel}) facade({saison, nuit, trou, echelle, porte, couleur, numero}) **coupe**({jour, gauche, droite, noel}) (la maison coupée en deux : mur en x = 0) salle_noel({table}).
 Une porte entière en une ligne : `claque(instant, disparition, options, position, mur)` dans `blocs/008-portes/episode.js`.
-**Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur({d, v}) fuite pierre({d}) applaudit({d}) bip({f, d}) clocher pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent @espace`.
+**Très grand, très petit** (`src/tailles.js`) : crayon({l, r, couleur}) gomme taille_crayon trousse mouchoir({w, d}) regle({n, rouge}) (1 cm = .141) pois({r, moitie, quart}) couteau_geant cuillere_geante flan barquette livre_geant({titre, surligne})
+copie({nom, q: [[question, réponse]], ecrit: [instants], faux, note, t0, npos}) bulletin({notes}) jean basket({couleur}) main_geante({peau, manche}) oreiller loupe({r, oeil}) trombone maisonnette sac_ecole appareil_photo({h}).
+Décors du même fichier : pupitre({nuit, lampe}) toit({macro, soir}) escalier_geant cantine chausseur photo_classe lit_geant. `ecole` accepte `nom: 'COLLÈGE'`.
+**Bruitages** (`bruits.py`) : magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur tictac papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur({d, v}) fuite pierre({d}) applaudit({d}) bip({f, d}) clocher crayonne({d}) photo pas_rue pas_bois pas_carrelage porte porte_ouvre tissu metal metal_lourd toc assiette choc ; ambiances `@rue @nuit @piece @soir @mer @neige @vent @espace`.
 Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { nom: (g, o) => ({ amb }) }` (importer `/src/outils.js`).
 
 **Neige** : les flocons qui passent devant l'objectif deviennent de grosses boules floues sur les visages. Placer la zone de neige derrière les personnages
@@ -95,6 +98,12 @@ Un épisode peut ajouter les siens : `objets: { nom: o => groupe }`, `decors: { 
 **Même cadre, plusieurs moments** (`COTE` + `ICI`, épisode 008) : trois ou quatre plans d'une seconde, caméra identique, seuls le décor et le costume changent. C'est le moyen le plus court de dire « tous les soirs depuis un an ».
 **Câlin à trois** : adultes à ± .41, l'enfant devant au centre, caméra haute (y ≥ 2,3) : les trois visages restent visibles.
 **Lampe** : à plus d'un mètre des têtes, sinon une tache blanche apparaît sur les cheveux. **Compter** : `nombre('1', x, y, instant)` (épisode 008) fait sauter un numéro au-dessus des choses à compter.
+
+**Géant et minuscule** (épisode 009) : ne jamais rétrécir un personnage (ombres et flou sont calculés en mètres), agrandir ce qui l'entoure. Le même élève fait « 12 cm » sur le décor `pupitre` et « 3 m 80 » avec `ech: 2.28` dans un décor normal ;
+vu par le minuscule, l'autre est un visage immense au fond (`DERRIERE`, `ech: 6.8`, à z −5,4), un peu flou. Le minuscule reste devant, à gauche ou à droite, jamais devant la bouche du géant.
+**Couché** : en 9:16, caméra au pied du lit et en hauteur (`trousse`) : le corps s'allonge dans la hauteur de l'image. De côté, on ne voit que des jambes.
+**Photo imprimée** (`tirage`, épisode 009) : l'image 3D devient une photo punaisée sur du liège ; `feutre` l'annote (rond rouge, nom, flèche), `verre` passe une loupe dessus. Cadre `FACE` : le groupe doit tenir dans la bande centrale de l'image.
+**Papier tenu devant soi** (bulletin, copie) : au ventre ou à bout de bras sur le côté, sinon il cache la bouche. Texte à lire : la feuille entière dans l'image, réponses qui s'écrivent une par une (`ecrit`).
 
 ## Vérifier avant le rendu complet
 

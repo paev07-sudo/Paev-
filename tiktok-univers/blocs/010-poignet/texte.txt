@@ -1,0 +1,43 @@
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 04 vitesse=1.1 pause=0.09 silence=0.26
+@mere 02-siwis vitesse=0.95 emotion=0.6
+
+{ville} Dans ma ville, on naît avec ses derniers mots écrits sur le poignet.
+[0.15]
+{electricien} L'électricien, c'est « C'est bon, j'ai coupé. » {compteur} Il vérifie quatorze fois.
+[0.1]
+{voisine} Ma voisine, c'est « Il ne mord pas. » {chien} Elle a peur de son chihuahua.
+[0.1]
+{oncle} Mon oncle, c'est « Regarde, sans les mains ! » {velo} Il tient son guidon, même à l'arrêt.
+[0.1]
+{oui} Et un type, c'est juste « Oui ». {mariage} À son mariage, il a répondu « Carrément ».
+[0.3]
+{moi} Moi, c'est un dessin. {dessin} Un pouce sur une joue. {docteur} Personne n'a jamais su le lire.
+[0.25]
+{nouveau} Un jour, un nouveau est arrivé. Malo. {cornet} Lui aussi, c'est un dessin. Un cornet de frites. {peur} Du coup, il a peur des frites.
+{stand} Mes parents en vendent.
+[0.3]
+{place} Il s'est quand même assis à côté de moi. {sourd} Malo n'entend pas. Il parle avec les mains. {apprend} Alors j'ai appris. {cours} Maintenant, on discute en plein cours. La prof n'entend rien.
+[0.2]
+{nom} En langue des signes, chacun a un nom. {donne} Malo m'en a donné un. {rit} Il n'a jamais voulu me dire ce que ça voulait dire.
+[0.2]
+{soir} Et tous les soirs, avant de partir, il me fait le même geste. {pouce} Moi, je réponds avec le pouce.
+[0.35]
+{demande} Un soir, j'ai demandé à sa mère.
+mere: {demain} Ça veut dire « à demain ».
+[0.3]
+{geste} Son pouce, sur sa joue. {poignet} J'ai regardé mon poignet.
+[0.7]
+{pourlui} Mes derniers mots, ils sont pour lui.
+[0.4]
+{question} Et mon nom, ça veut dire quoi ?
+mere: {frites} Frites.
+[0.6]
+{lui} Malo a regardé son poignet. [0.4] {premiere} Ce soir-là, il a mangé sa première frite.
+[0.4]
+{depuis} Depuis, tous les soirs, il me dit « à demain ». {jamais} Et moi, je ne réponds jamais.
+[0.3]
+{vieux} Un jour, je lui répondrai. {tard} Le plus tard possible.
+[0.4]
+{guidon} Mon oncle, lui, tient toujours son guidon.
+{fin} [1.6]
