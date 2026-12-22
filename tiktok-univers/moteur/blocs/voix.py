@@ -20,7 +20,7 @@ ICI = os.path.dirname(os.path.abspath(__file__)); MOTEUR = os.path.dirname(ICI);
 SR, HZ = 48000, 30
 PIPER = {'04': ('fr_FR-upmc-medium', 1), 'pierre': ('fr_FR-upmc-medium', 1), 'jessica': ('fr_FR-upmc-medium', 0), 'siwis': ('fr_FR-siwis-medium', None), 'gilles': ('fr_FR-gilles-low', None)}
 CB_PY = os.environ.get('CHATTERBOX_PY', os.path.expanduser('~/.venvs/chatterbox/bin/python')); REF = os.path.join(MOD, 'reference-pierre.wav')
-PRONONCE = {'seven': 'sévène', 'huss': 'housse', 'brr': 'brrr', 'pizza': 'pidza', 'pizzas': 'pidzas', 'cp': 'cé pé',
+PRONONCE = {'chihuahua': 'chihouawa', 'seven': 'sévène', 'huss': 'housse', 'brr': 'brrr', 'pizza': 'pidza', 'pizzas': 'pidzas', 'cp': 'cé pé',
             'ce1': 'cé heu un', 'ce2': 'cé heu deux', 'cm1': 'cé aime un', 'cm2': 'cé aime deux'}  # sans ça, « CM1 » est lu « centimètre un »
 prononce = lambda t: re.sub(r'\b(' + '|'.join(PRONONCE) + r')\b', lambda m: PRONONCE[m[1].lower()].capitalize() if m[1][0].isupper() else PRONONCE[m[1].lower()], t, flags=re.I)
 

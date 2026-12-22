@@ -2,7 +2,7 @@
 @voix 04 vitesse=1.1 pause=0.09 silence=0.26
 @mere 02-siwis vitesse=0.95 emotion=0.6
 
-{ville} Dans ma ville, on naît {mots} avec ses derniers mots écrits sur le poignet.
+{ville} Dans ma ville, chaque bébé naît {mots} avec ses derniers mots écrits sur le poignet.
 [0.2]
 {electricien} L'électricien, c'est « C'est bon, j'ai coupé. » {compteur} Il vérifie quatorze fois.
 [0.1]
@@ -10,11 +10,11 @@
 [0.1]
 {oncle} Mon oncle, c'est « Regarde, sans les mains ! » {velo} Il tient son guidon, même à l'arrêt.
 [0.1]
-{oui} Et un type, c'est juste « Oui ». {mariage} À son mariage, il a répondu « Carrément ».
+{oui} Et un type, c'est « Oui », tout court. {mariage} À son mariage, il a répondu « Carrément ».
 [0.3]
 {moi} Moi, c'est un dessin. {dessin} Un pouce sur une joue. {docteur} Personne n'a jamais su le lire.
 [0.25]
-{nouveau} Un jour, un nouveau est arrivé. {+malo} Malo. {cornet} Lui aussi, c'est un dessin. {+frites} Un cornet de frites. {peur} Du coup, il a peur des frites.
+{nouveau} Un jour, un nouveau est arrivé. Il s'appelle {+malo} Malo. {cornet} Lui aussi, c'est un dessin. {+frites} Un cornet de frites. {peur} Du coup, il a peur des frites.
 {stand} Mes parents en vendent.
 [0.35]
 {place} Il s'est quand même assis à côté de moi. {sourd} Malo n'entend pas. {+mains} Il parle avec les mains. {apprend} Alors j'ai appris. {cours} Maintenant, on discute en plein cours. {prof} La prof n'entend rien.
