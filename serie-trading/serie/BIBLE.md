@@ -2,7 +2,11 @@
 
 Format : vidéo verticale 9:16, 35 à 55 s, une leçon de trading par jour, pour débutants.
 Ton : pédagogique, drôle, jamais moralisateur. Une idée par épisode, une règle claire à retenir.
-Public : débutants (forex, CFD, actions, crypto) qui veulent apprendre sans se ruiner.
+Public : débutants qui tradent le gold, le Bitcoin ou le Nasdaq et veulent apprendre sans se ruiner.
+
+**Marchés : gold (XAU/USD), Bitcoin (BTC), Nasdaq. Rien d'autre.** Règle demandée par la personne le 23/12/2026, valable
+pour tous les épisodes à partir du 006 : on parle de **trading**, jamais d'actions (« acheter 10 actions », le cours d'une
+entreprise, un portefeuille), ni de paires de devises comme sujet. Voir § 4 pour les chiffres d'exemple.
 
 ## 1. Le mentor, Sacha — VERROUILLÉ
 
@@ -56,3 +60,22 @@ re-synthétisée avec `cb_voice.py`). Il doit se distinguer de Sacha au premier 
 sur la jointure, sous-titres mot à mot jaunes (Montserrat 800), mention « Exemple fictif, pas un conseil
 en investissement » toujours affichée sous le panneau. Caméra : plans larges, moyens et gros plans sur le même
 décor (à partir de l'épisode 005) ; la fin fixe toujours en plan large. Chiffres fictifs et ronds. Tout fait juridique cité a une source dans `facts.md`.
+
+## 4. Les trois marchés de la série (à partir de l'épisode 006)
+
+Un épisode = **un seul** marché, sauf si le thème est de les comparer. Le premier rôle va au gold, puis au Bitcoin, puis au
+Nasdaq, en changeant d'un épisode à l'autre. Dire « gold », « Bitcoin », « Nasdaq » (jamais « or », « US100 », « XAU »
+dans une réplique ; « XAU/USD » et « BTC/USD » à l'écran, comme dans une vraie appli).
+
+| | couleur | taille d'exemple | ce que vaut un mouvement | rythme |
+|---|---|---|---|---|
+| Gold (XAU/USD) | `#F4B820` | 1 lot = 100 onces ; 0,05 lot = 5 onces | 0,05 lot : 1 $ de mouvement = 5 $ | du dimanche soir au vendredi soir |
+| Bitcoin (BTC/USD) | `#F7931A` | 1 lot = 1 BTC ; 0,1 BTC | 0,1 BTC : 100 $ de mouvement = 10 $ | jour et nuit, 7 jours sur 7 |
+| Nasdaq 100 | `#2F62EE` | 1 $ par point (varie selon le courtier) | 10 points = 10 $ | séance principale 15 h 30 à 22 h (Paris) |
+
+- Prix d'exemple : ronds et proches du marché du moment (22/12/2026 : gold environ 3 600 $, Bitcoin environ 47 000 $,
+  Nasdaq environ 27 500 points). Vérifier par une recherche avant d'écrire un épisode, noter la source dans `facts.md`.
+- Vérifier chaque calcul : (sortie − entrée) × taille. Compte d'exemple 5 000 $, risque 1 % = 50 $.
+- Pas de logo, pas de courtier, pas d'avis sur la direction du marché (« le gold va monter ») : c'est toujours l'exemple d'une
+  règle, jamais un signal.
+- Dessins prêts, communs à toute la série : `<Piece m="gold|btc|nas" x y s />` (lingot, pièce, puce) dans `video/src/ui/markets.tsx`.

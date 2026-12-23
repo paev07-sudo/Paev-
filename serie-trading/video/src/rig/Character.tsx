@@ -86,9 +86,12 @@ export type Spec = {
 	mouthY?: number;
 };
 
-type Props = {spec: Spec; pose: Pose; viseme: Viseme; blink: number; breath: number; layer: 'body' | 'arms'};
+type Props = {spec: Spec; pose: Pose; viseme: Viseme; blink: number; breath: number; layer: 'body' | 'arms'; hat?: React.ReactNode}; // hat: drawn on the head, follows it
 
-export const Character: React.FC<Props> = ({spec, pose, viseme, blink, breath, layer}) => {
+// The frame of the body (chest and arms), for anything a character holds.
+export const bodyFrame = (pose: Pose, breath: number) => `translate(0,${(pose.bodyY as number) + breath * 3}) rotate(${pose.lean} 0 360)`;
+
+export const Character: React.FC<Props> = ({spec, pose, viseme, blink, breath, layer, hat}) => {
 	const n = (k: string) => pose[k] as number;
 	const turn = n('turn');
 	const lean = n('lean');
@@ -141,6 +144,7 @@ export const Character: React.FC<Props> = ({spec, pose, viseme, blink, breath, l
 				</g>
 				{spec.frontHair ? spec.frontHair(turn) : null}
 				{spec.faceTop ? <g transform={`translate(${fx},0)`}>{spec.faceTop(turn)}</g> : null}
+				{hat}
 				{n('sweat') > 0.01 ? (
 					<path
 						d="M96,-58 q10,18 0,26 q-10,-8 0,-26 Z"

@@ -1,11 +1,12 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {Character} from './rig/Character';
+import {Character, bodyFrame} from './rig/Character';
 import {CAST, CastId} from './rig/cast';
 import {Desk, DeskProps, DESK_Y, OfficeBack, SEATS} from './scene/Office';
 import {blinkAt, hash, sampleTrack} from './rig/anim';
 import {BASES, buildKeys} from './episode/acting';
 import {SHOTS} from './episode/camera';
+import {Air, Hat, Held, live} from './episode/Extra';
 import {viewAt} from './scene/camera';
 import {energyAt, speakingAt, visemeAt} from './data/time';
 import {theme} from './theme';
@@ -42,14 +43,14 @@ export const Scene: React.FC = () => {
 		// micro saccades so the eyes never freeze
 		const sx = (hash(Math.floor(t * 1.7) + SEED[id]) - 0.5) * 0.12;
 		const e = energyAt(id, t);
-		const pose = {
+		const pose = live(id, {
 			...p,
 			lookX: Math.max(-1, Math.min(1, (p.lookX as number) + gz.x + sx)),
 			lookY: (p.lookY as number) + gz.y,
 			turn: (p.turn as number) + gz.turn,
 			headY: (p.headY as number) - e * 5 + Math.sin(t * 2.2 + SEED[id]) * 1.2,
 			tilt: (p.tilt as number) + Math.sin(t * 0.9 + SEED[id] * 2) * 1.2 + e * 1.5,
-		};
+		}, t);
 		return {
 			id,
 			pose,
@@ -74,7 +75,10 @@ export const Scene: React.FC = () => {
 				const s = SEATS[c.id];
 				return (
 					<g key={c.id + 'b'} transform={`translate(${s.x + push(c.id)},${s.y}) scale(${s.s})`}>
-						<Character spec={CAST[c.id]} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="body" />
+						<Character spec={CAST[c.id]} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="body" hat={<Hat id={c.id} t={t} />} />
+						<g transform={bodyFrame(c.pose, c.breath)}>
+							<Held id={c.id} t={t} pose={c.pose} layer="body" />
+						</g>
 					</g>
 				);
 			})}
@@ -86,10 +90,14 @@ export const Scene: React.FC = () => {
 					return (
 						<g key={c.id + 'a'} transform={`translate(${s.x + push(c.id)},${s.y}) scale(${s.s})`}>
 							<Character spec={CAST[c.id]} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="arms" />
+							<g transform={bodyFrame(c.pose, c.breath)}>
+								<Held id={c.id} t={t} pose={c.pose} layer="arms" />
+							</g>
 						</g>
 					);
 				})}
 			</g>
+			<Air t={t} />
 		</svg>
 	);
 };

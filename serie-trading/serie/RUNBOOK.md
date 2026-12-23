@@ -6,8 +6,13 @@ Le résultat : une vidéo MP4 9:16 prête à poster, sa légende, ses sous-titre
 Viser une livraison avant 9 h pour le premier, avant 15 h pour le second (Paris).
 
 Lis d'abord `serie/BIBLE.md` (règles de la série, mentor verrouillé), puis `serie/modele/` (le code de
-référence : caméra, moments, panneau) et `episodes/005-fomo/src/` (premier épisode complet fait avec ces règles).
+référence : caméra, moments, panneau) et `episodes/006-plan/src/` (un marché, un plan : le modèle à suivre pour le gold, le
+Bitcoin et le Nasdaq ; graphique d'appli avec stop et objectif, accessoires dans le bureau). `episodes/005-fomo/src/` : un seul graphique vivant.
 Les épisodes 001 à 004 ont été faits avant la caméra et la zone sûre : s'en inspirer pour les idées, pas pour la mise en page. **Ne jamais refaire ni modifier un ancien épisode.**
+
+**Trading seulement, sur le gold, le Bitcoin ou le Nasdaq** (demande de la personne du 23/12/2026) : aucun exemple avec des
+actions, une entreprise ou une paire de devises, ni dans les répliques, ni à l'écran, ni dans la légende. Tailles, prix et
+horaires : BIBLE § 4. Un épisode qui parle d'« actions » est à refaire.
 
 Lire le `SKILL.md` de chaque skill cité ci-dessous AVANT son étape, à chaque épisode. À la livraison, ne citer
 que les skills réellement relus.
@@ -33,7 +38,8 @@ Prendre la ligne de ce numéro dans `serie/themes.md` (thème, erreur jouée, r�
 
 Lire `.claude/skills/video-script/SKILL.md` et l'appliquer. Écrire :
 
-- `facts.md` : les faits du thème, avec source pour tout chiffre réel. Montants d'exemple : fictifs et ronds.
+- `facts.md` : les faits du thème, avec source pour tout chiffre réel. Montants d'exemple : fictifs et ronds, sur le gold, le
+  Bitcoin ou le Nasdaq (prix du moment cherché en ligne, calcul écrit en toutes lettres : BIBLE § 4).
 - `script.md` : format du skill (en-tête `format/length/ratio/wpm/…`, tableau des beats, Hooks, Sources).
   Structure de la BIBLE § 3. 12 à 16 répliques courtes (une respiration chacune, 12 mots au plus), 35 à 45 s
   de voix avant la fin fixe. Sacha a la bonne méthode, les élèves font l'erreur avec aplomb, une chute drôle.
@@ -44,7 +50,7 @@ Lire `.claude/skills/video-script/SKILL.md` et l'appliquer. Écrire :
   `python3 ../.claude/skills/video-script/scripts/check_script.py script.md` → 0 FAIL.
 - `sound/lines.json` : garder le bloc `voices` tel quel (Sacha verrouillé). Une entrée par réplique :
   `id` (l01, l02…), `who`, `text` (affiché, sous-titres), `say` (pour la voix : chiffres en toutes lettres,
-  « trade » s'écrit « trède », « % » s'écrit « pour cent », « $ » « dollars »), `pause` (0.1 à 0.45 s).
+  « trade » s'écrit « trède », « gold » en milieu de phrase « golde », « % » s'écrit « pour cent », « $ » « dollars »), `pause` (0.1 à 0.45 s).
   La **dernière** entrée est toujours la ligne `cta` copiée telle quelle de l'épisode précédent
   (`"fixed": "sound/fixed/cta_sacha_2.wav"`, la phrase demandée par la personne à partir de l’épisode 006). Ne jamais la régénérer.
 - Pour un nouvel élève : fiche `serie/cast/<id>.md` (skill `character-passport`), dessin dans
@@ -60,7 +66,9 @@ bash tools/produce.sh timeline          # fichiers de ligne, timings mot à mot,
 bash tools/produce.sh hear              # après `mix` : réécoute sans donner le texte, chaque réplique doit être comprise
 ```
 
-Une réplique de deux mots (« Ça baisse ! ») sort presque toujours mal : en écrire quatre (« Attends, ça baisse ! »).
+Une réplique de deux mots (« Ça baisse ! », « Je gère ! ») sort presque toujours mal, même répétée : en écrire quatre ou plus
+(« Attends, ça baisse ! », « Pas de panique, je gère ! »).
+Pas de « -en » ni de « -y » collé au verbe dans une réplique clé : « choisis-en un » s'entend « choisissant un » → « Choisis un seul marché. »
 Les voix prennent 15 à 20 minutes : les lancer en tâche de fond, à deux processus de 2 threads au plus
 (`OMP_NUM_THREADS=2 MKL_NUM_THREADS=2`, une liste de répliques chacun), et travailler l'image pendant ce temps avec
 `bash tools/produce.sh guess` (temps estimés). Toujours refaire `timeline` avec les vraies voix avant le brouillon.
@@ -76,18 +84,21 @@ Ne jamais modifier `sound/refs/ref_sacha.wav` ni les réglages `voices.sacha`.
 
 ## 4. Image (skills : `remotion-motion-graphics`, `stickman-video` § 4 pour le jeu, `caption-styles`, `title-design`, `maps-and-data-motion`, `social-overlays`, `transition-craft`)
 
-Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pour le thème du jour :
+Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pour le thème du jour. Supprimer d'abord de
+`video/src/episode/` ce qui n'appartient qu'à l'épisode précédent (`juggle.ts`, `Noel.tsx`… : une copie est dans son dossier `src/`).
+Les fichiers à écrire :
 
 - `beats.ts` : `B`, les moments de l'épisode ancrés sur les mots (`W('l04', 'mot')`), et `SFX`, 4 à 8 sons
   posés sur ces moments (`{at: B.stamp, fx: 'thud', gain: 0.5}`). Le panneau lit les mêmes `B` : un son ne peut
   plus être décalé de son image. Le tap de la fin est ajouté tout seul. Sons : `click`, `pop:<Hz>`, `thud`, `ding`,
-  `down` (perte), `rise` (hausse), `rewind` (retour en arrière), `buzz` (notification). `mix` affiche « À BAISSER » si un
+  `down` (perte), `rise` (hausse), `rewind` (retour en arrière), `buzz` (notification), `bonk` (objet qui tombe sur une tête),
+  `jingle` (grelots). `mix` affiche « À BAISSER » si un
   son long couvre la voix : baisser son `gain`.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
   - `wide` : tout le monde. Quand le panneau porte l'information (calcul, graphique).
   - `medium` (sur quelqu'un) : celui qui parle et ses gestes. `close` : une chute, un choc, une réaction muette.
   - Couper sur le premier mot d'une réplique ou sur un mot fort. `move: 0.6` = mouvement doux ; `hit: true` =
-    impact, une seule fois par épisode.
+    impact sur la coupe, `hit: B.bonk` = impact à un moment du plan ; une seule fois par épisode.
   - 10 à 16 plans, chacun de 1 à 7 s, jamais deux fois de suite le même cadrage sur la même personne.
     Au moins 3 gros plans, dont une réaction de quelqu'un qui ne parle pas.
   - La fin (`cta`) est toujours en plan large fixe : le code l'impose.
@@ -100,11 +111,18 @@ Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pou
   En plan large, grands gestes avec le bras côté Sacha (Nino `r`, Bertrand `l`) : l'autre sort du cadre.
   Mains levées qui doivent redescendre en plan large : coude à 190 au lieu de -170 (même dessin), elles passent devant la
   poitrine au lieu de balayer le voisin.
+- `Extra.tsx` : ce que l'épisode ajoute dans le bureau, par quatre crochets que `Scene.tsx` appelle : `live` (un bras qui suit
+  un objet), `Held` (un objet tenu), `Hat` (sur une tête), `Air` (par-dessus tout, par exemple de la neige). Le fichier doit
+  exister : `serie/modele/Extra.tsx` est la version vide. Exemple complet : `episodes/006-plan/src/`. Jamais sur Sacha.
 - `Panel.tsx` : le panneau du bas, par sections calées sur les répliques. Blocs prêts dans `ui/blocks.tsx`
   (`Headline`, `Bar`, `Row`, `Recap`, `Stamp`, `Rule`, `Notice`) et `ui/kit.tsx` (`Card`, `Chart`, `Pill`, `show`,
   `ci`, `fmt`, `money`, `reveal`, `priceAt`). Tout reste dans `SAFE` (x 120 à 960, y 892 à 1480).
   Si le prix raconte l'histoire : `ui/live.tsx` (un seul graphique vivant : `Candles`, `Level`, `Rider` = la tête d'un
   élève posée sur le prix, `Say` = bulle, `Tag`, `BigButton` + `Finger`, `Rewind`, `Big`), exemple dans l'épisode 005.
+  Les trois marchés dessinés : `Piece` dans `ui/markets.tsx`. Un trade dans une appli (entrée, stop, objectif, bouton) : `Plan` dans
+  `episodes/006-plan/src/Panel.tsx`.
+  Changer de visuel sans trou : l'ancien reste jusqu'à l'image où le nouveau arrive (pas de fondu de sortie avant une coupe) ; si le
+  nouveau se remplit mot par mot, montrer d'abord ses cases vides (cartes « en chargement » : `Rows` dans l'épisode 006).
   L'échelle ne change jamais pendant que des bougies bougent ; un chiffre important reste au moins 1,5 s.
   Garder `<FormationCTA …/>` (section finale qui commence à `END`, la coupe vers le plan large : la chute garde l'écran jusqu'au bout), la dernière pastille
   `CTA_PILL` et `<Notice />` (la mention légale, lisible et au-dessus du texte TikTok ; elle remplace `<Disclaimer />`).
@@ -119,7 +137,7 @@ bash tools/produce.sh mix
 bash tools/produce.sh draft /tmp/brouillon      # 1 min : vidéo demi-taille, planches à 2 images/s, contrôles automatiques
 ```
 
-`tools/qa.py` échoue si : panneau vide plus de 1,5 s, contenu sous les boutons ou le texte TikTok, son sans rien
+`tools/qa.py` échoue si : panneau vide entre deux visuels (même une seule image : ça se voit comme un flash), contenu sous les boutons ou le texte TikTok, son sans rien
 qui bouge, plan trop court ou trop long, nombre séparé de son unité dans un sous-titre. Corriger jusqu'à `qa ok`.
 Puis ouvrir TOUTES les planches `sheet_*.png`, et `moments_*.png` (les images autour de chaque coupe et de chaque son :
 main ou visage coupé, deux éléments superposés pendant un changement). En grand : `produce.sh stills <dir> <secondes…>`.
@@ -161,9 +179,10 @@ puis regrouper toutes les corrections dans un seul dernier rendu.
 ## 6. Livrer
 
 - `episodes/NNN-slug/post.md` : légende TikTok (2 lignes max, question ou promesse), 4-6 hashtags
-  (#trading #tradingdebutant #bourse #forex …), la mention « Exemple fictif, pas un conseil en
-  investissement. » et le rappel « Ma formation : lien en bio ». Finir par le bloc « Avant de publier » (le recopier de
-  `episodes/006-plan/post.md`) : la personne vend sa formation, TikTok demande de le déclarer.
+  (#trading #gold #xauusd #bitcoin #nasdaq #tradingdebutant ; pas de #bourse ni #actions), la mention « Exemple fictif, pas un conseil en
+  investissement. » et le rappel « Ma formation : lien en bio ». Finir par le bloc « Avant de publier » : la seconde
+  de l'image de couverture, ce qui ne vaut que pour cet épisode (date, heure), et la ligne « Ta marque » avec son lien, à recopier de
+  `episodes/006-plan/post.md` : la personne vend sa formation, TikTok demande de le déclarer.
 - Mettre à jour la ligne du thème dans `serie/themes.md` (ajouter « (FAIT, NNN) »).
 - `git add` du dossier `episodes/NNN-slug` (MP4 compris, ~10 Mo), des fichiers d'épisode et de tout
   nouveau personnage ; commit `Épisode NNN : <thème>` ; push sur la branche de la session.
@@ -173,6 +192,7 @@ puis regrouper toutes les corrections dans un seul dernier rendu.
 
 ## Interdits
 
+- Parler d'actions, d'entreprises cotées ou d'une paire de devises : seulement le gold, le Bitcoin et le Nasdaq.
 - Refaire ou modifier un épisode déjà livré, sauf si la personne le demande.
 - Toucher au mentor (look, voix, place, réplique et carte de fin) ou re-sceller `serie/lock.json`.
 - Promettre des gains, donner un vrai signal, citer un vrai broker, une vraie personne ou une vraie marque.

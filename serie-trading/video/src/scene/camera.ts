@@ -13,7 +13,7 @@ export type Shot = {
 	size: 'wide' | 'medium' | 'close';
 	on?: CastId; // who the shot is on (not for wide)
 	move?: number; // seconds of a smooth move; leave out for a hard cut
-	hit?: boolean; // impact landing (zoomed in 12 %, settles in 0.5 s): one per episode at most
+	hit?: boolean | number; // impact (zoomed in 12 %, settles in 0.5 s), on the cut or at a time inside the shot: one per episode at most
 };
 export type View = {x: number; y: number; w: number; h: number; push: Record<'nino' | 'bertrand', number>};
 
@@ -58,7 +58,8 @@ const at = (shots: Shot[], i: number, t: number): Cam => {
 	const s = shots[i];
 	const a = target(s);
 	const dt = Math.max(0, t - s.t);
-	const hit = s.hit ? Math.pow(1.12, 1 - theme.ease.out(clamp(dt / 0.5, 0, 1))) : 1;
+	const blow = typeof s.hit === 'number' ? s.hit : s.t;
+	const hit = s.hit !== undefined && s.hit !== false && t >= blow ? Math.pow(1.12, 1 - theme.ease.out(clamp((t - blow) / 0.5, 0, 1))) : 1;
 	const z = a.z * (1 + CREEP * Math.min(dt, 4)) * hit;
 	if (!s.move || i === 0) return {...a, z};
 	const from = at(shots, i - 1, s.t);

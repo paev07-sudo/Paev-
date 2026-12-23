@@ -17,13 +17,14 @@ def box(x0, x1, y0, y1):
     return slice(y0 // 4, y1 // 4), slice(x0 // 4, x1 // 4)
 
 
+FULL = box(120, 960, 892, 1480)       # the whole panel, inside the safe area
 CONTENT = box(120, 960, 1044, 1480)   # under the top card, inside the safe area
 RAIL = box(972, 1080, 868, 1490)      # TikTok buttons
 LOW = box(0, 1080, 1576, 1920)        # TikTok post text
 PANEL = box(0, 1080, 840, 1490)
 
 ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', video, '-vf', f'fps={FPS},scale={W}:{H}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-content, rail, low, change = [], [], [], []
+full, content, rail, low, change = [], [], [], [], []
 prev = None
 while True:
     buf = ff.stdout.read(W * H * 3)
@@ -31,6 +32,7 @@ while True:
         break
     f = np.frombuffer(buf, np.uint8).reshape(H, W, 3).astype(np.int16)
     ink = np.abs(f - BG).max(2)
+    full.append((ink[FULL] > 13).mean())
     content.append((ink[CONTENT] > 13).mean())
     rail.append((ink[RAIL] > 30).mean())
     low.append((ink[LOW] > 30).mean())
@@ -40,7 +42,7 @@ while True:
 ff.wait()
 n = len(content)
 t = np.arange(n) / FPS
-content, rail, low, change = map(np.array, (content, rail, low, change))
+full, content, rail, low, change = map(np.array, (full, content, rail, low, change))
 
 
 def runs(mask, least):
@@ -59,6 +61,8 @@ def runs(mask, least):
 span = lambda r: ', '.join(f'{a:.1f}-{b:.1f} s' for a, b in r)
 body = t < END
 
+r = runs((full < 0.04) & body, 0)
+if r: fails.append('panneau vide entre deux visuels (même une image se voit : garder l\'ancien jusqu\'au nouveau) : ' + ', '.join(f'{a:.2f}-{b:.2f} s' for a, b in r))
 r = runs((content < 0.03) & body, 1.5)
 if r: fails.append(f'panneau vide sous la carte du haut plus de 1,5 s : {span(r)}')
 r = runs((rail > 0.004) & body, 0.3)

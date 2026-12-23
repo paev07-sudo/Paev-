@@ -92,10 +92,28 @@ def fire():  # flames that catch: a soft rush, then dry crackles
         y[i:i + m] += rng.standard_normal(m) * env(m, 0.0004, rng.uniform(0.001, 0.005)) * rng.uniform(0.25, 0.9) * np.exp(-i / SR / 1.1)
     return y * np.minimum(1, (1.7 - t) / 0.3)
 
+def bonk():  # something heavy on a head: a wooden knock that drops in pitch, then a small ring
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = 300 + 260 * np.exp(-t / 0.022)
+    knock = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.0006, 0.055)
+    body = np.sin(2 * np.pi * np.cumsum(88 + 70 * np.exp(-t / 0.03)) / SR) * env(n, 0.001, 0.08)
+    ring = (np.sin(2 * np.pi * 1240 * t) + 0.5 * np.sin(2 * np.pi * 2130 * t)) * env(n, 0.001, 0.11) * 0.16
+    return knock + 0.7 * body + ring
+
+def jingle():  # sleigh bells: four shakes of a handful of small bells
+    n = int(1.15 * SR); t = np.arange(n) / SR
+    y = np.zeros(n)
+    for k, at in enumerate((0.0, 0.19, 0.38, 0.62)):
+        for _ in range(9):
+            i = int((at + rng.uniform(0, 0.035)) * SR); m = n - i
+            f = rng.uniform(4300, 7600); d = rng.uniform(0.05, 0.13)
+            y[i:] += np.sin(2 * np.pi * f * t[:m] + rng.uniform(0, 6)) * np.minimum(1, t[:m] / 0.001) * np.exp(-t[:m] / d) * rng.uniform(0.5, 1) * (1 if k % 2 == 0 else 0.7)
+    return y / np.abs(y).max() * 0.8
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire. 3-8 accents per episode on visible events, plus the CTA tap (always).
-FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire}
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle. 3-8 accents per episode on visible events, plus the CTA tap (always).
+FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []
