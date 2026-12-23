@@ -14,7 +14,7 @@ def W(i, n, which='s'):
             return w[which]
     raise SystemExit(f'no {n} in {i}')
 
-OUTRO = 2.6
+OUTRO = 1.9
 dur = tl['duration'] + OUTRO
 rng = np.random.default_rng(7)
 
@@ -70,10 +70,32 @@ def buzz():  # phone vibrating on a desk: two short bursts
     rattle = rng.standard_normal(n) * (np.sin(2 * np.pi * 165 * t) > 0.6) * 0.25
     return (body + rattle) * gate
 
+def band(n, bumps):  # noise shaped in frequency: [(centre Hz, width Hz, level), ...]
+    f = np.fft.rfftfreq(n, 1 / SR)
+    shape = sum(g * np.exp(-0.5 * ((f - c) / w) ** 2) for c, w, g in bumps)
+    y = np.fft.irfft(np.fft.rfft(rng.standard_normal(n)) * shape, n)
+    return y / (np.abs(y).max() + 1e-9)
+
+def sniff():  # a nose at work: two short breaths in, the second one sharper
+    y = np.zeros(int(0.44 * SR))
+    for at, d, c in ((0.0, 0.17, 1750), (0.21, 0.2, 2250)):
+        n = int(d * SR); u = np.arange(n) / n
+        air = band(n, [(c, 520, 1), (c * 1.9, 900, 0.5), (640, 160, 0.35)])
+        y[int(at * SR):int(at * SR) + n] += air * np.sin(np.pi * u ** 0.75) ** 1.4 * (0.75 + 0.25 * np.sin(2 * np.pi * 31 * u))
+    return y * 0.9
+
+def fire():  # flames that catch: a soft rush, then dry crackles
+    n = int(1.7 * SR); t = np.arange(n) / SR
+    y = band(n, [(180, 130, 1), (620, 380, 0.35)]) * np.minimum(1, t / 0.12) * np.exp(-t / 0.9) * 0.55
+    for _ in range(26):
+        i = int(rng.uniform(0.02, 1.45) * SR); m = int(0.018 * SR)
+        y[i:i + m] += rng.standard_normal(m) * env(m, 0.0004, rng.uniform(0.001, 0.005)) * rng.uniform(0.25, 0.9) * np.exp(-i / SR / 1.1)
+    return y * np.minimum(1, (1.7 - t) / 0.3)
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz. 3-8 accents per episode on visible events, plus the CTA tap (always).
-FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz}
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire. 3-8 accents per episode on visible events, plus the CTA tap (always).
+FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []

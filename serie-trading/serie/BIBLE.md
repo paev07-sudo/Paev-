@@ -16,8 +16,8 @@ Rien de ce qui suit ne change d'un épisode à l'autre. `bash tools/produce.sh l
 | Place : au centre du bureau | `video/src/scene/Office.tsx` (`SEATS.sacha`) |
 | Voix : Chatterbox Multilingual, référence `sound/refs/ref_sacha.wav`, `exaggeration 0.6`, `cfg 0.5` | `sound/refs/`, `voices.sacha` dans `sound/lines.json` |
 | Pose de base (à l'écoute, regard caméra) et gestes de fin | `video/src/rig/keys.ts` (`MENTOR_BASE`, `mentorCTA`) |
-| Dernière réplique, toujours la même, même fichier audio : « Tu veux la méthode complète ? Ma formation, c'est le lien en bio ! » | ligne `cta` de `sound/lines.json` → `sound/fixed/cta_sacha.wav` |
-| Carte de fin « MA FORMATION · La méthode complète, pas à pas · Lien en bio » | `video/src/ui/cta.tsx` |
+| Dernière réplique, toujours la même, même fichier audio (depuis l'épisode 006, demandée par la personne le 23/12/2026) : « Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent ! » | ligne `cta` de `sound/lines.json` → `sound/fixed/cta_sacha_2.wav` (`cta_sacha.wav` = l'ancienne phrase, épisodes 001 à 005) |
+| Carte de fin « La méthode complète · Rejoins ma formation · Tous les détails ✓ Gérer ton argent ✓ · Lien en bio » | `video/src/ui/cta.tsx` |
 
 Caractère (pour écrire ses répliques) : calme, sûr de lui, un peu taquin, jamais méprisant.
 Il parle court, au présent, tutoie ou dit « vous deux ». Il corrige par un exemple chiffré, jamais par un sermon.
@@ -50,7 +50,7 @@ re-synthétisée avec `cb_voice.py`). Il doit se distinguer de Sacha au premier 
 4. (optionnel) 2e erreur / exemple chiffré.
 5. **Récap** : la règle en une ligne ou une checklist de 2-3 points qui se cochent.
 6. **Chute** : un élève fait une blague (auto-dérision).
-7. **Fin fixe** : ligne `cta` + carte formation (≈ 4 s).
+7. **Fin fixe** : ligne `cta` + carte formation (≈ 7 s).
 
 Écran : bureau des personnages en haut (y 0-820), panneau d'appli en bas (UI claire), pastille titre
 sur la jointure, sous-titres mot à mot jaunes (Montserrat 800), mention « Exemple fictif, pas un conseil

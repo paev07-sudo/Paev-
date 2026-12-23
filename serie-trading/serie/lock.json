@@ -2,9 +2,9 @@
  "look: SACHA in video/src/rig/cast.tsx": "4484d537fe16b3d5",
  "voice reference sound/refs/ref_sacha.wav": "1827438c9dcca96c",
  "voice settings voices.sacha in sound/lines.json": "9a1bf3944fefba68",
- "closing audio sound/fixed/cta_sacha.wav": "7482508e55f5786e",
- "closing line is last and fixed": "f23571571d8920ec",
- "end card video/src/ui/cta.tsx": "c05696341085a6eb",
- "mentor moves video/src/rig/keys.ts": "2ae405ff5cfe1f35",
+ "closing audio sound/fixed/cta_sacha_2.wav": "7ab22f6565caad0c",
+ "closing line is last and fixed": "d91e3274adf3e949",
+ "end card video/src/ui/cta.tsx": "77faf2bf5588582a",
+ "mentor moves video/src/rig/keys.ts": "8dad37175f93a92c",
  "seat: sacha in the middle (Office.tsx)": "c35e6301a95861ac"
 }

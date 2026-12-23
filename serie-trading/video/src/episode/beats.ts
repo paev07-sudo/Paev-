@@ -1,57 +1,68 @@
-// Episode 005 — le FOMO. The moments of the episode, once: Panel.tsx, camera.ts, acting.ts and the sound effects all
-// read them, so a sound can never drift from its picture. `produce.sh mix` writes sound/sfx.json from SFX.
+// Episode 006 — le plan de trading. The moments of the episode, once: Panel.tsx, camera.ts, acting.ts and the sound
+// effects all read them, so a sound can never drift from its picture. `produce.sh mix` writes sound/sfx.json from SFX.
 import {Cue} from '../data/cue';
 import {L, W} from '../data/time';
 
-const rew = L('l09').start - 0.05;
-
 export const B = {
-	top: W('l01', 'tard') + 0.05, // the giant candle reaches 60
-	pct: W('l02', '+20') - 0.05,
-	msgs: W('l02', 'tout') - 0.1,
-	btn: L('l03').start - 0.05,
-	buy: L('l04').start - 0.12, // he taps while Bertrand is still talking
-	fomo: W('l05', 'fomo') - 0.12,
-	fear: W('l05', 'peur') - 0.12,
-	zoom: L('l06').start - 0.15,
-	base: W('l06', 'acheté') - 0.1,
-	sell: W('l06', 'ils') - 0.06, // they sell, so the price falls
-	fall: W('l06', 'ils') - 0.02,
-	loss: L('l07').start - 0.02,
-	exit: W('l07', 'vends') - 0.08,
-	hi: W('l08', 'haut') - 0.1,
-	lo: W('l08', 'bas') - 0.1,
-	bow: W('l08', 'chapeau') - 0.16, // a theatre bow for the artist
-	gone: W('l08', 'l\'artiste') + 0.02, // and the price leaves without Nino
-	rew,
-	rewEnd: rew + 0.95,
-	line: W('l09', 'départ') - 0.1,
-	lbl: W('l09', 'ici') - 0.08,
-	fifty: W('l09', '50') - 0.05,
-	missed: W('l10', 'raté') - 0.1,
-	run: W('l10', 'cours') - 0.1,
-	wait: W('l10', 'attends') - 0.12,
-	back: L('l11').start - 0.05,
-	hold: W('l11', 'tient') - 0.05,
-	enter: W('l11', 'entres') - 0.12,
-	stop: W('l11', 'stop') - 0.12,
-	ghost: L('l12').start - 0.05,
-	rates: L('l13').start - 0.1,
-	cost: W('l13', 'coûte') - 0.1,
-	zero: W('l13', '0') - 0.04,
-	rule: L('l14').start + 0.25, // the 0 $ stays 1.5 s before the rule takes its place
-	notif: L('l15').start - 0.12,
-	grab: W('l16', 'où') - 0.08,
+	bill: W('l01', 'voilà') - 0.08, // the nose stops searching, the bill comes
+	total0: W('l01', 'facture') - 0.06,
+	small: L('l02').start - 0.12,
+	nez: W('l02', 'nez') - 0.1,
+	hausse: W('l02', 'hausse') - 0.08,
+	c1: W('l02', 'hausse', 'e') - 0.02, // four clicks: buys at 100, sells at 97, buys at 104, sells at 99
+	fall1: L('l03').start - 0.06,
+	low1: L('l03').end + 0.08,
+	mauvais: W('l04', 'mauvais') - 0.12,
+	c2: W('l04', 'vends') - 0.02,
+	rise1: L('l05').start - 0.08,
+	top: L('l05').end + 0.04,
+	vite: L('l06').start - 0.04,
+	c3: W('l06', 'rachète') + 0.02,
+	fall2: L('l07').start - 0.06,
+	low2: L('l07').end + 0.04,
+	c4: W('l08', 'revends') + 0.02,
+	till: L('l09').start - 0.22,
+	rows: W('l09', 'quatre') - 0.02,
+	zero: W('l09', 'zéro') - 0.06,
+	total: W('l09', '−80') - 0.05,
+	sheet: L('l10').start - 0.12,
+	btn: W('l10', 'cliquer') - 0.12,
+	three: W('l10', 'trois') - 0.1,
+	buy: L('l11').start - 0.05,
+	buyN: W('l11', '100') - 0.06,
+	stop: W('l12', 'tort') - 0.12,
+	stopN: W('l12', '95') - 0.06,
+	goal: W('l13', 'raison') - 0.12,
+	goalN: W('l13', '110') - 0.06,
+	click: L('l13').end + 0.42, // three lines are written, and only then the click
+	fallP: L('l14').start - 0.06,
+	lowP: L('l14').end + 0.08,
+	mark: W('l15', 'prévu') - 0.1,
+	riseP: L('l16').start - 0.08,
+	topP: L('l16').end + 0.04,
+	dip: L('l17').start + 0.05,
+	hit: W('l17', '110') + 0.14, // the price touches 110 on the word
+	out: W('l17', 'sors') - 0.06,
+	what: L('l18').start - 0.05,
+	loss: W('l19', '−50') - 0.06,
+	ring: W('l19', 'écrit') - 0.1,
+	rule: L('l20').start - 0.14,
+	then: W('l20', 'clique') - 0.12,
+	push: W('l20', 'après') + 0.06,
+	burn: L('l21').start - 0.4,
+	smell: W('l21', 'sent') - 0.05,
+	fire: W('l22', 'compte') - 0.1,
 };
 
 // Sounds that last while someone speaks stay 8 to 12 dB under the voice.
 export const SFX: Cue[] = [
-	{at: 0.02, fx: 'rise', gain: 0.045},
-	{at: B.buy, fx: 'click', gain: 0.45},
-	{at: B.fall, fx: 'down', gain: 0.24},
-	{at: B.rew, fx: 'rewind', gain: 0.05},
-	{at: B.enter, fx: 'pop:988', gain: 0.18},
-	{at: B.zero, fx: 'thud', gain: 0.42},
-	{at: B.notif + 0.2, fx: 'buzz', gain: 0.075},
-	{at: B.grab, fx: 'click', gain: 0.4},
+	{at: 0.02, fx: 'sniff', gain: 0.16},
+	{at: B.c1, fx: 'click', gain: 0.42},
+	{at: B.c2, fx: 'click', gain: 0.42},
+	{at: B.c3, fx: 'click', gain: 0.42},
+	{at: B.c4, fx: 'click', gain: 0.42},
+	{at: B.click, fx: 'click', gain: 0.45},
+	{at: B.hit, fx: 'ding', gain: 0.23},
+	{at: B.burn + 0.06, fx: 'sniff', gain: 0.11},
+	{at: B.fire, fx: 'fire', gain: 0.12},
 ];

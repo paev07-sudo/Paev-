@@ -4,6 +4,7 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {L, W, DURATION} from '../data/time';
 import {C, E, ci, show, fmt, Pill, Card} from '../ui/kit';
 import {Bar, Headline, Notice, Recap, Row, Rule, Stamp} from '../ui/blocks';
+import {END} from '../scene/camera';
 import {CTA_PILL, FormationCTA} from '../ui/cta';
 import {B} from './beats';
 
@@ -13,7 +14,7 @@ const Sec: React.FC<{t: number; a: number; b: number; children: React.ReactNode}
 
 export const Panel: React.FC = () => {
 	const t = useCurrentFrame() / useVideoConfig().fps;
-	const s1 = L('l02').start - 0.15, s2 = L('l05').start - 0.1, s3 = L('l08').start - 0.1, s4 = L('l10').start, s5 = L('l13').start, s6 = L('cta').start - 0.3, end = DURATION + 1;
+	const s1 = L('l02').start - 0.15, s2 = L('l05').start - 0.1, s3 = L('l08').start - 0.1, s4 = L('l10').start, s5 = L('l13').start, s6 = END, end = DURATION + 1;
 	const g = ci(t, B.gauge, W('l01', 'compte'), 0, 10, E.out);
 	const risk = ci(t, B.risk, B.risk + 0.7, 0, 200, E.out);
 	const size = ci(t, B.r3, B.r3 + 0.5, 0, 0.1, E.out);

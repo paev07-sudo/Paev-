@@ -25,7 +25,7 @@ def pieces():
         'look: SACHA in video/src/rig/cast.tsx': h(block('video/src/rig/cast.tsx', '// ======================= SACHA', '\n// =======================')),
         'voice reference sound/refs/ref_sacha.wav': h(open(os.path.join(ROOT, 'sound/refs/ref_sacha.wav'), 'rb').read()),
         'voice settings voices.sacha in sound/lines.json': h(json.dumps(lines['voices'].get('sacha'), sort_keys=True).encode()),
-        'closing audio sound/fixed/cta_sacha.wav': h(open(os.path.join(ROOT, 'sound/fixed/cta_sacha.wav'), 'rb').read()),
+        'closing audio sound/fixed/cta_sacha_2.wav': h(open(os.path.join(ROOT, 'sound/fixed/cta_sacha_2.wav'), 'rb').read()),
         'closing line is last and fixed': h(json.dumps(cta and [cta[0]['text'], cta[0]['fixed'], lines['lines'][-1]['id']]).encode()),
         'end card video/src/ui/cta.tsx': h(open(os.path.join(ROOT, 'video/src/ui/cta.tsx'), 'rb').read()),
         'mentor moves video/src/rig/keys.ts': h(open(os.path.join(ROOT, 'video/src/rig/keys.ts'), 'rb').read()),

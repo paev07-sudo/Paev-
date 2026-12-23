@@ -22,5 +22,7 @@ formation/payhip/*.pdf
 formation/payhip/*.jpg
 formation/payhip/build/
 
-# Plan de contrôle recalculé à chaque montage
+# Recalculés à chaque montage (plan de contrôle, voix assemblée, mixage : 14 Mo par épisode)
 serie-trading/sound/plan.json
+serie-trading/video/public/audio/mix.wav
+serie-trading/video/public/audio/voice.wav

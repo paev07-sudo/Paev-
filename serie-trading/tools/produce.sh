@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One entry point for every production step of an episode (see serie/RUNBOOK.md).
 #   bash tools/produce.sh voices [takes] [ids]   Chatterbox takes for sound/lines.json -> sound/cb/*.wav
+#   bash tools/produce.sh guess                  temporary timeline (estimated times) to work on the pictures while the voices record
 #   bash tools/produce.sh timeline               line files + word timings + lip-sync -> video/src/data/timeline.json
 #   bash tools/produce.sh mix                    SFX (video/src/episode/beats.ts) + room tone, -14 LUFS -> video/public/audio/mix.wav
 #   bash tools/produce.sh hear [file]            listens to the mix without the script: every line must be understood (40 s)
@@ -18,6 +19,8 @@ step="${1:-}"; shift || true
 case "$step" in
 voices)
   HF_HUB_DISABLE_XET=1 "$PY" tools/cb_voice.py "${1:-3}" ${2:-} 2>&1 | grep -E "^(l|cta)[0-9a-z]* take|done|Error|Traceback" ;;
+guess)
+  python3 tools/guess_timeline.py ;;
 timeline)
   "$PY" tools/voice.py 2>&1 | grep -vE "Warning|warn\(" ;;
 mix)
@@ -28,6 +31,10 @@ mix)
   read -r i tp lra th off < <(ffmpeg -hide_banner -i $A/lim.wav -af loudnorm=I=-14:TP=-1.5:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p' |
     python3 -c "import json,sys;j=json.load(sys.stdin);print(j['input_i'],j['input_tp'],j['input_lra'],j['input_thresh'],j['target_offset'])")
   ffmpeg -loglevel error -y -i $A/lim.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$i:measured_TP=$tp:measured_LRA=$lra:measured_thresh=$th:offset=$off:linear=true,aresample=48000" -ac 2 -c:a pcm_s16le $A/mix.wav
+  # loudnorm can stop short of its target (0.9 dB under it on an episode made of short lines): a plain gain does the rest
+  read -r g < <(ffmpeg -hide_banner -i $A/mix.wav -af loudnorm=I=-14:TP=-1.5:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p' |
+    python3 -c "import json,sys;j=json.load(sys.stdin);print(round(min(-14-float(j['input_i']),-1.5-float(j['input_tp'])),2))")
+  ffmpeg -loglevel error -y -i $A/mix.wav -af "volume=${g}dB" -c:a pcm_s16le $A/gain.wav && mv $A/gain.wav $A/mix.wav
   rm -f $A/lim.wav $A/mix_raw.wav
   ffmpeg -hide_banner -i $A/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" ;;
 hear)
@@ -80,5 +87,5 @@ EOF
 lock)
   python3 tools/check_lock.py ;;
 *)
-  sed -n 2,11p "$0"; exit 1 ;;
+  sed -n 2,12p "$0"; exit 1 ;;
 esac

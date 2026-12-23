@@ -1,50 +1,56 @@
 format: drama
-length: 54s
+length: 49s
 ratio: 9:16
-wpm: 195
+wpm: 240
 max_shot: 7
 facts: facts.md
-viewer: débutants qui achètent parce que « ça monte », et qui voient le prix redescendre juste après
-promise: quand tu as raté le départ, tu attends que le prix revienne ; et s'il ne revient pas, ça te coûte 0 $
+viewer: débutants qui ouvrent un trade « au feeling », puis changent d'avis à chaque mouvement du prix
+promise: écris trois prix avant de cliquer (où tu achètes, où tu sors si tu as tort, où tu sors si tu as raison) et tu n'auras plus rien à décider dans la panique
 strategy: but-therefore
 cta: formation, lien en bio (fin fixe de la série)
 
 | # | time | spoken | on screen | visual | sound |
 |---|---|---|---|---|---|
-| 1 | 0:00.0-0:02.9 | SACHA: "Quand tu vois cette bougie, c'est déjà trop tard." | BOUGIE VERTE : J'ACHÈTE ? | panneau : une bougie verte géante pousse et écrase toutes les autres, son pourcentage grimpe avec elle. Sacha la montre, puis gros plan muet sur Nino, bouche ouverte | montée |
-| 2 | 0:02.9-0:06.3 | NINO: "+20 % en une heure ! Tout le monde gagne, sauf moi !" | +20 % | le +20 % se fige, puis trois messages de potes s'empilent (« Ça monte !! », « J'en ai pris ! », « Et toi ?? »). Nino lève la main, vexé d'être le seul | |
-| 3 | 0:06.3-0:09.4 | BERTRAND: "Doucement, petit. On respire, on réfléchit…" | VITE, VITE, VITE… · ACHETER | gros bouton vert « 10 actions à 60 $ » ; le doigt de Nino s'approche et tremble. Gros plan Bertrand, main levée, très sage | |
-| 4 | 0:09.4-0:11.1 | NINO: "Trop tard, j'ai acheté !" | ACHETÉ · 60 $ | le bouton s'enfonce et passe au noir, la tête de Nino se pose tout en haut de la bougie. Gros plan Nino, très fier | clic |
-| 5 | 0:11.1-0:13.5 | SACHA: "Ça, c'est le FOMO : la peur de rater." | FOMO = LA PEUR DE RATER | les quatre lettres tombent une par une ; Sacha à la caméra, Nino regarde ailleurs | |
-| 6 | 0:13.5-0:16.8 | SACHA: "Sauf que ceux qui ont acheté en bas… eux, ils vendent." | ACHETÉ 50 $ → ILS VENDENT | les trois potes et une flèche sur le bas du mouvement ; leur étiquette passe au rouge et le prix tombe avec la tête de Nino | descente |
-| 7 | 0:16.8-0:19.5 | NINO: "−100 $ ? Je vends, je vends tout !" | −100 $ · VENDU 50 $ | impact sur Nino, main levée ; « 10 actions × −10 $ » ; il vend à 50 $, au plus bas | |
-| 8 | 0:19.5-0:23.2 | BERTRAND: "Acheté en haut, vendu en bas. Chapeau, l'artiste !" | ACHETÉ 60 $ · VENDU 50 $ | les deux étiquettes s'allument l'une après l'autre ; Bertrand fait une révérence de théâtre ; puis le prix remonte à 63 $ sans Nino : gros plan muet sur lui | |
-| 9 | 0:23.2-0:27.1 | SACHA: "On rembobine. Le départ, c'était ici : 50 $." | DÉPART 50 $ | tout le graphique se rembobine (◀◀), les élèves rejouent leurs gestes à l'envers ; la ligne de départ se trace | rembobinage |
-| 10 | 0:27.1-0:30.2 | SACHA: "Tu l'as raté ? Tu ne cours pas après. Tu attends." | TROP TARD · « J'attends » | gros plan Sacha, main levée ; la tête de Nino saute vers le haut, retombe, puis attend sur la ligne | |
-| 11 | 0:30.2-0:34.8 | SACHA: "Le prix revient et tient à 50 $ ? Tu entres, stop dessous." | ÇA TIENT · « J'entre » · STOP 48 $ : JE SORS | le prix redescend jusqu'à la ligne et rebondit ; Nino entre, puis la ligne rouge du stop se pose dessous | pop |
-| 12 | 0:34.8-0:36.8 | NINO: "Et si le prix ne revient jamais ?" | « J'attends… » | bougies fantômes en pointillés qui s'envolent sans lui ; gros plan Nino, poing au menton, inquiet | |
-| 13 | 0:36.8-0:40.4 | SACHA: "Alors tu rates un trade. Ça coûte combien ? 0 $." | RATER UN TRADE : ? $ → 0 $ · COURIR APRÈS −100 $ | le « ? $ » devient un 0 $ géant ; en dessous, courir après = −100 $. Sacha, mains à plat | tampon |
-| 14 | 0:40.4-0:42.2 | BERTRAND: "Moi, je ne panique jamais." | DÉPART RATÉ ? J'ATTENDS LE PROCHAIN | la règle s'affiche ; gros plan Bertrand, yeux fermés, très fier | |
-| 15 | 0:42.2-0:45.9 | NINO: "Cravates à −50 %, plus que deux minutes !" | SOLDES FLASH · CRAVATES −50 % · 01:59 | une notification surgit, avec compte à rebours et le même bouton ACHETER | vibration |
-| 16 | 0:45.9-0:47.8 | BERTRAND: "Quoi ? Où ça, où ça ?!" | ACHETÉ ×1 → ×4 | même gros plan qu'au 14, en panique totale ; son doigt martèle le bouton | clic |
-| 17 | 0:47.8-0:53.7 | SACHA: "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !" | MA FORMATION · LIEN EN BIO | carte formation, tap sur « Lien en bio » (fin fixe) | tap |
+| 1 | 0:00.0-0:02.7 | SACHA: "Tu trades au pif ? Voilà la facture." | TRADER AU PIF · PIFOMÈTRE · −80 $ | le pifomètre : un cadran VENDRE / ACHETER, la tête de Bertrand au centre, son nez pointu sert d'aiguille et hésite, puis tourne comme une boussole cassée ; un ticket « FACTURE −80 $ » s'écrase. Sacha se touche le nez ; gros plan muet : Bertrand renifle, yeux fermés | snif snif |
+| 2 | 0:02.7-0:05.2 | BERTRAND: "Moi, j'ai du nez. Ça sent la hausse !" | « JE SENS LE MARCHÉ » · 1 ACHÈTE 100 $ | le nez pointe ACHETER, le prix démarre, un rond vert « 1 » se pose à 100. Bertrand se tapote le nez | clic |
+| 3 | 0:05.2-0:06.5 | NINO: "Attends, ça baisse !" | | la ligne du prix tombe, en rouge. Gros plan Nino, téléphone brandi | |
+| 4 | 0:06.5-0:07.9 | BERTRAND: "Ça sent mauvais. Je vends !" | 2 VEND 97 $ · −30 $ | le nez bascule sur VENDRE, rond rouge « 2 » à 97 ; Bertrand chasse l'odeur de la main | clic |
+| 5 | 0:07.9-0:09.1 | NINO: "Attends, ça remonte !" | | le prix repart sans lui, en pointillés gris. Plan large : Sacha au milieu, ses yeux font du ping-pong | |
+| 6 | 0:09.1-0:10.5 | BERTRAND: "Vite, je rachète !" | 3 ACHÈTE 104 $ | le nez rebascule, rond vert « 3 » tout en haut, à 104 | clic |
+| 7 | 0:10.5-0:11.8 | NINO: "Attends, ça rebaisse !" | | le prix retombe, en rouge | |
+| 8 | 0:11.8-0:12.8 | BERTRAND: "Je revends !" | 4 VEND 99 $ · −80 $ | rond rouge « 4 » à 99, le compteur passe à −80 $ ; Bertrand mains en l'air | clic |
+| 9 | 0:12.8-0:16.2 | SACHA: "Quatre clics, zéro plan : −80 $." | LA FACTURE · ACHAT 100 · VENTE 97 · ACHAT 104 · VENTE 99 · TOTAL −80 $ | un ticket de caisse s'imprime ligne par ligne, une par clic, puis le total. Gros plan Sacha, pince-sans-rire | |
+| 10 | 0:16.2-0:18.8 | SACHA: "Avant de cliquer, tu écris trois lignes." | MON PLAN | une feuille arrive, un stylo écrit le titre ; à droite un bouton « ACHETER » gris, bloqué ; trois lignes vides traversent la feuille et le graphique | |
+| 11 | 0:18.8-0:20.3 | SACHA: "J'achète à 100 $." | Entrée 100 $ | le stylo écrit la première ligne ; elle se trace sur le graphique, à 100 | |
+| 12 | 0:20.3-0:23.6 | SACHA: "Si j'ai tort, je sors à 95." | Stop 95 $ · −50 $ | deuxième ligne, rouge, juste en dessous | |
+| 13 | 0:23.6-0:26.6 | SACHA: "Si j'ai raison, je sors à 110." | Objectif 110 $ · +100 $ | troisième ligne, verte, deux fois plus loin ; le bouton devient vert, et seulement là le doigt clique | clic |
+| 14 | 0:26.6-0:28.0 | NINO: "Attends, ça baisse !" | MÊME MARCHÉ, AVEC UN PLAN | même chute qu'au 3, même gros plan : le prix descend vers le stop, sans le toucher | |
+| 15 | 0:28.0-0:29.1 | SACHA: "C'est prévu." | Stop surligné | le feutre surligne la ligne du stop ; gros plan Sacha, qui ne bouge pas un cil | |
+| 16 | 0:29.1-0:30.8 | NINO: "Attends, ça remonte !" | | même remontée qu'au 5 | |
+| 17 | 0:30.8-0:34.1 | SACHA: "C'est prévu aussi. 110 : je sors." | Objectif coché · +100 $ | le prix replonge, repart et touche 110 pile sur le mot ; l'objectif se coche à la main | ding |
+| 18 | 0:34.1-0:35.2 | NINO: "Et si tu perds ?" | ET SI TU AS TORT ? | un autre chemin, en rouge, descend vers le stop. Gros plan Nino, inquiet | |
+| 19 | 0:35.2-0:37.5 | SACHA: "Moins 50 $. C'est écrit." | −50 $ entouré | le stylo entoure le −50 $ sur la feuille | |
+| 20 | 0:37.5-0:39.8 | SACHA: "Écris d'abord. Clique après." | Écris d'abord. / CLIQUE APRÈS | « Écris d'abord. » s'écrit à la main, « CLIQUE APRÈS » est un bouton que le doigt enfonce | |
+| 21 | 0:39.8-0:41.3 | BERTRAND: "Tiens, ça sent le brûlé…" | PENDANT CE TEMPS… | le pifomètre revient, le nez-aiguille pointe une fumée qui monte. Même cadrage qu'au 1 | snif snif |
+| 22 | 0:41.3-0:43.4 | NINO: "C'est ton compte !" | COMPTE DE BERTRAND −80 $ | la carte de son compte apparaît, en feu ; gros plan muet sur Bertrand | flammes |
+| 23 | 0:43.4-0:48.7 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | nouvelle fin fixe : carte formation, tap sur « Lien en bio », les cases « Tous les détails » et « Gérer ton argent » se cochent sur les mots | tap |
 
 ## Hooks
 
-1. SACHA: "Quand tu vois cette bougie, c'est déjà trop tard." (retenu : parle à la personne qui regarde, l'image dit la même chose sans le son, et ouvre la question « alors je fais quoi ? »)
-2. SACHA: "Nino a eu peur de rater un trade. Ça lui a coûté 100 $." (clair, mais c'est l'accroche des épisodes 3 et 4 : un élève et un chiffre)
-3. NINO: "Tout le monde gagne, sauf moi !" (l'émotion juste, mais sans le sujet ; gardé pour la réplique 2)
+1. SACHA: "Tu trades au pif ? Voilà la facture." (retenu : le sujet en quatre mots, à la personne qui regarde ; l'image dit la même chose sans le son, et « pif » lance la blague du nez qui revient à la fin)
+2. SACHA: "Tu sais quand acheter. Mais tu sors quand ?" (la vraie question du débutant, mais rien à voir à l'écran dans les trois premières secondes ; gardée pour la légende)
+3. SACHA: "Même marché, deux traders. Un seul a écrit trois lignes." (clair, mais dévoile la démonstration des répliques 14 à 19)
 
-Écartées : « Regarde Nino, dans trois secondes il achète trop tard » (première idée venue), « Rater un trade, ça coûte combien ? » (dévoile la fin ; devient la réplique 13), « La plus belle bougie est la plus dangereuse » (slogan).
+Écartées : « Avant de cliquer, réponds à trois questions » (première idée venue), « Trois lignes à écrire avant chaque trade » (liste, sans le problème), « Bertrand a acheté, vendu, racheté, revendu » (encore un élève et un chiffre, comme les épisodes 3 et 4), « Ton nez n'est pas un plan » (slogan), « Moi, le marché, je le sens » (devient la réplique 2), « Quatre clics, 80 $ de perdus » (devient la réplique 9), « Un trade se décide avant le clic » (thèse sans image).
 
 ## Chutes
 
-1. BERTRAND: "Moi, je ne panique jamais." NINO: "Cravates à −50 %, plus que deux minutes !" BERTRAND: "Quoi ? Où ça, où ça ?!" (retenue : celui qui se moquait tombe dans le même piège, et montre que le FOMO existe aussi dans les magasins)
-2. NINO: "J'attends… j'attends… C'est bon, là ?" (drôle, mais c'est le thème de l'épisode 50, la patience)
-3. NINO: "Compris. J'attends la prochaine bougie géante !" (encore un « Compris, je… » comme les épisodes 2 et 3)
+1. BERTRAND: "Tiens, ça sent le brûlé…" NINO: "C'est ton compte !" (retenue : ferme la boucle ouverte par « j'ai du nez », deux répliques, et l'image fait la blague à elle seule)
+2. BERTRAND: "Mon plan : un, j'achète. Deux, yacht." NINO: "Et ton stop ?" (drôle, mais quatre lignes à lire et une blague sans rapport avec le nez)
+3. BERTRAND: "J'ai écrit mon plan !" NINO: "Il y a marqué : « au feeling »." (bonne image, mais refait la feuille qu'on vient de voir)
 
 ## Sources
 
-- Définition du FOMO : abcbourse.com (voir facts.md).
-- +20 %, −100 $ et 0 $ : arithmétique de l'exemple fictif, voir facts.md.
+- Entrée, stop et objectif fixés avant d'ouvrir : cmegroup.com et deriv.com (voir facts.md).
+- −30 $, −50 $, −80 $, +100 $ : arithmétique de l'exemple fictif (10 actions), voir facts.md.
 - Mention à l'écran : « Exemple fictif, pas un conseil en investissement. » + statistique ESMA 2018.

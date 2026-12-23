@@ -1,8 +1,15 @@
-// Fixed end card of the series: "Ma formation · lien en bio". Same look in every episode.
+// Fixed end card of the series: "Rejoins ma formation · lien en bio". Same look in every episode.
 import React from 'react';
+import {W} from '../data/time';
 import {C, E, GEIST, ci, show} from './kit';
 
 export const CTA_PILL = 'MA FORMATION · LIEN EN BIO';
+
+// Each box is ticked on its word of the closing line.
+const BOXES = [
+	['Tous les détails', 'détails'],
+	['Gérer ton argent', 'gérer'],
+] as const;
 
 export const FormationCTA: React.FC<{t: number; start: number; end: number; tapT: number}> = ({t, start, end, tapT}) => {
 	if (t < start - 0.1) return null;
@@ -10,26 +17,42 @@ export const FormationCTA: React.FC<{t: number; start: number; end: number; tapT
 	return (
 		<div style={{position: 'absolute', left: 60, right: 60, top: 940, fontFamily: GEIST, ...show(t, S.s5, S.end)}}>
 						<div style={{background: C.card, borderRadius: 30, padding: '44px 40px', boxShadow: '0 10px 30px rgba(40,30,20,0.10)', textAlign: 'center'}}>
-							<div style={{fontSize: 34, fontWeight: 700, color: C.green, letterSpacing: '0.08em'}}>MA FORMATION</div>
-							<div style={{fontSize: 70, fontWeight: 800, color: C.text, lineHeight: 1.1, marginTop: 10}}>La méthode complète, pas à pas</div>
-							<div style={{display: 'flex', justifyContent: 'center', gap: 14, marginTop: 28}}>
-								{['Stop', 'Risque', 'Discipline'].map((k, i) => (
-									<div
-										key={k}
-										style={{
-											fontSize: 32,
-											fontWeight: 700,
-											color: C.text,
-											background: '#EFEBE3',
-											borderRadius: 999,
-											padding: '10px 26px',
-											opacity: ci(t, S.s5 + 0.25 + i * 0.12, S.s5 + 0.5 + i * 0.12, 0, 1),
-											translate: `0 ${ci(t, S.s5 + 0.25 + i * 0.12, S.s5 + 0.5 + i * 0.12, 14, 0, E.out)}px`,
-										}}
-									>
-										✓ {k}
-									</div>
-								))}
+							<div style={{fontSize: 34, fontWeight: 700, color: C.greenText, letterSpacing: '0.08em'}}>LA MÉTHODE COMPLÈTE</div>
+							<div style={{fontSize: 78, fontWeight: 800, color: C.text, lineHeight: 1.1, marginTop: 10, whiteSpace: 'nowrap', letterSpacing: '-0.02em'}}>Rejoins ma formation</div>
+							<div style={{fontSize: 38, fontWeight: 600, color: C.muted, marginTop: 10}}>Stop · Risque · Discipline</div>
+							<div style={{display: 'flex', justifyContent: 'center', gap: 26, marginTop: 28}}>
+								{BOXES.map(([label, word], i) => {
+									const at = W('cta', word) - 0.05;
+									const k = ci(t, at, at + 0.22, 0, 1, E.back);
+									return (
+										<div
+											key={label}
+											style={{
+												display: 'flex',
+												alignItems: 'center',
+												gap: 14,
+												fontSize: 36,
+												fontWeight: 700,
+												color: C.text,
+												background: '#EFEBE3',
+												borderRadius: 999,
+												padding: '11px 28px 11px 16px',
+												opacity: ci(t, S.s5 + 0.25 + i * 0.12, S.s5 + 0.5 + i * 0.12, 0, 1),
+												translate: `0 ${ci(t, S.s5 + 0.25 + i * 0.12, S.s5 + 0.5 + i * 0.12, 14, 0, E.out)}px`,
+												scale: `${1 + Math.max(0, 1 - Math.abs(t - at - 0.1) / 0.16) * 0.07}`,
+											}}
+										>
+											<svg width={42} height={42} viewBox="0 0 42 42">
+												<circle cx={21} cy={21} r={17.5} fill="#fff" stroke="#B9B1A4" strokeWidth={4} />
+												<g transform={`translate(21,21) scale(${k})`}>
+													<circle r={19.5} fill={C.greenText} />
+													<path d="M-8.5,0.5 L-2.5,6.5 L9,-6" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+												</g>
+											</svg>
+											{label}
+										</div>
+									);
+								})}
 							</div>
 							<div style={{display: 'flex', justifyContent: 'center', marginTop: 36, position: 'relative'}}>
 								<div

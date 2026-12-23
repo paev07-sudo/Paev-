@@ -7,7 +7,7 @@ export type Line = {id: string; who: CastId; text: string; start: number; end: n
 
 export const LINES = tl.lines as Line[];
 export const VOICE_END = tl.duration;
-export const OUTRO = 2.6; // CTA hold after the last word
+export const OUTRO = 1.9; // CTA hold after the last word
 export const DURATION = VOICE_END + OUTRO;
 
 const byId = Object.fromEntries(LINES.map((l) => [l.id, l]));

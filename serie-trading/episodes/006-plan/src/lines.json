@@ -1,0 +1,190 @@
+{
+ "start": 0.15,
+ "voices": {
+  "sacha": {
+   "ref": "ref_sacha.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "nino": {
+   "ref": "ref_nino.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "bertrand": {
+   "ref": "ref_bertrand.wav",
+   "ex": 0.55,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": -1.5
+  }
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "who": "sacha",
+   "text": "Tu trades au pif ? Voilà la facture.",
+   "say": "Tu trèdes au pif ? Voilà la facture.",
+   "pause": 0.5
+  },
+  {
+   "id": "l02",
+   "who": "bertrand",
+   "text": "Moi, j'ai du nez. Ça sent la hausse !",
+   "say": "Moi, j'ai du nez. Ça sent la hausse !",
+   "pause": 0.25
+  },
+  {
+   "id": "l03",
+   "who": "nino",
+   "text": "Attends, ça baisse !",
+   "say": "Attends, ça baisse !",
+   "pause": 0.3
+  },
+  {
+   "id": "l04",
+   "who": "bertrand",
+   "text": "Ça sent mauvais. Je vends !",
+   "say": "Ça sent mauvais. Je vends !",
+   "pause": 0.22
+  },
+  {
+   "id": "l05",
+   "who": "nino",
+   "text": "Attends, ça remonte !",
+   "say": "Attends, ça remonte !",
+   "pause": 0.15
+  },
+  {
+   "id": "l06",
+   "who": "bertrand",
+   "text": "Vite, je rachète !",
+   "say": "Vite, je rachète !",
+   "pause": 0.2
+  },
+  {
+   "id": "l07",
+   "who": "nino",
+   "text": "Attends, ça rebaisse !",
+   "say": "Attends, ça rebaisse !",
+   "pause": 0.12
+  },
+  {
+   "id": "l08",
+   "who": "bertrand",
+   "text": "Je revends !",
+   "say": "Je revends !",
+   "pause": 0.4
+  },
+  {
+   "id": "l09",
+   "who": "sacha",
+   "text": "Quatre clics, zéro plan : −80 $.",
+   "say": "Quatre clics, zéro plan : moins quatre-vingts dollars.",
+   "pause": 0.3
+  },
+  {
+   "id": "l10",
+   "who": "sacha",
+   "text": "Avant de cliquer, tu écris trois lignes.",
+   "say": "Avant de cliquer, tu écris trois lignes.",
+   "pause": 0.3
+  },
+  {
+   "id": "l11",
+   "who": "sacha",
+   "text": "J'achète à 100 $.",
+   "say": "J'achète à cent dollars.",
+   "pause": 0.35
+  },
+  {
+   "id": "l12",
+   "who": "sacha",
+   "text": "Si j'ai tort, je sors à 95.",
+   "say": "Si j'ai tort, je sors à quatre-vingt-quinze.",
+   "pause": 0.35
+  },
+  {
+   "id": "l13",
+   "who": "sacha",
+   "text": "Si j'ai raison, je sors à 110.",
+   "say": "Si j'ai raison, je sors à cent dix.",
+   "pause": 0.6
+  },
+  {
+   "id": "l14",
+   "who": "nino",
+   "text": "Attends, ça baisse !",
+   "say": "Attends, ça baisse !",
+   "pause": 0.3
+  },
+  {
+   "id": "l15",
+   "who": "sacha",
+   "text": "C'est prévu.",
+   "say": "C'est prévu.",
+   "pause": 0.42
+  },
+  {
+   "id": "l16",
+   "who": "nino",
+   "text": "Attends, ça remonte !",
+   "say": "Attends, ça remonte !",
+   "pause": 0.25
+  },
+  {
+   "id": "l17",
+   "who": "sacha",
+   "text": "C'est prévu aussi. 110 : je sors.",
+   "say": "C'est prévu aussi. Cent dix : je sors.",
+   "pause": 0.5
+  },
+  {
+   "id": "l18",
+   "who": "nino",
+   "text": "Et si tu perds ?",
+   "say": "Et si tu perds ?",
+   "pause": 0.2
+  },
+  {
+   "id": "l19",
+   "who": "sacha",
+   "text": "−50 $. C'est écrit.",
+   "say": "Moins cinquante dollars. C'est écrit.",
+   "pause": 0.35
+  },
+  {
+   "id": "l20",
+   "who": "sacha",
+   "text": "Écris d'abord. Clique après.",
+   "say": "Écris d'abord. Clique après.",
+   "pause": 0.6
+  },
+  {
+   "id": "l21",
+   "who": "bertrand",
+   "text": "Tiens, ça sent le brûlé…",
+   "say": "Tiens, ça sent le brûlé.",
+   "pause": 0.25
+  },
+  {
+   "id": "l22",
+   "who": "nino",
+   "text": "C'est ton compte !",
+   "say": "C'est ton compte !",
+   "pause": 1.25
+  },
+  {
+   "id": "cta",
+   "who": "sacha",
+   "text": "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !",
+   "say": "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !",
+   "pause": 0,
+   "fixed": "sound/fixed/cta_sacha_2.wav"
+  }
+ ]
+}

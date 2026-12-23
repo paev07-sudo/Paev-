@@ -16,8 +16,8 @@ export const gaze = (t: number, g: string): Key => ({t, d: 0.01, set: {gaze: g}}
 // ---- the mentor (Sacha) -------------------------------------------------------------
 export const MENTOR_BASE: Pose = {...BASE_POSE, ...EMO.listen, gaze: 'cam'};
 
-// The closing line is always the fixed audio line with id "cta":
-// "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !"
+// The closing line is always the fixed audio line with id "cta" (since episode 006):
+// "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !"
 export const mentorCTA = (): Key[] => {
 	const c = L('cta');
 	return [
@@ -31,6 +31,11 @@ export const mentorCTA = (): Key[] => {
 		gaze(W('cta', 'lien') - 0.2, 'down'),
 		gaze(W('cta', 'bio') + 0.3, 'cam'),
 		set(W('cta', 'bio') + 0.3, {headY: 0, tilt: 3}, 0.3),
+		arms(W('cta', 'détails') - 0.3, 'l', 'desk'),
+		arms(W('cta', 'détails') - 0.15, 'r', 'open'),
+		set(W('cta', 'gérer') - 0.1, {headY: 5, tilt: -2}, 0.16),
+		set(W('cta', 'gérer') + 0.15, {headY: 0}, 0.28),
+		arms(VOICE_END + 0.1, 'r', 'desk'),
 		arms(VOICE_END + 0.3, 'l', 'thumb'),
 		emo(VOICE_END + 0.3, 'proud'),
 	];

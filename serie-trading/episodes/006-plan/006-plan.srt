@@ -1,0 +1,91 @@
+1
+00:00:00,150 --> 00:00:02,187
+Tu trades au pif ? Voilà la facture.
+
+2
+00:00:02,687 --> 00:00:04,900
+Moi, j'ai du nez. Ça sent la hausse !
+
+3
+00:00:05,150 --> 00:00:06,168
+Attends, ça baisse !
+
+4
+00:00:06,468 --> 00:00:07,699
+Ça sent mauvais. Je vends !
+
+5
+00:00:07,919 --> 00:00:08,983
+Attends, ça remonte !
+
+6
+00:00:09,133 --> 00:00:10,326
+Vite, je rachète !
+
+7
+00:00:10,526 --> 00:00:11,680
+Attends, ça rebaisse !
+
+8
+00:00:11,800 --> 00:00:12,434
+Je revends !
+
+9
+00:00:12,834 --> 00:00:15,897
+Quatre clics, zéro plan : −80 $.
+
+10
+00:00:16,197 --> 00:00:18,451
+Avant de cliquer, tu écris trois lignes.
+
+11
+00:00:18,751 --> 00:00:19,953
+J'achète à 100 $.
+
+12
+00:00:20,303 --> 00:00:23,258
+Si j'ai tort, je sors à 95.
+
+13
+00:00:23,608 --> 00:00:26,020
+Si j'ai raison, je sors à 110.
+
+14
+00:00:26,620 --> 00:00:27,702
+Attends, ça baisse !
+
+15
+00:00:28,002 --> 00:00:28,630
+C'est prévu.
+
+16
+00:00:29,050 --> 00:00:30,563
+Attends, ça remonte !
+
+17
+00:00:30,813 --> 00:00:33,638
+C'est prévu aussi. 110 : je sors.
+
+18
+00:00:34,138 --> 00:00:34,953
+Et si tu perds ?
+
+19
+00:00:35,153 --> 00:00:37,125
+−50 $. C'est écrit.
+
+20
+00:00:37,475 --> 00:00:39,161
+Écris d'abord. Clique après.
+
+21
+00:00:39,761 --> 00:00:41,034
+Tiens, ça sent le brûlé…
+
+22
+00:00:41,284 --> 00:00:42,129
+C'est ton compte !
+
+23
+00:00:43,379 --> 00:00:48,718
+Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !

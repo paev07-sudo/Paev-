@@ -1,9 +1,9 @@
 # Programme des épisodes
 
-L'épisode du jour = **numéro = (date du jour − 2026-12-21 en jours) + 3** (épisode 3 le 21/12/2026 ; l'épisode 2 a été fait à la mise en place).
-Après le n° 61, on recommence au n° 2 avec un angle neuf (autre élève, autre exemple chiffré,
-autre marché) et `-v2` dans le dossier. Si le dossier `episodes/NNN-*` d'un numéro existe déjà sur la
-branche de la série, prendre le numéro suivant libre.
+**Deux épisodes par jour** depuis le 24/12/2026 (un le matin, un à midi). Le prochain épisode est toujours
+le **plus petit numéro sans dossier `episodes/NNN-*`** sur la branche de la série ; le thème est la ligne de ce numéro.
+Après le n° 61, les numéros continuent (62, 63…) et les thèmes reprennent au n° 2 avec un angle neuf (autre élève,
+autre exemple chiffré, autre marché) : thème = numéro − 60. Les deux vidéos d'un même jour ne se ressemblent pas.
 
 Chaque ligne : thème · l'erreur que joue l'élève · la règle que Sacha fait retenir.
 
@@ -14,7 +14,7 @@ Chaque ligne : thème · l'erreur que joue l'élève · la règle que Sacha fait
 | 3 | Le levier expliqué simplement | Bertrand prend un levier 1:100 « pour gagner plus vite » | le levier multiplie aussi les pertes ; on calcule la taille, pas le levier (FAIT, 003) |
 | 4 | Calculer sa taille de position | Nino met « 1 lot parce que c'est rond » | taille = risque en $ ÷ distance du stop (FAIT, 004) |
 | 5 | Le FOMO | Nino achète une bougie verte géante | si tu as raté le départ, tu attends le prochain point d'entrée (FAIT, 005) |
-| 6 | Le plan de trading | Bertrand « sent le marché » | écrire entrée, stop, objectif AVANT de cliquer |
+| 6 | Le plan de trading | Bertrand « sent le marché » | écrire entrée, stop, objectif AVANT de cliquer (FAIT, 006) |
 | 7 | Le journal de trading | Nino ne se souvient pas pourquoi il a perdu | noter chaque trade : raison, résultat, émotion |
 | 8 | Le spread et les frais | Bertrand fait 40 trades par jour à +2 $ | les frais mangent les petits gains ; moins de trades, mieux choisis |
 | 9 | Supports et résistances | Nino achète pile sous une résistance | repérer les zones où le prix a déjà rebondi |

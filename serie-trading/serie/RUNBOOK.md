@@ -1,9 +1,9 @@
-# RUNBOOK — produire l'épisode du jour
+# RUNBOOK — produire le prochain épisode
 
-Pour l'agent qui produit l'épisode quotidien. Suivre les étapes dans l'ordre, sans en sauter.
+Pour l'agent qui produit les épisodes : deux par jour, un par déclenchement (5 h 43 et 11 h 43, Paris). Suivre les étapes dans l'ordre, sans en sauter.
 Le résultat : une vidéo MP4 9:16 prête à poster, sa légende, ses sous-titres.
 **La qualité passe avant la vitesse** : refaire une réplique, un plan ou une section autant de fois qu'il le faut.
-Viser une livraison avant 9 h (Paris).
+Viser une livraison avant 9 h pour le premier, avant 15 h pour le second (Paris).
 
 Lis d'abord `serie/BIBLE.md` (règles de la série, mentor verrouillé), puis `serie/modele/` (le code de
 référence : caméra, moments, panneau) et `episodes/005-fomo/src/` (premier épisode complet fait avec ces règles).
@@ -24,7 +24,8 @@ Le rendu utilise Chromium déjà installé (`video/remotion.config.ts`). Les pol
 
 ## 1. Choisir le thème
 
-Numéro du jour : `python3 -c "import datetime;print((datetime.date.today()-datetime.date(2026,12,21)).days+3)"`.
+Numéro : le plus petit sans dossier `episodes/NNN-*` sur la branche, à jour avec le dépôt distant :
+`git fetch -q origin <branche> && for n in $(seq -w 1 999); do ls -d episodes/$n-* >/dev/null 2>&1 || { echo $n; break; }; done`.
 Prendre la ligne de ce numéro dans `serie/themes.md` (thème, erreur jouée, règle). Dossier de sortie :
 `episodes/NNN-<slug-court>/` (NNN sur 3 chiffres).
 
@@ -45,7 +46,7 @@ Lire `.claude/skills/video-script/SKILL.md` et l'appliquer. Écrire :
   `id` (l01, l02…), `who`, `text` (affiché, sous-titres), `say` (pour la voix : chiffres en toutes lettres,
   « trade » s'écrit « trède », « % » s'écrit « pour cent », « $ » « dollars »), `pause` (0.1 à 0.45 s).
   La **dernière** entrée est toujours la ligne `cta` copiée telle quelle de l'épisode précédent
-  (`"fixed": "sound/fixed/cta_sacha.wav"`). Ne jamais la régénérer.
+  (`"fixed": "sound/fixed/cta_sacha_2.wav"`, la phrase demandée par la personne à partir de l’épisode 006). Ne jamais la régénérer.
 - Pour un nouvel élève : fiche `serie/cast/<id>.md` (skill `character-passport`), dessin dans
   `video/src/rig/cast.tsx` (ne pas toucher au bloc SACHA), entrée dans `CAST`, `SEATS`, `ORDER`/`SEED` de
   `Scene.tsx`, voix de référence `sound/refs/ref_<id>.wav` + `voices.<id>` (`ref`, `ex` 0.6, `cfg` 0.5).
@@ -58,6 +59,11 @@ bash tools/produce.sh voices 3          # 3 prises max par réplique, la meilleu
 bash tools/produce.sh timeline          # fichiers de ligne, timings mot à mot, lip-sync -> timeline.json
 bash tools/produce.sh hear              # après `mix` : réécoute sans donner le texte, chaque réplique doit être comprise
 ```
+
+Une réplique de deux mots (« Ça baisse ! ») sort presque toujours mal : en écrire quatre (« Attends, ça baisse ! »).
+Les voix prennent 15 à 20 minutes : les lancer en tâche de fond, à deux processus de 2 threads au plus
+(`OMP_NUM_THREADS=2 MKL_NUM_THREADS=2`, une liste de répliques chacun), et travailler l'image pendant ce temps avec
+`bash tools/produce.sh guess` (temps estimés). Toujours refaire `timeline` avec les vraies voix avant le brouillon.
 
 `timeline` connaît le script : il « entend » même un mot mal articulé. Seuls `hear` et la note `clear` de `voices`
 (0 à 1, écoute sans le texte) disent si un inconnu comprend. « PERDU » : `bash tools/produce.sh voices 8 l07`, puis
@@ -100,7 +106,7 @@ Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pou
   Si le prix raconte l'histoire : `ui/live.tsx` (un seul graphique vivant : `Candles`, `Level`, `Rider` = la tête d'un
   élève posée sur le prix, `Say` = bulle, `Tag`, `BigButton` + `Finger`, `Rewind`, `Big`), exemple dans l'épisode 005.
   L'échelle ne change jamais pendant que des bougies bougent ; un chiffre important reste au moins 1,5 s.
-  Garder `<FormationCTA …/>` (section finale qui commence à `L('cta').start - 0.3`), la dernière pastille
+  Garder `<FormationCTA …/>` (section finale qui commence à `END`, la coupe vers le plan large : la chute garde l'écran jusqu'au bout), la dernière pastille
   `CTA_PILL` et `<Notice />` (la mention légale, lisible et au-dessus du texte TikTok ; elle remplace `<Disclaimer />`).
   **Un visuel nouveau par épisode** (graphique qui se construit, jauge, calculatrice, calendrier, avant/après…) :
   pas une pile de cartes du début à la fin. Une section ne commence jamais avec la carte du haut toute seule.
@@ -144,15 +150,20 @@ seulement l'export et les contrôles, sans recalculer les images.
 `checks.json` : durée 35-55 s, `lufs` entre -15 et -13, `freezes_over_2_5s` = 0, `qa.ok` = true. Regarder `contact.png`.
 Réécouter le fichier livré sans le texte : `bash tools/produce.sh hear episodes/NNN-slug/NNN-slug.mp4` (la compression fait
 ressortir un mot faible que `hear` seul avait laissé passer). « PERDU » : refaire la prise, comme au § 3, puis le rendu.
+« À froid : … » : du jargon que le modèle ne connaît pas (« trades »), compris dès qu'il sait que ça parle de trading ; garder
+la meilleure prise et demander à la personne d'écouter ce mot.
 Juger la vidéo avec le skill `media-judge` (lire son SKILL.md, `--platform tiktok --size 1080x1920`) : **ouvrir la preuve
 de chaque alerte**, puis la corriger ou l'écarter avec une raison écrite. Jamais « comme l'épisode d'avant ».
 Une alerte non vérifiée se dit telle quelle à la livraison. Corriger ce qui est faible, puis refaire le rendu.
+Il met 6 à 8 minutes : le lancer en tâche de fond dès le premier rendu complet, faire le passage à l'œil pendant ce temps,
+puis regrouper toutes les corrections dans un seul dernier rendu.
 
 ## 6. Livrer
 
 - `episodes/NNN-slug/post.md` : légende TikTok (2 lignes max, question ou promesse), 4-6 hashtags
   (#trading #tradingdebutant #bourse #forex …), la mention « Exemple fictif, pas un conseil en
-  investissement. » et le rappel « Ma formation : lien en bio ».
+  investissement. » et le rappel « Ma formation : lien en bio ». Finir par le bloc « Avant de publier » (le recopier de
+  `episodes/006-plan/post.md`) : la personne vend sa formation, TikTok demande de le déclarer.
 - Mettre à jour la ligne du thème dans `serie/themes.md` (ajouter « (FAIT, NNN) »).
 - `git add` du dossier `episodes/NNN-slug` (MP4 compris, ~10 Mo), des fichiers d'épisode et de tout
   nouveau personnage ; commit `Épisode NNN : <thème>` ; push sur la branche de la session.

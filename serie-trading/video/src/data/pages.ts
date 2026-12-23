@@ -1,3 +1,4 @@
+import {SHOTS} from '../episode/camera';
 import {LINES, Word} from './time';
 
 // caption-styles: active word colour captions, "Yellow outline" preset; active word switches 1 frame early.
@@ -5,7 +6,7 @@ import {LINES, Word} from './time';
 // chosen all together (lowest cost): never between a number and its unit, never after a small word
 // ("le", "de", "à"...), no page too short to read.
 export type Page = {words: Word[]; s: number; e: number};
-const MAX_CHARS = 18;
+const MAX_CHARS = 19;
 const SMALL = /^(le|la|les|un|une|des|du|de|d'|à|a|au|aux|en|et|ou|où|ton|ta|tes|mon|ma|mes|son|sa|ses|ce|cet|cette|ces|que|qu'|qui|si|ne|pas|plus|par|pour|sur|sous|dans|avec|sans|je|tu|il|elle|on|nous|vous|ils|elles|c'est|j'ai|est|très|trop|se|te|me|lui|y|mais|donc|car|alors)$/i;
 const UNIT = /^(pips?|lots?|euros?|dollars?|points?|fois|jours?|semaines?|mois|ans?|heures?|minutes?|secondes?|bougies?|trades?|actions?|règles?|erreurs?|étapes?)\b/i;
 const bare = (w: string) => w.replace(/[\s\u00a0\u202f]+[?!:;.…]+$/, '').replace(/[.,…?!:;»]+$/, '');
@@ -20,6 +21,11 @@ export const buildPages = (): Page[] => {
 			if (!prev || /[,.?!:;…]$/.test(prev.w) || w.s - prev.e > 0.4) chunks.push([]);
 			chunks[chunks.length - 1].push(w);
 		});
+		// a first word that flashes by ("Moi,") is read with what follows it
+		for (let i = 0; i + 1 < chunks.length; i++) {
+			const both = [...chunks[i], ...chunks[i + 1]];
+			if (chunks[i + 1][0].s - chunks[i][0].s < 0.35 && both.length <= 4 && both.map((w) => w.w).join(' ').length <= MAX_CHARS) chunks.splice(i, 2, both);
+		}
 		for (const ws of chunks) {
 			const n = ws.length;
 			const best: {cost: number; from: number}[] = [{cost: 0, from: 0}];
@@ -45,6 +51,10 @@ export const buildPages = (): Page[] => {
 			});
 		}
 	}
-	// each page stays until the next one starts (no flicker in short gaps), at most 0.5 s after its last word
-	return pages.map((p, i) => ({...p, e: Math.min(p.e + 0.5, pages[i + 1]?.s ?? p.e + 0.5)}));
+	// each page stays until the next one starts (no flicker in short gaps), at most 0.5 s after its last word, and it
+	// leaves with the shot: once the words are said, a cut to another face must not make that face say them
+	return pages.map((p, i) => {
+		const cut = SHOTS.find((s) => !s.move && s.t >= p.e - 0.02)?.t ?? Infinity;
+		return {...p, e: Math.min(p.e + 0.5, pages[i + 1]?.s ?? Infinity, cut)};
+	});
 };
