@@ -3,8 +3,9 @@
 #   bash tools/produce.sh voices [takes] [ids]   Chatterbox takes for sound/lines.json -> sound/cb/*.wav
 #   bash tools/produce.sh timeline               line files + word timings + lip-sync -> video/src/data/timeline.json
 #   bash tools/produce.sh mix                    SFX (video/src/episode/beats.ts) + room tone, -14 LUFS -> video/public/audio/mix.wav
+#   bash tools/produce.sh hear [file]            listens to the mix without the script: every line must be understood (40 s)
 #   bash tools/produce.sh stills <dir> <t...>    check frames (seconds) as PNG + sheet.png
-#   bash tools/produce.sh draft <dir>            half-size render + sheets at 2 images/s + automatic checks (tools/qa.py)
+#   bash tools/produce.sh draft <dir>            half-size render + sheets at 2 images/s and around every cut + automatic checks (tools/qa.py)
 #   bash tools/produce.sh render <episode_dir>   full render + TikTok export + .srt + checks into <episode_dir> (FRAMES=0-119 for a quick test)
 #   bash tools/produce.sh lock                   verify the locked mentor (look, voice, CTA) is unchanged
 set -euo pipefail
@@ -29,23 +30,28 @@ mix)
   ffmpeg -loglevel error -y -i $A/lim.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$i:measured_TP=$tp:measured_LRA=$lra:measured_thresh=$th:offset=$off:linear=true,aresample=48000" -ac 2 -c:a pcm_s16le $A/mix.wav
   rm -f $A/lim.wav $A/mix_raw.wav
   ffmpeg -hide_banner -i $A/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" ;;
+hear)
+  "$PY" tools/hear.py "$@" 2>/dev/null ;;
 stills)
   mkdir -p "$1"; out="$(cd "$1" && pwd)"; shift
   (cd video && node stills.mjs "$out" "$@" 2>/dev/null | tail -1)
   ffmpeg -loglevel error -y -pattern_type glob -i "$out/t*.png" -vf "scale=270:-1,tile=6x2" -frames:v 1 "$out/sheet.png"
   echo "sheet: $out/sheet.png" ;;
 draft)
-  mkdir -p "$1"; out="$(cd "$1" && pwd)"; rm -f "$out"/sheet_*.png
+  mkdir -p "$1"; out="$(cd "$1" && pwd)"; rm -f "$out"/sheet_*.png "$out"/moments_*.png
   (cd video && npx tsc --noEmit && node cues.mjs && npx remotion render src/index.ts Episode "$out/draft.mp4" --codec h264 --crf 24 --scale 0.5 --concurrency 4 2>&1 | tail -1)
   ffmpeg -loglevel error -y -i "$out/draft.mp4" -vf "fps=2,scale=270:-1,tile=7x2" "$out/sheet_%d.png" &
+  python3 tools/moments.py "$out/draft.mp4" "$out" &
   python3 tools/qa.py "$out/draft.mp4" "$out/qa.json" || true
-  wait; ls "$out"/sheet_*.png ;;
+  wait; ls "$out"/sheet_*.png "$out"/moments_*.png ;;
 render)
   ep="$1"; mkdir -p "$ep"
-  (cd video && npx tsc --noEmit && npx remotion render src/index.ts Episode out/episode.mp4 ${FRAMES:+--frames=$FRAMES} --codec h264 --crf 18 --audio-codec aac --audio-bitrate 192k --concurrency 4 2>&1 | tail -1)
+  # REUSE=1 keeps the last full render (video/out/episode.mp4) and only redoes the export and the checks
+  [ -n "${REUSE:-}" ] || (cd video && npx tsc --noEmit && npx remotion render src/index.ts Episode out/episode.mp4 ${FRAMES:+--frames=$FRAMES} --codec h264 --jpeg-quality 100 --crf 12 --audio-codec aac --audio-bitrate 192k --concurrency 4 2>&1 | tail -1)
   name="$(basename "$ep")"
-  ffmpeg -loglevel error -y -i video/out/episode.mp4 -c:v libx264 -preset slow -crf 20 -profile:v high -pix_fmt yuv420p \
-    -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "$ep/$name.mp4"
+  # Remotion writes full-range BT.601: convert the values, not only the labels, or greens and reds shift
+  ffmpeg -loglevel error -y -i video/out/episode.mp4 -vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p" \
+    -c:v libx264 -preset slow -crf 20 -profile:v high -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "$ep/$name.mp4"
   python3 - "$ep/$name.srt" <<'EOF'
 import json, sys
 tl = json.load(open('video/src/data/timeline.json'))
@@ -74,5 +80,5 @@ EOF
 lock)
   python3 tools/check_lock.py ;;
 *)
-  sed -n 2,10p "$0"; exit 1 ;;
+  sed -n 2,11p "$0"; exit 1 ;;
 esac

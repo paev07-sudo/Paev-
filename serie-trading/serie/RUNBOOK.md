@@ -6,8 +6,8 @@ Le résultat : une vidéo MP4 9:16 prête à poster, sa légende, ses sous-titre
 Viser une livraison avant 9 h (Paris).
 
 Lis d'abord `serie/BIBLE.md` (règles de la série, mentor verrouillé), puis `serie/modele/` (le code de
-référence : caméra, moments, panneau). Les épisodes 001 à 004 ont été faits avant la caméra et la zone sûre :
-s'en inspirer pour les idées, pas pour la mise en page. **Ne jamais refaire ni modifier un ancien épisode.**
+référence : caméra, moments, panneau) et `episodes/005-fomo/src/` (premier épisode complet fait avec ces règles).
+Les épisodes 001 à 004 ont été faits avant la caméra et la zone sûre : s'en inspirer pour les idées, pas pour la mise en page. **Ne jamais refaire ni modifier un ancien épisode.**
 
 Lire le `SKILL.md` de chaque skill cité ci-dessous AVANT son étape, à chaque épisode. À la livraison, ne citer
 que les skills réellement relus.
@@ -53,10 +53,15 @@ Lire `.claude/skills/video-script/SKILL.md` et l'appliquer. Écrire :
 ## 3. Voix (skill : `video-sound`)
 
 ```bash
-rm -f sound/cb/*.wav sound/cb/report.json
+rm -rf sound/cb                        # les prises de l’épisode précédent
 bash tools/produce.sh voices 3          # 3 prises max par réplique, la meilleure gardée (transcription)
 bash tools/produce.sh timeline          # fichiers de ligne, timings mot à mot, lip-sync -> timeline.json
+bash tools/produce.sh hear              # après `mix` : réécoute sans donner le texte, chaque réplique doit être comprise
 ```
+
+`timeline` connaît le script : il « entend » même un mot mal articulé. Seuls `hear` et la note `clear` de `voices`
+(0 à 1, écoute sans le texte) disent si un inconnu comprend. « PERDU » : `bash tools/produce.sh voices 8 l07`, puis
+`timeline`, `mix`, `hear` (toutes les prises restent dans `sound/cb/takes/`). Si 8 prises ne suffisent pas, changer la phrase (mots plus simples, moins de syllabes collées).
 
 Chaque ligne affichée par `timeline` doit être entendue mot pour mot (colonne `heard` ; de petites variantes
 d'orthographe comme « trèdes »/« trades » ou « 4 »/« quatre » sont normales, un mot manquant ou ajouté ne l'est pas). Si une réplique
@@ -69,7 +74,9 @@ Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pou
 
 - `beats.ts` : `B`, les moments de l'épisode ancrés sur les mots (`W('l04', 'mot')`), et `SFX`, 4 à 8 sons
   posés sur ces moments (`{at: B.stamp, fx: 'thud', gain: 0.5}`). Le panneau lit les mêmes `B` : un son ne peut
-  plus être décalé de son image. Le tap de la fin est ajouté tout seul.
+  plus être décalé de son image. Le tap de la fin est ajouté tout seul. Sons : `click`, `pop:<Hz>`, `thud`, `ding`,
+  `down` (perte), `rise` (hausse), `rewind` (retour en arrière), `buzz` (notification). `mix` affiche « À BAISSER » si un
+  son long couvre la voix : baisser son `gain`.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
   - `wide` : tout le monde. Quand le panneau porte l'information (calcul, graphique).
   - `medium` (sur quelqu'un) : celui qui parle et ses gestes. `close` : une chute, un choc, une réaction muette.
@@ -78,14 +85,21 @@ Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pou
   - 10 à 16 plans, chacun de 1 à 7 s, jamais deux fois de suite le même cadrage sur la même personne.
     Au moins 3 gros plans, dont une réaction de quelqu'un qui ne parle pas.
   - La fin (`cta`) est toujours en plan large fixe : le code l'impose.
+  - En `medium` ou `close`, un voisin qui serait coupé par le bord est écarté tout seul du cadre (`scene/camera.ts`).
+    Regarder quand même la première et la dernière image de chaque plan : une main levée peut dépasser.
 - `acting.ts` : `BASES` (Sacha = `MENTOR_BASE`, ne pas changer) et `buildKeys()`. Une action par beat
   (anticiper, agir vite, tenir), rien d'immobile plus de 2,5 s, celui qui écoute réagit aussi.
   Sacha finit TOUJOURS par `...mentorCTA()`, chaque élève par `...sideCTA()`.
   Helpers : `emo`, `arms`, `both`, `set`, `gaze` (`rig/keys.ts`), poses `ARMS`/`EMO` (`rig/Character.tsx`).
   En plan large, grands gestes avec le bras côté Sacha (Nino `r`, Bertrand `l`) : l'autre sort du cadre.
+  Mains levées qui doivent redescendre en plan large : coude à 190 au lieu de -170 (même dessin), elles passent devant la
+  poitrine au lieu de balayer le voisin.
 - `Panel.tsx` : le panneau du bas, par sections calées sur les répliques. Blocs prêts dans `ui/blocks.tsx`
   (`Headline`, `Bar`, `Row`, `Recap`, `Stamp`, `Rule`, `Notice`) et `ui/kit.tsx` (`Card`, `Chart`, `Pill`, `show`,
   `ci`, `fmt`, `money`, `reveal`, `priceAt`). Tout reste dans `SAFE` (x 120 à 960, y 892 à 1480).
+  Si le prix raconte l'histoire : `ui/live.tsx` (un seul graphique vivant : `Candles`, `Level`, `Rider` = la tête d'un
+  élève posée sur le prix, `Say` = bulle, `Tag`, `BigButton` + `Finger`, `Rewind`, `Big`), exemple dans l'épisode 005.
+  L'échelle ne change jamais pendant que des bougies bougent ; un chiffre important reste au moins 1,5 s.
   Garder `<FormationCTA …/>` (section finale qui commence à `L('cta').start - 0.3`), la dernière pastille
   `CTA_PILL` et `<Notice />` (la mention légale, lisible et au-dessus du texte TikTok ; elle remplace `<Disclaimer />`).
   **Un visuel nouveau par épisode** (graphique qui se construit, jauge, calculatrice, calendrier, avant/après…) :
@@ -101,12 +115,14 @@ bash tools/produce.sh draft /tmp/brouillon      # 1 min : vidéo demi-taille, pl
 
 `tools/qa.py` échoue si : panneau vide plus de 1,5 s, contenu sous les boutons ou le texte TikTok, son sans rien
 qui bouge, plan trop court ou trop long, nombre séparé de son unité dans un sous-titre. Corriger jusqu'à `qa ok`.
-Puis ouvrir TOUTES les planches `sheet_*.png` (et les images utiles en grand : `produce.sh stills <dir> <secondes…>`)
-et vérifier ce qu'un script ne voit pas :
+Puis ouvrir TOUTES les planches `sheet_*.png`, et `moments_*.png` (les images autour de chaque coupe et de chaque son :
+main ou visage coupé, deux éléments superposés pendant un changement). En grand : `produce.sh stills <dir> <secondes…>`.
+Vérifier ce qu'un script ne voit pas :
 
 1. sans le son, on comprend l'erreur puis la règle rien qu'avec les images et les sous-titres ;
 2. à chaque instant, l'image montre ce que la voix dit (le mot « pip » arrive avec un pip à l'écran) ;
-3. aucun texte coupé, à la ligne tout seul, ni recouvert par un tampon ou une main ;
+3. aucun texte coupé, à la ligne tout seul, ni recouvert par un tampon ou une main ; rien qui dépasse derrière une carte
+   (un graphique caché doit disparaître complètement, pas rester estompé) ;
 4. pas de main ni de visage coupé de façon gênante par le bord du cadre ;
 5. les personnages regardent la bonne personne et leur émotion colle à la réplique ;
 6. la chute fait sourire : gros plan sur la réaction, tenu au moins 1 s ;
@@ -122,7 +138,12 @@ bash tools/produce.sh lock                          # doit passer
 bash tools/produce.sh render episodes/NNN-slug      # MP4, .srt, contact.png, checks.json, src/
 ```
 
+Lancer le rendu en tâche de fond (3 min) et regarder le reste pendant ce temps. `REUSE=1 bash tools/produce.sh render …` refait
+seulement l'export et les contrôles, sans recalculer les images.
+
 `checks.json` : durée 35-55 s, `lufs` entre -15 et -13, `freezes_over_2_5s` = 0, `qa.ok` = true. Regarder `contact.png`.
+Réécouter le fichier livré sans le texte : `bash tools/produce.sh hear episodes/NNN-slug/NNN-slug.mp4` (la compression fait
+ressortir un mot faible que `hear` seul avait laissé passer). « PERDU » : refaire la prise, comme au § 3, puis le rendu.
 Juger la vidéo avec le skill `media-judge` (lire son SKILL.md, `--platform tiktok --size 1080x1920`) : **ouvrir la preuve
 de chaque alerte**, puis la corriger ou l'écarter avec une raison écrite. Jamais « comme l'épisode d'avant ».
 Une alerte non vérifiée se dit telle quelle à la livraison. Corriger ce qui est faible, puis refaire le rendu.

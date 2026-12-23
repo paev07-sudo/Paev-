@@ -13,7 +13,7 @@ Chaque ligne : thème · l'erreur que joue l'élève · la règle que Sacha fait
 | 2 | Le ratio risque/rendement | Nino vise +20 $ en risquant 100 $ | viser au moins 2 fois ce qu'on risque (1:2) (FAIT, 002) |
 | 3 | Le levier expliqué simplement | Bertrand prend un levier 1:100 « pour gagner plus vite » | le levier multiplie aussi les pertes ; on calcule la taille, pas le levier (FAIT, 003) |
 | 4 | Calculer sa taille de position | Nino met « 1 lot parce que c'est rond » | taille = risque en $ ÷ distance du stop (FAIT, 004) |
-| 5 | Le FOMO | Nino achète une bougie verte géante | si tu as raté le départ, tu attends le prochain point d'entrée |
+| 5 | Le FOMO | Nino achète une bougie verte géante | si tu as raté le départ, tu attends le prochain point d'entrée (FAIT, 005) |
 | 6 | Le plan de trading | Bertrand « sent le marché » | écrire entrée, stop, objectif AVANT de cliquer |
 | 7 | Le journal de trading | Nino ne se souvient pas pourquoi il a perdu | noter chaque trade : raison, résultat, émotion |
 | 8 | Le spread et les frais | Bertrand fait 40 trades par jour à +2 $ | les frais mangent les petits gains ; moins de trades, mieux choisis |

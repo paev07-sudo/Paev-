@@ -5,6 +5,7 @@ script words -> mouth cues (Rhubarb, phonetic recognizer) -> video/src/data/time
 Usage: /opt/serie/venv/bin/python tools/voice.py   (defaults to the tools installed by tools/setup.sh)
 """
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -103,8 +104,97 @@ def glue(text):
     return out
 
 
+_wm = None
+
+
+def whisper():
+    global _wm
+    if _wm is None:
+        _wm = WhisperModel(WM, device='cpu', compute_type='int8')
+    return _wm
+
+
+def analyse(line, f, dur):
+    """Word times and mouth shapes of one line, counted from the start of its file. Kept in sound/tmp/cache: a line
+    whose sound and text have not changed is not analysed twice."""
+    key = hashlib.sha1(open(f, 'rb').read() + repr((line['say'], line['text'], 1)).encode()).hexdigest()
+    kept = os.path.join(tmp, 'cache', key + '.json')
+    if os.path.exists(kept):
+        return json.load(open(kept))
+    # word timings from whisper, mapped onto the words as displayed
+    y16 = subprocess.run(['ffmpeg', '-i', f, '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout
+    a16 = np.frombuffer(y16, dtype=np.float32)
+    said_tokens = [re.sub(r'[^\wÀ-ÿœ\']', '', w) for w in norm_words(line['say'])]
+    heard, heard_tokens = None, None
+    for prompt in (line['say'], None):  # the prompt sometimes triggers a stock hallucination
+        segs, _ = whisper().transcribe(a16, language='fr', word_timestamps=True, initial_prompt=prompt)
+        h = [w for s in segs for w in (s.words or [])]
+        ht = [re.sub(r'[^\wÀ-ÿœ\']', '', w.word.lower()) for w in h]
+        r = difflib.SequenceMatcher(a=said_tokens, b=ht, autojunk=False).ratio()
+        if heard is None or r > best_r:
+            heard, heard_tokens, best_r = h, ht, r
+        if r > 0.8:
+            break
+    sm = difflib.SequenceMatcher(a=said_tokens, b=heard_tokens, autojunk=False)
+    said_times = [None] * len(said_tokens)
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            said_times[blk.a + k] = (heard[blk.b + k].start, heard[blk.b + k].end)
+    # fill gaps by spreading over the neighbours, weighted by word length
+    n = len(said_tokens)
+    i = 0
+    while i < n:
+        if said_times[i] is None:
+            j = i
+            while j < n and said_times[j] is None:
+                j += 1
+            a = said_times[i - 1][1] if i > 0 else 0.0
+            b = said_times[j][0] if j < n else dur
+            lens = [max(1, len(said_tokens[k])) for k in range(i, j)]
+            tot = sum(lens)
+            acc = a
+            for k in range(i, j):
+                d = (b - a) * lens[k - i] / tot
+                said_times[k] = (acc, acc + d)
+                acc += d
+            i = j
+        else:
+            i += 1
+    # map spoken tokens to displayed words: matched words keep their time, each run of
+    # unmatched displayed words ("1 %") takes the time of the unmatched spoken run ("un pour cent")
+    shown = glue(line['text'])
+    shown_n = [re.sub(r'[^\wÀ-ÿœ\']', '', w.lower()) for w in shown]
+    sm2 = difflib.SequenceMatcher(a=shown_n, b=said_tokens, autojunk=False)
+    shown_span = [None] * len(shown)
+    prev_a, prev_b = 0, 0
+    for blk in sm2.get_matching_blocks():
+        ga, gb = range(prev_a, blk.a), range(prev_b, blk.b)
+        if len(ga):
+            a0 = said_times[gb[0]][0] if len(gb) else (said_times[prev_b - 1][1] if prev_b else 0.0)
+            b0 = said_times[gb[-1]][1] if len(gb) else a0
+            step = (b0 - a0) / len(ga)
+            for q, k in enumerate(ga):
+                shown_span[k] = (a0 + q * step, a0 + (q + 1) * step)
+        for k in range(blk.size):
+            shown_span[blk.a + k] = said_times[blk.b + k]
+        prev_a, prev_b = blk.a + blk.size, blk.b + blk.size
+    # mouth cues
+    cues_json = os.path.join(tmp, line['id'] + '_mouth.json')
+    dlg = os.path.join(tmp, line['id'] + '.txt')
+    open(dlg, 'w').write(line['say'])
+    run([RHUBARB, '-r', 'phonetic', '-f', 'json', '--extendedShapes', 'GHX', '-d', dlg, '-o', cues_json, f])
+    cues = json.load(open(cues_json))['mouthCues']
+    found = {
+        'words': [{'w': shown[k], 's': float(shown_span[k][0]), 'e': float(shown_span[k][1])} for k in range(len(shown))],
+        'mouth': cues,
+        'heard': ' '.join(w.word.strip() for w in heard),
+    }
+    os.makedirs(os.path.dirname(kept), exist_ok=True)
+    json.dump(found, open(kept, 'w'), ensure_ascii=False)
+    return found
+
+
 def main():
-    wm = WhisperModel(WM, device='cpu', compute_type='int8')
     t = cfg['start']
     timeline = []
     track = []
@@ -114,76 +204,13 @@ def main():
         f = synth(line)
         y, sr = sf.read(f, dtype='float32')
         dur = len(y) / SR
-        # word timings from whisper, mapped onto the words as displayed
-        y16 = subprocess.run(['ffmpeg', '-i', f, '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout
-        a16 = np.frombuffer(y16, dtype=np.float32)
-        said_tokens = [re.sub(r'[^\wÀ-ÿœ\']', '', w) for w in norm_words(line['say'])]
-        heard, heard_tokens = None, None
-        for prompt in (line['say'], None):  # the prompt sometimes triggers a stock hallucination
-            segs, _ = wm.transcribe(a16, language='fr', word_timestamps=True, initial_prompt=prompt)
-            h = [w for s in segs for w in (s.words or [])]
-            ht = [re.sub(r'[^\wÀ-ÿœ\']', '', w.word.lower()) for w in h]
-            r = difflib.SequenceMatcher(a=said_tokens, b=ht, autojunk=False).ratio()
-            if heard is None or r > best_r:
-                heard, heard_tokens, best_r = h, ht, r
-            if r > 0.8:
-                break
-        sm = difflib.SequenceMatcher(a=said_tokens, b=heard_tokens, autojunk=False)
-        said_times = [None] * len(said_tokens)
-        for blk in sm.get_matching_blocks():
-            for k in range(blk.size):
-                said_times[blk.a + k] = (heard[blk.b + k].start, heard[blk.b + k].end)
-        # fill gaps by spreading over the neighbours, weighted by word length
-        n = len(said_tokens)
-        i = 0
-        while i < n:
-            if said_times[i] is None:
-                j = i
-                while j < n and said_times[j] is None:
-                    j += 1
-                a = said_times[i - 1][1] if i > 0 else 0.0
-                b = said_times[j][0] if j < n else dur
-                lens = [max(1, len(said_tokens[k])) for k in range(i, j)]
-                tot = sum(lens)
-                acc = a
-                for k in range(i, j):
-                    d = (b - a) * lens[k - i] / tot
-                    said_times[k] = (acc, acc + d)
-                    acc += d
-                i = j
-            else:
-                i += 1
-        # map spoken tokens to displayed words: matched words keep their time, each run of
-        # unmatched displayed words ("1 %") takes the time of the unmatched spoken run ("un pour cent")
-        shown = glue(line['text'])
-        shown_n = [re.sub(r'[^\wÀ-ÿœ\']', '', w.lower()) for w in shown]
-        sm2 = difflib.SequenceMatcher(a=shown_n, b=said_tokens, autojunk=False)
-        shown_span = [None] * len(shown)
-        prev_a, prev_b = 0, 0
-        for blk in sm2.get_matching_blocks():
-            ga, gb = range(prev_a, blk.a), range(prev_b, blk.b)
-            if len(ga):
-                a0 = said_times[gb[0]][0] if len(gb) else (said_times[prev_b - 1][1] if prev_b else 0.0)
-                b0 = said_times[gb[-1]][1] if len(gb) else a0
-                step = (b0 - a0) / len(ga)
-                for q, k in enumerate(ga):
-                    shown_span[k] = (a0 + q * step, a0 + (q + 1) * step)
-            for k in range(blk.size):
-                shown_span[blk.a + k] = said_times[blk.b + k]
-            prev_a, prev_b = blk.a + blk.size, blk.b + blk.size
-        shown_times = [{'w': shown[k], 's': round(t + shown_span[k][0], 3), 'e': round(t + shown_span[k][1], 3)} for k in range(len(shown))]
-        # mouth cues
-        cues_json = os.path.join(tmp, line['id'] + '_mouth.json')
-        dlg = os.path.join(tmp, line['id'] + '.txt')
-        open(dlg, 'w').write(line['say'])
-        run([RHUBARB, '-r', 'phonetic', '-f', 'json', '--extendedShapes', 'GHX', '-d', dlg, '-o', cues_json, f])
-        cues = json.load(open(cues_json))['mouthCues']
+        found = analyse(line, f, dur)
         timeline.append({
             'id': line['id'], 'who': line['who'], 'text': line['text'],
             'start': round(t, 3), 'end': round(t + dur, 3),
-            'words': shown_times,
-            'mouth': [{'s': round(t + c['start'], 3), 'e': round(t + c['end'], 3), 'v': c['value']} for c in cues],
-            'heard': ' '.join(w.word.strip() for w in heard),
+            'words': [{'w': w['w'], 's': round(t + w['s'], 3), 'e': round(t + w['e'], 3)} for w in found['words']],
+            'mouth': [{'s': round(t + c['start'], 3), 'e': round(t + c['end'], 3), 'v': c['value']} for c in found['mouth']],
+            'heard': found['heard'],
         })
         print(f"{line['id']} {line['who']:9s} {dur:5.2f}s  heard: {timeline[-1]['heard']}", flush=True)
         track.append(y)

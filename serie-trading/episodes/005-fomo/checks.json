@@ -1,0 +1,13 @@
+{
+ "duration": 53.74,
+ "lufs": -14.2,
+ "freezes_over_2_5s": 0,
+ "qa": {
+  "ok": true,
+  "fails": [],
+  "warnings": [],
+  "shots": 18,
+  "sounds": 8,
+  "panel_fill_median": 0.284
+ }
+}

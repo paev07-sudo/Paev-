@@ -46,10 +46,34 @@ def down():  # descending blip when the loss lands
     f = 520 * np.exp(-t / 0.18)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.003, 0.09) * 0.6
 
+def rise():  # a price that shoots up: quick upward glide, airy so the voice stays on top
+    n = int(0.75 * SR); t = np.arange(n) / SR
+    f = 620 * (2.6 ** (t / 0.75))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    a = np.minimum(1, t / 0.05) * np.minimum(1, (0.75 - t) / 0.18)
+    return (np.sin(ph) + 0.25 * np.sin(2 * ph)) * a * 0.7
+
+def rewind():  # tape going backwards: fast chirps, higher and higher, then the stop click
+    n = int(0.95 * SR); t = np.arange(n) / SR
+    chirp = (t * 17) % 1.0
+    f = (900 + 700 * t) * (1.5 - 0.7 * chirp)
+    a = np.minimum(1, t / 0.04) * np.minimum(1, (0.95 - t) / 0.05) * (0.35 + 0.65 * np.sin(np.pi * chirp))
+    y = (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.7 + 0.18 * rng.standard_normal(n)) * a
+    k = click(); y[-len(k):] += k * 0.9
+    return y
+
+def buzz():  # phone vibrating on a desk: two short bursts
+    n = int(0.52 * SR); t = np.arange(n) / SR
+    gate = ((t < 0.2) | ((t > 0.27) & (t < 0.5))).astype(float)
+    gate = np.convolve(gate, np.ones(240) / 240, 'same')
+    body = np.sign(np.sin(2 * np.pi * 165 * t)) * 0.4 + np.sin(2 * np.pi * 330 * t) * 0.35
+    rattle = rng.standard_normal(n) * (np.sin(2 * np.pi * 165 * t) > 0.6) * 0.25
+    return (body + rattle) * gate
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down. 3-6 accents per episode on visible events, plus the CTA tap (always).
-FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop}
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz. 3-8 accents per episode on visible events, plus the CTA tap (always).
+FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []
@@ -75,6 +99,14 @@ with wave.open(f'{vd}/public/audio/voice.wav') as w:
 assert sr == SR and sw == 2, (sr, sw)
 if ch > 1: v = v.reshape(-1, ch).mean(1)
 voice = np.zeros(n); voice[: min(n, len(v))] = v[:n]
+
+# a sound that lasts while someone speaks must stay well under the voice (8 dB at least)
+level = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-7)
+for t0, fn, g in events:
+    s = fn() * g; a = int(t0 * SR); v = voice[a:a + len(s)]
+    gap = level(v) - level(s)
+    if len(s) > 0.4 * SR and level(v) > -35 and gap < 8:
+        print(f'À BAISSER  {fn.__name__} à {t0:.2f} s : seulement {gap:.0f} dB sous la voix (8 au moins)')
 
 mix = voice + fx + tone
 mix /= max(1, np.abs(mix).max() / 0.9)

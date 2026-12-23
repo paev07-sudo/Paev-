@@ -60,6 +60,7 @@ export const Scene: React.FC = () => {
 	});
 
 	const v = viewAt(SHOTS, t);
+	const push = (id: CastId) => (id === 'sacha' ? 0 : v.push[id]);
 
 	return (
 		<svg viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} width={1080} height={820} style={{position: 'absolute', left: 0, top: 0}}>
@@ -72,7 +73,7 @@ export const Scene: React.FC = () => {
 			{posed.map((c) => {
 				const s = SEATS[c.id];
 				return (
-					<g key={c.id + 'b'} transform={`translate(${s.x},${s.y}) scale(${s.s})`}>
+					<g key={c.id + 'b'} transform={`translate(${s.x + push(c.id)},${s.y}) scale(${s.s})`}>
 						<Character spec={CAST[c.id]} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="body" />
 					</g>
 				);
@@ -83,7 +84,7 @@ export const Scene: React.FC = () => {
 				{posed.map((c) => {
 					const s = SEATS[c.id];
 					return (
-						<g key={c.id + 'a'} transform={`translate(${s.x},${s.y}) scale(${s.s})`}>
+						<g key={c.id + 'a'} transform={`translate(${s.x + push(c.id)},${s.y}) scale(${s.s})`}>
 							<Character spec={CAST[c.id]} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="arms" />
 						</g>
 					);

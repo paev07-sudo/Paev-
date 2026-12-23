@@ -1,6 +1,6 @@
 """Expressive voices with Chatterbox Multilingual (MIT, local CPU): every line is cloned from a
 per-character reference clip, rendered in several takes, transcribed with faster-whisper and the
-best take is kept (fewest wrong words, then natural pace). Trailing babble (a known failure of
+best take is kept (fewest wrong words, clearest without knowing the script, then natural pace). Trailing babble (a known failure of
 the model) is cut after the last scripted word.
 
 Usage: HF_HUB_DISABLE_XET=1 /opt/serie/venv/bin/python tools/cb_voice.py [takes=3] [ids,...]
@@ -8,7 +8,7 @@ Voice refs: sound/refs/ref_<who>.wav (LOCKED for sacha). Lines with "fixed" are 
 Reads sound/lines.json (voices.<who>.ref, .ex, .cfg ; lines[].ex overrides), writes sound/cb/<id>.wav
 and sound/cb/report.json. tools/voice.py then uses these files instead of Piper.
 """
-import difflib, json, os, re, sys, unicodedata, zlib
+import difflib, json, os, sys, zlib
 import numpy as np
 import torch
 
@@ -18,6 +18,8 @@ import torchaudio as ta  # noqa: E402
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS  # noqa: E402
 from faster_whisper import WhisperModel  # noqa: E402
 
+from words import match, sound, toks  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFS = os.path.join(ROOT, 'sound', 'refs')
 WM = os.path.join(os.environ.get('SERIE_TOOLS', '/opt/serie'), 'fw-small')
@@ -25,19 +27,26 @@ TAKES = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 ONLY = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None
 cfg = json.load(open(os.path.join(ROOT, 'sound', 'lines.json')))
 out = os.path.join(ROOT, 'sound', 'cb')
-os.makedirs(out, exist_ok=True)
+os.makedirs(os.path.join(out, 'takes'), exist_ok=True)  # every take is kept there, to choose another one without recording again
 rep_path = os.path.join(out, 'report.json')
 report = json.load(open(rep_path)) if os.path.exists(rep_path) else {}
 
-SAME = {'trèd': 'trade', 'trède': 'trade', 'trèdes': 'trade', 'trade': 'trade', 'trades': 'trade'}
 
-
-def toks(s):
-    s = unicodedata.normalize('NFC', s.lower().replace('’', "'"))
-    return [SAME.get(w, w) for w in re.findall(r"[a-zà-ÿœ0-9]+", s)]
+def cold_listen(y16, say):
+    """The take heard by someone who has NOT read the script. With the script as a hint (below, for the timings), the
+    transcription repairs mumbled words and calls every take perfect."""
+    segs, _ = wm.transcribe(y16, language='fr')
+    text = ' '.join(s.text.strip() for s in segs)
+    return match(say, text)[0], text
 
 
 model = ChatterboxMultilingualTTS.from_pretrained(device=torch.device('cpu'))
+
+# On very short lines the model sometimes never stops and babbles for 40 s (minutes of computing, cut afterwards).
+# The budget below is about twice the length of the line: a normal take ends long before and is not changed.
+budget = 1000
+_inference = model.t3.inference
+model.t3.inference = lambda *a, **k: _inference(*a, **{**k, 'max_new_tokens': min(k.get('max_new_tokens') or 1000, budget)})
 wm = WhisperModel(WM, device='cpu', compute_type='int8')
 
 for line in cfg['lines']:
@@ -47,7 +56,8 @@ for line in cfg['lines']:
     ref = os.path.join(REFS, v['ref'])
     ex = line.get('ex', v.get('ex', 0.6))
     cw = line.get('cfg', v.get('cfg', 0.5))
-    want = toks(line['say'])
+    want = [sound(w) for w in toks(line['say'])]
+    budget = int(25 * (len(want) / 2 + 3))  # 25 speech tokens per second
     best = None
     for k in range(TAKES):
         torch.manual_seed(1000 + k * 17 + zlib.crc32(line['id'].encode()) % 997)
@@ -59,24 +69,28 @@ for line in cfg['lines']:
         heard = []
         for w, s, e in words:
             for t in toks(w):
-                heard.append((t, s, e))
+                heard.append((sound(t), s, e))
         sm = difflib.SequenceMatcher(None, want, [h[0] for h in heard], autojunk=False)
         hit = sum(b.size for b in sm.get_matching_blocks())
         # end of the last scripted word that was heard; everything after it is babble
         last = max((b.b + b.size - 1 for b in sm.get_matching_blocks() if b.size), default=len(heard) - 1)
         end = heard[last][2] + 0.15 if heard else len(y) / model.sr
-        extra = len(heard) - 1 - last if heard else 0
+        tail = len(heard) - 1 - last if heard else 0  # said after the script: cut off below
+        extra = len(heard) - hit - tail  # said before or inside it: stays in the take, so it must not be there
         miss = len(want) - hit
         dur = min(end, len(y) / model.sr)
         wps = len(want) / max(dur, 0.3)
-        score = miss * 3 + max(0, extra) * 0.5 + abs(wps - 3.4) * 0.4
-        text = ' '.join(h[0] for h in heard)
-        print(f"{line['id']} take{k} miss={miss} extra={extra} dur={dur:.2f} wps={wps:.2f} score={score:.2f} | {text}", flush=True)
+        score = miss * 3 + extra * 1.5 + tail * 0.5 + abs(wps - 3.4) * 0.4
+        clear, cold = cold_listen(y16[: int((dur + 0.05) * 16000)], line['say'])
+        score += (1 - clear) * 8
+        print(f"{line['id']} take{k} miss={miss} extra={extra} tail={tail} dur={dur:.2f} wps={wps:.2f} clear={clear:.2f} score={score:.2f} | {cold}", flush=True)
+        ta.save(os.path.join(out, 'takes', f"{line['id']}_{k}.wav"), torch.from_numpy(y[: int(dur * model.sr)]).unsqueeze(0), model.sr)
         if best is None or score < best[0]:
-            best = (score, y[: int(dur * model.sr)], dict(take=k, miss=miss, extra=extra, dur=round(dur, 2), heard=text))
-        if miss == 0 and extra == 0 and 2.6 < wps < 4.4:
+            best = (score, y[: int(dur * model.sr)], dict(take=k, miss=miss, extra=extra, tail=tail, dur=round(dur, 2), clear=round(clear, 2), heard=cold))
+        if miss == 0 and extra == 0 and tail == 0 and clear > 0.97 and 2.6 < wps < 4.4:
             break
     ta.save(os.path.join(out, line['id'] + '.wav'), torch.from_numpy(best[1]).unsqueeze(0), model.sr)
+    if os.path.exists(rep_path): report = json.load(open(rep_path))  # another run may have finished other lines
     report[line['id']] = best[2]
     json.dump(report, open(rep_path, 'w'), ensure_ascii=False, indent=1)
 print('done')

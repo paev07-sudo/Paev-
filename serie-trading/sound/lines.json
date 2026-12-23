@@ -27,100 +27,114 @@
   {
    "id": "l01",
    "who": "sacha",
-   "text": "Nino vient de risquer 10 % de son compte. Sans le savoir.",
-   "say": "Nino vient de risquer dix pour cent de son compte. Sans le savoir.",
-   "pause": 0.3
+   "text": "Quand tu vois cette bougie, c'est déjà trop tard.",
+   "say": "Quand tu vois cette bougie, c'est déjà trop tard.",
+   "pause": 0.2
   },
   {
    "id": "l02",
    "who": "nino",
-   "text": "J'ai mis un lot. C'est rond, c'est propre !",
-   "say": "J'ai mis un lot. C'est rond, c'est propre !",
-   "pause": 0.25
+   "text": "+20 % en une heure ! Tout le monde gagne, sauf moi !",
+   "say": "Plus vingt pour cent en une heure ! Tout le monde gagne, sauf moi !",
+   "pause": 0.2
   },
   {
    "id": "l03",
    "who": "bertrand",
-   "text": "Un lot, c'est combien en dollars, au juste ?",
-   "say": "Un lot, c'est combien en dollars, au juste ?",
-   "pause": 0.25
+   "text": "Doucement, petit. On respire, on réfléchit…",
+   "say": "Doucement, petit. On respire, on réfléchit…",
+   "pause": 0.05
   },
   {
    "id": "l04",
    "who": "nino",
-   "text": "Ben… un lot, c'est un lot, non ?",
-   "say": "Ben… un lot, c'est un lot, non ?",
+   "text": "Trop tard, j'ai acheté !",
+   "say": "Trop tard, j'ai acheté !",
    "pause": 0.3
   },
   {
    "id": "l05",
    "who": "sacha",
-   "text": "Sur l'euro-dollar, un lot, c'est 10 $ par pip.",
-   "say": "Sur l'euro dollar, un lot, c'est dix dollars par pip.",
+   "text": "Ça, c'est le FOMO : la peur de rater.",
+   "say": "Ça, c'est le fomo : la peur de rater.",
    "pause": 0.25
   },
   {
    "id": "l06",
    "who": "sacha",
-   "text": "Ton stop est à 20 pips. Ça fait 200 $ de risque.",
-   "say": "Ton stop est à vingt pips. Ça fait deux cents dollars de risque.",
+   "text": "Sauf que ceux qui ont acheté en bas… eux, ils vendent.",
+   "say": "Sauf que ceux qui ont acheté en bas… eux, ils vendent.",
    "pause": 0.25
   },
   {
    "id": "l07",
    "who": "nino",
-   "text": "200 ? Mais j'ai que 2 000 $ !",
-   "say": "Deux cents ? Mais j'ai que deux mille dollars !",
-   "pause": 0.35
+   "text": "−100 $ ? Je vends, je vends tout !",
+   "say": "Moins cent dollars ? Je vends, je vends tout !",
+   "pause": 0.25
   },
   {
    "id": "l08",
-   "who": "sacha",
-   "text": "La règle : tu risques 1 %. 20 $.",
-   "say": "La règle : tu risques un pour cent. Vingt dollars.",
-   "pause": 0.25
+   "who": "bertrand",
+   "text": "Acheté en haut, vendu en bas. Chapeau, l'artiste !",
+   "say": "Acheté en haut, vendu en bas. Chapeau, l'artiste !",
+   "pause": 0.65
   },
   {
    "id": "l09",
    "who": "sacha",
-   "text": "20 $ divisé par 20 pips à 10 $ : 0,1 lot.",
-   "say": "Vingt dollars, divisé par vingt pips à dix dollars : zéro virgule un lot.",
-   "pause": 0.3
+   "text": "On rembobine. Le départ, c'était ici : 50 $.",
+   "say": "On rembobine. Le départ, c'était ici : cinquante dollars.",
+   "pause": 0.25
   },
   {
    "id": "l10",
-   "who": "bertrand",
-   "text": "Et si le stop est plus loin ?",
-   "say": "Et si le stop est plus loin ?",
+   "who": "sacha",
+   "text": "Tu l'as raté ? Tu ne cours pas après. Tu attends.",
+   "say": "Tu l'as raté ? Tu ne cours pas après. Tu attends.",
    "pause": 0.25
   },
   {
    "id": "l11",
    "who": "sacha",
-   "text": "40 pips ? Alors 0,05 lot. Le risque reste 20 $.",
-   "say": "Quarante pips ? Alors zéro virgule zéro cinq lot. Le risque reste vingt dollars.",
+   "text": "Le prix revient et tient à 50 $ ? Tu entres, stop dessous.",
+   "say": "Le prix revient et tient à cinquante dollars ? Tu entres, stop dessous.",
    "pause": 0.25
   },
   {
    "id": "l12",
-   "who": "sacha",
-   "text": "La taille change. Le risque, jamais.",
-   "say": "La taille change. Le risque, jamais.",
-   "pause": 0.3
+   "who": "nino",
+   "text": "Et si le prix ne revient jamais ?",
+   "say": "Et si le prix ne revient jamais ?",
+   "pause": 0.25
   },
   {
    "id": "l13",
-   "who": "bertrand",
-   "text": "Donc la taille, on ne la choisit pas : on la calcule.",
-   "say": "Donc la taille, on ne la choisit pas : on la calcule.",
-   "pause": 0.3
+   "who": "sacha",
+   "text": "Alors tu rates un trade. Ça coûte combien ? 0 $.",
+   "say": "Alors tu rates un trède. Ça coûte combien ? Zéro dollar.",
+   "pause": 0.4
   },
   {
    "id": "l14",
+   "who": "bertrand",
+   "text": "Moi, je ne panique jamais.",
+   "say": "Moi, je ne panique jamais.",
+   "pause": 0.25
+  },
+  {
+   "id": "l15",
    "who": "nino",
-   "text": "Parfait. 0,1 lot… c'est rond aussi, non ?",
-   "say": "Parfait. Zéro virgule un lot… c'est rond aussi, non ?",
-   "pause": 0.45
+   "text": "Cravates à −50 %, plus que deux minutes !",
+   "say": "Cravates à moins cinquante pour cent, plus que deux minutes !",
+   "pause": 0.12
+  },
+  {
+   "id": "l16",
+   "who": "bertrand",
+   "text": "Quoi ? Où ça, où ça ?!",
+   "say": "Quoi ? Où ça, où ça ?!",
+   "pause": 0.6
   },
   {
    "id": "cta",

@@ -1,0 +1,148 @@
+{
+ "start": 0.15,
+ "voices": {
+  "sacha": {
+   "ref": "ref_sacha.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "nino": {
+   "ref": "ref_nino.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "bertrand": {
+   "ref": "ref_bertrand.wav",
+   "ex": 0.55,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": -1.5
+  }
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "who": "sacha",
+   "text": "Quand tu vois cette bougie, c'est déjà trop tard.",
+   "say": "Quand tu vois cette bougie, c'est déjà trop tard.",
+   "pause": 0.2
+  },
+  {
+   "id": "l02",
+   "who": "nino",
+   "text": "+20 % en une heure ! Tout le monde gagne, sauf moi !",
+   "say": "Plus vingt pour cent en une heure ! Tout le monde gagne, sauf moi !",
+   "pause": 0.2
+  },
+  {
+   "id": "l03",
+   "who": "bertrand",
+   "text": "Doucement, petit. On respire, on réfléchit…",
+   "say": "Doucement, petit. On respire, on réfléchit…",
+   "pause": 0.05
+  },
+  {
+   "id": "l04",
+   "who": "nino",
+   "text": "Trop tard, j'ai acheté !",
+   "say": "Trop tard, j'ai acheté !",
+   "pause": 0.3
+  },
+  {
+   "id": "l05",
+   "who": "sacha",
+   "text": "Ça, c'est le FOMO : la peur de rater.",
+   "say": "Ça, c'est le fomo : la peur de rater.",
+   "pause": 0.25
+  },
+  {
+   "id": "l06",
+   "who": "sacha",
+   "text": "Sauf que ceux qui ont acheté en bas… eux, ils vendent.",
+   "say": "Sauf que ceux qui ont acheté en bas… eux, ils vendent.",
+   "pause": 0.25
+  },
+  {
+   "id": "l07",
+   "who": "nino",
+   "text": "−100 $ ? Je vends, je vends tout !",
+   "say": "Moins cent dollars ? Je vends, je vends tout !",
+   "pause": 0.25
+  },
+  {
+   "id": "l08",
+   "who": "bertrand",
+   "text": "Acheté en haut, vendu en bas. Chapeau, l'artiste !",
+   "say": "Acheté en haut, vendu en bas. Chapeau, l'artiste !",
+   "pause": 0.65
+  },
+  {
+   "id": "l09",
+   "who": "sacha",
+   "text": "On rembobine. Le départ, c'était ici : 50 $.",
+   "say": "On rembobine. Le départ, c'était ici : cinquante dollars.",
+   "pause": 0.25
+  },
+  {
+   "id": "l10",
+   "who": "sacha",
+   "text": "Tu l'as raté ? Tu ne cours pas après. Tu attends.",
+   "say": "Tu l'as raté ? Tu ne cours pas après. Tu attends.",
+   "pause": 0.25
+  },
+  {
+   "id": "l11",
+   "who": "sacha",
+   "text": "Le prix revient et tient à 50 $ ? Tu entres, stop dessous.",
+   "say": "Le prix revient et tient à cinquante dollars ? Tu entres, stop dessous.",
+   "pause": 0.25
+  },
+  {
+   "id": "l12",
+   "who": "nino",
+   "text": "Et si le prix ne revient jamais ?",
+   "say": "Et si le prix ne revient jamais ?",
+   "pause": 0.25
+  },
+  {
+   "id": "l13",
+   "who": "sacha",
+   "text": "Alors tu rates un trade. Ça coûte combien ? 0 $.",
+   "say": "Alors tu rates un trède. Ça coûte combien ? Zéro dollar.",
+   "pause": 0.4
+  },
+  {
+   "id": "l14",
+   "who": "bertrand",
+   "text": "Moi, je ne panique jamais.",
+   "say": "Moi, je ne panique jamais.",
+   "pause": 0.25
+  },
+  {
+   "id": "l15",
+   "who": "nino",
+   "text": "Cravates à −50 %, plus que deux minutes !",
+   "say": "Cravates à moins cinquante pour cent, plus que deux minutes !",
+   "pause": 0.12
+  },
+  {
+   "id": "l16",
+   "who": "bertrand",
+   "text": "Quoi ? Où ça, où ça ?!",
+   "say": "Quoi ? Où ça, où ça ?!",
+   "pause": 0.6
+  },
+  {
+   "id": "cta",
+   "who": "sacha",
+   "text": "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !",
+   "say": "Tu veux la méthode complète ? Ma formation, c'est le lien en bio !",
+   "pause": 0,
+   "fixed": "sound/fixed/cta_sacha.wav"
+  }
+ ]
+}
