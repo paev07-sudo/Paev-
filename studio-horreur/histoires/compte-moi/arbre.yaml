@@ -1,0 +1,924 @@
+# COMPTE-MOI : arbre narratif complet. 7 épisodes à choix, 8 fins.
+#
+# Chaque nœud connaît son parent. Chaque option connaît sa cible.
+# etat_debut n'est jamais écrit à la main : le validateur le calcule = etat_fin du parent + effets de l'option choisie.
+# etat_fin ne liste que ce qui CHANGE pendant l'épisode.
+# exige = ce que le spectateur doit déjà savoir. Le validateur vérifie que CETTE branche le lui a appris.
+# Format d'un dialogue : [QUI, texte] ou [QUI, texte, voix_off]. QUI est une clé de bible.yaml > personnages.
+# La durée n'est pas écrite : elle est estimée depuis le texte, puis remplacée par la vraie quand l'épisode est monté.
+
+etat_initial:
+  heure: "22:47"
+  occupants: [toi, lou, personne]   # qui a une place dans la maison. Le validateur vérifie que le compteur colle.
+  compteur: 3            # ce que dit le panneau
+  nombre_dit: aucun      # dernier nombre prononcé par toi devant lui
+  taille_personne: 1.2   # mètres
+  lien: inconnu          # inconnu | nie | compte | confiance | trahi | frere
+  lumiere: allumee
+  reseau: oui
+  porte: fermee
+  place_toi: oui         # le panneau te compte
+  place_lou: oui
+  mains: intactes        # intactes | effacees | craie
+  toi_ou: entree
+  lou_ou: entree
+  savoir: []
+
+# Ce que le spectateur peut apprendre, et la phrase qui le dit. Clé inconnue ici = erreur du validateur.
+savoirs:
+  un_troisieme: "Il y a quelqu'un d'autre dans la maison."
+  regle_lou_pas_deux: "Lou t'a dit de ne jamais dire deux."
+  regle_mere_pas_trois: "Sa mère t'a dit de ne jamais dire trois."
+  voix_off_est_lui: "La voix qui raconte l'histoire, c'est lui."
+  il_grandit_quand_on_le_nie: "Il grandit chaque fois qu'on dit qu'il n'est pas là."
+  toise_initiale_u: "Sur la toise, un prénom gratté commence par U."
+  la_maison_efface: "Quand le compte est faux, la maison efface quelqu'un."
+  la_mere_savait: "Le conseil de la mère protégeait Lou, pas toi."
+  il_veut_etre_trouve: "Il veut qu'on le trouve."
+  cache_cache_dix_ans: "Sa partie de cache-cache dure depuis dix ans."
+  il_est_leur_fils: "C'est le fils de la maison."
+  les_parents_savent: "Les parents savent que quelque chose est resté."
+  cachette_sous_escalier: "Il y a une petite porte sous l'escalier."
+  photos_effacees: "On a effacé un enfant de toutes les photos."
+  pere_a_arrete_de_compter: "Son père a arrêté de compter avant la fin."
+  pere_sait: "Son père sait ce qu'il y a derrière le mur."
+  il_imite_les_voix: "Il sait imiter les voix."
+  pere_a_triche: "Son père a triché."
+  cachettes_cochees: "Quelqu'un a déjà coché toutes les cachettes, sauf une."
+  il_a_peur_du_mur: "Il a peur de ce qu'il y a sous l'escalier."
+  son_prenom: "Il s'appelle Ulysse."
+  il_a_oublie_son_prenom: "Il ne se souvient plus de son prénom."
+  il_est_sorti: "Il n'est plus dans la maison."
+  voix_off_toi: "La voix qui raconte, maintenant, c'est toi."
+  la_mere_ne_savait_pas: "La mère ne savait pas où il était."
+  pere_a_deja_efface: "Son père a déjà effacé quelqu'un."
+  nom_jamais_dit: "Tant que personne ne dit son prénom, il reste."
+  panneau_invitee: "La voix du panneau, c'était quelqu'un qui gardait Lou avant toi."
+
+noeuds:
+
+# ───────────────────────────── NIVEAU 1
+- id: E1
+  parent: null
+  titre: "Vous êtes combien ?"
+  production: episodes/E1.yaml        # script détaillé, plan par plan
+  synopsis: >
+    Le panneau annonce trois occupants. Vous êtes deux. Lou te supplie de ne jamais dire deux,
+    sa mère te supplie de ne jamais dire trois. Quand la chose au fond du couloir se déplie,
+    elle parle avec la voix qui raconte l'histoire depuis le début.
+  revelation: La voix off est dans la maison.
+  etat_fin:
+    heure: "22:51"
+    taille_personne: 2.4
+    lien: nie
+    lumiere: coupee
+    reseau: non
+    nombre_dit: deux
+    savoir: [un_troisieme, regle_lou_pas_deux, regle_mere_pas_trois, voix_off_est_lui]
+  choix:
+    question: "Vous êtes combien ?"
+    voix: "Deux… ou trois ?"
+    options:
+      - cle: A
+        texte: "DEUX"
+        vers: E2A
+        consequence: Il en faut un de moins. La maison efface l'invité.
+        effets: {taille_personne: 2.6, lien: nie}
+      - cle: B
+        texte: "TROIS"
+        vers: E2B
+        consequence: Il redevient petit, mais ceux qui sont comptés ne sortent plus.
+        effets: {nombre_dit: trois, taille_personne: 1.2, lien: compte, lumiere: allumee, porte: verrouillee}
+  publication:
+    legende: "Le panneau dit trois. Vous êtes deux. Tu réponds quoi ?"
+    commentaire_epingle: "DEUX ou TROIS ? La suite de ta réponse est sur le profil : 2A si tu as dit deux, 2B si tu as dit trois."
+
+# ───────────────────────────── NIVEAU 2
+- id: E2A
+  parent: E1
+  exige: [regle_mere_pas_trois, voix_off_est_lui]
+  titre: "Un de trop"
+  synopsis: >
+    Tu as dit deux. Il faut donc que ce soit vrai. Dans la chambre de Lou, sur la toise, une
+    ligne sans prénom monte jusqu'au plafond. Et le panneau annonce deux occupants. Celui
+    qui ne compte plus, c'est toi.
+  revelation: Le conseil de la mère protégeait Lou. Elle savait que ce serait toi.
+  scenes:
+    - lieu: entree
+      image: Il se plie en deux et court à quatre pattes sur le mur. Tu attrapes Lou, vous montez. Sa main se referme sur la rampe, qui blanchit de craie.
+      camera: Vue subjective, un seul plan, course dans l'escalier, regard en arrière en filé.
+      son: Craie sur bois, marches, souffle. La musique ne part qu'à la première marche.
+      dialogue:
+        - [toi, "Deux !"]
+        - [personne, "Deux. Alors il y en a un de trop."]
+        - [lou, "Cours !"]
+    - lieu: chambre_lou
+      image: Porte claquée. Seule la veilleuse-lune éclaire. Bateaux en bois, neige à la fenêtre. Ta main cherche un verrou.
+      camera: Dos à la porte, lente descente de la poignée vers Lou.
+      son: Silence brusque, puis la maison qui travaille. La voix off, tout près.
+      dialogue:
+        - [personne, "Là, tu cherches la clé. Il n'y en a jamais eu.", voix_off]
+        - [lou, "Ici, il frappe avant d'entrer."]
+    - lieu: chambre_lou
+      image: La toise sur le chambranle. « LOU 7 ANS ». Plus bas, « U. 7 ANS » gratté. Au-dessus, des traits de craie sans nom, jusqu'au linteau, puis sur le plafond.
+      camera: Travelling vertical le long de la toise, la lumière de la lune suit.
+      son: Un trait de craie par marque, de plus en plus aigu.
+      dialogue:
+        - [toi, "C'est qui, ça ?"]
+        - [lou, "C'est lui. Il se mesure tout seul."]
+    - lieu: chambre_lou
+      image: Le bout de tes doigts devient poussière de craie. Sur le compteur, une main invisible efface un bâton.
+      camera: Vue subjective sur ta main, mise au point qui passe de la main à Lou.
+      son: Le panneau à travers la porte, puis plus rien. Ton propre souffle s'éloigne.
+      dialogue:
+        - [panneau, "Deux occupants. Le compte est bon."]
+        - [toi, "Il est parti ?"]
+        - [lou, "Non. Regarde ta main."]
+        - [personne, "Sa mère savait qui resterait."]
+    - lieu: chambre_lou
+      image: On frappe. Trois coups, très poliment. L'ombre de deux oreilles sous la porte.
+      camera: La poignée au premier plan, Lou derrière toi.
+      son: Trois coups doux. Craie qui gratte le bois.
+      dialogue:
+        - [personne, "Ici, Personne te connaît. Ouvre. Je te rends tes doigts."]
+        - [lou, "Crie ton prénom ! La maison va s'en souvenir !"]
+  etat_fin:
+    heure: "22:57"
+    occupants: [lou, personne]
+    compteur: 2
+    place_toi: non
+    mains: effacees
+    toi_ou: chambre_lou
+    lou_ou: chambre_lou
+    savoir: [il_grandit_quand_on_le_nie, toise_initiale_u, la_maison_efface, la_mere_savait]
+  choix:
+    question: "Qui reste ?"
+    voix: "Je crie mon prénom… ou je lui ouvre ?"
+    options:
+      - cle: A
+        texte: "TU CRIES TON PRÉNOM"
+        vers: E3AA
+        consequence: Tu reprends ta place. C'est donc lui, de nouveau, qui est de trop.
+        effets: {place_toi: oui, mains: intactes, occupants: [toi, lou, personne], compteur: 3, taille_personne: 3.5}
+      - cle: B
+        texte: "TU LUI OUVRES"
+        vers: E3AB
+        consequence: Tu lui donnes ta place. Tu passes du côté de ceux qu'on ne voit plus.
+        effets: {mains: craie, taille_personne: 1.8, lien: frere}
+  publication:
+    legende: "Tu as dit deux. Alors il y en a un de trop."
+    commentaire_epingle: "Écris ton prénom avant de disparaître."
+
+- id: E2B
+  parent: E1
+  exige: [regle_mere_pas_trois, voix_off_est_lui]
+  titre: "Personne ne sort"
+  synopsis: >
+    Tu as dit trois. Il se replie, redevient un enfant et te remercie. Les portes se
+    verrouillent. Il veut jouer à cache-cache, comme il y a dix ans. C'est toi qui comptes.
+  revelation: Il attend depuis dix ans qu'on le trouve.
+  scenes:
+    - lieu: entree
+      image: Articulation après articulation, il rapetisse jusqu'à la taille de Lou. Les lampes se rallument une à une.
+      camera: Face à lui, la caméra descend avec sa taille.
+      son: Craquements à l'envers, puis ronron électrique. Quatre verrous.
+      dialogue:
+        - [toi, "Trois."]
+        - [personne, "Merci."]
+        - [panneau, "Trois occupants. Le compte est bon."]
+        - [personne, "Alors, personne ne sort."]
+    - lieu: entree
+      image: La poignée de la porte d'entrée ne tourne plus. Les volets sont baissés. Lou sourit presque.
+      camera: Ta main sur la poignée, filé vers Lou.
+      son: Métal bloqué trois fois, neige étouffée dehors.
+      dialogue:
+        - [personne, "Là, tu essaies la porte. Trois fois.", voix_off]
+        - [toi, "Pourquoi ça s'ouvre pas ?"]
+        - [lou, "T'as dit trois. Alors faut rester trois."]
+    - lieu: salon
+      image: Il prend ta main. Une petite empreinte de craie reste dans ta paume.
+      camera: Vue subjective sur vos deux mains, puis sur son visage qui se redessine.
+      son: Boîte à musique grippée, très loin.
+      dialogue:
+        - [personne, "On joue à cache-cache ? Depuis dix ans, personne m'a trouvé."]
+        - [personne, "Compte jusqu'à trente. Sans tricher."]
+    - lieu: salon
+      image: Tes mains devant tes yeux. Des fentes de lumière entre les doigts, des ombres qui passent. Un bâton du compteur s'efface.
+      camera: Noir presque total, seules les fentes bougent.
+      son: Pas de course, rire, une porte. Le compte de ta voix marque le rythme.
+      dialogue:
+        - [toi, "Un… deux… trois…"]
+        - [lou, "Il m'emmène ! Ouvre les yeux !"]
+        - [panneau, "Deux occupants."]
+        - [personne, "Si tu triches, je la garde."]
+  etat_fin:
+    heure: "22:56"
+    occupants: [toi, personne]
+    compteur: 2
+    place_lou: non
+    lou_ou: introuvable
+    toi_ou: salon
+    savoir: [il_veut_etre_trouve, cache_cache_dix_ans]
+  choix:
+    question: "Tu triches ?"
+    voix: "Je compte jusqu'au bout… ou j'ouvre les yeux ?"
+    options:
+      - cle: A
+        texte: "TU COMPTES JUSQU'À 30"
+        vers: E3BA
+        consequence: Il te fait confiance et te guide jusqu'à sa cachette.
+        effets: {lien: confiance}
+      - cle: B
+        texte: "TU OUVRES LES YEUX"
+        vers: E3BB
+        consequence: Lou n'avait pas bougé. C'était un test, et maintenant c'est lui qui compte.
+        effets: {lien: trahi, lumiere: coupee, place_lou: oui, occupants: [toi, lou, personne], compteur: 3, lou_ou: salon, taille_personne: 2.2}
+  publication:
+    legende: "Tu as dit trois. Alors personne ne sort."
+    commentaire_epingle: "Tu triches ou tu comptes jusqu'au bout ? Sois honnête."
+
+# ───────────────────────────── NIVEAU 3
+- id: E3AA
+  parent: E2A
+  exige: [la_maison_efface, il_grandit_quand_on_le_nie]
+  titre: "Il prend toute la place"
+  synopsis: >
+    Tu as crié ton prénom et repris ta place. Il devient trop grand pour la maison. Vous fuyez
+    par le toit. La voiture des parents arrive, et la première question du père est la même que la sienne.
+  revelation: C'est leur fils.
+  scenes:
+    - lieu: chambre_lou
+      image: Noir. Ton cri est couvert par un crissement de craie, chacun y entend le sien. Tes doigts reviennent, à l'encre.
+      camera: Vue subjective, la couleur remonte de la paume au poignet.
+      son: Crissement, puis retour brutal de tous les bruits.
+      dialogue:
+        - [panneau, "Trois occupants."]
+        - [personne, "Et moi ? Qui crie le mien ?"]
+        - [toi, "C'est quoi, ton prénom ?"]
+        - [personne, "Je sais plus."]
+    - lieu: chambre_lou
+      image: Le chambranle se fend. Deux oreilles passent au-dessus de la porte. Le plafond se creuse autour de son dos.
+      camera: Contre-plongée, Lou tire ta manche vers la fenêtre.
+      son: Bois qui casse, vent qui entre.
+      dialogue:
+        - [personne, "Là, tu regardes la fenêtre.", voix_off]
+        - [lou, "Il rentre plus dans la maison. Par le toit !"]
+    - lieu: dehors
+      image: Toit du porche, neige, phares. Le père court ouvrir la porte d'entrée, puis vous voit tomber dans la neige. La mère reste assise, une main sur la bouche.
+      camera: Glissade en vue subjective, atterrissage, contre-jour des phares.
+      son: Neige qui amortit tout, moteur au ralenti.
+      dialogue:
+        - [pere, "Vous êtes combien, là-dedans ?"]
+        - [toi, "Pourquoi vous demandez ça ?"]
+        - [lou, "Papa. Il a encore grandi."]
+    - lieu: dehors
+      image: À la fenêtre de l'étage, le visage de craie. Ses traits coulent.
+      camera: Zoom lent depuis l'allée, le père à l'avant-plan détourne la tête. La porte est restée ouverte.
+      son: Plus aucun bruit, sauf lui.
+      dialogue:
+        - [personne, "Papa ?"]
+        - [toi, "C'est votre fils ?"]
+        - [mere, "Marc… il t'appelle."]
+        - [pere, "Montez. On laisse la maison."]
+  etat_fin:
+    heure: "23:09"
+    occupants: [personne]
+    compteur: 1
+    porte: ouverte
+    toi_ou: allee
+    lou_ou: allee
+    savoir: [il_est_leur_fils, les_parents_savent, il_a_oublie_son_prenom]
+  choix:
+    question: "Tu le laisses ?"
+    voix: "Je monte… ou je retourne le chercher ?"
+    options:
+      - cle: A
+        texte: "TU MONTES EN VOITURE"
+        vers: E4AAA
+        consequence: La maison est vide. Lui aussi attendait qu'on ouvre la porte.
+        effets: {toi_ou: voiture, lou_ou: voiture, occupants: [], compteur: 0}
+      - cle: B
+        texte: "TU RETOURNES LE CHERCHER"
+        vers: E4AAB
+        consequence: Lou part sans toi. La porte se referme sur vous deux.
+        effets: {toi_ou: entree, lou_ou: voiture, occupants: [toi, personne], compteur: 2, porte: verrouillee}
+  publication:
+    legende: "Son père a posé la même question que lui."
+    commentaire_epingle: "Tu montes dans la voiture, ou tu retournes le chercher ?"
+
+- id: E3AB
+  parent: E2A
+  exige: [la_maison_efface, la_mere_savait]
+  titre: "De l'autre côté"
+  synopsis: >
+    Tu as ouvert. Il redessine tes doigts à la craie. Le monde s'inverse, traits blancs sur fond
+    noir. Lou ne te voit plus. Ici, tout ce que la famille a effacé est encore accroché aux murs.
+  revelation: Il y a une petite porte sous l'escalier.
+  scenes:
+    - lieu: chambre_lou
+      image: Il se penche pour entrer. Avec un bout de craie, il retrace tes doigts un par un.
+      camera: Vue subjective, très proche, presque tendre.
+      son: Craie sur peau, douce.
+      dialogue:
+        - [personne, "Voilà. Moi, ils m'ont pris mon nom. Toi, tu m'as donné ta place."]
+        - [toi, "Qui t'a pris ton nom ?"]
+        - [personne, "Ceux qui rentrent à minuit."]
+    - lieu: chambre_lou
+      image: Tout bascule en traits blancs sur ardoise. Lou, restée à l'encre, éclaire à travers ta main.
+      camera: Le basculement se fait pendant un panoramique, sans coupe.
+      son: Le monde des vivants passe derrière un mur.
+      dialogue:
+        - [toi, "Je suis là."]
+        - [lou, "T'es où ? Reviens. C'est pas drôle."]
+    - lieu: couloir
+      image: Les photos retirées sont revenues. Un garçon en pyjama loup, oreille droite pliée. Sous l'escalier, une petite porte brille au milieu de milliers de bâtons.
+      camera: Travelling avant, il te tient la main et marche devant.
+      son: Boîte à musique, entière cette fois.
+      dialogue:
+        - [toi, "C'est toi, sur les photos ?"]
+        - [personne, "Viens. Je te montre où je gagne."]
+    - lieu: entree
+      image: La porte d'entrée s'ouvre. Sur le seuil, deux silhouettes à l'encre, les parents, sans entrer encore.
+      camera: Depuis la petite porte, Lou entre eux et toi.
+      son: Neige, clés.
+      dialogue:
+        - [pere, "Où est la personne qui te garde ?"]
+        - [lou, "Elle est là."]
+        - [pere, "Non, Lou. Il n'y a personne."]
+        - [mere, "Lou… vous étiez combien ?"]
+        - [lou, "Ça dépend qui compte."]
+  etat_fin:
+    heure: "23:08"
+    porte: ouverte
+    lumiere: allumee
+    taille_personne: 2.0
+    toi_ou: entree
+    lou_ou: entree
+    savoir: [cachette_sous_escalier, photos_effacees, il_est_leur_fils]
+  choix:
+    question: "Avec qui tu restes ?"
+    voix: "J'entre avec lui… ou je reste près d'elle ?"
+    options:
+      - cle: A
+        texte: "TU ENTRES AVEC LUI"
+        vers: E4ABA
+        consequence: Personne n'y est entré depuis dix ans. Son nom y est encore écrit.
+        effets: {toi_ou: placard, taille_personne: 1.2}
+      - cle: B
+        texte: "TU RESTES PRÈS DE LOU"
+        vers: E4ABB
+        consequence: Lui a ta place maintenant. C'est lui qui rentre chez toi.
+        effets: {lien: remplace}
+  publication:
+    legende: "Lou ne te voit plus. Lui, si."
+    commentaire_epingle: "Qui a compris ce qu'il y a sous l'escalier ?"
+
+- id: E3BA
+  parent: E2B
+  exige: [il_veut_etre_trouve]
+  titre: "Tu brûles"
+  synopsis: >
+    Tu as compté jusqu'à trente. Il te guide, froid, tiède, chaud. Tu retrouves Lou. Puis il te mène
+    devant le mur sous l'escalier. Le père appelle sur le panneau. Il te voit, et il te dit de reculer.
+  revelation: Le père sait ce qu'il y a derrière ce mur.
+  scenes:
+    - lieu: salon
+      image: Tu ouvres les yeux. Toutes les portes sont fermées sauf une.
+      camera: Les doigts s'écartent, la lumière revient.
+      son: Le silence après un compte.
+      dialogue:
+        - [toi, "Vingt-neuf. Trente."]
+        - [personne, "Bravo. Papa, lui, il s'est arrêté à vingt."]
+    - lieu: salon
+      image: Deux chaussons de loup dépassent du rideau. Lou éclate de rire. Le bâton du compteur revient.
+      camera: Recherche en vue subjective, meuble après meuble.
+      son: Parquet, pendule arrêtée qui fait un tic.
+      dialogue:
+        - [personne, "Froid… froid… tiède…", voix_off]
+        - [lou, "T'as mis longtemps !"]
+        - [panneau, "Trois occupants."]
+        - [toi, "Et lui, il se cache où ?"]
+        - [lou, "Il a qu'une cachette."]
+    - lieu: entree
+      image: Le papier peint à roseaux. Une couture dessine une petite porte. Trois coups viennent de l'intérieur.
+      camera: Avancée lente, la torche rase le mur et révèle le relief.
+      son: Trois coups étouffés. Fréquences graves qui montent.
+      dialogue:
+        - [personne, "Chaud. Très chaud. Tu brûles."]
+        - [toi, "Y a quoi, derrière ?"]
+        - [personne, "La fin de la partie."]
+    - lieu: entree
+      image: Le panneau s'allume sur le visage du père, au volant.
+      camera: Le panneau et le mur dans le même cadre, toi entre les deux.
+      son: Sonnerie, habitacle de voiture.
+      dialogue:
+        - [pere, "Éloignez-vous de ce mur."]
+        - [toi, "Comment vous savez où on est ?"]
+        - [pere, "J'ai déjà cherché là. Il n'y a rien."]
+        - [lou, "Alors pourquoi tu pleures ?"]
+        - [pere, "Si vous ouvrez, il prendra Lou."]
+  etat_fin:
+    heure: "23:05"
+    occupants: [toi, lou, personne]
+    compteur: 3
+    place_lou: oui
+    lou_ou: entree
+    toi_ou: entree
+    reseau: oui
+    savoir: [pere_a_arrete_de_compter, cachette_sous_escalier, pere_sait, il_est_leur_fils]
+  choix:
+    question: "Qui tu crois ?"
+    voix: "J'arrache le papier… ou je fais ce que dit son père ?"
+    options:
+      - cle: A
+        texte: "TU ARRACHES LE PAPIER"
+        vers: E4BAA
+        consequence: Le père doit finir le compte qu'il a abandonné.
+        effets: {porte: ouverte}
+      - cle: B
+        texte: "TU OBÉIS AU PÈRE"
+        vers: E4BAB
+        consequence: Le père a déjà effacé quelqu'un. Il sait très bien le refaire.
+        effets: {lien: trahi, porte: ouverte}
+  publication:
+    legende: "Froid. Tiède. Chaud. Tu brûles."
+    commentaire_epingle: "Son père dit qu'il a déjà cherché là. Tu le crois ?"
+
+- id: E3BB
+  parent: E2B
+  exige: [cache_cache_dix_ans]
+  titre: "Trente secondes"
+  synopsis: >
+    Tu as ouvert les yeux. Lou n'avait pas bougé, il imitait sa voix. Maintenant il compte, et vous
+    avez trente secondes, en temps réel. Toutes les cachettes de la maison sont déjà cochées. Sauf une.
+  revelation: Il a peur de ce qu'il y a sous l'escalier.
+  scenes:
+    - lieu: salon
+      image: Son visage de craie à dix centimètres, les mains devant ses propres yeux, les doigts écartés.
+      camera: Vue subjective, immobile. Lou entre dans le champ, à ta droite, depuis le début.
+      son: Aucun son pendant une seconde entière.
+      dialogue:
+        - [personne, "Tu as triché. Papa aussi, il a triché."]
+        - [lou, "J'ai rien dit, moi. C'était sa voix."]
+    - lieu: salon
+      image: Les lampes s'éteignent une à une. Le compteur devient un compte à rebours.
+      camera: Départ en courant, plan-séquence jusqu'à la fin.
+      son: Il compte dans toute la maison, sans jamais presser.
+      dialogue:
+        - [personne, "À moi de compter. Trente. Vingt-neuf."]
+        - [toi, "Lou, une cachette. Vite."]
+    - lieu: chambre_lou
+      image: Sous le lit, un trait de craie. Dans l'armoire, un trait. Derrière le rideau, un trait.
+      camera: Trois ouvertures, trois filés.
+      son: Un trait de craie à chaque découverte.
+      dialogue:
+        - [personne, "Dix-huit. Là, tu ouvres l'armoire. Dix-sept.", voix_off]
+        - [lou, "Il connaît toutes les cachettes."]
+        - [toi, "Il en reste forcément une."]
+    - lieu: entree
+      image: Le mur sous l'escalier, seul endroit sans trait.
+      camera: Arrêt net. Torche sur la couture du papier peint.
+      son: Quelque chose gratte à l'intérieur. Le compte ralentit.
+      dialogue:
+        - [lou, "Là, il va jamais. Ça lui fait peur."]
+        - [toi, "Pourquoi ?"]
+        - [lou, "C'est là qu'il a gagné."]
+        - [personne, "Quatre moins un. Trois…"]
+  etat_fin:
+    heure: "22:58"
+    toi_ou: entree
+    lou_ou: entree
+    savoir: [il_imite_les_voix, pere_a_triche, cachettes_cochees, il_a_peur_du_mur]
+  choix:
+    question: "Trois secondes."
+    voix: "Je casse le mur… ou je me montre ?"
+    options:
+      - cle: A
+        texte: "TU CASSES LE MUR"
+        vers: E4BBA
+        consequence: L'alarme part. D'autres que la famille vont trouver ce qu'il y a derrière.
+        effets: {porte: ouverte, reseau: oui}
+      - cle: B
+        texte: "TU TE MONTRES"
+        vers: E4BBB
+        consequence: Qui se fait voir prend la place de celui qui compte.
+        effets: {lien: joueur}
+  publication:
+    legende: "Trente secondes pour trouver une cachette. En temps réel."
+    commentaire_epingle: "Il a coché toutes les cachettes. Pourquoi pas celle-là ?"
+
+# ───────────────────────────── NIVEAU 4 : LES 8 FINS
+- id: E4AAA
+  parent: E3AA
+  exige: [il_est_leur_fils]
+  titre: "Cinq passagers"
+  fin: {code: "FIN 0", compte_final: 0, ton: horreur}
+  synopsis: >
+    La voiture s'éloigne. Sur le téléphone du père, le panneau annonce zéro occupant. Vous êtes quatre dans
+    l'habitacle. La voiture en compte cinq.
+  revelation: La maison le retenait. Vous venez de lui ouvrir.
+  scenes:
+    - lieu: voiture
+      image: Les portières claquent. Dans la lunette arrière, la maison rétrécit. Plus aucun visage à la fenêtre.
+      camera: Banquette arrière, regard tourné vers la lunette, la buée monte.
+      son: Moteur, neige sous les pneus. Pour la première fois, la voix off se tait.
+      dialogue:
+        - [lou, "Il raconte plus."]
+        - [pere, "On roule. Et personne ne se retourne."]
+    - lieu: voiture
+      image: Le téléphone du père s'allume sur le tableau de bord. OCCUPANTS 0. La lumière bleue monte sur le visage de la mère.
+      camera: Entre les deux sièges avant, mise au point qui passe de l'écran à Hélène.
+      son: La notification, très petite.
+      dialogue:
+        - [panneau, "Zéro occupant. Le compte est bon."]
+        - [mere, "Zéro ? Alors… il est où ?"]
+        - [pere, "C'est fini, Hélène."]
+    - lieu: voiture
+      image: Chauffage, neige dans les phares. Lou s'endort contre toi. Tu comptes les têtes.
+      camera: Panoramique lent d'un appuie-tête à l'autre.
+      son: Ronron du moteur, soulagement.
+      dialogue:
+        - [toi, "Un… deux… trois… quatre. C'est bon."]
+    - lieu: voiture
+      image: Entre Lou et toi, la ceinture du milieu se déroule et se boucle toute seule.
+      camera: Gros plan sur la boucle, immobile.
+      son: Clic. Carillon de ceinture.
+      dialogue:
+        - [panneau, "Cinq passagers. Bonne route."]
+    - lieu: voiture
+      image: Lou ouvre un œil et pose un doigt sur ses lèvres. Dans le rétroviseur, deux oreilles se redressent. Sur la vitre embuée, cinq bâtons se tracent de l'intérieur.
+      camera: Lou, le rétroviseur, puis la vitre. Même cadre que le doigt sur la bouche de l'épisode 1.
+      son: Craie sur verre, cinq fois. La voix off revient, sans distance.
+      dialogue:
+        - [lou, "Chut ! Faut jamais dire cinq."]
+        - [personne, "Il suffisait qu'on ouvre la porte. Ce soir, tu rentres chez toi. Moi aussi.", voix_off]
+  etat_fin: {heure: "23:20", taille_personne: 1.2, savoir: [il_est_sorti]}
+  publication:
+    legende: "Fin 0. La maison est vide. Recompte les passagers."
+    commentaire_epingle: "Il y a 8 fins. Tu as eu laquelle ? Dis seulement le numéro."
+
+- id: E4AAB
+  parent: E3AA
+  exige: [il_est_leur_fils]
+  titre: "Quelqu'un avec qui compter"
+  fin: {code: "FIN 2", compte_final: 2, ton: doux-amer}
+  synopsis: >
+    Tu reviens pour lui. Il est immense, recroquevillé dans l'entrée, de dos, comme la première fois. Tu t'assois.
+    Vous comptez. Pour la première fois, « deux » est le bon nombre, parce qu'il est dedans.
+  revelation: Il ne voulait pas grandir. Il voulait qu'on reste.
+  scenes:
+    - lieu: dehors
+      image: Tu fais demi-tour dans tes propres pas. Lou tape à la vitre de la voiture. Les phares reculent.
+      camera: Vue subjective, la porte ouverte grandit, tu ne te retournes pas.
+      son: Un poing sur la vitre, puis le moteur qui s'éloigne.
+      dialogue:
+        - [lou, "Reviens ! Il est trop grand !"]
+        - [toi, "J'ai dit deux. C'était pas vrai."]
+    - lieu: entree
+      image: La porte se referme toute seule. Il est immense, recroquevillé, de dos, comme la première fois.
+      camera: Plan large, ton ombre minuscule à côté de la sienne.
+      son: Quatre verrous. Puis plus rien.
+      dialogue:
+        - [personne, "T'as oublié quelque chose ?"]
+        - [toi, "Oui. Toi."]
+    - lieu: entree
+      image: Tu t'assois contre le mur. Le téléphone posé à plat fait une petite lune au plafond.
+      camera: À hauteur d'enfant, vos deux ombres sur le papier peint.
+      son: La neige contre la porte. La boîte à musique cherche sa note.
+      dialogue:
+        - [toi, "On compte ensemble ?"]
+        - [personne, "Papa, il a pas fini."]
+        - [toi, "Moi, je finirai."]
+        - [personne, "Jusqu'à combien ?"]
+        - [toi, "Jusqu'à ce que tu dormes."]
+    - lieu: entree
+      image: À chaque nombre il rapetisse, jusqu'à la taille d'un enfant qui s'endort contre ton bras.
+      camera: Plan fixe, la lumière de la torche faiblit en même temps que lui.
+      son: Deux voix, puis une seule respiration.
+      dialogue:
+        - [personne, "Un."]
+        - [toi, "Deux."]
+        - [personne, "Trois."]
+        - [toi, "Quatre."]
+    - lieu: entree
+      image: L'aube derrière le verre dépoli. La poignée ne tourne pas. Tu n'essaies pas deux fois.
+      camera: De la porte à vos deux mains, l'une à l'encre, l'autre à la craie.
+      son: Le motif de la boîte à musique, deux notes justes.
+      dialogue:
+        - [panneau, "Deux occupants. Le compte est bon."]
+        - [personne, "Cette nuit-là, Personne a dormi.", voix_off]
+  etat_fin: {heure: "06:30", taille_personne: 1.2, lien: frere, nombre_dit: deux, savoir: [pere_a_arrete_de_compter]}
+  publication:
+    legende: "Fin 2. Cette nuit-là, Personne a dormi."
+    commentaire_epingle: "Relis la dernière phrase avec sa majuscule. Elle veut dire deux choses."
+
+- id: E4ABA
+  parent: E3AB
+  exige: [cachette_sous_escalier, il_est_leur_fils]
+  titre: "Le compte est bon"
+  fin: {code: "FIN 4", compte_final: 4, ton: "vraie fin"}
+  synopsis: >
+    Dans la cachette, au dos de la porte, une écriture d'enfant a gardé son prénom. Tu le lis à voix haute.
+    La craie tombe comme de la neige. Dans l'entrée, ils sont quatre. La maison te laisse partir.
+  revelation: Il ne s'est jamais appelé Personne.
+  scenes:
+    - lieu: entree
+      image: La petite porte s'entrouvre sur du noir. Il lâche ta main. Pour la première fois, c'est lui qui recule.
+      camera: Vue subjective, au ras du sol, sa main de craie sort du cadre.
+      son: La boîte à musique cale sur une note. La voix off s'arrête au milieu d'une phrase.
+      dialogue:
+        - [personne, "Là, tu…", voix_off]
+        - [personne, "Je connais pas la suite."]
+        - [toi, "Moi non plus. Viens."]
+    - lieu: placard
+      image: Un espace minuscule, des milliers de bâtons. Au dos de la porte, six lettres maladroites.
+      camera: Tu es à genoux, il est assis en face, la lumière de la lune passe par la serrure.
+      son: Étouffé, intime. Son souffle.
+      dialogue:
+        - [toi, "C'est toi qui as écrit ça ?"]
+        - [personne, "C'était pour pas oublier."]
+        - [toi, "Ulysse."]
+    - lieu: placard
+      image: Le visage de craie s'effrite. Dessous, un garçon de sept ans à qui il manque une dent.
+      camera: Très gros plan, la couleur revient par les yeux.
+      son: Tous les bâtons tombent en même temps, comme une averse.
+      dialogue:
+        - [personne, "Trouvé."]
+    - lieu: entree
+      image: La petite porte s'ouvre, le papier peint se déchire. Hélène tombe à genoux. Lou prend la main de son frère.
+      camera: Depuis le placard vers la lumière.
+      son: La boîte à musique se termine enfin.
+      dialogue:
+        - [panneau, "Ulysse Vasseur. Reconnu."]
+        - [mere, "Il était là. Tout ce temps."]
+        - [pere, "On jouait. J'ai arrêté de compter."]
+        - [panneau, "Quatre occupants. Le compte est bon."]
+        - [panneau, "Invité. Sortie autorisée."]
+    - lieu: dehors
+      image: L'aube sur la neige. Tes mains sont revenues, à l'encre. Une seule ligne de pas s'éloigne.
+      camera: Vue subjective, puis la maison derrière toi, quatre silhouettes à la fenêtre.
+      son: Oiseaux, pas dans la neige.
+      dialogue:
+        - [personne, "C'était mon histoire. Merci de m'avoir compté.", voix_off]
+  etat_fin: {heure: "07:10", place_toi: oui, mains: intactes, occupants: [lou, personne, mere, pere], compteur: 4, toi_ou: dehors, savoir: [son_prenom, pere_a_arrete_de_compter]}
+  publication:
+    legende: "Fin 4. Il fallait que quelqu'un le dise à voix haute."
+    commentaire_epingle: "C'est la vraie fin. Ne donne pas son prénom aux autres."
+
+- id: E4ABB
+  parent: E3AB
+  exige: [photos_effacees]
+  titre: "Le conteur"
+  fin: {code: "FIN 3", compte_final: 3, ton: "boucle"}
+  synopsis: >
+    Il a ta place, donc il a tes manches et tes mains. Les parents le remercient et le raccompagnent à la porte.
+    Le lendemain, quelqu'un d'autre vient garder Lou. Et la voix off, c'est toi.
+  revelation: La voix off a toujours été celle de la dernière personne effacée.
+  scenes:
+    - lieu: entree
+      image: Tu restes près de Lou. Les rayures de ta marinière glissent sur ses bras à lui, à l'encre. Les tiennes deviennent de la craie.
+      camera: De tes mains aux siennes, puis de nouveau aux tiennes.
+      son: Un trait de craie joué à l'envers.
+      dialogue:
+        - [personne, "Tu restes ? Alors moi, je peux partir."]
+    - lieu: entree
+      image: Il porte tes manches. Son visage reste hors du cadre, comme le tien l'a toujours été. Le père lui tend des billets. Dans la neige, ses pas laissent des traces de craie.
+      camera: Depuis ta place contre le mur, personne ne regarde la caméra. Sauf Lou.
+      son: Voix polies, porte.
+      dialogue:
+        - [mere, "Vous étiez combien ?"]
+        - [personne, "Deux."]
+        - [pere, "Merci. Bonne soirée."]
+        - [lou, "C'est pas la bonne personne."]
+    - lieu: dehors
+      image: Il s'éloigne dans l'allée. Au portail il s'arrête, tend la main et regarde un flocon fondre dans sa paume.
+      camera: Depuis la porte vitrée. Aucune buée ne se forme devant ta bouche.
+      son: Des pas dans la neige, de plus en plus légers.
+      dialogue:
+        - [personne, "Là, tu me regardes partir.", voix_off]
+        - [personne, "Dix ans que j'avais pas touché la neige."]
+    - lieu: entree
+      image: Le jour passe derrière le verre dépoli, puis la nuit revient. Tu appelles. Lou lève la tête, sans savoir d'où ça vient.
+      camera: Plan fixe depuis le mur, la lumière tourne en accéléré.
+      son: La même phrase deux fois. D'abord dans la pièce, puis sans aucun écho, tout près du micro.
+      dialogue:
+        - [toi, "Lou ? Tu m'entends ?"]
+        - [toi, "Lou ? Tu m'entends ?", voix_off]
+        - [lou, "Chut. Quelqu'un arrive."]
+    - lieu: entree
+      image: 22 h 47. Une nouvelle main, d'autres manches, devant le panneau.
+      camera: Le même cadre que la première image de l'épisode 1, vu d'en face.
+      son: Identique à l'ouverture de l'épisode 1.
+      dialogue:
+        - [panneau, "Trois occupants détectés."]
+        - [toi, "Ce soir, tu gardes Lou. Ses parents rentrent à minuit.", voix_off]
+  etat_fin: {heure: "22:47", ellipse: true, occupants: [lou, nouvel_invite, toi], compteur: 3, toi_ou: entree, lou_ou: entree, savoir: [voix_off_toi]}
+  publication:
+    legende: "Fin 3. Merci. Bonne soirée."
+    commentaire_epingle: "Réécoute la voix off de l'épisode 1. À ton avis, c'était qui ?"
+
+- id: E4BAA
+  parent: E3BA
+  exige: [pere_a_arrete_de_compter, cachette_sous_escalier]
+  titre: "Chacun son tour"
+  fin: {code: "FIN 1", compte_final: 1, ton: tragique}
+  synopsis: >
+    Tu arraches le papier. Le père arrive, couvert de neige, tombe à genoux et reprend le compte là où il
+    l'avait laissé. À trente, il entre dans le placard. Il n'en ressort pas.
+  revelation: La mère n'a jamais su où il était.
+  scenes:
+    - lieu: entree
+      image: Le papier vient par bandes. Une porte basse. Le père entre en courant et s'arrête net.
+      camera: Tes mains et le papier, puis filé vers la porte d'entrée.
+      son: Papier déchiré, freins sur la neige.
+      dialogue:
+        - [personne, "Là, tu tires plus fort.", voix_off]
+        - [pere, "Arrêtez ! Pas devant Lou."]
+    - lieu: entree
+      image: Hélène est derrière lui. Elle regarde la petite porte, puis son mari.
+      camera: Plan fixe, la petite porte entre leurs deux visages.
+      son: La neige qui fond et goutte des manteaux.
+      dialogue:
+        - [mere, "Tu m'avais dit que t'avais cherché là."]
+        - [pere, "Le téléphone a sonné. J'ai arrêté de compter."]
+        - [personne, "Dis la suite, Papa."]
+    - lieu: entree
+      image: Le père, à genoux, met les mains devant ses yeux.
+      camera: Plan fixe, long. Le petit loup est debout derrière lui.
+      son: Une voix d'homme qui compte. Rien d'autre.
+      dialogue:
+        - [pere, "Vingt et un. Vingt-deux."]
+        - [pere, "Trente. Ulysse, j'arrive."]
+    - lieu: entree
+      image: Une petite main de craie prend la sienne. La porte se referme. Tu la rouvres sur des manteaux et des balais.
+      camera: Avancée, poignée, ouverture.
+      son: Un loquet, puis le bruit normal d'une maison vide.
+      dialogue:
+        - [lou, "Ils sont où ?"]
+        - [toi, "Y a que des manteaux."]
+    - lieu: dehors
+      image: Hélène, Lou et toi, dans la neige. Derrière vous, une seule fenêtre s'éclaire. Un homme de dos, les mains devant les yeux.
+      camera: Travelling arrière, la fenêtre devient un point.
+      son: Le panneau, à travers la porte. Puis une voix qui recommence.
+      dialogue:
+        - [panneau, "Un occupant. Le compte est bon."]
+        - [pere, "Un. Deux. Trois."]
+  etat_fin: {heure: "23:40", occupants: [pere], compteur: 1, toi_ou: dehors, lou_ou: dehors, savoir: [son_prenom, la_mere_ne_savait_pas]}
+  publication:
+    legende: "Fin 1. Dix ans plus tard, il a fini de compter."
+    commentaire_epingle: "Il a fini son compte. Tu lui aurais pardonné ?"
+
+- id: E4BAB
+  parent: E3BA
+  exige: [pere_sait]
+  titre: "Noms supprimés"
+  fin: {code: "FIN 5", compte_final: 5, ton: glaçant}
+  synopsis: >
+    Tu recules. Le père rentre, te remercie, et supprime l'invité du panneau. La famille passe à table.
+    Lou met deux assiettes de plus.
+  revelation: Son père l'a déjà fait. Il lui a suffi d'un doigt.
+  scenes:
+    - lieu: entree
+      image: Tu recules d'un pas. Derrière le papier, on frappe encore, de moins en moins fort.
+      camera: La couture du papier peint, qui s'éloigne.
+      son: Trois coups. Deux. Un.
+      dialogue:
+        - [personne, "Là, tu recules. Comme lui.", voix_off]
+        - [personne, "Tu brûlais."]
+    - lieu: entree
+      image: Le père retire ses gants, pousse la console devant le mur, sourit, pose un doigt sur l'écran.
+      camera: Par-dessus son épaule, la ligne INVITÉ sous son doigt.
+      son: Bip de confirmation, très doux.
+      dialogue:
+        - [pere, "Merci. Vous n'avez rien vu."]
+        - [toi, "J'ai entendu frapper."]
+        - [pere, "Personne n'a frappé."]
+        - [panneau, "Invité supprimé."]
+    - lieu: entree
+      image: Tes doigts blanchissent sur la poignée. Lou regarde ta main, puis ses chaussons.
+      camera: De ta main à Lou, puis au père qui retire déjà son manteau.
+      son: Ta voix perd ses graves, mot après mot.
+      dialogue:
+        - [toi, "Attendez. Je suis encore là."]
+        - [lou, "Papa… t'as encore fait ça."]
+    - lieu: salon
+      image: Table mise. Tu parles, personne ne tourne la tête. Lou ajoute deux assiettes.
+      camera: Travelling autour de la table, tu passes derrière chacun.
+      son: Couverts. Ta voix n'a plus d'écho.
+      dialogue:
+        - [mere, "Lou, on est trois."]
+        - [lou, "Non."]
+        - [panneau, "Cinq occupants, dont deux noms supprimés. Le compte est bon."]
+    - lieu: salon
+      image: Au bout de la table, le petit loup pousse vers toi la chaise vide.
+      camera: Vue subjective, tu t'assois. La table est vue de très loin.
+      son: Une chaise. Un trait de craie.
+      dialogue:
+        - [personne, "Assieds-toi. Tu verras, on s'habitue."]
+  etat_fin: {heure: "23:30", occupants: [lou, mere, pere, personne, toi], compteur: 5, mains: effacees, toi_ou: salon, lou_ou: salon, savoir: [pere_a_deja_efface]}
+  publication:
+    legende: "Fin 5. Personne n'a frappé."
+    commentaire_epingle: "Tu as obéi. Regarde tes mains."
+
+- id: E4BBA
+  parent: E3BB
+  exige: [il_a_peur_du_mur]
+  titre: "Affaire classée"
+  fin: {code: "FIN 6", compte_final: 6, ton: enquête}
+  synopsis: >
+    Tu casses le mur, l'alarme part. Il n'ose pas approcher. Deux gendarmes ouvrent le placard et
+    enlèvent leur casquette. On l'a retrouvé, on l'emporte, il n'a donc plus de place dans la maison.
+    Et personne n'a pensé à dire son prénom.
+  revelation: Le retrouver ne suffit pas. Il faut l'appeler.
+  scenes:
+    - lieu: entree
+      image: Le porte-parapluie traverse le papier. Vous vous glissez dedans. Ses pas s'arrêtent à un mètre.
+      camera: Depuis l'intérieur, par la déchirure, ses longs doigts qui n'entrent pas.
+      son: Plâtre, sirène d'alarme, puis lui, tout bas.
+      dialogue:
+        - [panneau, "Intrusion détectée."]
+        - [personne, "Pas là. S'il vous plaît, pas là."]
+        - [lou, "C'est lui qui a peur, maintenant."]
+    - lieu: placard
+      image: Le noir. La veilleuse n'éclaire que Lou. Elle regarde par-dessus ton épaule.
+      camera: Gros plan sur Lou. On ne voit jamais ce qu'elle voit.
+      son: Deux respirations. Puis la tienne, qui s'arrête.
+      dialogue:
+        - [lou, "Y a quelqu'un derrière toi."]
+        - [toi, "Regarde-moi, Lou. Regarde que moi."]
+        - [lou, "Il a les mêmes oreilles."]
+    - lieu: entree
+      image: Gyrophares bleus sur la neige. Une torche dans le placard. Deux casquettes qu'on retire. Le père s'assoit sur la première marche.
+      camera: On ne voit jamais ce qu'ils voient.
+      son: Radio, souffle.
+      dialogue:
+        - [mere, "Dix ans, Marc. Dix ans."]
+        - [panneau, "Six occupants. Le compte est bon."]
+    - lieu: entree
+      image: En haut de l'escalier, le visage de craie regarde tout le monde partir.
+      camera: Contre-plongée depuis l'entrée. Lou est la seule à lever les yeux.
+      son: Un trait de craie, un seul.
+      dialogue:
+        - [personne, "Six ? Vous m'avez encore oublié."]
+        - [lou, "Personne a dit son prénom."]
+    - lieu: dehors
+      image: Les gyrophares s'éloignent. Dans la maison vide, une lampe s'allume à l'étage.
+      camera: Vue subjective par la vitre arrière, la lampe devient un point.
+      son: Moteur, neige. La voix off, sans distance.
+      dialogue:
+        - [personne, "Là, tu rentres chez toi. Moi, j'attends qu'on m'appelle.", voix_off]
+  etat_fin: {heure: "23:50", occupants: [toi, lou, mere, pere, gendarme_1, gendarme_2], compteur: 6, lumiere: allumee, savoir: [nom_jamais_dit]}
+  publication:
+    legende: "Fin 6. On l'a retrouvé. Et on l'a oublié."
+    commentaire_epingle: "Il manque une seule chose pour qu'il parte. Tu sais laquelle ?"
+
+- id: E4BBB
+  parent: E3BB
+  exige: [pere_a_triche]
+  titre: "Le compteur"
+  fin: {code: "FIN ∞", compte_final: "∞", ton: "boucle parfaite"}
+  synopsis: >
+    Tu te montres. Vu, c'est donc à toi de compter. Le panneau dit merci d'une voix que tu ne lui connaissais pas,
+    puis se tait. Désormais tu vois l'entrée à travers une vitre. Un soir, quelqu'un arrive.
+  revelation: Le panneau n'a jamais été une machine.
+  scenes:
+    - lieu: entree
+      image: Tu fais un pas dans la lumière. Il est surpris. Il se baisse à ta hauteur.
+      camera: Champ-contrechamp, son visage de craie se redessine deux fois.
+      son: Le compte s'arrête à un.
+      dialogue:
+        - [personne, "Un…"]
+        - [toi, "Je suis là."]
+        - [personne, "Personne s'était jamais montré. T'as pas peur ?"]
+        - [toi, "Si."]
+        - [personne, "Vu. Alors c'est à toi de compter."]
+    - lieu: entree
+      image: L'écran du panneau s'éteint. Dans le verre noir, une silhouette, la tienne. Puis plus de silhouette.
+      camera: Poussée vers l'écran, on passe de l'autre côté du verre.
+      son: La voix du panneau, sans filtre. Une vraie voix, fatiguée.
+      dialogue:
+        - [panneau, "Merci. J'essayais de vous prévenir. Depuis le début."]
+    - lieu: entree
+      image: L'entrée, vue à travers l'écran. Le matin. Marc accroche son manteau et s'arrête devant toi.
+      camera: Plan fixe depuis le mur, le verre ajoute un léger reflet.
+      son: Les voix des vivants, derrière une vitre.
+      dialogue:
+        - [pere, "La voix a changé, non ?"]
+        - [mere, "Je l'aimais bien, l'autre."]
+    - lieu: entree
+      image: Le jour, la nuit, le jour. Lou te fait un signe de la main. Tu essaies de parler.
+      camera: Même plan fixe, accéléré.
+      son: Ta voix devient celle du panneau au milieu de la phrase.
+      dialogue:
+        - [lou, "Coucou, toi."]
+        - [toi, "Lou, sors d'ici, il est… quatre occupants détectés."]
+    - lieu: entree
+      image: Un soir de neige, des manches de marinière s'approchent de l'écran. Derrière la vitre, une bouche dit « Trois ? On est deux ». On ne l'entend pas.
+      camera: Contrechamp exact de la première image de l'épisode 1.
+      son: La dernière syllabe enchaîne sur la première de l'épisode 1.
+      dialogue:
+        - [toi, "Trois occupants détectés."]
+  etat_fin: {heure: "22:47", ellipse: true, occupants: [lou, nouvel_invite, personne], compteur: 3, toi_ou: panneau, lou_ou: entree, savoir: [panneau_invitee]}
+  publication:
+    legende: "Fin ∞. Relance l'épisode 1 juste après."
+    commentaire_epingle: "Maintenant, revois l'épisode 1. Tu es de quel côté de l'écran ?"

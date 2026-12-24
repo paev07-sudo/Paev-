@@ -1,0 +1,172 @@
+# E1 « Vous êtes combien ? » : script de production du pilote.
+# Source unique. Les voix, le montage, les sous-titres, la 3D, le HUD et le mixage lisent ce fichier.
+#
+# Le temps n'est jamais écrit en dur. Chaque plan est une suite de temps forts :
+#   pause: secondes de silence | dit: identifiant de réplique | repere: nom d'un instant que la 3D et le son utilisent
+# outils/montage.py calcule les durées à partir des voix réellement enregistrées.
+
+id: E1
+titre: "Vous êtes combien ?"
+images_par_seconde: 30
+# L'étiquette « TU AS CHOISI : … » des épisodes suivants est lue dans l'arbre par montage.py. E1 est la racine, il n'en a pas.
+
+# dire : ce que la voix prononce, si l'orthographe piège la synthèse (« Lou » était lu « l'eau », « Loup » sonne juste).
+lignes:
+  L01: {qui: panneau,  texte: "Trois occupants détectés."}
+  L02: {qui: toi,      texte: "Trois ? On est deux."}
+  L03: {qui: lou,      texte: "Chut ! Faut jamais dire deux."}
+  L04: {qui: personne, texte: "Ce soir, tu gardes Lou. Ses parents rentrent à minuit.", dire: "Ce soir, tu gardes Loup. Ses parents rentrent à minuit.", voix_off: true}
+  L05: {qui: toi,      texte: "C'est qui, le troisième ?"}
+  L06: {qui: lou,      texte: "C'est Personne."}
+  L07: {qui: panneau,  texte: "Occupant trois : nom supprimé.", dire: "Occupant trois. Nom supprimé."}
+  L08: {qui: personne, texte: "Alors tu appelles sa mère.", voix_off: true}
+  L09: {qui: toi,      texte: "Y a quelqu'un d'autre dans la maison ?"}
+  L10: {qui: mere,     texte: "S'il demande combien vous êtes… ne dites jamais trois.", effet: telephone}
+  L11: {qui: toi,      texte: "Quoi ? Allô ?"}
+  L12: {qui: personne, texte: "Écoute.", voix_off: true}
+  L13: {qui: toi,      texte: "Lou ? Reviens. C'est pas drôle.", dire: "Loup ? Reviens. C'est pas drôle."}
+  L14: {qui: lou,      texte: "Je suis là."}
+  L15: {qui: lou,      texte: "T'as dit deux. Ça le fait grandir."}
+  L16: {qui: personne, texte: "Depuis le début, c'est moi qui conte.", dire: "Depuis le début… c'est moi qui compte.", morphe: ["conte.", "compte."]}
+  L17: {qui: personne, texte: "Alors… vous êtes combien ?"}
+  L18: {qui: toi,      texte: "Deux… ou trois ?"}
+
+# ─────────────────────────────────────────────────────────────── découpage
+plans:
+  P01:
+    titre: Le panneau
+    lieu: entree
+    valeur: insert, puis plongée
+    image: L'écran du panneau dit 2. Le chiffre saute à 3. Au bas du cadre entrent deux oreilles de loup, dont une pliée.
+    camera: Vue subjective à 45 cm de l'écran. Recul lent, puis la tête descend vers Lou.
+    lumiere: Lampe chaude, écran froid, neige derrière la porte vitrée.
+    suite: [{pause: 0.55}, {repere: bascule}, {pause: 0.12}, {dit: L01}, {pause: 0.18}, {dit: L02}, {pause: 0.28}]
+  P02:
+    titre: Le doigt sur la bouche
+    lieu: entree
+    valeur: gros plan, grande profondeur
+    image: Lou, un doigt sur les lèvres. Derrière elle, tout en haut de l'escalier, une petite silhouette avec les mêmes oreilles.
+    camera: Contrechamp en vue subjective, légère poussée. La mise au point glisse de Lou vers l'escalier.
+    lumiere: Lampe en trois quarts, fenêtre bleue du palier derrière la silhouette.
+    suite: [{pause: 0.22}, {dit: L03}, {pause: 0.30}, {repere: silhouette}, {pause: 0.85}]
+  P03:
+    titre: La maison
+    lieu: dehors
+    valeur: plan large, titre
+    image: Maison seule sous la neige. Le titre s'écrit à la craie dans le ciel. Dans la fenêtre allumée, une silhouette trop haute.
+    camera: Travelling avant au ras de la neige, montée légère.
+    lumiere: Lune froide, une fenêtre ambre.
+    suite: [{pause: 0.25}, {repere: titre}, {dit: L04}, {pause: 0.10}, {repere: disparait}, {pause: 0.55}]
+  P04:
+    titre: C'est Personne
+    lieu: entree
+    valeur: gros plan à hauteur d'enfant
+    image: Lou répond comme si c'était évident. Presque un sourire. Sa veilleuse-lune éclaire son visage par en dessous.
+    camera: On se baisse à sa hauteur, puis poussée très lente.
+    lumiere: Lampe, veilleuse.
+    suite: [{pause: 0.12}, {dit: L05}, {pause: 0.35}, {dit: L06}, {pause: 0.55}]
+  P05:
+    titre: Nom supprimé
+    lieu: entree
+    valeur: insert écran
+    image: La liste des occupants. LOU. INVITÉ. La troisième ligne est barrée d'un trait de craie, encore frais.
+    camera: Écran plein cadre, tremblement de main.
+    lumiere: L'écran seul.
+    suite: [{pause: 0.15}, {repere: ligne3}, {dit: L07}, {pause: 0.35}]
+  P06:
+    titre: L'appel
+    lieu: entree
+    valeur: vue subjective, téléphone en main
+    image: Ton téléphone, une manche de marinière. Au fond, l'escalier. La lampe faiblit à chaque mot de la mère. Le réseau tombe. Noir.
+    camera: Épaule, respiration, regard qui quitte l'écran pour le couloir.
+    lumiere: Lampe qui baisse par à-coups, écran du téléphone sur la main.
+    suite: [{pause: 0.10}, {dit: L08}, {repere: sonnerie}, {pause: 0.95}, {repere: decroche}, {pause: 0.15}, {dit: L09}, {pause: 0.40}, {dit: L10}, {repere: coupure}, {pause: 0.25}, {dit: L11}, {pause: 0.15}, {repere: noir}, {pause: 0.30}]
+  P07:
+    titre: Écoute
+    lieu: entree
+    valeur: contre-plongée
+    image: Noir. La torche du téléphone s'allume. Des pas courent à l'étage. À chaque pas, la poussière tombe du plafond.
+    camera: La torche suit les pas, en retard d'un temps, de l'escalier vers le couloir.
+    lumiere: Torche seule, bleu de neige.
+    suite: [{pause: 0.55}, {repere: torche}, {pause: 0.25}, {dit: L12}, {pause: 0.35}, {repere: pas}, {pause: 2.35}, {repere: silence}, {pause: 0.45}]
+  P08:
+    titre: Au fond du couloir
+    lieu: entree
+    valeur: panoramique, puis plan large
+    image: La torche descend, longe le papier peint (une couture dessine une petite porte) et trouve une forme accroupie, de dos, deux oreilles. On croit que c'est Lou.
+    camera: Panoramique lent, un temps d'arrêt sur la couture, puis le bout du couloir.
+    lumiere: Torche, volutes de poussière.
+    suite: [{pause: 0.20}, {repere: couture}, {dit: L13}, {pause: 0.75}, {repere: bouge}, {pause: 0.30}]
+  P09:
+    titre: Je suis là
+    lieu: entree
+    valeur: filé, gros plan
+    image: Lou est à côté de toi depuis le début, veilleuse contre elle.
+    camera: Filé brutal vers la droite et vers le bas.
+    lumiere: Veilleuse.
+    suite: [{pause: 0.10}, {repere: file}, {pause: 0.18}, {dit: L14}, {pause: 0.40}]
+  P10:
+    titre: Il se déplie
+    lieu: entree
+    valeur: plan large qui devient trop petit
+    image: La forme se déplie par à-coups, cou, dos, bras, jusqu'à plier la nuque contre le plafond. Une main blanche de craie se pose sur le mur et tire un trait.
+    camera: Tu recules. Le cadre doit monter pour le garder entier.
+    lumiere: Torche qui tremble, ombre géante derrière lui.
+    suite: [{repere: deplie1}, {pause: 0.55}, {dit: L15}, {repere: deplie2}, {pause: 0.75}, {repere: main}, {pause: 1.25}]
+  P11:
+    titre: La voix
+    lieu: entree
+    valeur: gros plan
+    image: La capuche se tourne. Dedans, une ardoise noire. Une craie invisible y dessine un œil, l'autre, une bouche. Et la bouche parle avec la voix off.
+    camera: Il se penche, on ne recule plus. Poussée très lente.
+    lumiere: Torche de face.
+    suite: [{pause: 0.10}, {repere: visage}, {pause: 1.05}, {dit: L16}, {pause: 0.55}, {dit: L17}, {pause: 0.40}]
+  P12:
+    titre: Le choix
+    lieu: entree
+    valeur: vue subjective
+    image: Ta main levée entre lui et toi. Deux portes se dessinent à la craie, DEUX à gauche, TROIS à droite. Chacune s'allume quand tu prononces son nom. La torche meurt.
+    camera: Immobile. Ton souffle seulement.
+    lumiere: Torche qui s'éteint, portes bleu lune et ambre.
+    suite: [{repere: portes}, {pause: 0.70}, {dit: L18}, {pause: 0.35}, {repere: extinction}, {pause: 1.80}]
+
+# ─────────────────────────────────────────────────────────────── bruitage
+# a : repère, réplique, mot (« L15#3 » : son troisième mot), « debut » ou « fin », avec décalage en secondes ; « P06.noir » vise un autre plan. jusqu : fin d'un son tenu.
+# gain : écart en dB par rapport au poids normal du son (audio/bruitages.py). pan : -1 gauche, 1 droite.
+# Chaque plan a sa propre ambiance. L'horloge et la lampe s'arrêtent au noir : après, il n'y a plus que le souffle et lui.
+ambiances:
+  P01: [maison_nuit, neige_vitre, neon_panneau]
+  P02: [maison_nuit, neige_vitre]
+  P03: [vent_neige]
+  P04: [maison_nuit, veilleuse]
+  P05: [neon_panneau]
+  P06: [maison_nuit, neige_vitre]
+  P07: [noir_souffle]
+  P08: [noir_souffle, couloir_profond]
+  P09: [noir_souffle, veilleuse]
+  P10: [couloir_profond]
+  P11: [craie_vivante]
+  P12: [craie_vivante]
+sons:
+  P01: [{son: impact_grave, a: bascule, gain: -4}, {son: bip_panneau, a: bascule}, {son: craie_batons, a: L02+0.06}, {son: tissu, a: L02+0.9, gain: -8}]
+  P02: [{son: chut_air, a: L03, gain: -10}, {son: bois_craque, a: silhouette-0.05, gain: -3, pan: -0.35}, {son: nappe_montee, a: silhouette, jusqu: fin, gain: -4}]
+  P03: [{son: impact_grave, a: titre-0.20, gain: -8}, {son: craie_titre, a: titre, gain: -3}, {son: craie_numero, a: titre+1.35, gain: -4}, {son: balancoire, a: titre+0.53}, {son: corde_grincante, a: disparait, gain: -2}]
+  P04: [{son: tissu, a: L05-0.1, gain: -10}, {son: note_boite, a: L06+0.85}]
+  P05: [{son: bip_liste, a: ligne3}, {son: craie_rature, a: L07+0.95, gain: -2}]
+  P06: [{son: telephone_appel, a: sonnerie}, {son: clic_ligne, a: decroche}, {son: friture, a: decroche+0.05, jusqu: coupure}, {son: lampe_faiblit, a: L10, jusqu: noir}, {son: coupure_ligne, a: coupure}, {son: disjoncteur, a: noir}]
+  P07: [{son: torche_clic, a: torche}, {son: pas_etage, a: pas}, {son: poussiere, a: pas}, {son: bois_craque, a: silence+0.1, gain: -4, pan: 0.45}]
+  P08: [{son: coups_mur, a: couture+0.42, pan: -0.45}, {son: nappe_montee, a: L13+1.5, jusqu: P09.file}, {son: craquement_cou, a: bouge}]
+  P09: [{son: file_air, a: file-0.08}, {son: impact_grave, a: file+0.10, gain: -7}]
+  P10: [{son: os_depliage, a: deplie1+0.30}, {son: os_petit, a: "L15#3"}, {son: os_petit, a: "L15#7"}, {son: os_depliage_2, a: deplie2}, {son: plafond, a: deplie2+0.42}, {son: main_mur, a: main+0.04, pan: -0.5}, {son: craie_longue, a: main+0.27, pan: -0.5}]
+  P11: [{son: craie_visage, a: visage}, {son: souffle_proche, a: L16-0.55}, {son: coeur, a: L16+2.6, jusqu: P12.extinction}]
+  P12: [{son: craie_portes, a: portes}, {son: porte_deux, a: "L18#1", pan: -0.35, gain: -4}, {son: porte_trois, a: "L18#3", pan: 0.35, gain: -4}, {son: torche_meurt, a: extinction}, {son: craie_appel, a: extinction+0.10}, {son: coup_final, a: extinction+0.62}]
+
+# ─────────────────────────────────────────────────────────────── musique
+# Le motif compte les occupants : ré, la, puis une troisième note qui frotte. Deux notes justes, la troisième est de trop.
+musique:
+  P01: [{son: compte_trois, a: bascule-0.50}, {son: pedale, a: bascule+0.05, jusqu: P02.fin, gain: -3}]
+  P03: [{son: berceuse, a: titre-0.05, jusqu: fin}, {son: pedale, a: debut, jusqu: P04.L06, gain: -2}]
+  P05: [{son: battement, a: ligne3, jusqu: P06.noir}]
+  P06: [{son: essaim, a: L10, jusqu: noir}]
+  P10: [{son: essaim, a: deplie1, jusqu: deplie2, gain: -3}, {son: cuivres, a: deplie2, jusqu: fin}]
+  P11: [{son: berceuse_envers, a: visage, jusqu: L16-0.10}, {son: pedale, a: L16-0.10, jusqu: P12.extinction, gain: 1}]

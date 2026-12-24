@@ -1,0 +1,9 @@
+# audio/voix.py (synthèse vocale locale)
+librosa==1.1.0
+numpy==2.5.5
+PyYAML==6.0.5
+qwen-tts==0.1.1
+soundfile==0.14.0
+torch==2.16.0
+torchaudio==2.11.1
+transformers==4.57.3

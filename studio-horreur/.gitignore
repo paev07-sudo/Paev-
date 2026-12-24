@@ -1,0 +1,9 @@
+node_modules/
+.venv*/
+travail/
+out/apercus/
+out/controle/
+out/segments/
+out/*-brouillon.mp4
+__pycache__/
+.remotion/

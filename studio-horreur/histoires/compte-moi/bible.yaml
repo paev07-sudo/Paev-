@@ -1,0 +1,104 @@
+# COMPTE-MOI : bible de l'histoire. Source de vérité, commune à toutes les branches.
+# Tout ce qui est écrit dans « verite » et « lois » est vrai dans CHAQUE épisode, même quand personne ne le sait encore.
+
+id: compte-moi
+titre: COMPTE-MOI
+sous_titre: "Conte-moi. Compte-moi. À l'oreille, c'est le même mot."
+genre: maison hantée, secret de famille
+accroche: >
+  Tu gardes Lou, 7 ans, dans une maison isolée sous la neige. Vous êtes deux.
+  Le panneau de la maison en compte trois.
+
+univers:
+  epoque: aujourd'hui, une seule nuit d'hiver, à partir de 22 h 47
+  regle_visible: "La maison compte ses occupants à voix haute. Le nombre ne colle jamais."
+  phrase_signature: "Le compte est bon."
+  question_centrale: "Vous êtes combien ?"
+
+verite:
+  - Ulysse Vasseur, 7 ans, a disparu dans cette maison il y a dix ans, pendant une partie de cache-cache avec son père.
+  - Il s'était caché dans le placard sous l'escalier. La porte s'est bloquée.
+  - Le père, Marc, a arrêté de compter à vingt pour prendre un appel, puis il est sorti.
+  - Quand Marc a compris, il était trop tard. Il a muré le placard, posé du papier peint, et dit à tout le monde qu'il avait déjà cherché là.
+  - La mère, Hélène, ne sait pas où est son fils. Elle sait seulement que quelque chose est resté et pose toujours la même question.
+  - Pour tenir, la famille a effacé Ulysse, ses photos, son prénom, sa ligne dans le système de la maison.
+  - Lou est née trois ans après. Elle l'a toujours vu. Il lui a dit qu'il s'appelait Personne.
+  - La voix off est la sienne. Il raconte parce que personne ne le compte.
+  - La voix du panneau est celle d'une ancienne invitée qui a perdu la partie. Elle ne ment jamais, elle essaie de prévenir.
+
+lois:
+  L1: Le panneau ne se trompe jamais. Il compte ceux qui ont une place dans la maison.
+  L2: Nier Personne (« deux », « il n'y a personne ») le fait grandir.
+  L3: Le compter (« trois ») l'apaise, mais qui est compté appartient à la maison et ne peut plus en sortir.
+  L4: Un nombre dit à voix haute devient vrai. La maison fait en sorte que le compte soit bon.
+  L5: Qui perd sa place s'efface. D'abord les doigts, puis la voix, puis le prénom.
+  L6: Perdre son nom n'est pas perdre sa place. Ulysse n'a plus de nom, l'invité peut perdre sa place.
+  L7: Son vrai prénom, dit à voix haute devant lui, le libère.
+  L8: Il ne peut pas entrer seul dans le placard. C'est le seul endroit qui lui fait peur.
+  L9: Il raconte. Tant qu'il se cache, il raconte ce que tu fais. Une fois qu'il s'est montré, il raconte ce que tu vas faire, une seconde avant toi. S'il se tait, c'est que quelque chose lui échappe.
+
+reponse_cachee:
+  nombre: 4
+  pourquoi: La famille compte quatre personnes. Aucun adulte ne le dit avant la vraie fin.
+  prenom: ULYSSE
+  indices:
+    - "« C'est Personne » : dans l'Odyssée, Personne est le nom que se donne Ulysse. Le P majuscule du sous-titre est l'indice."
+    - "La toise de la chambre porte un U."
+    - "Les petits bateaux de la chambre de Lou portent tous le même nom gratté."
+    - "Le motif du papier peint, sous l'escalier, dessine une petite porte dès l'épisode 1."
+
+personnages:
+  toi:
+    nom: TOI
+    role: L'invité·e. Garde Lou pour la première fois.
+    apparence: Jamais vu de face. Des mains, des manches de marinière écru à rayures bleu nuit, un téléphone.
+    voix: jeune, basse, souffle court
+    couleur_sous_titre: "#FFFFFF"
+    regle: Aucun prénom, aucun accord de genre à l'oral ni à l'écran. Le spectateur doit pouvoir être cette personne.
+  lou:
+    nom: LOU
+    role: 7 ans. Elle sait. Elle ne ment pas, elle répond seulement à ce qu'on lui demande.
+    apparence: Pyjama loup gris-bleu à ventre crème, capuche à oreilles, oreille GAUCHE pliée, frange brune, dent de lait manquante, veilleuse en forme de lune dans les bras.
+    voix: petite, claire, chuchotée
+    couleur_sous_titre: "#FFC466"
+    regle: L'oreille pliée est toujours la gauche (la sienne). C'est ainsi qu'on la distingue.
+  personne:
+    nom: PERSONNE
+    role: Le troisième. La voix off. Ulysse.
+    apparence: 2,40 m déplié. Le même pyjama loup, trop petit et passé, oreille DROITE pliée. Pas de visage sous la capuche, un noir d'ardoise où une craie dessine deux yeux et une bouche, redessinés 8 fois par seconde. Longs doigts blanchis de craie.
+    voix: douce, calme, tout près du micro
+    couleur_sous_titre: "#C9D3E6"
+    regle: En épisode 1, la voix off ne dit jamais « je » avant sa révélation. Elle ne ment jamais, elle omet. Dès l'épisode 2, elle annonce tes gestes juste avant toi (« Là, tu cherches la clé »).
+  panneau:
+    nom: LE PANNEAU
+    role: La maison. Compte à voix haute.
+    apparence: Écran mural près de la porte d'entrée, lumière froide.
+    voix: féminine, neutre, trop polie
+    couleur_sous_titre: "#7FE3E0"
+  mere:
+    nom: HÉLÈNE VASSEUR
+    role: La mère de Lou. Son conseil protège Lou, pas toi.
+    apparence: Au téléphone en épisode 1. Manteau clair, cheveux attachés.
+    voix: basse, panique retenue
+    couleur_sous_titre: "#F2A7C3"
+  pere:
+    nom: MARC VASSEUR
+    role: Le père. Celui qui a arrêté de compter.
+    apparence: Long manteau sombre, clés de voiture à la main. À partir du niveau 3.
+    voix: posée, raisonnable, trop vite rassurante
+    couleur_sous_titre: "#FF9166"
+
+lieux:
+  entree: Panneau à droite de la porte vitrée, neige derrière le verre dépoli, plafonnier suspendu, console, cadres dont un emplacement vide plus clair, escalier, papier peint à roseaux dont une couture dessine une petite porte sous les marches.
+  couloir: Prolonge l'entrée sous l'étage, se perd dans le noir vers la cuisine.
+  chambre_lou: À l'étage. Toise au crayon sur le chambranle, bateaux en bois, fenêtre sur le toit du porche.
+  salon: Longs rideaux, cheminée, horloge arrêtée.
+  placard: Sous l'escalier, muré. Des milliers de bâtons de craie.
+  dehors: Maison seule au milieu de la neige, allée, sapins, une fenêtre allumée.
+
+  voiture: Le break des parents. Banquette arrière, rétroviseur, neige dans les phares. Sa voix de bord parle comme le panneau.
+
+motifs:
+  batons: Le compteur est tracé en bâtons de craie. Chaque changement s'entend, un trait de craie. C'est la signature sonore de la série.
+  encre_et_craie: Les vivants sont à l'encre (contours noirs). Les effacés sont à la craie (traits blancs qui tremblent).
+  oreilles: Gauche pliée, c'est Lou. Droite pliée, c'est lui.

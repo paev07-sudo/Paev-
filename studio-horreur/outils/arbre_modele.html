@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>__TITRE__, arbre des choix</title>
+<meta name="claude:search" content="Arbre interactif d'une histoire d'horreur à choix pour TikTok. On suit les embranchements tracés à la craie sur une ardoise, on ouvre une porte A ou B, et chaque épisode montre son scénario, ce qui change dans la maison et où mène chaque décision, jusqu'à l'une des fins. Aussi appelé : histoire dont vous êtes le héros, carte narrative, arbre de scénario.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--nuit:#101a33;--nuit2:#1d2b4f;--craie:#eef1f6;--lune:#8db8ff;--ambre:#ffb45a;--papier:#f5ecd9;--papier2:#eadfc6;--encre:#141b33;--gris:#575c74}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--papier);color:var(--encre);font:16px/1.55 Andika,"Trebuchet MS",Verdana,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid #d2691e;outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:100vh}
+.ardoise{background:radial-gradient(130% 80% at 30% 12%,var(--nuit2),var(--nuit) 70%);color:var(--craie);padding:26px clamp(16px,3vw,44px) 20px;position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column}
+h1{margin:0;line-height:0}h1 svg{width:min(340px,78%);height:auto;overflow:visible}
+.ardoise p{margin:12px 0 0;max-width:52ch;color:#cdd6ea}
+#arbre{flex:1;width:100%;min-height:440px;display:block;margin:8px 0 4px;overflow:visible}
+#arbre text{font-family:inherit;fill:var(--craie)}
+#arbre a{cursor:pointer}#arbre a:focus-visible{outline:none}#arbre a:focus-visible .cadre,#arbre a:hover .cadre{stroke-width:4.5}
+.branche{fill:none;stroke-width:3;stroke-linecap:round;opacity:.42}.branche.on{opacity:1;stroke-width:5.5}
+.loin{opacity:.8}.ici .cadre{fill:var(--craie)}#arbre .ici text.id{fill:var(--nuit)}
+@media(prefers-reduced-motion:no-preference){.branche.on{stroke-dasharray:1;animation:trace .7s ease-out both}@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+#fins{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;color:#cdd6ea}
+button{font:inherit;border:0;cursor:pointer;min-height:44px}
+#fins button{background:none;color:var(--craie);text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+.papier{padding:30px clamp(16px,3.4vw,52px) 60px;max-width:780px;width:100%}
+.papier:focus{outline:none}
+.fil{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 14px;padding:0;list-style:none;font-size:15px}
+.fil a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:9px 5px 10px 4px;text-decoration:none;background:var(--papier2)}
+.fil a.A{background:#cfe0ff}.fil a.B{background:#ffdcae}
+h2{margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.08;text-wrap:balance}
+h3{margin:32px 0 8px;font-size:20px;line-height:1.25}
+.sous{margin:8px 0 18px;color:var(--gris)}
+.chapeau{font-size:18px;margin:0}
+.revele{margin:18px 0 0;padding:14px 18px;background:var(--nuit);color:var(--craie);border-radius:10px 5px 12px 6px;font-size:18px}
+.etat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 28px;margin:0;padding:0;list-style:none}
+.etat li{padding:9px 0;border-bottom:1.5px solid var(--papier2)}
+.etat s{color:var(--gris);text-decoration-thickness:1.5px}.etat b{white-space:normal}
+.etat span{display:block;font-size:14px;color:var(--gris)}
+.su{margin:0;padding-left:20px}
+.portes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.porte{--c:var(--lune);position:relative;display:flex;flex-direction:column;gap:8px;min-height:270px;padding:18px 16px 20px;color:var(--craie);text-decoration:none;border:3.5px solid var(--craie);border-radius:7px 3px 4px 2px/3px 6px 2px 4px;background:linear-gradient(180deg,#0b1226 8%,color-mix(in srgb,var(--c) 26%,#0b1226) 62%,color-mix(in srgb,var(--c) 74%,#0b1226))}
+.porte.B{--c:var(--ambre)}
+.porte::after{content:"";position:absolute;right:13px;top:56%;width:13px;height:13px;border:3px solid var(--craie);border-radius:50%}
+.porte b{font-size:17px}.porte strong{font-size:clamp(20px,2.3vw,27px);line-height:1.12}.porte span{padding-right:26px}.porte small{margin-top:auto;font-size:14px}
+.porte:hover{box-shadow:0 0 34px 2px color-mix(in srgb,var(--c) 70%,transparent)}
+.fin{display:flex;gap:22px;align-items:center;margin-top:28px;padding:22px;background:var(--nuit);color:var(--craie);border-radius:12px 6px 14px 7px}
+.fin svg{flex:none;width:104px;height:104px}.fin p{margin:4px 0 12px}
+.fin a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ambre);color:var(--encre);border-radius:9px 5px 10px 4px;text-decoration:none;font-weight:700}
+.scene{padding:16px 0;border-top:1.5px solid var(--papier2)}
+.scene h4{margin:0 0 4px;font-size:17px}.scene p{margin:0 0 6px}.scene .tech{font-size:15px;color:var(--gris)}
+.dit{margin:10px 0 2px;padding:11px 16px;background:var(--nuit);border-radius:10px 5px 12px 6px;color:var(--craie)}
+.dit p{margin:3px 0}.dit b{font-size:14px;margin-right:8px}
+.pub{padding:12px 0;border-top:1.5px solid var(--papier2);display:flex;gap:14px;align-items:center;justify-content:space-between}
+.pub p{margin:0}.pub span{display:block;font-size:14px;color:var(--gris)}.pub button{flex:none;padding:0 16px;background:var(--nuit);color:var(--craie);border-radius:9px 5px 10px 4px}
+@media(max-width:900px){main{display:block}.ardoise{position:static;height:auto;min-height:0;padding-bottom:16px}#arbre{height:540px;flex:none}.papier{padding-top:24px}}
+@media(max-width:480px){.portes{gap:12px}.porte{padding:14px 12px 16px;min-height:250px}.porte span{padding-right:0}.porte::after{position:static;align-self:flex-end;margin-top:auto;order:1}.porte small{order:2;margin-top:0}.fin{align-items:flex-start}.fin svg{width:78px;height:78px}}
+</style></head><body>
+<main>
+<section class="ardoise" aria-label="L'arbre des choix">
+<h1 id="titre"></h1>
+<p id="accroche"></p>
+<svg id="arbre" role="group" aria-label="Épisodes et fins, de gauche à droite"></svg>
+<div id="fins"></div>
+</section>
+<article class="papier" id="fiche" tabindex="-1" aria-live="polite"></article>
+</main>
+<script>
+{
+const D = __DONNEES__;
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const N = Object.fromEntries(D.noeuds.map(n => [n.id, n])), racine = D.noeuds.find(n => !n.parent).id, fins = D.noeuds.filter(n => n.fin);
+const enfants = n => (n.choix?.options ?? []).map(o => o.vers), majuscule = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const CRAIE = `<filter id="craie" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="b"/><feColorMatrix in="b" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.6 2.05" result="t"/><feComposite in="SourceGraphic" in2="t" operator="in" result="c"/><feDisplacementMap in="c" in2="b" scale="2.4"/></filter>`;
+
+// le titre, tracé avec l'alphabet de craie des vidéos
+const trait = s => { const doux = s[0] === '~', p = (doux ? s.slice(1) : s).split(' ').map(q => q.split(',').map(Number)); return [p, doux]; };
+function ecrit(mot, h, ep) {
+  let u = 0, d = ''; const e = h / 10;
+  for (const c of mot) { const l = D.alphabet[c]; if (!l) continue;
+    for (const s of l.slice(1)) { const [p, doux] = trait(s), q = p.map(([a, b]) => [(u + a) * e + ep, h * 1.4 - b * e + ep]);
+      d += `M${q[0]}`; if (doux) for (let i = 1; i < q.length; i++) { const [x, y] = q[i], [z, w] = q[i + 1] ?? q[i]; d += i < q.length - 1 ? `Q${x},${y} ${(x + z) / 2},${(y + w) / 2}` : `L${x},${y}`; } else d += q.slice(1).map(a => `L${a}`).join(''); }
+    u += l[0] + 2.6; }
+  return [d, (u - 2.6) * e + 2 * ep, h * 1.4 + 3 * ep];
+}
+{ const [d, w, h] = ecrit(D.titre, 60, 7); $('titre').innerHTML = `<svg viewBox="0 16 ${w} ${h - 16}" role="img" aria-label="${esc(D.titre)}">${CRAIE}<path d="${d}" fill="none" stroke="#eef1f6" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#craie)"/></svg>`; }
+$('accroche').textContent = D.accroche;
+
+let vues = []; try { vues = JSON.parse(localStorage.getItem('fins-' + D.titre)) ?? []; } catch {}
+const ici = () => N[location.hash.slice(1)] ?? N[racine];
+
+function dessineArbre() {
+  const s = $('arbre'), W = s.clientWidth, H = s.clientHeight, n = ici(), route = [...n.chemin.map(c => c[0]), n.id], large = W > 560;
+  const feuilles = [], prof = {}, y = {}; const marche = (i, p) => { prof[i] = p; const k = enfants(N[i]); if (!k.length) feuilles.push(i); k.forEach(j => marche(j, p + 1)); }; marche(racine, 0);
+  const max = Math.max(...Object.values(prof)), pas = (H - 24) / feuilles.length; feuilles.forEach((i, k) => y[i] = 12 + pas * (k + .5));
+  const monte = i => y[i] ??= enfants(N[i]).map(monte).reduce((a, b) => a + b) / enfants(N[i]).length; monte(racine);
+  const droite = large ? Math.min(230, W * .34) : 26, x = i => 30 + (W - 30 - droite) * prof[i] / max; let b = '', g = '';
+  for (const p of D.noeuds) for (const o of p.choix?.options ?? []) { const x0 = x(p.id) + 24, x1 = x(o.vers) - 22, y0 = y[p.id], y1 = y[o.vers], on = route.includes(o.vers), m = (x0 + x1) / 2, c = o.cle === 'A' ? '#8db8ff' : '#ffb45a';
+    b += `<path class="branche${on ? ' on' : ''}" pathLength="1" d="M${x0},${y0}C${m},${y0} ${m},${y1} ${x1},${y1}" stroke="${c}"/>`; if (on || (large && prof[p.id] < 1)) g += `<text x="${m - 14}" y="${(y0 + y1) / 2 + (y1 < y0 ? -8 : 18)}" text-anchor="end" font-size="16" style="fill:${c}" ${prof[p.id] < 1 && large ? '' : 'visibility="hidden"'}>${esc(majuscule(o.texte.toLowerCase()))}</text>`; }
+  for (const p of D.noeuds) { const X = x(p.id), Y = y[p.id], f = p.fin, t = f ? String(f.compte_final) : p.id.slice(1) || p.id, on = route.includes(p.id);
+    g += `<a href="#${p.id}" class="${p === n ? 'ici' : on ? '' : 'loin'}" aria-label="${esc(f ? `${f.code}, ${p.titre}` : `Épisode ${p.id}, ${p.titre}`)}"><rect x="${X - 26}" y="${Y - Math.min(26, pas / 2)}" width="${f && large ? droite + 20 : 52}" height="${Math.min(52, pas)}" fill="transparent"/>` + (f ? `<circle class="cadre" cx="${X}" cy="${Y}" r="19" fill="#101a33" stroke="#eef1f6" stroke-width="2.6"/>` : `<rect class="cadre" x="${X - 21}" y="${Y - 24}" width="42" height="48" rx="2" fill="#101a33" stroke="#eef1f6" stroke-width="2.6"/><circle cx="${X + 14}" cy="${Y + 9}" r="2.4" fill="none" stroke="${p === n ? '#101a33' : '#eef1f6'}" stroke-width="1.6"/>`) + `<text class="id" x="${X}" y="${Y + (f ? 7 : 3)}" text-anchor="middle" font-size="${f ? 20 : t.length > 2 ? 14 : 18}" font-weight="700">${esc(t)}</text>` + (f && large ? `<text x="${X + 30}" y="${Y + 5}" font-size="15">${esc(p.titre)}</text>` : '') + `</a>`; }
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = CRAIE + `<g filter="url(#craie)">${b}</g>` + g;
+  $('fins').innerHTML = `<span>${vues.length ? `Fins trouvées : ${vues.length} sur ${fins.length}` : `${fins.length} fins à trouver. Chaque cercle porte le dernier nombre annoncé par la maison.`}</span>` + (vues.length ? '<button id="oublier">Tout oublier</button>' : ''); if ($('oublier')) $('oublier').onclick = () => { vues = []; garde(); location.hash = racine; affiche(); };
+}
+const garde = () => { try { localStorage.setItem('fins-' + D.titre, JSON.stringify(vues)); } catch {} };
+const lieu = l => majuscule((D.nomsLieux?.[l] ?? l).replace(/_/g, ' '));
+
+function fiche() {
+  const n = ici(), fil = n.chemin.map(([i, c, t]) => `<li><a class="${c}" href="#${i}">${esc(majuscule(t.toLowerCase()))}</a></li>`).join('');
+  const batons = c => Array.from({ length: Math.min(6, +c || 0) }, (_, i) => `<path d="M${22 + i * 12},${28 + (i % 2) * 3}l${i % 2 ? 3 : -2},44"/>`).join('');
+  $('fiche').innerHTML = (fil ? `<ul class="fil" aria-label="Choix qui mènent ici">${fil}</ul>` : '') + `<h2>${esc(n.titre)}</h2><p class="sous">${n.fin ? esc(n.fin.code) + ', ' + esc(n.fin.ton) : 'Épisode ' + n.id} · ${n.detail ? '' : 'environ '}${n.duree} secondes · ${n.detail ? 'pilote produit' : 'scénario prêt'}</p><p class="chapeau">${esc(n.synopsis)}</p>`
+    + (n.revelation ? `<p class="revele">${esc(n.revelation)}</p>` : '')
+    + (n.choix ? `<h3>${esc(n.choix.question)}</h3><nav class="portes" aria-label="Les deux choix">${n.choix.options.map(o => `<a class="porte ${o.cle}" href="#${o.vers}"><b>${o.cle}</b><strong>${esc(majuscule(o.texte.toLowerCase()))}</strong><span>${esc(o.consequence)}</span><small>Mène à « ${esc(N[o.vers].titre)} »</small></a>`).join('')}</nav>` : '')
+    + (n.fin ? `<div class="fin"><svg viewBox="0 0 100 100" aria-hidden="true">${CRAIE}<g filter="url(#craie)" fill="none" stroke="#eef1f6" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="50" r="44"/>${+n.fin.compte_final > 0 ? `<g transform="translate(${28 - Math.min(6, n.fin.compte_final) * 6},0)">${batons(n.fin.compte_final)}</g>` : ''}</g>${+n.fin.compte_final > 0 ? '' : `<text x="50" y="66" text-anchor="middle" font-size="46" fill="#eef1f6">${esc(n.fin.compte_final)}</text>`}</svg><div><strong>Le panneau termine sur ${esc(n.fin.compte_final)}.</strong><p>${vues.length} fin${vues.length > 1 ? 's' : ''} trouvée${vues.length > 1 ? 's' : ''} sur ${fins.length}.</p><a href="#${racine}">Recommencer la nuit</a></div></div>` : '')
+    + (n.changements.length ? `<h3>Ce qui a changé dans la maison</h3><ul class="etat">${n.changements.map(([k, a, b]) => `<li><span>${esc(k)}</span>${a ? `<s>${esc(a)}</s> ` : ''}<b>${esc(b)}</b></li>`).join('')}</ul>` : '')
+    + (n.appris.length ? `<h3>Ce que tu sais maintenant</h3><ul class="su">${n.appris.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : '')
+    + (n.scenes.length ? `<h3>Le scénario, ${n.scenes.length} ${n.detail ? 'plans' : 'scènes'}</h3>` + n.scenes.map(s => `<section class="scene"><h4>${esc(s.titre ?? lieu(s.lieu))}${s.titre ? ` <span class="tech">${esc(lieu(s.lieu))}</span>` : ''}</h4><p>${esc(s.image)}</p><p class="tech">Caméra : ${esc(s.camera)}${s.son ? `<br>Son : ${esc(s.son)}` : ''}${s.lumiere ? `<br>Lumière : ${esc(s.lumiere)}` : ''}</p>${s.dialogue?.length ? `<div class="dit">${s.dialogue.map(([q, t, off]) => `<p><b style="color:${esc(D.noms[q]?.couleur)}">${esc(D.noms[q]?.nom ?? q)}${off ? ', voix off' : ''}</b>${esc(t)}</p>`).join('')}</div>` : ''}</section>`).join('') : '')
+    + (n.publication ? `<h3>À publier</h3>` + [['Légende', n.publication.legende], ['Commentaire à épingler', n.publication.commentaire_epingle]].map(([k, t], i) => `<div class="pub"><p><span>${k}</span><b id="pub${i}">${esc(t)}</b></p><button data-pub="pub${i}">Copier</button></div>`).join('') : '');
+  for (const b of $('fiche').querySelectorAll('[data-pub]')) b.onclick = async () => { const e = $(b.dataset.pub); try { await navigator.clipboard.writeText(e.textContent); b.textContent = 'Copié'; } catch { getSelection().selectAllChildren(e); b.textContent = 'Sélectionné'; } setTimeout(() => b.textContent = 'Copier', 1600); };
+}
+function affiche(ev) { const n = ici(); if (n.fin && !vues.includes(n.id)) { vues.push(n.id); garde(); } fiche(); dessineArbre(); if (ev) { if (innerWidth <= 900) $('fiche').scrollIntoView({ block: 'start' }); else scrollTo(0, 0); $('fiche').focus({ preventScroll: true }); } }
+addEventListener('hashchange', affiche); affiche(); const ro = new ResizeObserver(dessineArbre); ro.observe($('arbre'));
+}
+</script></body></html>

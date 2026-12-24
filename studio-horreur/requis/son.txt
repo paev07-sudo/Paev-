@@ -1,0 +1,9 @@
+# audio/, outils/montage.py, outils/arbre.py
+av==19.1.0
+faster-whisper==1.2.1
+librosa==1.1.0
+matplotlib==3.11.2
+numpy==2.5.5
+PyYAML==6.0.5
+scipy==1.18.1
+soundfile==0.14.0

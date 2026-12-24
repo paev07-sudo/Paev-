@@ -1,0 +1,26 @@
+# Passeport vocal : LA référence de chaque voix, pour tous les épisodes et toutes les branches.
+# Voix entièrement synthétiques, créées par description (Qwen3-TTS VoiceDesign, licence Apache-2.0). Aucune personne réelle n'est imitée.
+# Ne jamais remplacer un .wav en cours d'histoire : le personnage changerait de voix.
+
+personne:
+  fichier: personne.wav
+  texte: Ce soir, tu gardes Lou. La maison est grande, et il neige depuis ce matin. Écoute. Là-haut, quelqu'un marche. N'aie pas peur. Je suis juste là.
+  description: A young man, about 20, native French from France. Very soft, calm, intimate close-mic voice, almost whispering, breathy, slow and deliberate, with a gentle and unsettling tenderness, like
+    telling a bedtime story in the dark. Low energy, never theatrical.
+toi:
+  fichier: toi.wav
+  texte: Attends, quoi ? Non, y a personne d'autre ici. Lou, reste derrière moi. Qui est là ? Répondez !
+  description: A seventeen-year-old native French teenager with a youthful, slightly androgynous voice, natural conversational tone, tense and uneasy, speaking low, breath slightly short, realistic film
+    acting, contemporary French from France.
+lou:
+  fichier: lou.wav
+  texte: Chut ! Parle moins fort. Il est dans le couloir. Moi, il me fait pas peur. Des fois, il vient dormir à côté de mon lit.
+  description: A seven-year-old native French girl. High-pitched, small, clear childish voice, natural and spontaneous, speaking quietly with worried urgency, a real child, not a cartoon character.
+mere:
+  fichier: mere.wav
+  texte: Allô ? Écoutez-moi bien. Ne raccrochez pas. S'il vous parle, vous ne répondez pas. Vous m'entendez ? Vous ne répondez pas.
+  description: A forty-year-old native French woman on the phone, low hushed voice, holding back panic, slightly trembling, urgent, so that nobody around her hears, very realistic film acting.
+panneau:
+  fichier: panneau.wav
+  texte: Bonsoir. Il est vingt-deux heures quarante-sept. Porte d'entrée verrouillée. Trois occupants détectés.
+  description: A calm neutral female smart-home assistant voice, native French, perfectly even, polite, crisp articulation, emotionless, slightly synthetic.

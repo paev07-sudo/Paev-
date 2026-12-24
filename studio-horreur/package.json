@@ -1,0 +1,37 @@
+{
+  "name": "studio-horreur",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Studio de production d'histoires d'horreur interactives au format TikTok (Remotion + three.js + Blender).",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "arbre": "python3 outils/arbre.py compte-moi",
+    "episode": "python3 outils/nouvel_episode.py compte-moi",
+    "montage": "python3 outils/montage.py compte-moi",
+    "mixer": "cd audio && python3 mixer.py compte-moi",
+    "controle": "cd audio && python3 controle.py compte-moi",
+    "rendre": "node outils/rendre.mjs",
+    "traits": "node outils/traits.mjs",
+    "textures": "node textures/peindre.mjs",
+    "verifier": "tsc --noEmit && python3 outils/arbre.py compte-moi --verifier"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "5.3.0",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/three": "0.188.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}
