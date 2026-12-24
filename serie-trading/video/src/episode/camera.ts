@@ -1,30 +1,29 @@
-// Camera shots of episode 006 (see scene/camera.ts and serie/RUNBOOK.md § 4). The end (cta) is always wide and still.
+// Camera shots of episode 007 (see scene/camera.ts and serie/RUNBOOK.md § 4). The end (cta) is always wide and still.
 import {Shot} from '../scene/camera';
 import {L} from '../data/time';
 import {B} from './beats';
 
 export const SHOTS: Shot[] = [
 	{t: 0, size: 'medium', on: 'sacha'},
-	{t: B.ask, size: 'medium', on: 'bertrand'}, // mute: he juggles, delighted
-	{t: B.say, size: 'close', on: 'sacha'},
-	{t: L('l02').start - 0.02, size: 'medium', on: 'bertrand'},
-	{t: L('l03').start, size: 'close', on: 'nino'},
-	{t: L('l04').start, size: 'medium', on: 'bertrand'},
-	{t: L('l05').start - 0.04, size: 'wide'}, // the alarm on the left, the juggler on the right, the mentor's eyes in between
-	{t: L('l06').start - 0.02, size: 'medium', on: 'bertrand', hit: B.bonk}, // then mute: the gold bar comes back
-	{t: L('l07').start - 0.08, size: 'close', on: 'sacha'},
-	{t: L('l08').start, size: 'medium', on: 'sacha'},
-	{t: L('l09').start, size: 'wide', move: 0.6},
-	{t: L('l11').start, size: 'medium', on: 'sacha'},
-	{t: L('l12').start, size: 'close', on: 'nino'}, // same frame and same words as l03
-	{t: L('l13').start, size: 'close', on: 'sacha'},
-	{t: L('l14').start, size: 'wide'},
-	{t: L('l15').start - 0.02, size: 'medium', on: 'sacha'},
-	{t: L('l16').start, size: 'close', on: 'nino'},
-	{t: L('l17').start, size: 'medium', on: 'sacha'},
-	{t: L('l18').start, size: 'close', on: 'sacha'},
-	{t: B.shop, size: 'close', on: 'bertrand'},
-	{t: L('l20').start - 0.04, size: 'close', on: 'nino'},
-	{t: L('l21').start - 0.06, size: 'medium', on: 'bertrand'}, // the hat arrives on the cut
-	{t: L('l21').end + 0.12, size: 'close', on: 'sacha'}, // mute: snow on the mentor
+	{t: B.ask, size: 'close', on: 'sacha'},
+	{t: B.dark, size: 'medium', on: 'bertrand'}, // lights off: a detective, a lamp, a gold bar
+	{t: L('l03').start - 0.02, size: 'close', on: 'nino'},
+	{t: B.light, size: 'medium', on: 'sacha'},
+	{t: L('l05').start - 0.02, size: 'close', on: 'sacha'},
+	{t: L('l06').start - 0.02, size: 'medium', on: 'sacha'},
+	{t: B.dark2, size: 'medium', on: 'bertrand'}, // lights off again: the lamp turns
+	{t: L('l08').start - 0.04, size: 'medium', on: 'nino'},
+	{t: B.back1, size: 'close', on: 'nino'}, // tuesday, then wednesday, at his place
+	{t: L('l10').start - 0.1, size: 'wide'}, // and friday? everyone looks at him
+	{t: B.hush, size: 'close', on: 'nino', hit: B.crack}, // mute, then he cracks
+	{t: B.light2, size: 'medium', on: 'sacha'},
+	{t: B.ring, size: 'close', on: 'nino'}, // the culprit
+	{t: L('l13').start - 0.06, size: 'medium', on: 'bertrand'},
+	{t: L('l14').start - 0.08, size: 'medium', on: 'sacha'}, // the gold bar hops across the frame
+	{t: L('l15').start - 0.04, size: 'close', on: 'sacha'},
+	{t: L('l16').start - 0.06, size: 'medium', on: 'bertrand'},
+	{t: L('l17').start - 0.04, size: 'close', on: 'bertrand'},
+	{t: L('l18').start - 0.04, size: 'medium', on: 'bertrand'},
+	{t: B.dark3, size: 'close', on: 'nino'}, // the lamp again
+	{t: B.twist, size: 'medium', on: 'nino'}, // mute: the gold bar holds it
 ];

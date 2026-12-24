@@ -22,10 +22,11 @@ CONTENT = box(120, 960, 1044, 1480)   # under the top card, inside the safe area
 RAIL = box(972, 1080, 868, 1490)      # TikTok buttons
 LOW = box(0, 1080, 1576, 1920)        # TikTok post text
 PANEL = box(0, 1080, 840, 1490)
+SCENE = box(0, 1080, 0, 780)
 
 ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', video, '-vf', f'fps={FPS},scale={W}:{H}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-full, content, rail, low, change = [], [], [], [], []
-prev = None
+full, content, rail, low, change, scene = [], [], [], [], [], []
+prev = seen = None
 while True:
     buf = ff.stdout.read(W * H * 3)
     if len(buf) < W * H * 3:
@@ -39,10 +40,14 @@ while True:
     p = f[PANEL]
     change.append(0 if prev is None else np.abs(p - prev).mean())
     prev = p
+    s = f[SCENE]
+    # the share of the scene that changes a lot from one frame to the next: a moving object, not a breathing body
+    scene.append(0 if seen is None else (np.abs(s - seen).max(2) > 60).mean())
+    seen = s
 ff.wait()
 n = len(content)
 t = np.arange(n) / FPS
-full, content, rail, low, change = map(np.array, (full, content, rail, low, change))
+full, content, rail, low, change, scene = map(np.array, (full, content, rail, low, change, scene))
 
 
 def runs(mask, least):
@@ -72,11 +77,16 @@ if r: fails.append(f'contenu sous le texte du post (y > 1576) : {span(r)}')
 r = runs((change < 0.05) & body, 5.0)
 if r: warns.append(f'rien de nouveau dans le panneau pendant plus de 5 s : {span(r)}')
 
-# sounds: something must change in the panel, or the camera must cut, when a sound plays
+# sounds: something must change in the panel (or in the scene, for a cue marked `scene`), or the camera must cut, when a sound plays
 cuts = [s['t'] for s in plan['shots']]
 for c in plan['sfx']:
     a, b = int((c['at'] - 0.10) * FPS), int((c['at'] + 0.20) * FPS) + 1
     moved = change[max(0, a):b].max() if b > 0 and a < n else 0
+    if c.get('scene'):  # an object that jumps changes 5 % of the scene in one frame, a talking body rarely does; cuts are left out
+        calm = [scene[i] for i in range(max(0, a), min(b, n)) if not any(-2 < i - x * FPS < 3 for x in cuts)]
+        if calm and max(calm) > 0.05:
+            warns.append(f"son « {c['fx']} » à {c['at']:.2f} s posé sur un mouvement du décor : le vérifier sur moments_*.png")
+            continue
     if moved < 0.12 and not any(abs(x - c['at']) < 0.1 for x in cuts):
         fails.append(f"son « {c['fx']} » à {c['at']:.2f} s sans rien qui bouge à l'image")
 

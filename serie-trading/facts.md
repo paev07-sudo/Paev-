@@ -1,31 +1,40 @@
-# facts.md — épisode 006, un marché, un plan (gold, Bitcoin, Nasdaq)
+# facts.md — épisode 007, le journal de trading (gold)
 
 Règle de la série depuis le 23/12/2026 : les exemples parlent de trading sur le gold, le Bitcoin ou le Nasdaq, jamais d'actions.
 
 ## Les nombres de l'exemple (fictif, frais ignorés)
 
-- Bertrand ouvre 3 trades en même temps et perd sur les 3 :
-  - gold : 0,05 lot = 5 onces (1 lot = 100 onces chez la plupart des courtiers) ; 3 600 → 3 592 = 5 × (−8) = −40 $
-  - Bitcoin : 0,1 BTC ; 47 000 → 46 500 = 0,1 × (−500) = −50 $
-  - Nasdaq 100 : 1 $ par point ; 27 500 → 27 440 = −60 $
-  - total : −40 − 50 − 60 = −150 $
-- Le plan de Sacha, un seul marché (XAU/USD, 0,05 lot = 5 onces), dessiné avant le clic : entrée 3 600 $, stop 3 590 $, objectif 3 620 $.
-  - stop touché : 5 × (3 590 − 3 600) = −50 $ ; objectif touché : 5 × (3 620 − 3 600) = +100 $. L'objectif vaut deux fois le risque (règle de l'épisode 002).
-  - Même baisse que pour Bertrand : le prix descend à 3 592, au-dessus du stop. Bertrand avait vendu là (−40 $) ; le plan tient, puis l'objectif est touché.
-- Un plan ne devine rien : l'autre chemin est montré aussi (stop touché, −50 $, « c'est écrit »).
-- −50 $ = 1 % d'un compte de 5 000 $ (règle de l'épisode 001, pas dit dans l'épisode).
-- Les prix sont proches du marché du 22/12/2026, arrondis : gold environ 3 599 $ (https://uk.finance.yahoo.com/news/gold-price-today-december-22-110835242.html), Bitcoin environ 47 000 à 47 984 $ (https://www.statmuse.com/money/ask/bitcoin-price-december-2026), Nasdaq 100 environ 27 500 points (estimé depuis le cours de l'ETF QQQ, 669 $ : https://www.marketalleys.com/post/marketalleys-closing-tape-2026-12-22). Lus dans les résumés du moteur de recherche, pages non ouvertes.
-- Tailles de contrat : gold 1 lot = 100 onces, Bitcoin 1 lot = 1 BTC, Nasdaq variable selon le courtier : https://fxnx.com/en/blog/contract-size-instrument-what-one-lot-actually-controls et https://blackbull.com/cs/support/contract-specifications/
+XAU/USD, 0,05 lot = 5 onces (1 lot = 100 onces chez la plupart des courtiers) : 1 $ de mouvement = 5 $. Cinq achats, un par jour :
 
-## « Chaque marché a son rythme »
+| jour | entrée → sortie | calcul | résultat | raison notée | émotion |
+|---|---|---|---|---|---|
+| lundi | 3 600 → 3 610 | 5 × 10 | +50 $ | mon plan | calme |
+| mardi | 3 612 → 3 604 | 5 × (−8) | −40 $ | je m'ennuyais | ennui |
+| mercredi | 3 608 → 3 596 | 5 × (−12) | −60 $ | je m'ennuyais | ennui |
+| jeudi | 3 598 → 3 588 | 5 × (−10) | −50 $ | mon plan | calme |
+| vendredi | 3 606 → 3 590 | 5 × (−16) | −80 $ | je m'ennuyais | ennui |
 
-- Gold « dort le week-end » : ouvert du dimanche soir au vendredi soir, avec une courte pause chaque jour (https://www.cmcmarkets.com/en-gb/commodities/gold-trading-hours, https://www.tmgm.com/fr/academy/trading-academy/gold-trading-hours). Quelques courtiers proposent une cotation du week-end (https://www.forex.com/ie/trading-guides/7-day-gold-trading/) : vrai pour la plupart, pas pour tous.
-- Bitcoin « ne dort jamais » : le marché au comptant tourne 24 h sur 24, 7 jours sur 7 (https://www.bankrate.com/investing/cryptocurrency-market-hours, https://crypto.com/us/crypto/learn/when-do-crypto-markets-close).
-- Nasdaq « se réveille à 15 h 30 » : séance principale de 9 h 30 à 16 h, heure de New York (https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq), donc 15 h 30 à 22 h à Paris ; 14 h 30 pendant les quelques semaines de mars et de l'automne où les deux pays n'ont pas encore changé d'heure ensemble. Le Nasdaq a aussi des séances étendues, plus calmes.
+- Total de la semaine : 50 − 40 − 60 − 50 − 80 = −180 $ (le chiffre de l'accroche).
+- Trades avec un plan : 50 − 50 = 0 $. Trades par ennui : −40 − 60 − 80 = −180 $, donc toute la perte de la semaine.
+- Le carnet ne fait pas gagner : il montre d'où vient la perte. Un trade prévu peut perdre aussi (jeudi, −50 $).
+- Lundi, +50 $ : le trade est fermé à 3 610 $. Rien dans l'épisode ne dit que l'objectif prévu était là.
+- Retour en arrière chez Nino : « mardi, 15 h » et « mercredi, 23 h » sont des heures inventées pour l’histoire.
+- Carnet de Bertrand : résultats inventés pour la blague (−90, −70, −60, −80, −100 $).
+- Prix proches du marché du 23/12/2026, arrondis : gold entre 3 576 et 3 621 $ l'once selon l'heure (https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-23-110949592.html, https://cnbc.com/select/the-price-of-gold-today-dec-23-2026, https://admiralmarkets.com/analytics/traders-blog/gold-price-today-23-december-2026). Lus dans le résumé du moteur de recherche, pages non ouvertes.
+- Taille du contrat : https://fxnx.com/en/blog/contract-size-instrument-what-one-lot-actually-controls et https://blackbull.com/cs/support/contract-specifications/
 
-## « Choisis un seul marché » et « écris ton plan »
+## « Ton appli dit combien, jamais pourquoi »
 
-- Commencer avec un ou quelques marchés favoris et les suivre régulièrement, écrire le plan avant toute position : https://www.cafedelabourse.com/bourse-pourquoi-comment-realiser-plan-de-trading ; https://www.cmcmarkets.com/fr-fr/formation-trading/plan-de-trading ; https://www.ig.com/fr/strategies-de-trading/comment-elaborer-un-plan-de-trading-efficace-190905 (résumés du moteur de recherche, pages non ouvertes).
+- L'historique d'un compte liste le marché, le sens, la taille, les prix, l'heure et le gain ou la perte. La raison du trade, personne d'autre que le trader ne la connaît. Certaines plateformes laissent ajouter un commentaire : c'est alors le trader qui l'écrit.
+
+## « Raison, résultat, émotion »
+
+- Un journal garde les pensées du trader au moment du trade, les prix d'entrée et de sortie, le stop, le résultat, et une courte réflexion après coup ; noter aussi les émotions, pour repérer celles qui posent problème : https://www.cmcmarkets.com/en-nz/cfd/learn/trading-guides/how-to-use-a-trading-journal et https://cmcmarkets.com/en-gb/trading-guides/trading-edge (résumés du moteur de recherche, pages non ouvertes).
+
+## « Je m'ennuyais »
+
+- L'ennui n'est pas mesuré tel quel dans ces études ; ce qu'elles montrent est voisin : ceux qui cherchent des sensations tradent plus (Grinblatt et Keloharju, Journal of Finance, 2009 : https://nber.org/papers/w12223), et ceux qui tradent le plus ont en moyenne de moins bons résultats (Barber et Odean, cité par https://www.irishtimes.com/business/personal-finance/psychology-of-investors-who-tend-to-trade-too-much-1.3078391).
+- L'épisode ne cite aucun chiffre d'étude : l'ennui est la raison d'un personnage, dans un exemple fictif.
 
 ## Mention à l'écran
 

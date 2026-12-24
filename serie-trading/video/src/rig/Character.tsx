@@ -121,10 +121,10 @@ export const Character: React.FC<Props> = ({spec, pose, viseme, blink, breath, l
 				{/* cheek shade on the far side */}
 				<g transform={`translate(${fx},0)`}>
 					<g transform={`translate(${-gap},2)`}>
-						<Eye side={-1} open={open} lower={n('eLow')} lookX={n('lookX')} lookY={n('lookY')} iris={spec.iris} skin={spec.skin} id={`${spec.id}-l`} />
+						<Eye side={-1} open={open} lower={n('eLow')} lookX={n('lookX')} lookY={n('lookY')} iris={spec.iris} skin={spec.skin} id={`${spec.id}-l`} seal={spec.id !== 'sacha'} />
 					</g>
 					<g transform={`translate(${gap},2)`}>
-						<Eye side={1} open={open} lower={n('eLow')} lookX={n('lookX')} lookY={n('lookY')} iris={spec.iris} skin={spec.skin} id={`${spec.id}-r`} />
+						<Eye side={1} open={open} lower={n('eLow')} lookX={n('lookX')} lookY={n('lookY')} iris={spec.iris} skin={spec.skin} id={`${spec.id}-r`} seal={spec.id !== 'sacha'} />
 					</g>
 					<g transform={`translate(${-gap},-40)`}>
 						<Brow side={-1} inner={n('bIn')} outer={n('bOut')} furrow={n('bFur')} color={spec.brow} thick={spec.browThick} />

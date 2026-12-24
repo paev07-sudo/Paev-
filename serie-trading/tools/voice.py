@@ -49,7 +49,34 @@ def synth(line):
         raw = cb
     else:
         raw = piper(line, v)
+    if line.get('tight') and not line.get('fixed'):
+        raw = tighten(raw, line['tight'], os.path.join(tmp, line['id'] + '_tight.wav'))
     return finish(line, v, raw)
+
+
+def tighten(src, longest, dst):
+    """Silences inside a line longer than `longest` seconds are cut down to it. The speech itself is never sped up.
+    Set it per line in sound/lines.json ("tight": 0.3) when the episode is a little too long."""
+    y, sr = sf.read(src, dtype='float32')
+    hop = int(sr * 0.01)
+    n = len(y) // hop
+    level = np.sqrt(np.mean(y[: n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+    quiet = level < np.max(np.abs(y)) * 10 ** (-38 / 20)
+    out, pos, i = [], 0, 0
+    fade = int(sr * 0.008)
+    while i < n:
+        j = i
+        while j < n and quiet[j]:
+            j += 1
+        if j > i and i > 0 and j < n and (j - i) * 0.01 > longest:
+            a = int(i * hop + longest * sr / 2)  # keep half of the pause on each side
+            b = int(j * hop - longest * sr / 2)
+            ramp = np.linspace(0, 1, fade, dtype=np.float32)
+            out += [y[pos:a], y[a: a + fade] * (1 - ramp) + y[b - fade: b] * ramp]
+            pos = b
+        i = max(j, i + 1)
+    sf.write(dst, np.concatenate(out + [y[pos:]]), sr)
+    return dst
 
 
 def piper(line, v):

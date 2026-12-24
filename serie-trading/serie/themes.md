@@ -19,7 +19,7 @@ Chaque ligne : thème · marché de l'exemple · l'erreur que joue l'élève · 
 | 4 | Calculer sa taille de position | – | Nino met « 1 lot parce que c'est rond » | taille = risque en $ ÷ distance du stop (FAIT, 004) |
 | 5 | Le FOMO | – | Nino achète une bougie verte géante | si tu as raté le départ, tu attends le prochain point d'entrée (FAIT, 005) |
 | 6 | Un marché, un plan | les trois, puis gold | Bertrand ouvre trois trades et jongle | choisir un seul marché, écrire stop et objectif AVANT de cliquer (FAIT, 006) |
-| 7 | Le journal de trading | gold | Nino ne se souvient pas pourquoi il a perdu sur le gold | noter chaque trade : raison, résultat, émotion |
+| 7 | Le journal de trading | gold | Nino accuse le gold de ses 180 $ perdus ; Bertrand mène l'enquête, le coupable est l'ennui | noter chaque trade : raison, résultat, émotion (FAIT, 007) |
 | 8 | Le spread et les frais | Nasdaq | Bertrand fait 40 trades par jour sur le Nasdaq à +2 $ | les frais mangent les petits gains ; moins de trades, mieux choisis |
 | 9 | Supports et résistances | gold | Nino achète le gold pile sous une résistance | repérer les zones où le prix a déjà rebondi |
 | 10 | La tendance | Bitcoin | Bertrand vend le Bitcoin en pleine hausse | « la tendance est ton amie » : trader dans son sens |
@@ -28,7 +28,7 @@ Chaque ligne : thème · marché de l'exemple · l'erreur que joue l'élève · 
 | 13 | Le stop trop serré | gold | Bertrand met son stop à 1 $ du prix, le gold respire et le sort | le stop se met là où l'idée est fausse, pas « au plus près » |
 | 14 | Déplacer son stop | Bitcoin | Nino recule son stop « juste un peu » | un stop se rapproche, il ne s'éloigne jamais |
 | 15 | Prendre ses gains | gold | Bertrand laisse un gain redevenir une perte | sortie partielle ou stop au point d'entrée |
-| 16 | Le surtrading | Bitcoin | Nino trade le Bitcoin par ennui, un dimanche | pas de setup = pas de trade |
+| 16 | Le surtrading | Bitcoin | Nino ouvre 14 trades le même dimanche, de peur de rater quelque chose (l'ennui : déjà fait, 007) | un nombre de trades maximum par jour, décidé avant ; pas de setup = pas de trade |
 | 17 | Le drawdown | Nasdaq | Bertrand à −30 % veut « tout récupérer » | −50 % demande +100 % pour revenir : protéger le capital d'abord |
 | 18 | Les annonces économiques | gold | Nino trade le gold pendant les chiffres de l'emploi américain | regarder le calendrier, rester à l'écart des annonces fortes |
 | 19 | Le gap du week-end | gold | Bertrand garde son trade ouvert le vendredi soir | le prix peut sauter le stop à l'ouverture |

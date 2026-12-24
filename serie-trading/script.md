@@ -1,55 +1,52 @@
 format: drama
-length: 55s
+length: 54s
 ratio: 9:16
 wpm: 240
 max_shot: 7
 facts: facts.md
-viewer: débutants qui sautent du gold au Bitcoin puis au Nasdaq parce que « ça bouge », et qui regardent tout sans rien suivre
-promise: choisis un seul marché et dessine ton trade avant de cliquer (où tu sors si tu as tort, où tu sors si tu as raison) : la même baisse ne te fait plus paniquer
-strategy: but-therefore
+viewer: débutants qui perdent sur le gold, accusent le marché, et ne savent pas dire pourquoi ils ont cliqué
+promise: écris la raison de chaque trade : en une semaine tu vois d'où vient vraiment ta perte (ici, l'ennui, pas le gold)
+strategy: question-ladder
 cta: formation, lien en bio (fin fixe de la série)
 
 | # | time | spoken | on screen | visual | sound |
 |---|---|---|---|---|---|
-| 1 | 0:00.0-0:04.3 | SACHA: "Gold, Bitcoin, Nasdaq : tu touches à tout ? Tu perds partout." | 3 MARCHÉS À LA FOIS · GOLD · BTC · NASDAQ · −40 $ · −50 $ · −60 $ · −150 $ | deux mains jonglent avec un lingot GOLD, une pièce BTC et une puce NASDAQ ; chaque objet est en haut quand Sacha le nomme (un doigt par marché) ; plan muet : Bertrand jongle, ravi ; sur « Tu perds partout » les trois s'écrasent sur la table, un par un, puis le total | trois chocs |
-| 2 | 0:04.3-0:07.3 | BERTRAND: "Facile ! J'achète les trois, je jongle !" | 3 TRADES EN MÊME TEMPS · GOLD · BITCOIN · NASDAQ | Bertrand jongle pour de vrai dans le bureau ; en bas, trois cartes vides se chargent, puis se remplissent une par une | trois pop |
-| 3 | 0:07.3-0:08.9 | NINO: "Attends, le gold baisse !" | GOLD −40 $ | gros plan Nino, téléphone brandi ; seule la ligne GOLD s'encadre de rouge et tombe |  |
-| 4 | 0:08.9-0:10.5 | BERTRAND: "Pas de panique, je gère !" | GOLD −40 $ · VENDU | Bertrand jongle plus vite, en sueur, et vend le gold au plus bas |  |
-| 5 | 0:10.5-0:12.6 | NINO: "Le Bitcoin aussi ! Et le Nasdaq !" | BITCOIN −50 $ · NASDAQ −60 $ | plan large : l'alarme à gauche, le jongleur à droite, les yeux de Sacha au milieu ; les deux autres lignes tombent |  |
-| 6 | 0:12.6-0:15.1 | BERTRAND: "Hé, j'ai juste deux mains !" | −40 $ · −50 $ · −60 $ | le lingot part trop haut et sort du cadre ; silence ; il retombe sur la tête de Bertrand, bosse et étoiles ; Sacha a déjà fermé les yeux | bonk |
-| 7 | 0:15.1-0:19.8 | SACHA: "Trois marchés, deux mains, zéro plan : −150 $." | L'ADDITION · 3 MARCHÉS · 2 MAINS · 0 PLAN · −150 $ | une addition à remplir : une ligne par mot, puis le total ; gros plan Sacha, pince-sans-rire |  |
-| 8 | 0:19.8-0:23.2 | SACHA: "Chaque marché a son rythme. Choisis un seul marché." | CHACUN SON RYTHME · dort le week-end · ne dort jamais · se réveille à 15 h 30 | trois cartes, chacune avec son battement ; le doigt de Sacha touche le lingot, les deux autres s'effacent | clic |
-| 9 | 0:23.2-0:25.7 | SACHA: "Et avant de cliquer, écris ton plan." | AVANT DE CLIQUER · XAU/USD · 0,05 lot · Entrée 3 600 $ · ACHETER | la carte GOLD s'ouvre et devient un graphique ; le bouton ACHETER est gris, avec un cadenas ; la ligne d'entrée se trace |  |
-| 10 | 0:25.7-0:27.8 | SACHA: "Si j'ai tort, je sors ici." | Stop 3 590 $ · −50 $ | le doigt tire la zone rouge vers le bas, les chiffres suivent |  |
-| 11 | 0:27.8-0:30.0 | SACHA: "Si j'ai raison, je sors là." | Objectif 3 620 $ · +100 $ | le doigt tire la zone verte vers le haut, deux fois plus loin ; le cadenas s'ouvre, le bouton devient vert, et seulement là le doigt clique | clic |
-| 12 | 0:30.0-0:31.8 | NINO: "Attends, le gold baisse !" | MÊME BAISSE, AVEC UN PLAN · −40 $ | même réplique et même gros plan qu'au 3 : le prix descend dans la zone rouge sans toucher le stop ; la tête de Bertrand marque l'endroit où il avait vendu |  |
-| 13 | 0:31.8-0:32.8 | SACHA: "C'est prévu." | −50 $ | la zone rouge bat une fois ; gros plan Sacha, qui ferme les yeux et sourit |  |
-| 14 | 0:32.8-0:34.1 | NINO: "Attends, il remonte !" |  | les bougies remontent et passent dans la zone verte |  |
-| 15 | 0:34.1-0:36.5 | SACHA: "Objectif touché. Je sors." | +100 $ | le prix touche l'objectif sur le mot, coche verte sur « je sors » | ding |
-| 16 | 0:36.5-0:37.5 | NINO: "Et si tu perds ?" | ET SI TU AS TORT ? | les bougies s'effacent ; un autre chemin part du même point |  |
-| 17 | 0:37.5-0:39.9 | SACHA: "−50 $. C'est écrit." | −50 $ | ce chemin descend jusqu'au stop ; le −50 $ est entouré sur « écrit » |  |
-| 18 | 0:39.9-0:41.8 | SACHA: "Un marché. Un plan." | LA RÈGLE DU JOUR · 1 MARCHÉ · 1 PLAN | la même addition qu'au 7, mais les chiffres roulent : 3 devient 1, 0 devient 1 |  |
-| 19 | 0:41.8-0:43.9 | BERTRAND: "Ça y est, j'ai choisi mon marché !" | BERTRAND A CHOISI · MARCHÉ DE BERTRAND | un chalet fermé, un « ? » sur le volet, quelque chose tape dedans ; Bertrand a encore son pansement |  |
-| 20 | 0:43.9-0:45.4 | NINO: "Ah oui ? Lequel ?" |  | gros plan Nino, curieux |  |
-| 21 | 0:45.4-0:47.7 | BERTRAND: "Le marché de Noël !" | MARCHÉ DE NOËL | cut : Bertrand en bonnet de Noël, sucre d'orge à la main ; le volet s'ouvre sur « Noël » ; il neige dans le bureau ; plan muet : Sacha sous la neige | grelots |
-| 22 | 0:47.7-0:53.1 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots | tap |
+| 1 | 0:00.0-0:03.9 | SACHA: "180 $ perdus sur le gold. Qui est le coupable ?" | QUI EST LE COUPABLE ? · GOLD · −180 $ | un lingot avec deux gros yeux inquiets, contre un mur d'identification dont les traits sont des prix du gold ; il tient une ardoise « −180 $ » ; flash de la photo ; Sacha regarde la caméra, sourcil levé | photo |
+| 2 | 0:03.9-0:05.6 | BERTRAND: "C'est lui ! Allez, parle !" |  | la lumière s'éteint : Bertrand, casquette de détective, braque une lampe de bureau sur le lingot posé sur la table ; en bas, le lingot dans le rond de lumière, une goutte de sueur | clic de lampe, trois notes de suspense |
+| 3 | 0:05.6-0:08.1 | NINO: "Je le savais ! C'est la faute du gold !" |  | gros plan Nino, doigt pointé ; en bas, son doigt accuse le lingot, qui fait non |  |
+| 4 | 0:08.1-0:10.8 | SACHA: "Le gold est innocent. Regarde tes trades." | 5 TRADES SUR LE GOLD · XAU/USD · +50 · −40 · −60 · −50 · −80 · −180 $ | Sacha rallume ; l'ardoise tombe des mains du lingot ; l'historique de l'appli remplace le mur : cinq trades, cinq montants | clic de lampe |
+| 5 | 0:10.8-0:13.2 | SACHA: "Ton appli dit combien. Jamais pourquoi." | ET POURQUOI ? · ? ? ? ? ? | les montants battent sur « combien » ; sur « pourquoi », une colonne vide s'ouvre, cinq points d'interrogation |  |
+| 6 | 0:13.2-0:15.2 | SACHA: "Ça, c'est à toi de l'écrire." | LE CARNET DE NINO | un bloc-notes à spirale tombe sur l'appli : mêmes lignes, mêmes montants, et trois titres : raison, résultat, émotion | boum du carnet |
+| 7 | 0:15.2-0:17.0 | BERTRAND: "Alors, Nino ? Pourquoi ?" |  | noir : la lampe quitte le lingot et se tourne vers Nino ; l'œil de Bertrand, énorme derrière sa loupe | clic de lampe |
+| 8 | 0:17.0-0:19.3 | NINO: "Lundi et jeudi, j'avais mon plan." | mon plan · mon plan | la main de Nino écrit « mon plan » deux fois ; deux visages calmes se dessinent |  |
+| 9 | 0:19.3-0:22.5 | NINO: "Mardi, je m'ennuyais. Mercredi, je m'ennuyais." | je m'ennuyais · je m'ennuyais · MARDI 15 H · −40 $ · MERCREDI 23 H · −60 $ | retour en arrière chez Nino : affalé sur le canapé, il bâille et clique ; puis la même chose au lit, la nuit ; le stylo écrit chaque « je m'ennuyais » pendant qu'il le dit | deux clics |
+| 10 | 0:22.5-0:24.5 | SACHA: "Et vendredi, Nino ?" |  | plan large : tout le monde regarde Nino, même le lingot, et la lampe s'approche ; le stylo attend devant vendredi ; gros plan muet : Nino transpire, ses yeux cherchent une sortie | tic, tac |
+| 11 | 0:24.5-0:26.9 | NINO: "D'accord, j'avoue ! Je m'ennuyais !" | je m'ennuyais · −80 $ | Nino craque, les mains en l'air, zoom d'un coup ; il écrit d'un trait |  |
+| 12 | 0:26.9-0:31.4 | SACHA: "L'ennui : −180 $. Le voilà, ton coupable." | COUPABLE : L'ENNUI · −180 $ | la lumière revient ; surligneur sur les trois « je m'ennuyais » ; +50 et −50 s'annulent ; « Total » est barré, « L'ennui » écrit à la place, −180 $ entouré : le même nombre qu'à la première seconde | clic de lampe, ding grave |
+| 13 | 0:31.4-0:32.9 | BERTRAND: "Vous êtes libre, monsieur." |  | Bertrand soulève sa casquette devant le lingot, qui sourit et s'en va en sautillant | deux petits sauts |
+| 14 | 0:32.9-0:37.0 | SACHA: "À chaque trade, écris : raison, résultat, émotion." | LA RÈGLE DU JOUR · RAISON · RÉSULTAT · ÉMOTION | la page se tourne ; trois lignes, une cochée par mot et par doigt de Sacha ; la page complète reste à l'écran |  |
+| 15 | 0:37.0-0:39.6 | SACHA: "Et « je m'ennuie », c'est pas une raison." | je m'ennuie · PAS DE TRADE | nouvelle page : « je m'ennuie » écrit en grand, barré d'un trait rouge, tampon « pas de trade » | tampon |
+| 16 | 0:39.6-0:41.0 | BERTRAND: "Moi aussi, j'ai mon carnet !" | LE CARNET DE BERTRAND | Bertrand, toujours détective, brandit son vieux carnet de cuir |  |
+| 17 | 0:41.0-0:43.5 | BERTRAND: "Lundi, c'est pas ma faute. Mardi, c'est pas ma faute." | pas ma faute · pas ma faute | le carnet s'ouvre : tache de café, « pas ma faute » à chaque ligne, un visage d'ange dans chaque case émotion |  |
+| 18 | 0:43.5-0:47.1 | BERTRAND: "Et vendredi… la faute de Nino !" | la faute de Nino | le papier « secret » se décolle de vendredi : « la faute de Nino » ; la lampe se rallume sur Nino, mains en l'air ; plan muet : c'est le lingot qui tient la lampe, et il ne rigole pas ; Sacha regarde la caméra | clic de lampe, trois notes de suspense |
+| 19 | 0:47.1-0:52.4 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots | tap |
 
 ## Hooks
 
-1. SACHA: "Gold, Bitcoin, Nasdaq : tu touches à tout ? Tu perds partout." (retenu : les trois marchés que tout le monde connaît dès la première seconde, puis la question à la personne qui regarde ; l'image, trois objets qu'on jongle et qui tombent, dit la même chose sans le son)
-2. SACHA: "Pourquoi tu perds sur le gold ? Parce que tu regardes aussi le Bitcoin." (bonne surprise, mais une seule cause pour toutes les pertes : exagéré)
-3. SACHA: "Même baisse du gold. Un panique, l'autre sourit." (clair, mais dévoile la démonstration des répliques 12 à 15)
+1. SACHA: "180 $ perdus sur le gold. Qui est le coupable ?" (retenu : le marché, la somme et l'énigme en trois secondes ; un lingot photographié comme un suspect dit la même chose sans le son, et la réplique 2 y répond tout de suite, de travers)
+2. SACHA: "Ton appli dit combien tu perds. Jamais pourquoi." (la meilleure phrase de l'épisode, mais elle donne l'idée avant l'enquête : elle devient la réplique 5)
+3. SACHA: "Le gold est innocent." (étrange et court, mais rien ne dit encore de quoi on l'accuse : devient la réplique 4)
 
-Écartées : « Avant de cliquer, écris ton plan » (la leçon avant le problème), « Trois marchés, deux mains, zéro plan » (devient la réplique 7), « Le meilleur marché pour débuter ? » (promet un conseil personnalisé), « J'ai trois trades ouverts, tout va bien » (attend l'image pour être drôle), « Tu trades quoi, toi ? » (rien à voir dans les trois premières secondes), « Le gold, le BTC, le Nasdaq : choisis » (ordre sans raison), « Bertrand a trois trades ouverts » (encore un élève et un chiffre, comme les épisodes 3 et 4).
+Écartées : « Qui a pris les 180 $ de Nino ? » (le gold n'est pas dit), « Tu perds sur le gold et tu sais pas pourquoi ? » (question de sondage), « Un seul coupable, et c'est pas le gold » (tue la fausse piste de Bertrand), « Quatre pertes, un seul coupable » (faux : jeudi était un trade prévu), « Un carnet à deux euros vaut mieux que ton appli » (promesse), « J'ai tout noté dans ma tête » (attend la suite pour être drôle), « Arrêtez tout » (cri sans sujet).
 
 ## Chutes
 
-1. BERTRAND: "Ça y est, j'ai choisi mon marché !" NINO: "Ah oui ? Lequel ?" BERTRAND: "Le marché de Noël !" (retenue : Bertrand a appliqué la règle du jour, mais au mauvais marché ; l'image du chalet fait la blague sans le son, et c'est la saison)
-2. BERTRAND: "J'ai choisi le gold ! Regarde." NINO: "C'est du chocolat." (drôle, mais la pièce en chocolat est petite à l'image et se comprend moins vite)
-3. BERTRAND: "Un marché, un plan… et une aspirine." (ferme la boucle de la bosse, mais une réplique sans surprise)
+1. BERTRAND: "Lundi, c'est pas ma faute. Mardi, c'est pas ma faute. Et vendredi… la faute de Nino !" (retenue : même récit que l'aveu de Nino, avec l'attitude inverse ; l'inspecteur est pire que le suspect ; puis l'image a le dernier mot : le lingot, accusé au début, tient la lampe sur Nino)
+2. NINO: "Et maintenant, quand je m'ennuie, je tricote !" (jolie image d'écharpe dorée, mais sans lien avec l'enquête)
+3. NINO: "Cher journal, aujourd'hui j'ai acheté du gold…" (jeu de mots sur « journal », un mot que l'épisode ne prononce pas)
 
 ## Sources
 
-- Horaires des trois marchés, tailles de contrat, prix : voir facts.md, avec les liens.
-- −40 $, −50 $, −60 $, −150 $, +100 $ : arithmétique de l'exemple fictif, voir facts.md.
+- Montants, prix du gold, contenu d'un journal de trading, ennui et surtrading : voir facts.md, avec les liens.
+- −180 $ = 50 − 40 − 60 − 50 − 80 ; −40 − 60 − 80 = −180 ; 50 − 50 = 0 : exemple fictif, voir facts.md.
 - Mention à l'écran : « Exemple fictif, pas un conseil en investissement. » + statistique ESMA 2018.

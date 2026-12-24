@@ -16,11 +16,11 @@ export const L = (id: string) => {
 	if (!l) throw new Error('no line ' + id);
 	return l;
 };
-// Start time of the first displayed word containing `needle` (case-insensitive) in a line.
-export const W = (id: string, needle: string, which: 's' | 'e' = 's') => {
+// Start time of the first displayed word containing `needle` (case-insensitive) in a line; `nth` = 1 for its second appearance.
+export const W = (id: string, needle: string, which: 's' | 'e' = 's', nth = 0) => {
 	const l = L(id);
 	const n = needle.toLowerCase();
-	const w = l.words.find((x) => x.w.toLowerCase().includes(n));
+	const w = l.words.filter((x) => x.w.toLowerCase().includes(n))[nth];
 	if (!w) throw new Error(`no word "${needle}" in ${id}: ${l.text}`);
 	return w[which];
 };

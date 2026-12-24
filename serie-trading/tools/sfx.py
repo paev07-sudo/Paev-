@@ -110,10 +110,42 @@ def jingle():  # sleigh bells: four shakes of a handful of small bells
             y[i:] += np.sin(2 * np.pi * f * t[:m] + rng.uniform(0, 6)) * np.minimum(1, t[:m] / 0.001) * np.exp(-t[:m] / d) * rng.uniform(0.5, 1) * (1 if k % 2 == 0 else 0.7)
     return y / np.abs(y).max() * 0.8
 
+def photo():  # a camera: mirror up, curtain, then the small motor
+    n = int(0.34 * SR); y = np.zeros(n)
+    for at, f, g in ((0.0, 1900, 1.0), (0.085, 1250, 0.8)):
+        m = int(0.05 * SR); i = int(at * SR); u = np.arange(m) / SR
+        y[i:i + m] += (0.45 * np.sin(2 * np.pi * f * u) + 0.75 * rng.standard_normal(m)) * env(m, 0.0004, 0.009) * g
+    m = int(0.2 * SR); i = int(0.13 * SR); u = np.arange(m) / SR
+    y[i:i + m] += band(m, [(2600, 500, 1), (900, 200, 0.4)]) * np.sin(np.pi * u / 0.2) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 58 * u))) * 0.22
+    return y
+
+def switch():  # a lamp switch: two dry clacks very close, with a little body
+    n = int(0.16 * SR); y = np.zeros(n)
+    for at, f, g in ((0.0, 980, 1.0), (0.045, 720, 0.55)):
+        m = int(0.07 * SR); i = int(at * SR); u = np.arange(m) / SR
+        y[i:i + m] += (0.7 * np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * 190 * u) + 0.5 * rng.standard_normal(m)) * env(m, 0.0004, 0.011) * g
+    return y
+
+def suspense():  # the investigation: three low notes, the last one held (dun, dun, duun)
+    y = np.zeros(int(0.95 * SR))
+    for at, f, d in ((0.0, 146.8, 0.12), (0.17, 146.8, 0.12), (0.34, 116.5, 0.6)):
+        m = int(d * SR); i = int(at * SR); u = np.arange(m) / SR
+        v = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * u)
+        tone_ = sum(np.sin(2 * np.pi * f * k * v * u) / k ** 1.15 for k in range(1, 9))
+        y[i:i + m] += tone_ * np.minimum(1, u / 0.012) * np.minimum(1, (d - u) / (0.05 if d < 0.2 else 0.35)) * np.exp(-u / 0.9)
+    return y / np.abs(y).max() * 0.9
+
+def tictac():  # the wall clock in a silence: tick, tock
+    y = np.zeros(int(0.7 * SR))
+    for at, f in ((0.0, 2100), (0.48, 1500)):
+        m = int(0.06 * SR); i = int(at * SR); u = np.arange(m) / SR
+        y[i:i + m] += (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.4 * u) + 0.25 * rng.standard_normal(m)) * env(m, 0.0004, 0.012)
+    return y
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle. 3-8 accents per episode on visible events, plus the CTA tap (always).
-FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle}
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac. 3-8 accents per episode on visible events, plus the CTA tap (always).
+FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle, 'photo': photo, 'switch': switch, 'suspense': suspense, 'tictac': tictac}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []

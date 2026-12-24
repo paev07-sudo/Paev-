@@ -1,126 +1,188 @@
-// What this episode adds to the scene. The scene calls four hooks: `live` (last word on a pose), `Hat` (drawn on a head),
-// `Held` (in the hands, in the frame of the body) and `Air` (over everybody). An episode without props keeps the empty
-// ones of serie/modele/Extra.tsx.
-// Here: Bertrand juggles the three markets, the gold bar comes back on his head, then he finds another market.
+// What this episode adds to the scene (see serie/modele/Extra.tsx for the hooks): an investigation. Bertrand has a
+// detective cap and a lamp; the suspect, a gold bar, sits on the desk; the room goes dark, then the light finds Nino.
 import React from 'react';
 import {L} from '../data/time';
 import {Pose, lerp} from '../rig/anim';
 import {CastId} from '../rig/cast';
 import {reach, wristOf} from '../rig/reach';
+import {DESK_Y, SEATS} from '../scene/Office';
 import {END} from '../scene/camera';
 import {C, E, ci} from '../ui/kit';
 import {B} from './beats';
-import {Ring, handAt, phaseAt, pieceAt} from './juggle';
-import {MARKETS, Market, Piece} from '../ui/markets';
-import {Cane, SantaHat, Snow} from './Noel';
+import {BAR, BarBeam, COP, Cord, DarkDesk, DarkRoom, Deerstalker, Lamp, Loupe, Stool, gripOf, lampAt} from './Props';
+import {RoomBack, RoomFront, memory} from './Room';
+import {GoldGuy, blinkOf} from './Suspect';
 
-const RING: Ring = {cx: -12, low: 200, rx: 176, h: 372}; // around the head, low enough for the medium shot
-const PALM = 82; // the wrist is that far under a piece
-const SIZE = 0.43;
-const SKULL = -133; // height of a bar that touches the top of the head
-const LAND = B.bonk - 0.03; // on the head for three frames, long enough to be seen
-const LEAVE = B.bonk + 0.06;
-
-export const live = (id: CastId, pose: Pose, t: number): Pose => {
-	if (id !== 'bertrand' || t >= B.bonk + 0.2) return pose;
-	const k = ci(t, B.bonk, B.bonk + 0.2, 1, 0);
-	const ph = phaseAt(t);
+// A hand that grips something: the wrist sits `back` px behind the point, along the direction the hand points to (degrees, 90 = down).
+const grip = (side: 'l' | 'r', x: number, y: number, a: number, back = 26, bend: 1 | -1 = 1): Pose => {
+	const r = (a * Math.PI) / 180;
+	const p = reach(side, x - Math.cos(r) * back, y - Math.sin(r) * back, bend);
+	const fa = p.sh - p.el;
+	return {[side + 'Sh']: p.sh, [side + 'El']: p.el, [side + 'Wr']: side === 'l' ? a - 90 - fa : 90 - a - fa};
+};
+const near = (from: number, to: number) => from + ((((to - from) % 360) + 540) % 360) - 180; // same angle, the short way round
+const blend = (pose: Pose, to: Pose, k: number, hand: [string, string]): Pose => {
 	const out: Pose = {...pose};
-	for (const side of ['l', 'r'] as const) {
-		const h = handAt(RING, side, ph);
-		const a = reach(side, h.x, h.y + PALM);
-		out[side + 'Sh'] = lerp(pose[side + 'Sh'] as number, a.sh, k);
-		out[side + 'El'] = lerp(pose[side + 'El'] as number, a.el, k);
-		out[side + 'Wr'] = lerp(pose[side + 'Wr'] as number, a.up, k);
-		if (k > 0.5) out[side + 'Hand'] = 'open';
-	}
-	// `follow` (0..1, set in acting.ts): the eyes stay on the pieces, and go with the bar when it is thrown too high
-	const f = pose.follow as number;
-	const high = ci(t, B.up, B.up + 0.16, 0, 1);
-	out.lookX = lerp(pose.lookX as number, lerp(Math.sin(ph * Math.PI * 6) * 0.55, 0.25, high), f);
-	out.lookY = lerp(pose.lookY as number, -0.85, f);
-	out.tilt = (pose.tilt as number) + Math.sin(ph * Math.PI * 2) * 3;
-	out.lean = (pose.lean as number) + Math.sin(ph * Math.PI * 2 + 1) * 1.6;
+	for (const [f, v] of Object.entries(to)) out[f] = lerp(pose[f] as number, f.endsWith('Wr') ? near(pose[f] as number, v as number) : (v as number), k);
+	if (k > 0.5) out[hand[0]] = hand[1];
 	return out;
 };
 
-// The bar after B.up: straight out of the frame, then back on the head, one hop, and down behind the desk.
-const lost = (t: number, head: number) => {
-	if (t < B.up + 0.4) {
-		const u = (t - B.up) / 0.4;
-		return {x: RING.cx + RING.rx - 20 * u, y: RING.low - 640 * u, r: 17 + 60 * u, squash: 0};
-	}
-	if (t < LAND) {
-		const u = Math.max(0, 1 - (LAND - t) / 0.24);
-		return {x: 10 - 6 * (1 - u), y: SKULL - 460 * (1 - u * u), r: -24 + 24 * u, squash: 0};
-	}
-	if (t < LEAVE) return {x: 10, y: SKULL + Math.max(0, head), r: 0, squash: 1};
-	const u = (t - LEAVE) / 0.58;
-	return {x: 10 - 210 * u, y: SKULL + -300 * u * (1 - u) * 1.6 + 620 * u * u * u, r: -210 * u, squash: 0};
-};
+const lifted = (t: number) => ci(t, B.free - 0.5, B.free - 0.24, 0, 1, E.inOut) * (1 - ci(t, B.free + 0.34, B.free + 0.6, 0, 1, E.inOut));
+const loupeK = (t: number) => (t >= B.loupe && t < L('l08').start ? ci(t, B.loupe, B.loupe + 0.2, 0, 1, E.back) : 0);
 
-export const Held: React.FC<{id: CastId; t: number; pose: Pose; layer: 'body' | 'arms'}> = ({id, t, pose, layer}) => {
-	if (id !== 'bertrand' || layer !== 'arms') return null;
-	if (t < B.bonk + 0.62) {
-		return (
-			<g>
-				{MARKETS.map((m: Market) => {
-					if (m === 'gold' && t >= B.up) {
-						const p = lost(t, pose.headY as number);
-						return <Piece key={m} m={m} x={p.x} y={p.y} r={p.r} s={SIZE * 1.12} squash={p.squash} />;
-					}
-					// nobody holds the two others any more: they fall from where they are
-					const p = pieceAt(RING, m, phaseAt(Math.min(t, B.bonk)));
-					const u = Math.max(0, t - B.bonk) / 0.45;
-					return <Piece key={m} m={m} x={p.x * (1 + 0.12 * u)} y={p.y + 640 * u * u} r={p.r + 90 * u * (m === 'btc' ? 1 : -1)} s={SIZE} />;
-				})}
-			</g>
-		);
+export const live = (id: CastId, pose: Pose, t: number): Pose => {
+	if (id === 'nino') {
+		// the finger that accuses: folded arm, index to the right
+		const k = ci(t, B.finger - 0.06, B.finger + 0.14, 0, 1, E.back) * (1 - ci(t, B.light, B.light + 0.2, 0, 1));
+		if (k <= 0) return pose;
+		const jab = ci(t, B.poke, B.poke + 0.08, 0, 1) * (1 - ci(t, B.poke + 0.08, B.poke + 0.3, 0, 1));
+		return blend(pose, grip('r', 124 + jab * 14, 146, 0, 26), k, ['rHand', 'point']);
 	}
-	if (t >= B.snow && t < END) {
-		const w = wristOf('l', pose);
-		return (
-			<g transform={`translate(${w.x},${w.y - 30}) rotate(${-14 + Math.sin(t * 7) * 6})`}>
-				<Cane />
-			</g>
-		);
+	if (id !== 'bertrand') return pose;
+	let out = pose;
+	const l = lampAt(t);
+	const seat = SEATS.bertrand;
+	if (l.held) {
+		const g = gripOf(l);
+		out = blend(out, grip('l', (g.x - seat.x) / seat.s, (g.y - seat.y) / seat.s, l.a + 90, 30), 1, ['lHand', 'fist']);
 	}
-	return null;
+	// l02: a finger on the suspect, the fist goes up, and down on the desk
+	const accuse = ci(t, B.him - 0.12, B.him + 0.04, 0, 1, E.back) * (1 - ci(t, B.fist - 0.02, B.fist + 0.1, 0, 1));
+	if (accuse > 0) out = blend(out, grip('r', -70, 200, 180, 26), accuse, ['rHand', 'point']);
+	const up = ci(t, B.fist, B.fist + 0.16, 0, 1, E.out) * (1 - ci(t, B.slam - 0.09, B.slam, 0, 1, E.exit));
+	const down = t < B.light ? ci(t, B.slam - 0.09, B.slam, 0, 1, E.exit) : 0;
+	if (down > 0) out = blend(out, grip('r', 64, 352, 180, 26), down, ['rHand', 'fist']);
+	if (up > 0) out = blend(out, grip('r', 150, 120, 270, 26, -1), up, ['rHand', 'fist']);
+	const lk = loupeK(t);
+	if (lk > 0) out = blend(out, grip('r', 132, 104, 215, 30, -1), lk, ['rHand', 'fist']);
+	const lift = lifted(t);
+	if (lift > 0) out = blend(out, grip('r', 112, -52 - lift * 40, 270, 30), Math.min(1, lift * 1.6), ['rHand', 'fist']);
+	return out;
 };
-
-const Star: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
-	<path transform={`translate(${x},${y}) scale(${s})`} d="M0,-20 L6,-6 L20,-5 L9,5 L13,19 L0,11 L-13,19 L-9,5 L-20,-5 L-6,-6 Z" fill={C.capActive} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
-);
 
 export const Hat: React.FC<{id: CastId; t: number}> = ({id, t}) => {
-	if (id !== 'bertrand') return null;
-	if (t >= B.snow) return <SantaHat sway={Math.sin(t * 3.4) * 6} />;
-	if (t < B.bonk) return null;
-	// the bump, then two strips on it: he keeps them until the hat
-	const k = ci(t, B.bonk + 0.06, B.bonk + 0.34, 0, 1, E.back);
-	const cared = t > L('l07').start;
-	const spin = (t - B.bonk) * 5.2;
-	const stars = ci(t, B.bonk + 0.04, B.bonk + 0.18, 0, 1) * (cared ? 0 : 1);
-	const dizzy = [0, 1, 2, 3].map((i) => {
-		const a = spin + (i * Math.PI) / 2;
-		return {x: Math.cos(a) * 122, y: -148 + Math.sin(a) * 26, s: (0.9 + Math.sin(a) * 0.25) * stars, front: Math.sin(a) > 0};
-	});
+	if (id !== 'bertrand' || t < B.dark) return null;
+	const lk = loupeK(t);
 	return (
 		<g>
-			{dizzy.filter((d) => !d.front && d.s > 0).map((d, i) => <Star key={'b' + i} {...d} />)}
-			<g transform={`translate(8,-108) scale(${0.6 + 0.4 * k},${k})`}>
-				<path d="M-36,4 C-34,-54 34,-54 36,4" fill="#EE8E78" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
-				<path d="M-14,-28 q8,-10 20,-8" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
-				{cared ? (
-					<g transform="translate(0,-17)">
-						<rect x={-28} y={-8} width={56} height={16} rx={7} fill="#F2D3A6" stroke={C.ink} strokeWidth={4} transform="rotate(32)" />
-						<rect x={-28} y={-8} width={56} height={16} rx={7} fill="#F2D3A6" stroke={C.ink} strokeWidth={4} transform="rotate(-32)" />
-					</g>
-				) : null}
-			</g>
-			{dizzy.filter((d) => d.front && d.s > 0).map((d, i) => <Star key={'f' + i} {...d} />)}
+			<Deerstalker lift={lifted(t)} />
+			{lk > 0 ? <Loupe k={lk} lookX={-0.6} blink={blinkOf(t, 0.4)} /> : null}
 		</g>
 	);
 };
 
-export const Air: React.FC<{t: number}> = ({t}) => (t >= B.snow && t < END ? <Snow t={t} from={B.snow} x={-60} y={0} w={1240} h={820} n={58} size={0.9} /> : null);
+// Bertrand's own notebook, in his hand until the closing card.
+export const Held: React.FC<{id: CastId; t: number; pose: Pose; layer: 'body' | 'arms'}> = ({id, t, pose, layer}) => {
+	if (id !== 'bertrand' || layer !== 'arms' || t < L('l16').start - 0.1 || t >= END) return null;
+	const w = wristOf('r', pose);
+	return (
+		<g transform={`translate(${w.x + 2},${w.y - 58}) rotate(8)`}>
+			<rect x={-40} y={-62} width={80} height={108} rx={8} fill="#8C5533" stroke={C.ink} strokeWidth={5} />
+			<path d="M-26,-62 V46" stroke="#5E3620" strokeWidth={7} />
+			<rect x={-12} y={-40} width={40} height={30} rx={4} fill="#F6EACB" stroke={C.ink} strokeWidth={3.5} />
+			<path d="M40,-50 V34" stroke="#F6EACB" strokeWidth={4} />
+		</g>
+	);
+};
+
+// The gold bar on its stool. Once free it leaves in small hops, over the lamp and past Bertrand, on the side without captions.
+const HOP = 0.25;
+const barAt = (t: number) => {
+	if (t >= B.slam && t < B.slam + 0.4) {
+		const u = Math.min(1, (t - B.slam) / 0.24); // the desk shook
+		return {x: BAR.x, y: -Math.sin(Math.PI * u) * 34, squash: u < 1 ? 0 : 0.6 * (1 - ci(t, B.slam + 0.24, B.slam + 0.4, 0, 1)), r: Math.sin(Math.PI * 2 * u) * 7};
+	}
+	if (t < B.go) return {x: BAR.x, y: 0, squash: 0, r: 0};
+	const n = (t - B.go) / HOP;
+	const u = n % 1;
+	const down = Math.min(1, n / 2) * (DESK_Y - 42 - BAR.y);
+	return {x: BAR.x + n * 122, y: down - Math.sin(Math.PI * u) * 66, // low enough to stay under his moustache
+		 squash: u < 0.12 || u > 0.92 ? 0.8 : 0, r: 9 * Math.sin(Math.PI * u)};
+};
+const mindAt = (t: number) => {
+	const l = lampAt(t);
+	const blink = blinkOf(t, 1.3);
+	if (l.target === 'bar') {
+		const accused = t >= B.finger && t < B.light;
+		return {lookX: accused ? -0.9 : 0.5, lookY: accused ? -0.1 : -0.8, worry: 1, sweat: 1, open: 1.1 * blink};
+	}
+	if (l.target === 'nino') return {lookX: -0.85, lookY: -0.2, worry: 0.3, open: blink}; // its turn to watch
+	if (t < B.dark) return {lookX: t < B.ask ? 0 : -0.4, lookY: -0.3, worry: 0.8, open: blink};
+	if (t < B.light2) return {lookX: -0.7, lookY: -0.5, smile: 0.7, open: blink};
+	if (t < B.free) return {lookX: 0.6, lookY: -0.7, worry: 0.2, open: blink};
+	return {lookX: 0.6, lookY: t < B.go ? -0.6 : -0.1, smile: 1, open: blink};
+};
+
+// The tables turn: the gold bar holds the lamp itself, stares at Nino, then at us.
+const Cop: React.FC<{t: number}> = ({t}) => {
+	const l = lampAt(t);
+	const a = (l.a * Math.PI) / 180;
+	const along = (d: number, off = 0) => ({x: l.x + Math.cos(a) * d - Math.sin(a) * off, y: l.y + Math.sin(a) * d + Math.cos(a) * off});
+	const hands = [
+		{from: {x: COP.x - 62, y: COP.y + 8}, to: along(54, -37), out: -36},
+		{from: {x: COP.x + 60, y: COP.y + 8}, to: along(-24, -8), out: 22},
+	];
+	const lean = ci(t, B.twist + 0.12, B.twist + 0.4, 0, 1, E.back);
+	const us = t >= B.twist + 0.68;
+	return (
+		<g>
+			<Stool />
+			<GoldGuy id="cop" x={COP.x} y={COP.y} s={COP.s} r={-4 * lean} worry={-0.95} browY={17} lookX={us ? -0.05 : -0.95} lookY={us ? 0 : -0.2} open={(us ? 0.78 : 0.95) * blinkOf(t, 0.2)} />
+			{hands.map((h, i) => {
+				const d = `M${h.from.x},${h.from.y} C${h.from.x + h.out},${h.from.y - 26} ${h.to.x + h.out},${h.to.y + 62} ${h.to.x},${h.to.y}`;
+				return (
+					<g key={i} fill="none" strokeLinecap="round">
+						<path d={d} stroke={C.ink} strokeWidth={17} />
+						<path d={d} stroke="#F4B820" strokeWidth={8} />
+					</g>
+				);
+			})}
+			<Cord t={t} layer="front" />
+			<Lamp t={t} />
+			{hands.map((h, i) => (
+				<circle key={i} cx={h.to.x} cy={h.to.y} r={17} fill="#fff" stroke={C.ink} strokeWidth={5} />
+			))}
+		</g>
+	);
+};
+
+export const Back: React.FC<{t: number}> = ({t}) => (
+	<g>
+		<DarkRoom t={t} />
+		<Cord t={t} layer="back" />
+		<RoomBack t={t} />
+	</g>
+);
+
+export const Air: React.FC<{t: number}> = ({t}) => {
+	if (memory(t)) return <RoomFront t={t} />;
+	if (t >= END)
+		return (
+			<g>
+				<Cord t={t} layer="front" />
+				<Lamp t={t} />
+			</g>
+		);
+	if (t >= B.twist)
+		return (
+			<g>
+				<DarkDesk t={t} />
+				<Cop t={t} />
+			</g>
+		);
+	const b = barAt(t);
+	const wake = t >= B.free && t < B.go ? Math.abs(Math.sin((t - B.free) * 11)) * 16 : 0;
+	const bar = t < B.rule && b.x < 1240 ? <GoldGuy id="bar" x={b.x} y={BAR.y + b.y - wake} s={BAR.s} r={b.r} squash={b.squash} {...mindAt(t)} /> : null;
+	return (
+		<g>
+			<DarkDesk t={t} />
+			{t < B.rule ? <Stool /> : null}
+			<BarBeam t={t} />
+			{t < B.go ? bar : null}
+			<Cord t={t} layer="front" />
+			<Lamp t={t} />
+			{t >= B.go ? bar : null}
+		</g>
+	);
+};

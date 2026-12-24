@@ -3,10 +3,11 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {Character, bodyFrame} from './rig/Character';
 import {CAST, CastId} from './rig/cast';
 import {Desk, DeskProps, DESK_Y, OfficeBack, SEATS} from './scene/Office';
+import {Viseme} from './rig/parts';
 import {blinkAt, hash, sampleTrack} from './rig/anim';
 import {BASES, buildKeys} from './episode/acting';
 import {SHOTS} from './episode/camera';
-import {Air, Hat, Held, live} from './episode/Extra';
+import {Air, Back, Hat, Held, live} from './episode/Extra';
 import {viewAt} from './scene/camera';
 import {energyAt, speakingAt, visemeAt} from './data/time';
 import {theme} from './theme';
@@ -54,7 +55,8 @@ export const Scene: React.FC = () => {
 		return {
 			id,
 			pose,
-			viseme: visemeAt(id, t),
+			// a `mouth` in the acting wins over the lip-sync: 'X' keeps it shut (his voice over a memory), 'D' is a yawn
+			viseme: ((pose.mouth as Viseme | '' | undefined) || visemeAt(id, t)) as Viseme,
 			blink: blinkAt(t, SEED[id]),
 			breath: Math.sin((t / 3.1) * Math.PI * 2 + SEED[id]) * 0.5 + 0.5,
 		};
@@ -71,6 +73,7 @@ export const Scene: React.FC = () => {
 				</clipPath>
 			</defs>
 			<OfficeBack />
+			<Back t={t} />
 			{posed.map((c) => {
 				const s = SEATS[c.id];
 				return (

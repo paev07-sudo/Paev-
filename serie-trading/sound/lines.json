@@ -27,149 +27,134 @@
   {
    "id": "l01",
    "who": "sacha",
-   "text": "Gold, Bitcoin, Nasdaq : tu touches à tout ? Tu perds partout.",
-   "say": "Gold, Bitcoin, Nasdaq : tu touches à tout ? Tu perds partout.",
+   "text": "180 $ perdus sur le gold. Qui est le coupable ?",
+   "say": "Cent quatre-vingts dollars perdus sur le golde. Qui est le coupable ?",
    "pause": 0.4
   },
   {
    "id": "l02",
    "who": "bertrand",
-   "text": "Facile ! J'achète les trois, je jongle !",
-   "say": "Facile ! J'achète les trois, je jongle !",
-   "pause": 0.2
+   "text": "C'est lui ! Allez, parle !",
+   "say": "C'est lui ! Allez, parle !",
+   "pause": 0.15
   },
   {
    "id": "l03",
    "who": "nino",
-   "text": "Attends, le gold baisse !",
-   "say": "Attends, le golde baisse !",
-   "pause": 0.15
+   "text": "Je le savais ! C'est la faute du gold !",
+   "say": "Je le savais ! C'est la faute du golde !",
+   "pause": 0.25
   },
   {
    "id": "l04",
-   "who": "bertrand",
-   "text": "Pas de panique, je gère !",
-   "say": "Pas de panique, je gère !",
-   "pause": 0.15
+   "who": "sacha",
+   "text": "Le gold est innocent. Regarde tes trades.",
+   "say": "Le golde est innocent. Regarde tes trèdes.",
+   "pause": 0.2,
+   "tight": 0.34
   },
   {
    "id": "l05",
-   "who": "nino",
-   "text": "Le Bitcoin aussi ! Et le Nasdaq !",
-   "say": "Le Bitcoin aussi ! Et le Nasdaq !",
-   "pause": 0.1
+   "who": "sacha",
+   "text": "Ton appli dit combien. Jamais pourquoi.",
+   "say": "Ton appli dit combien. Jamais pourquoi.",
+   "pause": 0.25
   },
   {
    "id": "l06",
-   "who": "bertrand",
-   "text": "Hé, j'ai juste deux mains !",
-   "say": "Hé, j'ai juste deux mains !",
-   "pause": 0.8
+   "who": "sacha",
+   "text": "Ça, c'est à toi de l'écrire.",
+   "say": "Ça, c'est à toi de l'écrire.",
+   "pause": 0.2
   },
   {
    "id": "l07",
-   "who": "sacha",
-   "text": "Trois marchés, deux mains, zéro plan : −150 $.",
-   "say": "Trois marchés, deux mains, zéro plan : moins cent cinquante dollars.",
-   "pause": 0.35
+   "who": "bertrand",
+   "text": "Alors, Nino ? Pourquoi ?",
+   "say": "Alors, Nino ? Pourquoi ?",
+   "pause": 0.2
   },
   {
    "id": "l08",
-   "who": "sacha",
-   "text": "Chaque marché a son rythme. Choisis un seul marché.",
-   "say": "Chaque marché a son rythme. Choisis un seul marché.",
-   "pause": 0.3
+   "who": "nino",
+   "text": "Lundi et jeudi, j'avais mon plan.",
+   "say": "Lundi et jeudi, j'avais mon plan.",
+   "pause": 0.3,
+   "tight": 0.3
   },
   {
    "id": "l09",
-   "who": "sacha",
-   "text": "Et avant de cliquer, écris ton plan.",
-   "say": "Et avant de cliquer : écris ton plan.",
-   "pause": 0.3
+   "who": "nino",
+   "text": "Mardi, je m'ennuyais. Mercredi, je m'ennuyais.",
+   "say": "Mardi, je m'ennuyais. Mercredi, je m'ennuyais.",
+   "pause": 0.2,
+   "tight": 0.22
   },
   {
    "id": "l10",
    "who": "sacha",
-   "text": "Si j'ai tort, je sors ici.",
-   "say": "Si j'ai tort, je sors ici.",
-   "pause": 0.35
+   "text": "Et vendredi, Nino ?",
+   "say": "Et vendredi, Nino ?",
+   "pause": 0.95
   },
   {
    "id": "l11",
-   "who": "sacha",
-   "text": "Si j'ai raison, je sors là.",
-   "say": "Si j'ai raison, je sors là.",
-   "pause": 0.62
+   "who": "nino",
+   "text": "D'accord, j'avoue ! Je m'ennuyais !",
+   "say": "D'accord, j'avoue ! Je m'ennuyais !",
+   "pause": 0.3,
+   "tight": 0.4
   },
   {
    "id": "l12",
-   "who": "nino",
-   "text": "Attends, le gold baisse !",
-   "say": "Attends, le golde baisse !",
-   "pause": 0.3
+   "who": "sacha",
+   "text": "L'ennui : −180 $. Le voilà, ton coupable.",
+   "say": "L'ennui : moins cent quatre-vingts dollars. Le voilà, ton coupable.",
+   "pause": 0.35
   },
   {
    "id": "l13",
-   "who": "sacha",
-   "text": "C'est prévu.",
-   "say": "C'est prévu.",
-   "pause": 0.4
+   "who": "bertrand",
+   "text": "Vous êtes libre, monsieur.",
+   "say": "Vous êtes libre, monsieur.",
+   "pause": 0.6
   },
   {
    "id": "l14",
-   "who": "nino",
-   "text": "Attends, il remonte !",
-   "say": "Attends, il remonte !",
-   "pause": 0.25
+   "who": "sacha",
+   "text": "À chaque trade, écris : raison, résultat, émotion.",
+   "say": "À chaque trède, écris : raison, résultat, émotion.",
+   "pause": 0.6,
+   "tight": 0.27
   },
   {
    "id": "l15",
    "who": "sacha",
-   "text": "Objectif touché. Je sors.",
-   "say": "Objectif touché. Je sors.",
-   "pause": 0.4
+   "text": "Et « je m'ennuie », c'est pas une raison.",
+   "say": "Et, je m'ennuie, c'est pas une raison.",
+   "pause": 0.35
   },
   {
    "id": "l16",
-   "who": "nino",
-   "text": "Et si tu perds ?",
-   "say": "Et si tu perds ?",
+   "who": "bertrand",
+   "text": "Moi aussi, j'ai mon carnet !",
+   "say": "Moi aussi, j'ai mon carnet !",
    "pause": 0.2
   },
   {
    "id": "l17",
-   "who": "sacha",
-   "text": "−50 $. C'est écrit.",
-   "say": "Moins cinquante dollars. C'est écrit.",
-   "pause": 0.4
+   "who": "bertrand",
+   "text": "Lundi, c'est pas ma faute. Mardi, c'est pas ma faute.",
+   "say": "Lundi, c'est pas ma faute. Mardi, c'est pas ma faute.",
+   "pause": 0.25,
+   "tight": 0.25
   },
   {
    "id": "l18",
-   "who": "sacha",
-   "text": "Un marché. Un plan.",
-   "say": "Un marché. Un plan.",
-   "pause": 0.5
-  },
-  {
-   "id": "l19",
    "who": "bertrand",
-   "text": "Ça y est, j'ai choisi mon marché !",
-   "say": "Ça y est, j'ai choisi mon marché !",
-   "pause": 0.25
-  },
-  {
-   "id": "l20",
-   "who": "nino",
-   "text": "Ah oui ? Lequel ?",
-   "say": "Ah oui ? Lequel ?",
-   "pause": 0.25
-  },
-  {
-   "id": "l21",
-   "who": "bertrand",
-   "text": "Le marché de Noël !",
-   "say": "Le marché de Noël !",
-   "pause": 1.25
+   "text": "Et vendredi… la faute de Nino !",
+   "say": "Et vendredi… la faute de Nino !",
+   "pause": 1.9
   },
   {
    "id": "cta",

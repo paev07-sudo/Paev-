@@ -81,18 +81,22 @@ Chaque ligne affichée par `timeline` doit être entendue mot pour mot (colonne 
 d'orthographe comme « trèdes »/« trades » ou « 4 »/« quatre » sont normales, un mot manquant ou ajouté ne l'est pas). Si une réplique
 est fausse ou contient des mots en trop : `bash tools/produce.sh voices 4 l07` puis relancer `timeline`.
 Ne jamais modifier `sound/refs/ref_sacha.wav` ni les réglages `voices.sacha`.
+Épisode trop long de 1 à 3 s : `"tight": 0.3` sur une réplique de `lines.json` ramène ses silences intérieurs à 0,3 s au plus (la voix
+elle-même n'est jamais accélérée), puis baisser les `pause`. Garder les silences qui servent un gag. La même phrase répétée
+(« Mardi, je m'ennuyais. Mercredi, je m'ennuyais. ») s'entend bien mieux que des mots empilés (« Mardi, mercredi… je m'ennuyais. »).
 
 ## 4. Image (skills : `remotion-motion-graphics`, `stickman-video` § 4 pour le jeu, `caption-styles`, `title-design`, `maps-and-data-motion`, `social-overlays`, `transition-craft`)
 
 Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pour le thème du jour. Supprimer d'abord de
-`video/src/episode/` ce qui n'appartient qu'à l'épisode précédent (`juggle.ts`, `Noel.tsx`… : une copie est dans son dossier `src/`).
+`video/src/episode/` ce qui n'appartient qu'à l'épisode précédent (`Suspect.tsx`, `Props.tsx`, `Room.tsx`, `Pad.tsx`… : une copie est dans son dossier `src/`).
 Les fichiers à écrire :
 
-- `beats.ts` : `B`, les moments de l'épisode ancrés sur les mots (`W('l04', 'mot')`), et `SFX`, 4 à 8 sons
+- `beats.ts` : `B`, les moments de l'épisode ancrés sur les mots (`W('l04', 'mot')` ; `W('l04', 'mot', 's', 1)` = la deuxième fois que ce mot est dit), et `SFX`, 4 à 8 sons
   posés sur ces moments (`{at: B.stamp, fx: 'thud', gain: 0.5}`). Le panneau lit les mêmes `B` : un son ne peut
   plus être décalé de son image. Le tap de la fin est ajouté tout seul. Sons : `click`, `pop:<Hz>`, `thud`, `ding`,
   `down` (perte), `rise` (hausse), `rewind` (retour en arrière), `buzz` (notification), `bonk` (objet qui tombe sur une tête),
-  `jingle` (grelots). `mix` affiche « À BAISSER » si un
+  `jingle` (grelots), `photo` (flash), `switch` (interrupteur), `suspense` (note grave), `tictac` (attente). Un son fait par un objet du décor, pas du panneau : `scene: true`
+  (le contrôle regarde alors la scène). `mix` affiche « À BAISSER » si un
   son long couvre la voix : baisser son `gain`.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
   - `wide` : tout le monde. Quand le panneau porte l'information (calcul, graphique).
@@ -111,9 +115,13 @@ Les fichiers à écrire :
   En plan large, grands gestes avec le bras côté Sacha (Nino `r`, Bertrand `l`) : l'autre sort du cadre.
   Mains levées qui doivent redescendre en plan large : coude à 190 au lieu de -170 (même dessin), elles passent devant la
   poitrine au lieu de balayer le voisin.
-- `Extra.tsx` : ce que l'épisode ajoute dans le bureau, par quatre crochets que `Scene.tsx` appelle : `live` (un bras qui suit
-  un objet), `Held` (un objet tenu), `Hat` (sur une tête), `Air` (par-dessus tout, par exemple de la neige). Le fichier doit
-  exister : `serie/modele/Extra.tsx` est la version vide. Exemple complet : `episodes/006-plan/src/`. Jamais sur Sacha.
+- `Extra.tsx` : ce que l'épisode ajoute dans le bureau, par cinq crochets que `Scene.tsx` appelle : `live` (un bras qui suit
+  un objet), `Held` (un objet tenu), `Hat` (sur une tête), `Back` (sur le mur, derrière tout le monde : une autre pièce, la lumière
+  éteinte), `Air` (par-dessus tout, par exemple de la neige). Le fichier doit exister : `serie/modele/Extra.tsx` est la version
+  vide. Exemples complets : `episodes/006-plan/src/` (objets jonglés), `episodes/007-journal/src/` (lampe qui tourne, souvenirs
+  chez Nino, lingot avec des yeux : `GoldGuy`). Jamais sur Sacha. Une main tenue près de son épaule (carnet, loupe) :
+  `reach(côté, x, y, -1)`, sinon le bras passe devant la bouche.
+  Dans `acting.ts`, `mouth: 'X'` ferme la bouche d'un élève pendant qu'on entend sa voix (souvenir), `'D'` = bâillement ; remettre `''` après.
 - `Panel.tsx` : le panneau du bas, par sections calées sur les répliques. Blocs prêts dans `ui/blocks.tsx`
   (`Headline`, `Bar`, `Row`, `Recap`, `Stamp`, `Rule`, `Notice`) et `ui/kit.tsx` (`Card`, `Chart`, `Pill`, `show`,
   `ci`, `fmt`, `money`, `reveal`, `priceAt`). Tout reste dans `SAFE` (x 120 à 960, y 892 à 1480).
@@ -121,6 +129,7 @@ Les fichiers à écrire :
   élève posée sur le prix, `Say` = bulle, `Tag`, `BigButton` + `Finger`, `Rewind`, `Big`), exemple dans l'épisode 005.
   Les trois marchés dessinés : `Piece` dans `ui/markets.tsx`. Un trade dans une appli (entrée, stop, objectif, bouton) : `Plan` dans
   `episodes/006-plan/src/Panel.tsx`.
+  Pas d'effet d'une seule image (ampoule qui scintille, éclair) : ça se voit comme un accroc de la vidéo. La lumière s'éteint ou s'allume d'un coup.
   Changer de visuel sans trou : l'ancien reste jusqu'à l'image où le nouveau arrive (pas de fondu de sortie avant une coupe) ; si le
   nouveau se remplit mot par mot, montrer d'abord ses cases vides (cartes « en chargement » : `Rows` dans l'épisode 006).
   L'échelle ne change jamais pendant que des bougies bougent ; un chiffre important reste au moins 1,5 s.
@@ -149,7 +158,8 @@ Vérifier ce qu'un script ne voit pas :
    (un graphique caché doit disparaître complètement, pas rester estompé) ;
 4. pas de main ni de visage coupé de façon gênante par le bord du cadre ;
 5. les personnages regardent la bonne personne et leur émotion colle à la réplique ;
-6. la chute fait sourire : gros plan sur la réaction, tenu au moins 1 s ;
+6. la chute fait sourire : gros plan sur la réaction, tenu au moins 1 s ; encore mieux si la dernière image répond à la première
+   (007 : le lingot accusé au début tient la lampe à la fin) ;
 7. un seul élément attire l'œil à la fois ; les chiffres importants sont les plus gros ;
 8. l'épisode ne ressemble pas au précédent (accroche, visuel principal, chute différents).
 

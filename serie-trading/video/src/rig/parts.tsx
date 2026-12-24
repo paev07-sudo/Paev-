@@ -103,7 +103,8 @@ export const Eye: React.FC<{
 	id: string;
 	rx?: number;
 	ry?: number;
-}> = ({side, open, lower, lookX, lookY, iris, skin, id, rx = 27, ry = 31}) => {
+	seal?: boolean; // closed: skin under the lid, so that no thin white ring shows (pupils only, the mentor's drawing never changes)
+}> = ({side, open, lower, lookX, lookY, iris, skin, id, rx = 27, ry = 31, seal = false}) => {
 	const wide = Math.max(0, open - 1);
 	const RX = rx * (1 + wide * 0.25);
 	const RY = ry * (1 + wide * 0.35);
@@ -120,7 +121,7 @@ export const Eye: React.FC<{
 					<ellipse cx={0} cy={0} rx={RX} ry={RY} />
 				</clipPath>
 			</defs>
-			<ellipse cx={0} cy={0} rx={RX} ry={RY} fill="#FFFFFF" />
+			<ellipse cx={0} cy={0} rx={RX} ry={RY} fill={seal && o <= 0.08 ? skin : '#FFFFFF'} />
 			<g clipPath={`url(#e-${id})`}>
 				<circle cx={ix} cy={iy} r={ir} fill={iris} />
 				<circle cx={ix} cy={iy} r={ir * 0.5} fill="#120C08" />
