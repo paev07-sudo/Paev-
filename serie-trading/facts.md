@@ -1,40 +1,41 @@
-# facts.md — épisode 007, le journal de trading (gold)
+# facts.md — épisode 008, le spread (Nasdaq)
 
 Règle de la série depuis le 23/12/2026 : les exemples parlent de trading sur le gold, le Bitcoin ou le Nasdaq, jamais d'actions.
 
-## Les nombres de l'exemple (fictif, frais ignorés)
+## Les nombres de l'exemple (fictif, aucun courtier réel)
 
-XAU/USD, 0,05 lot = 5 onces (1 lot = 100 onces chez la plupart des courtiers) : 1 $ de mouvement = 5 $. Cinq achats, un par jour :
+CFD sur le Nasdaq 100, taille choisie pour que 1 point = 1 $. L'appli affiche deux prix en même temps :
 
-| jour | entrée → sortie | calcul | résultat | raison notée | émotion |
-|---|---|---|---|---|---|
-| lundi | 3 600 → 3 610 | 5 × 10 | +50 $ | mon plan | calme |
-| mardi | 3 612 → 3 604 | 5 × (−8) | −40 $ | je m'ennuyais | ennui |
-| mercredi | 3 608 → 3 596 | 5 × (−12) | −60 $ | je m'ennuyais | ennui |
-| jeudi | 3 598 → 3 588 | 5 × (−10) | −50 $ | mon plan | calme |
-| vendredi | 3 606 → 3 590 | 5 × (−16) | −80 $ | je m'ennuyais | ennui |
+| | prix | rôle |
+|---|---|---|
+| VENDRE | 27 860 | le prix auquel tu revends |
+| ACHETER | 27 863 | le prix auquel tu achètes |
+| écart | 3 points | le spread : 3 $ par trade |
 
-- Total de la semaine : 50 − 40 − 60 − 50 − 80 = −180 $ (le chiffre de l'accroche).
-- Trades avec un plan : 50 − 50 = 0 $. Trades par ennui : −40 − 60 − 80 = −180 $, donc toute la perte de la semaine.
-- Le carnet ne fait pas gagner : il montre d'où vient la perte. Un trade prévu peut perdre aussi (jeudi, −50 $).
-- Lundi, +50 $ : le trade est fermé à 3 610 $. Rien dans l'épisode ne dit que l'objectif prévu était là.
-- Retour en arrière chez Nino : « mardi, 15 h » et « mercredi, 23 h » sont des heures inventées pour l’histoire.
-- Carnet de Bertrand : résultats inventés pour la blague (−90, −70, −60, −80, −100 $).
-- Prix proches du marché du 23/12/2026, arrondis : gold entre 3 576 et 3 621 $ l'once selon l'heure (https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-23-110949592.html, https://cnbc.com/select/the-price-of-gold-today-dec-23-2026, https://admiralmarkets.com/analytics/traders-blog/gold-price-today-23-december-2026). Lus dans le résumé du moteur de recherche, pages non ouvertes.
-- Taille du contrat : https://fxnx.com/en/blog/contract-size-instrument-what-one-lot-actually-controls et https://blackbull.com/cs/support/contract-specifications/
+- Un trade : achat à 27 863. À la seconde même, revendre rapporterait 27 860 : 27 860 − 27 863 = −3 $. Le trade commence dans le rouge.
+- Le marché monte de 2 points : le prix de vente passe de 27 860 à 27 862. Résultat : 27 862 − 27 863 = −1 $. Bertrand a eu raison sur le sens, et il perd 1 $.
+- 40 trades identiques : hausse 40 × 2 = +80 $ ; péages 40 × 3 = −120 $ ; reste 80 − 120 = −40 $ (le chiffre de l'accroche).
+- 80 trades : +160 $, −240 $, reste −80 $. En faire deux fois plus double la perte.
+- 2 trades : 2 × 3 = 6 $ de péage, contre 120 $ pour 40.
+- « Vise dix fois plus » : péage 3 $, objectif 30 $. C'est le repère de Sacha (le péage ne mange alors que 10 % de l'objectif), pas une règle officielle, et viser 30 $ ne veut pas dire les gagner.
+- « T'as eu raison 40 fois » : raison sur le sens du marché, pas sur le résultat.
+- Frais de nuit et commission éventuelle laissés de côté : l'épisode ne parle que du spread.
+- Prix proches du marché du 23/12/2026 : clôture du Nasdaq-100 à 27 865,04 points (+336,79, +1,22 %, veille 27 528,26) : https://www.nasdaq.com/market-activity et https://indexes.nasdaqomx.com/index/history/ndx. Lus dans le résumé du moteur de recherche, pages non ouvertes.
 
-## « Ton appli dit combien, jamais pourquoi »
+## « Sur ton appli, le Nasdaq a deux prix »
 
-- L'historique d'un compte liste le marché, le sens, la taille, les prix, l'heure et le gain ou la perte. La raison du trade, personne d'autre que le trader ne la connaît. Certaines plateformes laissent ajouter un commentaire : c'est alors le trader qui l'écrit.
+- Les plateformes affichent un prix vendeur et un prix acheteur, et l'écart entre les deux boutons : https://www.tradingview.com/support/solutions/43000479982-where-can-i-see-the-spread et https://intercom.help/daytraders/en/articles/17703925-buy-sell-buttons-and-bid-ask-lines (résumés du moteur de recherche, pages non ouvertes).
+- 3 points est un spread plausible sur le Nasdaq, ni le plus bas ni le plus haut : annoncés à partir de 1 point (https://www.ig.com/uk/indices/markets-indices/us-tech-100), 1,7 et 3,0 points selon le pays (https://www.forex.com/en-uk/index-trading/us-tech-100/, https://www.forex.com/ie/index-trading/us-tech-100/), exemple à 2 points (https://spreadex.com/financials/indices/us-tech-100-dec/M-MP=4vG/cfd). Aucun nom de courtier dans la vidéo.
 
-## « Raison, résultat, émotion »
+## « Voilà pourquoi tu commences toujours dans le rouge »
 
-- Un journal garde les pensées du trader au moment du trade, les prix d'entrée et de sortie, le stop, le résultat, et une courte réflexion après coup ; noter aussi les émotions, pour repérer celles qui posent problème : https://www.cmcmarkets.com/en-nz/cfd/learn/trading-guides/how-to-use-a-trading-journal et https://cmcmarkets.com/en-gb/trading-guides/trading-edge (résumés du moteur de recherche, pages non ouvertes).
+- Une position ouverte affiche tout de suite une perte égale au spread : https://www.ig.com/fr/apprendre-a-trader/qu-est-ce-que-le-spread, https://www.ig.com/fr-ch/glossaire-trading/spread-definition, https://www.journaldunet.com/business/dictionnaire-comptable-et-fiscal/1445164-spread-definition-simple-calcul-forex/ (résumés du moteur de recherche, pages non ouvertes).
+- « Le péage du courtier » est une image : le spread est la rémunération affichée par beaucoup de courtiers CFD ; certains ajoutent une commission.
 
-## « Je m'ennuyais »
+## « Moins de trades, mieux choisis »
 
-- L'ennui n'est pas mesuré tel quel dans ces études ; ce qu'elles montrent est voisin : ceux qui cherchent des sensations tradent plus (Grinblatt et Keloharju, Journal of Finance, 2009 : https://nber.org/papers/w12223), et ceux qui tradent le plus ont en moyenne de moins bons résultats (Barber et Odean, cité par https://www.irishtimes.com/business/personal-finance/psychology-of-investors-who-tend-to-trade-too-much-1.3078391).
-- L'épisode ne cite aucun chiffre d'étude : l'ennui est la raison d'un personnage, dans un exemple fictif.
+- Ceux qui tradent le plus ont en moyenne de moins bons résultats, une fois les frais payés (Barber et Odean, « Trading Is Hazardous to Your Wealth », Journal of Finance, 2000 ; cité par https://www.irishtimes.com/business/personal-finance/psychology-of-investors-who-tend-to-trade-too-much-1.3078391). L'épisode ne cite aucun chiffre d'étude.
+- Le poids du spread sur les petits objectifs, avec un repère de 10 % : https://fxnx.com/en/blog/spread-cost-scalping-vs-swing-real-math et https://fxnx.com/en/blog/crypto-scalping-cfds-why-spread-swap-eat-small-targets (résumés du moteur de recherche, pages non ouvertes).
 
 ## Mention à l'écran
 

@@ -26,134 +26,110 @@
  "lines": [
   {
    "id": "l01",
-   "who": "sacha",
-   "text": "180 $ perdus sur le gold. Qui est le coupable ?",
-   "say": "Cent quatre-vingts dollars perdus sur le golde. Qui est le coupable ?",
-   "pause": 0.4
+   "who": "bertrand",
+   "text": "J'ai eu raison 40 fois sur le Nasdaq !",
+   "say": "J'ai eu raison quarante fois sur le Nasdaq !",
+   "pause": 0.2
   },
   {
    "id": "l02",
-   "who": "bertrand",
-   "text": "C'est lui ! Allez, parle !",
-   "say": "C'est lui ! Allez, parle !",
-   "pause": 0.15
+   "who": "sacha",
+   "text": "Et t'as perdu 40 $. T'as payé 40 péages.",
+   "say": "Et t'as perdu quarante dollars. T'as payé quarante péages.",
+   "pause": 0.2
   },
   {
    "id": "l03",
-   "who": "nino",
-   "text": "Je le savais ! C'est la faute du gold !",
-   "say": "Je le savais ! C'est la faute du golde !",
-   "pause": 0.25
+   "who": "bertrand",
+   "text": "40 péages ? J'en ai pas vu un seul !",
+   "say": "Quarante péages ? J'en ai pas vu un seul !",
+   "pause": 0.62
   },
   {
    "id": "l04",
-   "who": "sacha",
-   "text": "Le gold est innocent. Regarde tes trades.",
-   "say": "Le golde est innocent. Regarde tes trèdes.",
-   "pause": 0.2,
-   "tight": 0.34
+   "who": "nino",
+   "text": "Bonjour ! 3 $, s'il vous plaît !",
+   "say": "Bonjour ! Trois dollars, s'il vous plaît !",
+   "pause": 0.3
   },
   {
    "id": "l05",
    "who": "sacha",
-   "text": "Ton appli dit combien. Jamais pourquoi.",
-   "say": "Ton appli dit combien. Jamais pourquoi.",
-   "pause": 0.25
+   "text": "Sur ton appli, le Nasdaq a deux prix.",
+   "say": "Sur ton appli, le Nasdaq a deux prix.",
+   "pause": 0.2
   },
   {
    "id": "l06",
    "who": "sacha",
-   "text": "Ça, c'est à toi de l'écrire.",
-   "say": "Ça, c'est à toi de l'écrire.",
+   "text": "Tu achètes au plus cher. Tu revends au moins cher.",
+   "say": "Tu achètes au plus cher. Tu revends au moins cher.",
    "pause": 0.2
   },
   {
    "id": "l07",
-   "who": "bertrand",
-   "text": "Alors, Nino ? Pourquoi ?",
-   "say": "Alors, Nino ? Pourquoi ?",
-   "pause": 0.2
+   "who": "sacha",
+   "text": "L'écart, c'est le spread : le péage du courtier.",
+   "say": "L'écart, c'est le sprède : le péage du courtier.",
+   "pause": 0.25
   },
   {
    "id": "l08",
-   "who": "nino",
-   "text": "Lundi et jeudi, j'avais mon plan.",
-   "say": "Lundi et jeudi, j'avais mon plan.",
-   "pause": 0.3,
-   "tight": 0.3
+   "who": "sacha",
+   "text": "Voilà pourquoi tu commences toujours dans le rouge.",
+   "say": "Voilà pourquoi tu commences toujours dans le rouge.",
+   "pause": 0.2
   },
   {
    "id": "l09",
-   "who": "nino",
-   "text": "Mardi, je m'ennuyais. Mercredi, je m'ennuyais.",
-   "say": "Mardi, je m'ennuyais. Mercredi, je m'ennuyais.",
-   "pause": 0.2,
-   "tight": 0.22
+   "who": "bertrand",
+   "text": "Mais ça montait de 2 $ à chaque fois !",
+   "say": "Mais ça montait de deux dollars à chaque fois !",
+   "pause": 0.2
   },
   {
    "id": "l10",
    "who": "sacha",
-   "text": "Et vendredi, Nino ?",
-   "say": "Et vendredi, Nino ?",
-   "pause": 0.95
+   "text": "Tu paies 3 $ pour gagner 2 $. 40 fois.",
+   "say": "Tu paies trois dollars pour gagner deux dollars. Quarante fois.",
+   "pause": 1.55
   },
   {
    "id": "l11",
-   "who": "nino",
-   "text": "D'accord, j'avoue ! Je m'ennuyais !",
-   "say": "D'accord, j'avoue ! Je m'ennuyais !",
-   "pause": 0.3,
-   "tight": 0.4
+   "who": "bertrand",
+   "text": "Alors j'en fais 80, pour me rattraper !",
+   "say": "Alors j'en fais quatre-vingts, pour me rattraper !",
+   "pause": 0.2
   },
   {
    "id": "l12",
-   "who": "sacha",
-   "text": "L'ennui : −180 $. Le voilà, ton coupable.",
-   "say": "L'ennui : moins cent quatre-vingts dollars. Le voilà, ton coupable.",
-   "pause": 0.35
+   "who": "nino",
+   "text": "Excellente idée, monsieur !",
+   "say": "Excellente idée, monsieur !",
+   "pause": 0.55
   },
   {
    "id": "l13",
-   "who": "bertrand",
-   "text": "Vous êtes libre, monsieur.",
-   "say": "Vous êtes libre, monsieur.",
-   "pause": 0.6
+   "who": "sacha",
+   "text": "Surtout pas ! Moins de trades, mieux choisis.",
+   "say": "Surtout pas ! Moins de trèdes, mieux choisis.",
+   "breath": {
+    "1": 0.5
+   },
+   "pause": 0.25
   },
   {
    "id": "l14",
    "who": "sacha",
-   "text": "À chaque trade, écris : raison, résultat, émotion.",
-   "say": "À chaque trède, écris : raison, résultat, émotion.",
-   "pause": 0.6,
-   "tight": 0.27
+   "text": "Avant de cliquer, regarde ton péage. Vise dix fois plus.",
+   "say": "Avant de cliquer, regarde ton péage. Vise dix fois plus.",
+   "pause": 0.6
   },
   {
    "id": "l15",
-   "who": "sacha",
-   "text": "Et « je m'ennuie », c'est pas une raison.",
-   "say": "Et, je m'ennuie, c'est pas une raison.",
-   "pause": 0.35
-  },
-  {
-   "id": "l16",
    "who": "bertrand",
-   "text": "Moi aussi, j'ai mon carnet !",
-   "say": "Moi aussi, j'ai mon carnet !",
-   "pause": 0.2
-  },
-  {
-   "id": "l17",
-   "who": "bertrand",
-   "text": "Lundi, c'est pas ma faute. Mardi, c'est pas ma faute.",
-   "say": "Lundi, c'est pas ma faute. Mardi, c'est pas ma faute.",
-   "pause": 0.25,
-   "tight": 0.25
-  },
-  {
-   "id": "l18",
-   "who": "bertrand",
-   "text": "Et vendredi… la faute de Nino !",
-   "say": "Et vendredi… la faute de Nino !",
+   "text": "J'ai tout compris. Et au péage… ils embauchent ?",
+   "say": "J'ai tout compris. Et au péage… ils embauchent ?",
    "pause": 1.9
   },
   {

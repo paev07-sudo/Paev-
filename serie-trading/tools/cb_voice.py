@@ -40,6 +40,25 @@ def cold_listen(y16, say):
     return match(say, text)[0], text
 
 
+def level(x):
+    return float(np.sqrt(np.mean(x ** 2) + 1e-12))
+
+
+def natural_end(y, sr, t, limit):
+    """Where to cut after the last word: not in the middle of a long final « s », but once the sound has died away
+    (0.5 s more at most, and never past `limit`, where the babble starts)."""
+    h, i = int(sr * 0.01), int(t * sr)
+    stop = min(len(y), int(min(t + 0.5, limit) * sr))
+    while i + h <= stop and level(y[i: i + h]) > level(y) * 10 ** (-28 / 20):
+        i += h
+    return min(i, len(y)) / sr
+
+
+def chopped(y, sr):
+    """The model sometimes stops while the last sound is still loud: it is heard as a small glitch."""
+    return level(y[-int(sr * 0.02):]) > level(y) * 10 ** (-20 / 20)
+
+
 model = ChatterboxMultilingualTTS.from_pretrained(device=torch.device('cpu'))
 
 # On very short lines the model sometimes never stops and babbles for 40 s (minutes of computing, cut afterwards).
@@ -78,16 +97,21 @@ for line in cfg['lines']:
         tail = len(heard) - 1 - last if heard else 0  # said after the script: cut off below
         extra = len(heard) - hit - tail  # said before or inside it: stays in the take, so it must not be there
         miss = len(want) - hit
-        dur = min(end, len(y) / model.sr)
+        dur = natural_end(y, model.sr, min(end, len(y) / model.sr), heard[last + 1][1] if tail else 1e9)
+        cut = chopped(y[: int(dur * model.sr)], model.sr)
+        if cut:  # it never dies: cut after the word as heard, and let the last sound fade
+            dur = min(end, len(y) / model.sr)
+            n, f = int(dur * model.sr), int(0.11 * model.sr)
+            y[n - f: n] *= np.cos(np.linspace(0, np.pi / 2, f, dtype=np.float32)) ** 2
         wps = len(want) / max(dur, 0.3)
         score = miss * 3 + extra * 1.5 + tail * 0.5 + abs(wps - 3.4) * 0.4
         clear, cold = cold_listen(y16[: int((dur + 0.05) * 16000)], line['say'])
-        score += (1 - clear) * 8
-        print(f"{line['id']} take{k} miss={miss} extra={extra} tail={tail} dur={dur:.2f} wps={wps:.2f} clear={clear:.2f} score={score:.2f} | {cold}", flush=True)
+        score += (1 - clear) * 8 + cut * 0.3
+        print(f"{line['id']} take{k} miss={miss} extra={extra} tail={tail} dur={dur:.2f} wps={wps:.2f} clear={clear:.2f} score={score:.2f}{' fin adoucie' if cut else ''} | {cold}", flush=True)
         ta.save(os.path.join(out, 'takes', f"{line['id']}_{k}.wav"), torch.from_numpy(y[: int(dur * model.sr)]).unsqueeze(0), model.sr)
         if best is None or score < best[0]:
             best = (score, y[: int(dur * model.sr)], dict(take=k, miss=miss, extra=extra, tail=tail, dur=round(dur, 2), clear=round(clear, 2), heard=cold))
-        if miss == 0 and extra == 0 and tail == 0 and clear > 0.97 and 2.6 < wps < 4.4:
+        if miss == 0 and extra == 0 and tail == 0 and not cut and clear > 0.97 and 2.6 < wps < 4.4:
             break
     ta.save(os.path.join(out, line['id'] + '.wav'), torch.from_numpy(best[1]).unsqueeze(0), model.sr)
     if os.path.exists(rep_path): report = json.load(open(rep_path))  # another run may have finished other lines

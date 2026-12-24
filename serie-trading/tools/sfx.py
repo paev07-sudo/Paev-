@@ -142,18 +142,108 @@ def tictac():  # the wall clock in a silence: tick, tock
         y[i:i + m] += (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.4 * u) + 0.25 * rng.standard_normal(m)) * env(m, 0.0004, 0.012)
     return y
 
+# ---- the toll road of episode 008 ----
+def metal(n, partials, d, a=0.0006):  # a struck piece of metal: inharmonic partials, the high ones die first
+    t = np.arange(n) / SR
+    tail = np.minimum(1, (n - np.arange(n)) / (0.25 * n))  # no click where the sample stops
+    return tail * sum(g * np.sin(2 * np.pi * f * t + i) * np.minimum(1, t / a) * np.exp(-t / (d * (1 - 0.55 * i / len(partials)))) for i, (f, g) in enumerate(partials))
+
+def flaps():  # forty small tiles that turn over in a wave
+    y = np.zeros(int(1.0 * SR))
+    for i in range(26):
+        at = 0.02 + 0.72 * (i / 25) ** 0.92 + rng.uniform(-0.008, 0.008)
+        m = int(0.03 * SR); k = int(at * SR); u = np.arange(m) / SR
+        f = rng.uniform(620, 980)
+        y[k:k + m] += (0.6 * np.sin(2 * np.pi * f * u) + 0.7 * rng.standard_normal(m)) * env(m, 0.0005, rng.uniform(0.003, 0.006)) * rng.uniform(0.5, 1) * (0.55 + 0.45 * np.sin(np.pi * (i + 1) / 27))
+    return y
+
+def gate():  # a road barrier that lands: thunk, a metal ring, two small bounces
+    y = np.zeros(int(0.75 * SR))
+    for at, g in ((0.0, 1.0), (0.21, 0.32), (0.42, 0.12)):
+        m = int(0.3 * SR); i = int(at * SR); u = np.arange(m) / SR
+        body = np.sin(2 * np.pi * np.cumsum(96 + 120 * np.exp(-u / 0.02)) / SR) * env(m, 0.0008, 0.07)
+        y[i:i + m] += g * (body + 0.42 * metal(m, [(412, 1), (1130, 0.8), (1874, 0.5), (2920, 0.35)], 0.09) + 0.4 * rng.standard_normal(m) * env(m, 0.0004, 0.006))
+    return y * 0.8
+
+def coin(f=3150, n=None):  # one coin: thin, bright, short
+    n = n or int(0.3 * SR)
+    return metal(n, [(f, 1), (f * 1.52, 0.8), (f * 2.31, 0.5), (f * 2.9, 0.25)], 0.085) * 0.5
+
+def coins3():  # three coins in the slot of a machine, each one falls in the box
+    y = np.zeros(int(0.95 * SR))
+    for k, f in enumerate((2950, 3300, 3700)):
+        i = int(k * 0.24 * SR); c = coin(f)
+        y[i:i + len(c)] += c
+        m = int(0.07 * SR); j = i + int(0.055 * SR); u = np.arange(m) / SR
+        y[j:j + m] += (0.5 * np.sin(2 * np.pi * 780 * u) + 0.25 * rng.standard_normal(m)) * env(m, 0.0005, 0.014)
+    return y
+
+def tolls(d=1.9, soft=1.2):  # forty tolls in a row: coins faster and faster, the road that rushes, then everything stops on a barrier
+    n = int((d + 0.6) * SR); y = np.zeros(n)
+    for k in range(1, 40):
+        p = k / 39
+        u = (p / 2) ** 0.5 if p < 0.5 else 1 - ((1 - p) / 2) ** 0.5  # the same curve as the counter on the screen
+        c = coin(rng.uniform(2600, 4300)); i = int(u * d * SR); m = min(len(c), n - i)
+        y[i:i + m] += c[:m] * rng.uniform(0.45, 1) * (0.55 + 0.45 * min(1, u * 1.6))
+    m = int(d * SR); u = np.arange(m) / m
+    wind = band(m, [(420, 260, 1), (1300, 500, 0.35)])
+    y[:m] += wind * 0.34 * np.sin(np.pi * u ** 1.4) ** 1.3 * (0.7 + 0.3 * np.sin(2 * np.pi * np.cumsum(3 + 9 * np.sin(np.pi * u)) / SR))
+    y *= np.interp(np.arange(n) / SR, [0, soft, soft + 0.2], [0.2, 0.3, 1])  # someone is still speaking over the beginning
+    g = gate(); i = int(d * SR); y[i:] += g[:n - i] * 0.95
+    return y
+
+def vroom():  # an engine that revs twice
+    n = int(1.15 * SR); t = np.arange(n) / SR
+    rev = np.interp(t, [0, 0.12, 0.34, 0.46, 0.78, 1.15], [62, 118, 84, 92, 188, 104])
+    ph = 2 * np.pi * np.cumsum(rev) / SR
+    y = sum(np.sin(ph * k + 0.7 * k) / k ** 0.8 for k in (1, 2, 3, 4, 6)) * (0.8 + 0.2 * np.sign(np.sin(ph / 2)))
+    y = y / np.abs(y).max() + 0.22 * band(n, [(700, 380, 1)])
+    return y * np.interp(t, [0, 0.03, 0.12, 0.36, 0.75, 1.15], [0, 0.6, 1, 0.55, 1, 0])
+
+def skid():  # tyres that bite: a squeal that falls, then the car sits back
+    n = int(0.62 * SR); t = np.arange(n) / SR
+    f = 1420 - 420 * t / 0.45 + 26 * np.sin(2 * np.pi * 31 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = (np.sin(ph) + 0.5 * np.sin(1.51 * ph) + 0.3 * np.sin(2.02 * ph)) * (0.7 + 0.3 * band(n, [(60, 30, 1)])) + 0.5 * band(n, [(1900, 600, 1)])
+    y *= np.interp(t, [0, 0.02, 0.26, 0.42, 0.62], [0, 1, 0.8, 0, 0])
+    m = int(0.2 * SR); i = int(0.4 * SR); u = np.arange(m) / SR
+    y[i:i + m] += 0.8 * np.sin(2 * np.pi * np.cumsum(70 + 40 * np.exp(-u / 0.03)) / SR) * env(m, 0.002, 0.05)
+    return y * 0.7
+
+def stack():  # ten piles of coins put down one after the other, higher and higher
+    y = np.zeros(int(1.1 * SR))
+    for k in range(10):
+        i = int(k * 0.075 * SR); m = int(0.16 * SR); u = np.arange(m) / SR
+        note = 523.25 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19, 24][k] / 12)
+        y[i:i + m] += np.sin(2 * np.pi * note * u) * env(m, 0.002, 0.04) * 0.7 + coin(2400 + 170 * k, m) * 0.5
+    return y
+
+def shutter():  # a metal shutter: the slats rattle down for 0.2 s, then the bar hits the counter and jumps once
+    y = np.zeros(int(0.95 * SR))
+    for k in range(9):
+        i = int(0.2 * (k / 9) ** 0.72 * SR); m = int(0.05 * SR)
+        y[i:i + m] += (0.5 * metal(m, [(rng.uniform(700, 1100), 1), (rng.uniform(1700, 2500), 0.7)], 0.02) + 0.4 * rng.standard_normal(m) * env(m, 0.0004, 0.005)) * (0.35 + 0.05 * k)
+    for at, g in ((0.2, 1.0), (0.385, 0.35)):
+        m = int(0.5 * SR); i = int(at * SR); u = np.arange(m) / SR
+        body = np.sin(2 * np.pi * np.cumsum(74 + 90 * np.exp(-u / 0.025)) / SR) * env(m, 0.0008, 0.11)
+        y[i:i + m] += g * (body + 0.5 * metal(m, [(286, 1), (642, 0.9), (1187, 0.6), (2210, 0.4)], 0.14) + 0.45 * rng.standard_normal(m) * env(m, 0.0004, 0.012))
+    return y * 0.75
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac. 3-8 accents per episode on visible events, plus the CTA tap (always).
-FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle, 'photo': photo, 'switch': switch, 'suspense': suspense, 'tictac': tictac}
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter. 3-8 accents per episode on visible events, plus the CTA tap (always).
+FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle, 'photo': photo, 'switch': switch, 'suspense': suspense, 'tictac': tictac,
+      'flaps': flaps, 'gate': gate, 'coins3': coins3, 'tolls': tolls, 'vroom': vroom, 'skid': skid, 'stack': stack, 'shutter': shutter}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []
+name_at = {}
 for c in cues:
     t0 = c['t'] if 't' in c else (W(c['line'], c['word']) if c.get('word') else L[c['line']]['start']) + c.get('offset', 0)
     name, _, arg = c['fx'].partition(':')
-    fn = (lambda f=float(arg): pop(f)) if name == 'pop' and arg else FX[name]
+    fn = (lambda g=FX[name], v=float(arg): g(v)) if arg else FX[name]  # pop:<hz>, tolls:<seconds>
     events.append((t0, fn, c.get('gain', 0.3)))
+    name_at[t0] = c['fx']
 
 n = int(dur * SR)
 fx = np.zeros(n)
@@ -172,13 +262,18 @@ assert sr == SR and sw == 2, (sr, sw)
 if ch > 1: v = v.reshape(-1, ch).mean(1)
 voice = np.zeros(n); voice[: min(n, len(v))] = v[:n]
 
-# a sound that lasts while someone speaks must stay well under the voice (8 dB at least)
+# a sound that lasts while someone speaks must stay well under the voice (8 dB at least). Only the moments when somebody
+# speaks count: a loud hit placed in a silence is what we want.
 level = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-7)
+STEP = int(0.05 * SR)
 for t0, fn, g in events:
     s = fn() * g; a = int(t0 * SR); v = voice[a:a + len(s)]
-    gap = level(v) - level(s)
-    if len(s) > 0.4 * SR and level(v) > -35 and gap < 8:
-        print(f'À BAISSER  {fn.__name__} à {t0:.2f} s : seulement {gap:.0f} dB sous la voix (8 au moins)')
+    said = [k for k in range(0, len(v) - STEP, STEP) if level(v[k:k + STEP]) > -32]
+    if len(s) <= 0.4 * SR or len(said) < 3: continue
+    at = np.concatenate([np.arange(k, k + STEP) for k in said])
+    gap = level(v[at]) - level(s[at])
+    if gap < 8:
+        print(f'À BAISSER  {name_at.get(t0)} à {t0:.2f} s : seulement {gap:.0f} dB sous la voix pendant qu\'on parle (8 au moins)')
 
 mix = voice + fx + tone
 mix /= max(1, np.abs(mix).max() / 0.9)

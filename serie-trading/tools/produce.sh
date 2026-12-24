@@ -5,7 +5,8 @@
 #   bash tools/produce.sh timeline               line files + word timings + lip-sync -> video/src/data/timeline.json
 #   bash tools/produce.sh mix                    SFX (video/src/episode/beats.ts) + room tone, -14 LUFS -> video/public/audio/mix.wav
 #   bash tools/produce.sh hear [file]            listens to the mix without the script: every line must be understood (40 s)
-#   bash tools/produce.sh stills <dir> <t...>    check frames (seconds) as PNG + sheet.png
+#   bash tools/produce.sh stills <dir> <t...>    check frames (seconds, or a range 45.1..45.4 = every image) as PNG + sheet.png
+#   bash tools/produce.sh strip <mp4> <dir>      gestures: the scene at 10 images/s and the panel at 5, 56 images per sheet
 #   bash tools/produce.sh draft <dir>            half-size render + sheets at 2 images/s and around every cut + automatic checks (tools/qa.py)
 #   bash tools/produce.sh render <episode_dir>   full render + TikTok export + .srt + checks into <episode_dir> (FRAMES=0-119 for a quick test)
 #   bash tools/produce.sh lock                   verify the locked mentor (look, voice, CTA) is unchanged
@@ -44,12 +45,18 @@ stills)
   (cd video && node stills.mjs "$out" "$@" 2>/dev/null | tail -1)
   ffmpeg -loglevel error -y -pattern_type glob -i "$out/t*.png" -vf "scale=270:-1,tile=6x2" -frames:v 1 "$out/sheet.png"
   echo "sheet: $out/sheet.png" ;;
+strip)
+  mkdir -p "$2"; out="$(cd "$2" && pwd)"; rm -f "$out"/scene_*.png "$out"/panel_*.png
+  ffmpeg -loglevel error -y -i "$1" -vf "fps=10,crop=iw:ih*900/1920:0:0,scale=288:-1,tile=8x7:padding=3:color=white" "$out/scene_%02d.png" &
+  ffmpeg -loglevel error -y -i "$1" -vf "fps=5,crop=iw:ih*760/1920:0:ih*760/1920,scale=288:-1,tile=8x7:padding=3:color=white" "$out/panel_%02d.png"
+  wait; ls "$out"/*.png ;;
 draft)
   mkdir -p "$1"; out="$(cd "$1" && pwd)"; rm -f "$out"/sheet_*.png "$out"/moments_*.png
   (cd video && npx tsc --noEmit && node cues.mjs && npx remotion render src/index.ts Episode "$out/draft.mp4" --codec h264 --crf 24 --scale 0.5 --concurrency 4 2>&1 | tail -1)
   ffmpeg -loglevel error -y -i "$out/draft.mp4" -vf "fps=2,scale=270:-1,tile=7x2" "$out/sheet_%d.png" &
   python3 tools/moments.py "$out/draft.mp4" "$out" &
   python3 tools/qa.py "$out/draft.mp4" "$out/qa.json" || true
+  (cd video && node hands.mjs) || true
   wait; ls "$out"/sheet_*.png "$out"/moments_*.png ;;
 render)
   ep="$1"; mkdir -p "$ep"

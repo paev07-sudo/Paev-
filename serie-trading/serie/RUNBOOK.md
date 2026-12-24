@@ -76,28 +76,36 @@ Les voix prennent 15 à 20 minutes : les lancer en tâche de fond, à deux proce
 `timeline` connaît le script : il « entend » même un mot mal articulé. Seuls `hear` et la note `clear` de `voices`
 (0 à 1, écoute sans le texte) disent si un inconnu comprend. « PERDU » : `bash tools/produce.sh voices 8 l07`, puis
 `timeline`, `mix`, `hear` (toutes les prises restent dans `sound/cb/takes/`). Si 8 prises ne suffisent pas, changer la phrase (mots plus simples, moins de syllabes collées).
+La voix de Bertrand est baissée après la prise : un mot limite (« péages ») peut se perdre à ce moment-là. Départager ses prises
+sur les fichiers de `video/public/audio/lines/` (après `timeline`), pas sur la note de `voices`.
 
 Chaque ligne affichée par `timeline` doit être entendue mot pour mot (colonne `heard` ; de petites variantes
 d'orthographe comme « trèdes »/« trades » ou « 4 »/« quatre » sont normales, un mot manquant ou ajouté ne l'est pas). Si une réplique
 est fausse ou contient des mots en trop : `bash tools/produce.sh voices 4 l07` puis relancer `timeline`.
 Ne jamais modifier `sound/refs/ref_sacha.wav` ni les réglages `voices.sacha`.
 Épisode trop long de 1 à 3 s : `"tight": 0.3` sur une réplique de `lines.json` ramène ses silences intérieurs à 0,3 s au plus (la voix
-elle-même n'est jamais accélérée), puis baisser les `pause`. Garder les silences qui servent un gag. La même phrase répétée
+elle-même n'est jamais accélérée), puis baisser les `pause`. Garder les silences qui servent un gag.
+À l'inverse, `"breath": {"1": 0.5}` allonge le premier silence intérieur à 0,5 s : obligatoire quand deux phrases collées diraient le
+contraire (« Surtout pas ! Moins de trades. » s'entendait « Surtout pas moins de trades » : lire la transcription de `hear` sans sa ponctuation).
+« fin adoucie » dans `voices` : la prise s'arrêtait net sur un son encore fort, l'outil l'éteint en 0,11 s. La même phrase répétée
 (« Mardi, je m'ennuyais. Mercredi, je m'ennuyais. ») s'entend bien mieux que des mots empilés (« Mardi, mercredi… je m'ennuyais. »).
 
 ## 4. Image (skills : `remotion-motion-graphics`, `stickman-video` § 4 pour le jeu, `caption-styles`, `title-design`, `maps-and-data-motion`, `social-overlays`, `transition-craft`)
 
 Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pour le thème du jour. Supprimer d'abord de
-`video/src/episode/` ce qui n'appartient qu'à l'épisode précédent (`Suspect.tsx`, `Props.tsx`, `Room.tsx`, `Pad.tsx`… : une copie est dans son dossier `src/`).
+`video/src/episode/` ce qui n'appartient qu'à l'épisode précédent (`Booth.tsx`, `Car.tsx`, `Road.tsx`, `motion.ts`, `Cells.tsx`, `Climb.tsx`, `Count.tsx`,
+`Job.tsx`, `Order.tsx`, `Terminal.tsx`… : une copie est dans son dossier `src/`).
 Les fichiers à écrire :
 
 - `beats.ts` : `B`, les moments de l'épisode ancrés sur les mots (`W('l04', 'mot')` ; `W('l04', 'mot', 's', 1)` = la deuxième fois que ce mot est dit), et `SFX`, 4 à 8 sons
   posés sur ces moments (`{at: B.stamp, fx: 'thud', gain: 0.5}`). Le panneau lit les mêmes `B` : un son ne peut
   plus être décalé de son image. Le tap de la fin est ajouté tout seul. Sons : `click`, `pop:<Hz>`, `thud`, `ding`,
   `down` (perte), `rise` (hausse), `rewind` (retour en arrière), `buzz` (notification), `bonk` (objet qui tombe sur une tête),
-  `jingle` (grelots), `photo` (flash), `switch` (interrupteur), `suspense` (note grave), `tictac` (attente). Un son fait par un objet du décor, pas du panneau : `scene: true`
+  `jingle` (grelots), `photo` (flash), `switch` (interrupteur), `suspense` (note grave), `tictac` (attente), `gate` (barrière), `coins3`
+  (trois pièces), `flaps` (cases qui se retournent), `stack` (piles posées), `shutter` (rideau de fer), `vroom`, `skid` (freinage),
+  `tolls:<durée>` (péages en accéléré). Un son fait par un objet du décor, pas du panneau : `scene: true`
   (le contrôle regarde alors la scène). `mix` affiche « À BAISSER » si un
-  son long couvre la voix : baisser son `gain`.
+  son long couvre la voix : baisser son `gain`, ou lui donner son propre silence (`pause` de la réplique d'avant) s'il doit être fort.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
   - `wide` : tout le monde. Quand le panneau porte l'information (calcul, graphique).
   - `medium` (sur quelqu'un) : celui qui parle et ses gestes. `close` : une chute, un choc, une réaction muette.
@@ -113,20 +121,25 @@ Les fichiers à écrire :
   Sacha finit TOUJOURS par `...mentorCTA()`, chaque élève par `...sideCTA()`.
   Helpers : `emo`, `arms`, `both`, `set`, `gaze` (`rig/keys.ts`), poses `ARMS`/`EMO` (`rig/Character.tsx`).
   En plan large, grands gestes avec le bras côté Sacha (Nino `r`, Bertrand `l`) : l'autre sort du cadre.
+  Une pose qui change sur une coupe doit être complète dès la première image du nouveau plan : `on(coupe)` et `hands(coupe, pose)`
+  dans `episodes/008-frais/src/acting.ts` (`both` décale le bras droit de 0,07 s, ça se voit). Mains qui s'écartent pour montrer
+  un écart : `palms`, même fichier (les avant-bras tournent par l'extérieur, +360, au lieu de croiser la poitrine).
   Mains levées qui doivent redescendre en plan large : coude à 190 au lieu de -170 (même dessin), elles passent devant la
   poitrine au lieu de balayer le voisin.
 - `Extra.tsx` : ce que l'épisode ajoute dans le bureau, par cinq crochets que `Scene.tsx` appelle : `live` (un bras qui suit
   un objet), `Held` (un objet tenu), `Hat` (sur une tête), `Back` (sur le mur, derrière tout le monde : une autre pièce, la lumière
   éteinte), `Air` (par-dessus tout, par exemple de la neige). Le fichier doit exister : `serie/modele/Extra.tsx` est la version
   vide. Exemples complets : `episodes/006-plan/src/` (objets jonglés), `episodes/007-journal/src/` (lampe qui tourne, souvenirs
-  chez Nino, lingot avec des yeux : `GoldGuy`). Jamais sur Sacha. Une main tenue près de son épaule (carnet, loupe) :
+  chez Nino, lingot avec des yeux : `GoldGuy`), `episodes/008-frais/src/` (tout le décor change : route, voiture, guérite de péage).
+  Jamais sur Sacha. En gros plan, rien ne passe devant un visage (pièce, coupe, sangle), et une casquette cache le haut du front :
+  regarder les cheveux en grand (`SCALE=1`). Une main tenue près de son épaule (carnet, loupe) :
   `reach(côté, x, y, -1)`, sinon le bras passe devant la bouche.
   Dans `acting.ts`, `mouth: 'X'` ferme la bouche d'un élève pendant qu'on entend sa voix (souvenir), `'D'` = bâillement ; remettre `''` après.
 - `Panel.tsx` : le panneau du bas, par sections calées sur les répliques. Blocs prêts dans `ui/blocks.tsx`
   (`Headline`, `Bar`, `Row`, `Recap`, `Stamp`, `Rule`, `Notice`) et `ui/kit.tsx` (`Card`, `Chart`, `Pill`, `show`,
   `ci`, `fmt`, `money`, `reveal`, `priceAt`). Tout reste dans `SAFE` (x 120 à 960, y 892 à 1480).
   Si le prix raconte l'histoire : `ui/live.tsx` (un seul graphique vivant : `Candles`, `Level`, `Rider` = la tête d'un
-  élève posée sur le prix, `Say` = bulle, `Tag`, `BigButton` + `Finger`, `Rewind`, `Big`), exemple dans l'épisode 005.
+  élève posée sur le prix, `Say` = bulle, `Tag`, `BigButton` + `Finger` (le doigt vient d'en bas : de côté, il passe sous les boutons TikTok), `Rewind`, `Big`), exemple dans l'épisode 005.
   Les trois marchés dessinés : `Piece` dans `ui/markets.tsx`. Un trade dans une appli (entrée, stop, objectif, bouton) : `Plan` dans
   `episodes/006-plan/src/Panel.tsx`.
   Pas d'effet d'une seule image (ampoule qui scintille, éclair) : ça se voit comme un accroc de la vidéo. La lumière s'éteint ou s'allume d'un coup.
@@ -150,6 +163,13 @@ bash tools/produce.sh draft /tmp/brouillon      # 1 min : vidéo demi-taille, pl
 qui bouge, plan trop court ou trop long, nombre séparé de son unité dans un sous-titre. Corriger jusqu'à `qa ok`.
 Puis ouvrir TOUTES les planches `sheet_*.png`, et `moments_*.png` (les images autour de chaque coupe et de chaque son :
 main ou visage coupé, deux éléments superposés pendant un changement). En grand : `produce.sh stills <dir> <secondes…>`.
+Les gestes rapides ne se voient sur aucune planche : le brouillon affiche `mains : …` (`video/hands.mjs` lit le jeu et liste les bras qui
+passent devant un visage ou un cou). Regarder chaque passage image par image, `stills <dir> 45.1..45.4` (une plage = toutes ses images),
+et faire pareil pour tout objet tenu ou tiré : dans le 008, Nino avait deux mains droites pendant cinq images quand le rideau tombait
+(celle du personnage et celle dessinée par-dessus la barre). Une main redessinée devant un objet se pose exactement sur l'autre.
+Sur le rendu final, une fois : `produce.sh strip <mp4> <dir>` (la scène à 10 images/s, le panneau à 5) et ouvrir toutes les bandes. C'est là
+qu'on voit ce qui ne dure qu'un quart de seconde, comme la petite barrière du 008 qui cachait le « 3 » de « 3 $ » avant de tomber : un
+chiffre se dessine toujours devant ce qui bouge, avec un contour couleur panneau (`paintOrder: 'stroke fill'`).
 Vérifier ce qu'un script ne voit pas :
 
 1. sans le son, on comprend l'erreur puis la règle rien qu'avec les images et les sous-titres ;

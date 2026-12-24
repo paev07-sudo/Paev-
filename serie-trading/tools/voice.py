@@ -51,6 +51,8 @@ def synth(line):
         raw = piper(line, v)
     if line.get('tight') and not line.get('fixed'):
         raw = tighten(raw, line['tight'], os.path.join(tmp, line['id'] + '_tight.wav'))
+    if line.get('breath') and not line.get('fixed'):
+        raw = breathe(raw, line['breath'], os.path.join(tmp, line['id'] + '_breath.wav'))
     return finish(line, v, raw)
 
 
@@ -75,6 +77,35 @@ def tighten(src, longest, dst):
             out += [y[pos:a], y[a: a + fade] * (1 - ramp) + y[b - fade: b] * ramp]
             pos = b
         i = max(j, i + 1)
+    sf.write(dst, np.concatenate(out + [y[pos:]]), sr)
+    return dst
+
+
+def breathe(src, pauses, dst):
+    """Lengthen a pause inside a take, the voice itself is untouched: {"1": 0.5} = the first inner silence of 0.15 s or more
+    lasts at least 0.5 s. For two sentences that would mean the opposite when run together (« Surtout pas ! Moins de trades. »)."""
+    y, sr = sf.read(src, dtype='float32')
+    hop = int(sr * 0.01)
+    n = len(y) // hop
+    level = np.sqrt(np.mean(y[: n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+    quiet = level < np.max(np.abs(y)) * 10 ** (-38 / 20)
+    gaps, i = [], 0
+    while i < n:
+        j = i
+        while j < n and quiet[j]:
+            j += 1
+        if i > 0 and j < n and j - i >= 15:
+            gaps.append((i * hop, j * hop))
+        i = max(j, i + 1)
+    out, pos = [], 0
+    for k, (a, b) in enumerate(gaps, 1):
+        more = pauses.get(str(k), 0) - (b - a) / sr
+        if more > 0:
+            mid = (a + b) // 2
+            fade = min(int(sr * 0.008), mid - a, b - mid)
+            ramp = np.linspace(1, 0, fade, dtype=np.float32)
+            out += [y[pos: mid - fade], y[mid - fade: mid] * ramp, np.zeros(int(more * sr), dtype=np.float32), y[mid: mid + fade] * ramp[::-1]]
+            pos = mid + fade
     sf.write(dst, np.concatenate(out + [y[pos:]]), sr)
     return dst
 
