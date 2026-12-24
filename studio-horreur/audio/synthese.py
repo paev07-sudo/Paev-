@@ -3,13 +3,15 @@
 Chaque fonction rend un signal à 48 kHz, mono (N,) ou stéréo (N, 2). Aucune ne fixe le volume : c'est le mixeur qui pèse les sons.
 Le hasard est toujours graine : le même épisode redonne la même bande-son.
 """
+import zlib
+
 import numpy as np
 from scipy import signal as sg
 
 SR = 48000
 N = lambda s: max(1, int(round(s * SR)))
 tps = lambda s: np.arange(N(s)) / SR
-alea = lambda g: np.random.default_rng(abs(hash(("compte-moi", g))) % 2**32 if not isinstance(g, int) else g)
+alea = lambda g: np.random.default_rng(g if isinstance(g, int) else zlib.crc32(repr(g).encode()))                    # pas hash() : Python le change à chaque lancement, le mixage ne serait jamais deux fois le même
 sature = lambda x, k=2.0: np.tanh(x * k) / np.tanh(k)
 norme = lambda x: x / (np.abs(x).max() + 1e-9)
 
