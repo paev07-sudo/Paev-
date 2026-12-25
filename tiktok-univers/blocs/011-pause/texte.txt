@@ -6,31 +6,31 @@
 [0.2]
 {fige} Tout s'arrête, sauf toi, {touche} et ce que tu touches. {oublie} Après, personne ne s'en souvient.
 [0.2]
-{boulanger} Le boulanger a gâché la sienne en éternuant. {pardon} Il a dit pardon pendant une heure à des gens immobiles.
+{coiffeur} Le coiffeur a gâché la sienne {+atchoum} en éternuant. {pardon} Il s'est excusé pendant une heure. {repondu} Personne ne lui a répondu.
 [0.1]
 {tante} Ma tante a fini tous les desserts du restaurant. {chien} On a accusé le chien.
 [0.1]
 {gardien} Le gardien de but l'a gardée pour la finale. {place} Une heure pour bien se placer. {but} Il s'est trompé de côté.
 [0.35]
 {papa} Mon père, lui, a déjà utilisé la sienne. {quand} Mais il n'a jamais voulu dire quand.
-{enquete} Avec ma sœur, on a enquêté. {mariage} Le jour de son mariage ? Non. {naissance} Le jour de ma naissance ? Non plus.
+{enquete} Avec ma sœur, on a enquêté. {mariage} Le jour de son mariage ? {+non1} Non. {naissance} Le jour de ma naissance ? {+non2} Non plus.
 [0.2]
 {pendule} Le seul indice, c'est la pendule de la cuisine. {avance} Elle a une heure d'avance, {interdit} et papa interdit qu'on la règle.
 [0.35]
 {compris} Un soir, j'ai compris. {tenait} Quand il a mis pause, il la tenait dans ses mains.
-{decroche} On l'a décrochée. {date} Derrière, il y avait une date. {mardi} Un mardi.
+{decroche} On l'a décrochée. {date} Derrière, il y avait une date. {mardi} C'était un mardi.
 [0.35]
 {rien} Un mardi où il ne s'est rien passé. {pates} On mangeait des pâtes.
 [0.3]
 {demande} J'ai demandé à papa ce qu'il avait fait, pendant une heure.
 papa: {assis} Je me suis assis. {regarde} Et je vous ai regardés.
 [0.6]
-{nez} Ma sœur avait de la sauce sur le nez. {passoire} Maman dansait avec la passoire. {rire} Et moi, je riais.
+{nez} Ma sœur avait de la sauce sur le nez. {passoire} Maman dansait avec la passoire. {rire} Et moi, je rigolais.
 [0.35]
-{pourquoi} Pourquoi un mardi ?
+{pourquoi} Mais pourquoi un mardi ?
 papa: {photos} Les grands jours, tout le monde prend des photos. {personne} Les mardis, personne.
 [0.7]
-{regle} Depuis, on ne règle plus la pendule. {avance2} Elle n'avance pas. {souvient} Elle se souvient.
+{regle} Depuis, personne ne veut plus régler la pendule. {avance2} Elle n'avance pas. {souvient} Elle se souvient.
 [0.5]
 {excuses} Le chien, lui, attend toujours des excuses.
 [0.3]

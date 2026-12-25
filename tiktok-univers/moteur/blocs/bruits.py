@@ -69,6 +69,15 @@ def impact(): return norme(salle(pose((0, sinus(38 + 70 * np.exp(-T(1.1) / .05))
 def chute(): return norme(salle(pose((0, sinus(48 + 120 * np.exp(-T(.5) / .03)) * dec(.5, .1), 1.), (0, bas(bruit(.16), 1500) * dec(.16, .025), .9), (.09, bas(bruit(.1), 900) * dec(.1, .02), .3)), .35, .2, 2500))
 def coeur(): b = lambda f: sinus(f + 45 * np.exp(-T(.22) / .02)) * dec(.22, .055); return norme(bas(pose((0, b(48), 1), (.19, b(42), .7)), 260))
 def tictac(d): return pose(*[(i * .5, bande(bruit(.03), 1800 if i % 2 else 2500, 5200) * dec(.03, .004), .9 if i % 2 else 1) for i in range(int(d * 2) + 1)])[:int(d * SR)]
+def arret(d=.62):  # le temps s'arrête : tout ralentit et descend, puis un déclic
+    t = T(d); u = t / d; f = 520 * (1 - u) ** 2.2 + 34; x = (sinus(f) + .5 * sinus(f * 1.5) + .3 * sinus(f * 2.02)) * (1 - u) ** .7 * np.minimum(1, t / .004); n = bruit(d); k = 6; L = len(n) // k + 1
+    r = np.concatenate([bas(n[i * L:(i + 1) * L], 5200 * (1 - (i + .5) / k) ** 1.8 + 160) for i in range(k)])[:len(n)] * (1 - u) ** 1.2 * .5
+    return norme(salle(pose((0, bas(x, 3200) + r, 1), (d * .86, impact()[:int(.5 * SR)] * np.linspace(1, 0, int(.5 * SR)), .55), (d * .86, bande(bruit(.03), 1500, 5000) * dec(.03, .005), .35)), .9, .35, 2600))
+def reprise(d=.42):  # le temps repart
+    t = T(d); u = t / d; f = 60 + 560 * u ** 1.8; x = (sinus(f) + .4 * sinus(f * 1.5)) * u ** .8 * np.minimum(1, (d - t) / .03); return norme(salle(pose((0, bas(x, 3600) * .8 + bande(bruit(d), 700, 5200) * u ** 2.4 * np.minimum(1, (d - t) / .03) * .4, 1), (d - .03, cloche(1568, .5, .14), .35)), .4, .25))
+def eternue():  # inspiration, puis atchoum
+    h = bande(bruit(.3), 900, 3800) * (T(.3) / .3) ** 1.6; tch = bande(bruit(.17), 1400, 7600) * dec(.17, .055, .004); f = 330 * np.exp(-T(.24) / .3); v = sum(sinus(f * k) / k ** .8 for k in range(1, 9)); v = (bande(v, 380, 900) + .5 * bande(v, 900, 1500)) * dec(.24, .09, .012)
+    return norme(salle(pose((0, h, .16), (.34, tch, .75), (.4, v, .8), (.34, bas(bruit(.12), 500) * dec(.12, .03), .5)), .35, .22, 4200))
 def papier(d=.26): g = [(_g.uniform(0, d), haut(bruit(.02), 2600) * dec(.02, .004), _g.uniform(.25, 1)) for _ in range(int(d * 75))]; return norme(pose(*g, (0, haut(bruit(d), 3200) * bosse(d, .4) * .22, 1)))
 def imprime(d=.34): t = T(d); return norme(bande(bruit(d) * (.4 + .6 * (np.sin(2 * np.pi * 62 * t) > 0)), 900, 5200) * np.minimum(1, (d - t) / .02) + .25 * np.sin(2 * np.pi * 124 * t) * (np.sin(2 * np.pi * 15.5 * t) > -.3))
 def grince(d=.42): t = T(d); f = 640 + 210 * np.sin(2 * np.pi * 1.4 * t + .4) + 60 * bas(bruit(d), 12) * 20; return norme(salle(bande(sum(sinus(f * k) / k for k in range(1, 7)) * (.5 + .5 * np.sin(2 * np.pi * 46 * t)) * bosse(d, .5), 700, 4200), .3, .2))
@@ -184,7 +193,7 @@ def son(nom, i=0, **o):
 
 if __name__ == '__main__':  # python3 bruits.py : essaie tous les sons
     import inspect
-    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher crayonne photo'.split():
+    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier arret reprise eternue imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher crayonne photo'.split():
         x = son(n); assert np.isfinite(x).all() and .5 < np.abs(x).max() <= 1, n; print(f'{n:13s} {len(x) / SR:.2f} s')
     for n, (f, v) in AMBIANCES.items(): x = f(6.); assert np.isfinite(x).all(), n; print(f'ambiance {n:7s} rms {20 * np.log10(np.sqrt((x ** 2).mean())):.1f} dB')
     for n in FICHIERS: son(n)

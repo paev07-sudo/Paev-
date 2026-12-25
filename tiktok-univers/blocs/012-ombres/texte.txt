@@ -1,0 +1,43 @@
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 04 vitesse=1.1 pause=0.09 silence=0.26
+@moi 02-jessica vitesse=1.0 hauteur=4 emotion=0.6
+@mamie 02-siwis vitesse=0.95 hauteur=-1.8 emotion=0.6
+
+{ville} Dans ma ville, les ombres {mentir} ne savent pas mentir.
+[0.15]
+{pull} Toi, tu dis que tu adores le pull. {evanouie} Ton ombre, elle, s'évanouit.
+[0.25]
+{peche} Mon oncle a pêché un poisson {geste} grand comme ça. {sardine} Son ombre a fait : plutôt comme ça.
+[0.25]
+{voleur} Le voleur a juré que ce n'était pas lui. {main} Son ombre a levé la main.
+[0.25]
+{maire} Du coup, le maire ne parle plus que la nuit. {noir} Dans le noir, pas d'ombre.
+[0.25]
+{dentiste} Chez le dentiste, j'ai dit : même pas peur. {partie} Mon ombre était déjà {+vide} partie.
+[0.25]
+{banc} Et au parc, deux timides n'osaient pas se parler. {bisou} Leurs ombres s'embrassaient déjà.
+[0.4]
+{mamie} Moi, j'habite chez ma mamie. {assiette} Tous les soirs, elle me sert {montagne} une énorme assiette. {eteint} Et elle éteint la lumière. {economies} C'est pour faire des économies.
+[0.2]
+moi: {toi} Et toi, tu manges pas ?
+mamie: {deja} J'ai déjà mangé, mon grand.
+[0.45]
+{orage} Un soir, il y a eu un orage. {eclair} Un éclair. {seconde} Une seconde de lumière.
+[0.3]
+{ombre} Sur le mur, j'ai vu l'ombre de mamie. {regarde} Elle regardait mon assiette.
+[0.9]
+{compris} Les économies, {compris2} ce n'était pas la lumière.
+[0.6]
+{lendemain} Le lendemain, c'est moi qui ai éteint. {pousse} J'ai poussé mon assiette vers elle.
+moi: {plusfaim} J'ai plus faim.
+[0.3]
+{regard} [1.1]
+{rallume} Mamie a rallumé.
+[0.25]
+{bouge} On n'a pas bougé. [0.35] {ombres} Nos ombres, si.
+[1.7]
+{depuis} [0.25] Depuis, on partage. {allumee} Et on laisse la lumière allumée.
+[0.5]
+{oncle2} Mon oncle, lui, {barque} ne pêche plus que la nuit.
+[0.35]
+{fin} [2.0]

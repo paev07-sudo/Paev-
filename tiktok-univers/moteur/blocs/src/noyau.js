@@ -14,6 +14,7 @@ export class Noyau {
     this.scn = rt(W, H, THREE.HalfFloatType, { depthBuffer: true, samples: msaa, depthTexture: dt });
     this.aoT = rt(w2, h2, THREE.UnsignedByteType); this.aoB = rt(w2, h2, THREE.UnsignedByteType);
     this.pre = rt(w2, h2); this.dof = rt(w2, h2); this.dof2 = rt(w2, h2);
+    this.msq = rt(w2, h2, THREE.UnsignedByteType, { depthBuffer: true }); // pause : ce qui reste en couleurs (blanc) dans un monde gris
     this.b1 = rt(w2 >> 1, h2 >> 1); this.b2 = rt(w2 >> 2, h2 >> 2); this.b3 = rt(w2 >> 3, h2 >> 3); this.b4 = rt(w2 >> 4, h2 >> 4); this.u3 = rt(w2 >> 3, h2 >> 3); this.u2 = rt(w2 >> 2, h2 >> 2); this.u1 = rt(w2 >> 1, h2 >> 1);
     const cam = this.uCam = { near: { value: .1 }, far: { value: 200 }, px: { value: new THREE.Vector2() }, inv: { value: new THREE.Vector2(1 / W, 1 / H) } };
     const LIN = `uniform float near, far; float lin(float d){ return near*far/(far-d*(far-near)); }\n`;
@@ -27,6 +28,7 @@ export class Noyau {
         for(int i=0;i<N;i++){ float k=(float(i)+br)/float(N); float a=a0+float(i)*2.39996323; vec3 q=P(vUv+vec2(cos(a)*inv.x/inv.y,sin(a))*k*rs)-c; float vv=dot(q,q), vn=dot(q,n)-.018-.0035*-c.z; float f=max(R*R-vv,0.); s+=f*f*f*max(vn/(.012+vv),0.); }
         float A=max(0.,1.-s*force*5./(pow(R,6.)*float(N))); o=vec4(A,0.,0.,1.); }`, { prof: { value: dt }, rayon: { value: .5 }, force: { value: .8 }, ...cam }, { N: 14 });
     this.mFlouAO = passe(LIN + `uniform sampler2D ao, prof; uniform vec2 inv; void main(){ float d=lin(texture(prof,vUv).r), s=0., w=0.; for(int y=-2;y<2;y++)for(int x=-2;x<2;x++){ vec2 u=vUv+(vec2(x,y)+.5)*inv*2.; float e=lin(texture(prof,u).r); float k=max(0.,1.-abs(e-d)*4./(1.+d*.1))+.001; s+=texture(ao,u).r*k; w+=k; } o=vec4(s/w); }`, { ao: { value: this.aoT.texture }, prof: { value: dt }, ...cam });
+    this.mMsq = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform sampler2D prof; uniform vec2 inv; uniform float w; void main(){ if(gl_FragCoord.z>texture2D(prof,gl_FragCoord.xy*inv).r+6e-5) discard; gl_FragColor=vec4(w,w,w,1.); }', uniforms: { prof: { value: dt }, inv: { value: new THREE.Vector2(1 / w2, 1 / h2) }, w: { value: 1 } } });
     // couleur*AO, alpha = cercle de confusion signé (px demi-résolution)
     this.mPre = passe(LIN + `uniform sampler2D img, prof, ao; uniform float foyer, ouv, maxi; uniform vec2 inv; uniform vec3 aoC;
       void main(){ vec3 c=vec3(0.); float w=0., m=0.; for(int y=0;y<2;y++)for(int x=0;x<2;x++){ vec4 z=texture(img,vUv+(vec2(x,y)-.5)*inv); m+=z.a*.25; vec3 q=min(z.rgb,vec3(24.)); float k=1./(1.+max(q.r,max(q.g,q.b))); c+=q*k; w+=k; } c/=w;
@@ -39,22 +41,28 @@ export class Noyau {
     this.mLisse = passe(`uniform sampler2D img; uniform vec2 pas; void main(){ vec4 c=texture(img,vUv); vec3 s=vec3(0.); float w=0.; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ vec4 q=texture(img,vUv+vec2(x,y)*pas*1.15); float k=(x==0?2.:1.)*(y==0?2.:1.)*(q.a+.015); s+=q.rgb*k; w+=k; } o=vec4(mix(c.rgb,s/w,min(c.a*1.5,1.)),c.a); }`, { img: { value: this.dof.texture }, pas: { value: new THREE.Vector2(1 / w2, 1 / h2) } });
     this.mBas = passe(`uniform sampler2D img; uniform vec2 pas; uniform float seuil; void main(){ vec3 c=vec3(0.); for(int y=-1;y<2;y+=2)for(int x=-1;x<2;x+=2) c+=texture(img,vUv+vec2(x,y)*pas*.5).rgb; c*=.25; if(seuil>0.){ float l=max(c.r,max(c.g,c.b)); c*=smoothstep(seuil,seuil*2.2,l); } o=vec4(c,1.); }`, { img: { value: null }, pas: { value: new THREE.Vector2() }, seuil: { value: 0 } });
     this.mHaut = passe(`uniform sampler2D img, plus; uniform vec2 pas; uniform float k; void main(){ vec3 c=texture(img,vUv).rgb*4.; c+=(texture(img,vUv+vec2(pas.x,0.)).rgb+texture(img,vUv-vec2(pas.x,0.)).rgb+texture(img,vUv+vec2(0.,pas.y)).rgb+texture(img,vUv-vec2(0.,pas.y)).rgb)*2.; c+=texture(img,vUv+pas).rgb+texture(img,vUv-pas).rgb+texture(img,vUv+vec2(pas.x,-pas.y)).rgb+texture(img,vUv+vec2(-pas.x,pas.y)).rgb; o=vec4(c/16.*k+texture(plus,vUv).rgb,1.); }`, { img: { value: null }, plus: { value: null }, pas: { value: new THREE.Vector2() }, k: { value: 1 } });
-    this.mFin = passe(`uniform sampler2D img, dof, ao, halo; uniform float expo, sat, contr, vign, haloF, t, fondu, flash; uniform vec3 omb, lum, aoC, fonduC;
+    this.mFin = passe(`uniform sampler2D img, dof, ao, halo, msq; uniform float expo, sat, satV, pse, contr, vign, haloF, t, fondu, flash; uniform vec3 omb, lum, ombV, lumV, aoC, fonduC;
       vec3 neutre(vec3 c){ float x=min(c.r,min(c.g,c.b)); float off=x<.08?x-6.25*x*x:.04; c-=off; float p=max(c.r,max(c.g,c.b)); if(p<.76) return c; float d=1.-.76, np=1.-d*d/(p+d-.76); c*=np/p; float g=1.-1./(.15*(p-np)+1.); return mix(c,vec3(np),g); }
       float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
       void main(){ vec4 d=texture(dof,vUv); vec4 im=texture(img,vUv); vec3 c=im.rgb*mix(aoC,vec3(1.),mix(1.,texture(ao,vUv).r,min(im.a,1.))); c=mix(c,d.rgb,d.a); c+=texture(halo,vUv).rgb*haloF; c*=expo;
-        float l0=dot(c,vec3(.2126,.7152,.0722)); c*=mix(omb,lum,smoothstep(.02,.75,l0)); c=neutre(c);
-        c=pow(max(c,0.),vec3(1./2.2)); c=mix(c,c*c*(3.-2.*c),contr); float l=dot(c,vec3(.299,.587,.114)); c=max(mix(vec3(l),c,sat),0.);
+        float viv=pse>0.?texture(msq,vUv).r:0.; float l0=dot(c,vec3(.2126,.7152,.0722)); c*=mix(mix(omb,ombV,viv),mix(lum,lumV,viv),smoothstep(.02,.75,l0)); c=neutre(c);
+        c=pow(max(c,0.),vec3(1./2.2)); c=mix(c,c*c*(3.-2.*c),contr); float l=dot(c,vec3(.299,.587,.114)); c=max(mix(vec3(l),c,mix(sat,satV,viv)),0.);
         vec2 q=vUv-.5; float v=1.-vign*smoothstep(.28,.86,length(q*vec2(.86,1.))); c*=v; c=mix(c,vec3(1.),flash); c=mix(c,fonduC,fondu); c+=(h(gl_FragCoord.xy+t)-.5)*.014; o=vec4(c,1.); }`,
-      { img: { value: this.scn.texture }, dof: { value: this.dof2.texture }, ao: { value: this.aoB.texture }, halo: { value: this.u1.texture }, expo: { value: 1 }, sat: { value: 1.08 }, contr: { value: .25 }, vign: { value: .35 }, haloF: { value: .5 }, t: { value: 0 }, fondu: { value: 0 }, flash: { value: 0 }, fonduC: { value: new THREE.Color(0, 0, 0) }, omb: { value: new THREE.Color(1, 1, 1) }, lum: { value: new THREE.Color(1, 1, 1) }, aoC: { value: new THREE.Color(.25, .2, .3) } });
+      { img: { value: this.scn.texture }, dof: { value: this.dof2.texture }, ao: { value: this.aoB.texture }, halo: { value: this.u1.texture }, msq: { value: this.msq.texture }, pse: { value: 0 }, satV: { value: 1.08 }, ombV: { value: new THREE.Color(1, 1, 1) }, lumV: { value: new THREE.Color(1, 1, 1) }, expo: { value: 1 }, sat: { value: 1.08 }, contr: { value: .25 }, vign: { value: .35 }, haloF: { value: .5 }, t: { value: 0 }, fondu: { value: 0 }, flash: { value: 0 }, fonduC: { value: new THREE.Color(0, 0, 0) }, omb: { value: new THREE.Color(1, 1, 1) }, lum: { value: new THREE.Color(1, 1, 1) }, aoC: { value: new THREE.Color(.25, .2, .3) } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); g.setDrawRange(0, 3);
     this.q = new THREE.Mesh(g, null); this.q.frustumCulled = false; this.qs = new THREE.Scene(); this.qs.add(this.q); this.qc = new THREE.Camera();
   }
   _p(m, dst) { this.q.material = m; this.r.setRenderTarget(dst); this.r.render(this.qs, this.qc); }
+  /** pause : dessine en blanc ceux qui restent en couleurs ; liste = [[objet3D, 0..1], …] */
+  masque(scene, cam, liste) {
+    const { r } = this, k = r.getClearColor(new THREE.Color()), a = r.getClearAlpha(), au = r.shadowMap.autoUpdate, ac = r.autoClear; r.shadowMap.autoUpdate = false; r.setRenderTarget(this.msq); r.setClearColor(0, 0); r.clear(); r.autoClear = false; scene.overrideMaterial = this.mMsq; const fd = scene.fog; scene.fog = null; cam.layers.set(1);
+    for (const [o, w] of liste) { const l = []; o.traverse(m => { if (m.isMesh && !(m.material.transparent && m.material.map)) { m.layers.enable(1); l.push(m); } }); this.mMsq.uniforms.w.value = w; this.mMsq.uniformsNeedUpdate = true; r.render(scene, cam); for (const m of l) m.layers.disable(1); }
+    cam.layers.set(0); scene.overrideMaterial = null; scene.fog = fd; r.autoClear = ac; r.shadowMap.autoUpdate = au; r.setClearColor(k, a);
+  }
   rendre(scene, cam, f = {}) {
     const { r, uCam } = this;
     uCam.near.value = cam.near; uCam.far.value = cam.far; const th = Math.tan(cam.fov * Math.PI / 360); uCam.px.value.set(th * cam.aspect, th);
-    r.setRenderTarget(this.scn); r.clear(); r.render(scene, cam);
+    r.setRenderTarget(this.scn); r.clear(); r.render(scene, cam); if (f.vifs) this.masque(scene, cam, f.vifs);
     if (this.ao) { this.mAO.uniforms.rayon.value = Math.min(.5, Math.max(.1, .15 * (f.foyer ?? 4))); this._p(this.mAO, this.aoT); this._p(this.mFlouAO, this.aoB); }
     const net = !(f.ouv > 0); // pas de flou
     this.mPre.uniforms.foyer.value = f.foyer ?? 5; this.mPre.uniforms.ouv.value = f.ouv ?? 0;
@@ -66,6 +74,7 @@ export class Noyau {
     haut(this.b4, this.b3, this.u3, 1); haut(this.u3, this.b2, this.u2, 1); haut(this.u2, this.b1, this.u1, .9);
     const u = this.mFin.uniforms; u.expo.value = f.expo ?? 1; u.sat.value = f.sat ?? 1.08; u.contr.value = f.contr ?? .25; u.vign.value = f.vign ?? .35; u.haloF.value = f.halo ?? .4; u.t.value = (f.t ?? 0) * 13.7 % 100; u.fondu.value = f.fondu ?? 0; u.flash.value = f.flash ?? 0;
     u.omb.value.set(...(f.omb ?? [1, 1, 1])); u.lum.value.set(...(f.lum ?? [1, 1, 1]));
+    u.pse.value = f.vifs ? 1 : 0; const V = f.vif || {}; u.satV.value = V.sat ?? f.sat ?? 1.08; u.ombV.value.set(...(V.omb ?? f.omb ?? [1, 1, 1])); u.lumV.value.set(...(V.lum ?? f.lum ?? [1, 1, 1]));
     this._p(this.mFin, null); r.setRenderTarget(null);
   }
 }

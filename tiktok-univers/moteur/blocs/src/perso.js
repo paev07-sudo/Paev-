@@ -26,7 +26,7 @@ const zone = (th, ...pts) => { const a = Math.abs(th); for (let i = 1; i < pts.l
 const boules = (liste, c, o = {}) => { const g = new THREE.SphereGeometry(1, 14, 10), m = new THREE.InstancedMesh(g, mat(c, { rugo: .42, ...o }), liste.length), M = new THREE.Matrix4(); liste.forEach(([x, y, z, r], i) => { M.makeScale(r, r, r).setPosition(x, y, z); m.setMatrixAt(i, M); }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; };
 
 // ---------------------------------------------------------------- cheveux
-const CHEVEUX = {
+export const CHEVEUX = {
   court: (g, c, d) => { coque(th => zone(th, [0, .175], [.3, .165], [.98, -.03], [1.3, -.05], [1.72, .0], [2.15, -.17], [3.2, -.19]), (th, k) => .036 + .012 * Math.cos(th) * (1 - k), c, { dans: g }); if (d.chapeau) return; boite(.36, .085, .16, c, { r: .04, pos: [-.06, .315, .17], rot: [.16, -.12, .1], dans: g, rugo: .4 }); boite(.2, .07, .14, c, { r: .034, pos: [.17, .305, .16], rot: [.16, .2, -.16], dans: g, rugo: .4 }); },
   ras: (g, c) => { coque(th => zone(th, [0, .17], [.4, .16], [.78, .06], [1.05, -.02], [1.6, -.02], [2.1, -.17], [3.2, -.18]), .017, c, { dans: g, rugo: .6 }); },
   frange: (g, c) => { coque(th => zone(th, [0, .1], [.62, .085], [.86, -.02], [1.1, -.09], [1.5, -.08], [2.1, -.2], [3.2, -.21]) + .012 * Math.sin(th * 14), (th, k) => .045 + .01 * k, c, { dans: g }); },
@@ -178,7 +178,7 @@ export class Perso {
     // visage
     const ms = jeu.mimes || [[0, 'neutre']]; let v = mimique(ms[0][1]), chg = -9; for (let i = 1; i < ms.length; i++) { if (t < ms[i][0]) break; const u = (t - ms[i][0]) / .14; v = u >= 1 ? mimique(ms[i][1]) : melange(v, mimique(ms[i][1]), lisse(u)); chg = ms[i][0]; }
     const rg = typeof jeu.regard === 'function' ? jeu.regard(t) : jeu.regard; if (rg) { v.rg += rg[0]; v.rh += rg[1]; } else if (vise) { v.rg += vise[0]; v.rh += vise[1]; }
-    let cl = 0; if (v.blanc < .5 && Math.abs(v.arc) < .4) for (const x of this.clins) { const u = (T - x) / .13; if (u > 0 && u < 1) cl = Math.sin(u * Math.PI); if (x > T) break; } if (t - chg < .09 && t >= chg) cl = Math.max(cl, 1 - (t - chg) / .09);
+    let cl = 0; if (jeu.cligne !== false && v.blanc < .5 && Math.abs(v.arc) < .4) for (const x of this.clins) { const u = (T - x) / .13; if (u > 0 && u < 1) cl = Math.sin(u * Math.PI); if (x > T) break; } if (t - chg < .09 && t >= chg) cl = Math.max(cl, 1 - (t - chg) / .09);
     if (jeu.voix) { const o = borne(jeu.voix(t)); if (o > .06) { v.bo = Math.max(v.bo * .5, .12 + o * .75); v.bl = Math.max(.09, v.bl * (1 - .25 * o)); v.bc *= .6; } else v.bo = Math.min(v.bo, .02); }
     if (!sansVisage) this.visage.dessine(v, cl, T);
   }
