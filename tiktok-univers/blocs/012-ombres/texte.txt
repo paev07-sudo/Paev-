@@ -7,7 +7,7 @@
 [0.15]
 {pull} Toi, tu dis que tu adores le pull. {evanouie} Ton ombre, elle, s'évanouit.
 [0.25]
-{peche} Mon oncle a pêché un poisson {geste} grand comme ça. {sardine} Son ombre a fait : plutôt comme ça.
+{peche} Mon oncle, il a pêché un poisson {geste} grand comme ça. {sardine} Son ombre a fait : plutôt comme ça.
 [0.25]
 {voleur} Le voleur a juré que ce n'était pas lui. {main} Son ombre a levé la main.
 [0.25]
@@ -32,9 +32,9 @@ mamie: {deja} J'ai déjà mangé, mon grand.
 moi: {plusfaim} J'ai plus faim.
 [0.3]
 {regard} [1.1]
-{rallume} Mamie a rallumé.
+{rallume} Elle a rallumé la lampe.
 [0.25]
-{bouge} On n'a pas bougé. [0.35] {ombres} Nos ombres, si.
+{bouge} On n'a pas bougé. [0.35] {ombres} Mais nos ombres, si.
 [1.7]
 {depuis} [0.25] Depuis, on partage. {allumee} Et on laisse la lumière allumée.
 [0.5]

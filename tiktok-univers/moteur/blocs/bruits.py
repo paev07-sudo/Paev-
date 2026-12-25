@@ -78,6 +78,18 @@ def reprise(d=.42):  # le temps repart
 def eternue():  # inspiration, puis atchoum
     h = bande(bruit(.3), 900, 3800) * (T(.3) / .3) ** 1.6; tch = bande(bruit(.17), 1400, 7600) * dec(.17, .055, .004); f = 330 * np.exp(-T(.24) / .3); v = sum(sinus(f * k) / k ** .8 for k in range(1, 9)); v = (bande(v, 380, 900) + .5 * bande(v, 900, 1500)) * dec(.24, .09, .012)
     return norme(salle(pose((0, h, .16), (.34, tch, .75), (.4, v, .8), (.34, bas(bruit(.12), 500) * dec(.12, .03), .5)), .35, .22, 4200))
+def tonnerre(d=2.6, pres=1.):  # craquement sec, puis grondement qui roule ; pres=0 : au loin
+    g = np.random.default_rng(41); t = T(d); e = sum(a * np.exp(-np.maximum(t - t0, 0) / tau) * (1 - np.exp(-np.maximum(t - t0, 0) / .03)) for t0, a, tau in ((0., 1., .42), (.3, .85, .36), (.7, .6, .5), (1.2, .4, .5)))
+    r = bas(bruit(d, g), 130) * 3.4 + bande(bruit(d, g), 130, 520) * .8 * pres; cr = pose(*[(x, haut(bruit(.12, g), 700) * dec(.12, .018), v) for x, v in ((0, 1.), (.045, .7), (.1, .8), (.17, .4))]) * 1.1 * pres
+    return norme(salle(pose((0, cr, 1.), (.02, r * e * np.minimum(1, (d - t) / .4), 1.)), 1.5, .28, 2400))
+def clic_lampe(): return norme(salle(pose((0, bande(bruit(.018), 1800, 7000) * dec(.018, .003), .6), (.06, bande(bruit(.03), 900, 5200) * dec(.03, .006), 1.), (.06, cloche(1650, .14, .02, ((1, 1), (1.6, .6), (2.7, .4))), .4)), .25, .18))  # cordon d'une lampe
+def gargouillis(d=.9):  # un ventre vide
+    t = T(d); g = np.random.default_rng(43); f = 118 + 46 * np.sin(2 * np.pi * 2.3 * t) + 30 * np.sin(2 * np.pi * 5.1 * t + 1) + 160 * bas(bruit(d, g), 7); f = np.clip(f, 55, 320)
+    x = sum(sinus(f * k) / k for k in (1, 2, 3, 4, 5)) * (.5 + .5 * np.sin(2 * np.pi * 13 * t + 3 * np.sin(2 * np.pi * 1.7 * t))) ** 1.4; return norme(salle(bas(x * bosse(d, .3, 1.1), 1100), .3, .15))
+def roulette(d=1.):  # fraise du dentiste
+    t = T(d); f = 2900 * (1 - .5 * np.exp(-t / .12)) * (1 + .012 * np.sin(2 * np.pi * 21 * t)); x = sum(a * sinus(f * k) for k, a in ((.5, .4), (1, 1), (1.5, .3), (2, .3))) * .5 + bande(bruit(d), 2500, 7000) * .12; return norme(salle(x * np.minimum(1, t / .08) * np.minimum(1, (d - t) / .12), .3, .15))
+def corne(d=1.7, f=98.):  # corne de brume
+    t = T(d); x = sum(a * sinus(f * k * (1 + .003 * np.sin(2 * np.pi * 5 * t))) for k, a in ((1, 1), (2, .8), (3, .55), (4, .3), (5, .22), (6, .12))); return norme(salle(bas(x, 700) * np.minimum(1, t / .14) * np.minimum(1, (d - t) / .4), 1.8, .4, 2200))
 def papier(d=.26): g = [(_g.uniform(0, d), haut(bruit(.02), 2600) * dec(.02, .004), _g.uniform(.25, 1)) for _ in range(int(d * 75))]; return norme(pose(*g, (0, haut(bruit(d), 3200) * bosse(d, .4) * .22, 1)))
 def imprime(d=.34): t = T(d); return norme(bande(bruit(d) * (.4 + .6 * (np.sin(2 * np.pi * 62 * t) > 0)), 900, 5200) * np.minimum(1, (d - t) / .02) + .25 * np.sin(2 * np.pi * 124 * t) * (np.sin(2 * np.pi * 15.5 * t) > -.3))
 def grince(d=.42): t = T(d); f = 640 + 210 * np.sin(2 * np.pi * 1.4 * t + .4) + 60 * bas(bruit(d), 12) * 20; return norme(salle(bande(sum(sinus(f * k) / k for k in range(1, 7)) * (.5 + .5 * np.sin(2 * np.pi * 46 * t)) * bosse(d, .5), 700, 4200), .3, .2))
@@ -163,13 +175,18 @@ def amb_soir(d):  # pièce calme, petit feu qui crépite
 def amb_mer(d): g = np.random.default_rng(15); t = T(d); e = (.5 + .5 * np.sin(2 * np.pi * t / 3.4 - .6)) ** 2; return bas(bruit(d, g), 900) * (.25 + e) * .9 + haut(bruit(d, g), 2500) * e ** 2 * .22
 def vent(d, graine=16): g = np.random.default_rng(graine); n = bruit(d, g); a = bande(n, 260, 520) * _onde(d, .21); b = bande(n, 480, 980) * _onde(d, .17, 2.1); return (a + b * .7) * 1.4
 def amb_neige(d): return vent(d, 18) * .6
+def amb_pluie(d):  # pluie contre la vitre
+    g = np.random.default_rng(19); x = bande(bruit(d, g), 700, 6000) * .3 * (.8 + .2 * _onde(d, .31)) + bas(bruit(d, g), 380) * .5
+    for _ in range(int(d * 16)):
+        n = int(.022 * SR); i = int(g.integers(0, max(1, len(x) - n - 1))); x[i:i + n] += (sinus(np.linspace(g.uniform(900, 1700), g.uniform(1700, 3000), n)) * np.exp(-np.arange(n) / (.004 * SR)) * g.uniform(.1, .6))[:len(x) - i]
+    return x
 
 
 def amb_espace(d):  # nappe grave et lente
     t = T(d); return sum(a * np.sin(2 * np.pi * f * t + p) * (.6 + .4 * np.sin(2 * np.pi * v * t + p)) for f, a, v, p in ((65.4, 1, .11, 0), (98.1, .7, .17, 1.3), (130.9, .4, .13, 2.2), (196.4, .2, .23, .7), (294, .09, .19, 3)))
 
 
-AMBIANCES = dict(espace=(amb_espace, -29), rue=(amb_rue, -30), nuit=(amb_nuit, -31), piece=(amb_piece, -38), soir=(amb_soir, -36), mer=(amb_mer, -24), neige=(amb_neige, -32), vent=(vent, -30))
+AMBIANCES = dict(espace=(amb_espace, -29), rue=(amb_rue, -30), nuit=(amb_nuit, -31), piece=(amb_piece, -38), soir=(amb_soir, -36), mer=(amb_mer, -24), neige=(amb_neige, -32), vent=(vent, -30), pluie=(amb_pluie, -30))
 _c = {}
 
 
@@ -193,7 +210,7 @@ def son(nom, i=0, **o):
 
 if __name__ == '__main__':  # python3 bruits.py : essaie tous les sons
     import inspect
-    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier arret reprise eternue imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher crayonne photo'.split():
+    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier arret reprise eternue imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher crayonne photo tonnerre clic_lampe gargouillis roulette corne'.split():
         x = son(n); assert np.isfinite(x).all() and .5 < np.abs(x).max() <= 1, n; print(f'{n:13s} {len(x) / SR:.2f} s')
     for n, (f, v) in AMBIANCES.items(): x = f(6.); assert np.isfinite(x).all(), n; print(f'ambiance {n:7s} rms {20 * np.log10(np.sqrt((x ** 2).mean())):.1f} dB')
     for n in FICHIERS: son(n)

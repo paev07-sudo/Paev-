@@ -11,7 +11,13 @@ import './decors2.js';
 import './hiver.js';
 import './noel.js';
 import './portes.js';
-import './tailles.js'; import './poignets.js'; import './pause.js';
+import './tailles.js'; import './poignets.js'; import './pause.js'; import './ombres.js';
+
+/** matière invisible qui projette quand même son ombre */
+const INVISIBLE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); INVISIBLE.side = THREE.DoubleSide;
+const fantome = g => { g.traverse(m => { if (!m.isMesh) return; if (m.material.transparent && m.material.map) m.visible = false; else { m.material = INVISIBLE; m.receiveShadow = false; } }); return g; };
+/** allume ou éteint l'ombre d'un groupe (chaque pièce garde son réglage d'origine) */
+const projette = (g, oui) => { if (g.userData.projette === oui || (oui && g.userData.projette == null)) return; g.userData.projette = oui; g.traverse(m => { if (!m.isMesh) return; m.userData.co ??= m.castShadow; m.castShadow = oui && m.userData.co; }); };
 
 /** couleurs du monde en pause */
 const FIGE = { sat: .3, omb: [.86, .97, 1.2], lum: [.97, 1, 1.05], contr: .2, vign: .42 };
@@ -23,6 +29,8 @@ export class Monde {
   }
   charge(ep, tim) { this.ep = ep; this.tim = tim; this.defs = ep.persos || {}; Object.assign(DECORS, ep.decors || {}); Object.assign(OBJETS, ep.objets || {}); this.plan = null; }
   perso(id) { if (!this.persos[id]) { const d = this.defs[id] || (() => { throw new Error('personnage inconnu : ' + id); })(); this.persos[id] = new Perso(id, d); this.scene.add(this.persos[id].g); } return this.persos[id]; }
+  /** double invisible d'un personnage : seule son ombre se voit (option de plan `ombres`) */
+  ombreDe(id) { const k = '~' + id; if (!this.persos[k]) { this.perso(id); const p = this.persos[k] = new Perso(id, { ...this.defs[id], ...(this.defs[id].ombre || {}) }); fantome(p.g); this.scene.add(p.g); } return this.persos[k]; }
   actif(id) { const p = this.perso(id); return { K: p.K, T: p.T * (this.jeu[id]?.ech ?? 1), rotG: () => p.g.rotation.y * 180 / Math.PI, pointTete: () => p.point('tete') }; }
   decor(nom, o = {}) { const k = nom + JSON.stringify(o); if (!this.decors[k]) { const f = DECORS[nom]; if (!f) throw new Error('décor inconnu : ' + nom); const g = new THREE.Group(); const r = f(g, o) || {}; g.userData.maj = r.maj; g.userData.infos = r; this.scene.add(g); this.decors[k] = g; } return this.decors[k]; }
   prepare(i) {
@@ -30,8 +38,8 @@ export class Monde {
     const P = this.P = typeof f === 'function' ? f(s) : f; this.s = s; this.plan = i; this.jeu = P.jeu || {};
     for (const g of Object.values(this.decors)) g.visible = false; const [dn, dop] = Array.isArray(P.decor) ? P.decor : [P.decor, {}]; this.dg = dn ? this.decor(dn, dop || {}) : null; if (this.dg) this.dg.visible = true;
     const inf = this.dg?.userData.infos || {}; this.A = this.lum.regle(P.amb || inf.amb || 'jour', { ...(inf.lumiere || {}), ...(P.lumiere || {}), lampes: P.lampes ?? P.lumiere?.lampes ?? inf.lampes?.[P.amb || inf.amb] ?? [] });
-    for (const id in this.persos) this.persos[id].g.visible = false; for (const id in this.jeu) { const a = this.perso(id); a.g.visible = true; }
-    this.groupeObjets.clear(); this.objets = {}; for (const [n, d] of Object.entries(P.objets || {})) { const [type, op = {}, pl = {}] = d, F = OBJETS[type]; if (!F) throw new Error('objet inconnu : ' + type); const g = F(op); g.userData.pl = pl; if (pl.pos) g.position.set(...pl.pos); if (pl.rot) g.rotation.set(...pl.rot.map(rad)); if (pl.ech) typeof pl.ech === 'number' ? g.scale.setScalar(pl.ech) : g.scale.set(...pl.ech); this.groupeObjets.add(g); this.objets[n] = g; }
+    for (const id in this.persos) this.persos[id].g.visible = false; for (const id in this.jeu) { const a = this.perso(id); a.g.visible = true; projette(a.g, !(id in (P.ombres || {}))); } this.omb = P.ombres || {}; for (const id in this.omb) if (this.omb[id]) this.ombreDe(id).g.visible = true;
+    this.groupeObjets.clear(); this.objets = {}; for (const [n, d] of Object.entries(P.objets || {})) { const [type, op = {}, pl = {}] = d, F = OBJETS[type]; if (!F) throw new Error('objet inconnu : ' + type); const g = F(op); g.userData.pl = pl; if (pl.fantome) fantome(g); if (pl.ombre === false) projette(g, false); if (pl.pos) g.position.set(...pl.pos); if (pl.rot) g.rotation.set(...pl.rot.map(rad)); if (pl.ech) typeof pl.ech === 'number' ? g.scale.setScalar(pl.ech) : g.scale.set(...pl.ech); this.groupeObjets.add(g); this.objets[n] = g; }
   }
   /** pause d'un plan : { de: instant où tout se fige (0 = déjà figé), a: instant où tout repart, instant: moment figé quand de = 0, vifs: { nom: instant où on le touche (0 = libre) }, gris: 0..1 ou t => }
    *  heure(nom, t) = temps propre d'un personnage ou d'un objet (arrêté s'il est figé) */
@@ -50,7 +58,7 @@ export class Monde {
   image(T, { sousTitres = true } = {}) {
     const i = this.indice(T); if (i !== this.plan) this.prepare(i); const p = this.tim.plans[i], P = this.P, S = { t: T - p.debut, T, d: p.fin - p.debut, i, monde: this, o: this.objets, cam: this.cam };
     // quelqu'un regarde un objet ou la caméra : on les place d'abord pour CETTE image, puis on tourne les têtes (sinon le regard aurait une image de retard)
-    const vise = Object.values(this.jeu).some(j => j.vers && (typeof j.vers === 'function' || !this.jeu[j.vers])), acteurs = regard => { for (const id in this.jeu) { const tl = this.heure(id, S.t); this.perso(id).joue(this.jeu[id], tl, T + tl - S.t, regard ? this : null, vise && !regard); } };
+    const vise = Object.values(this.jeu).some(j => j.vers && (typeof j.vers === 'function' || !this.jeu[j.vers])), acteurs = regard => { for (const id in this.jeu) { const tl = this.heure(id, S.t); this.perso(id).joue(this.jeu[id], tl, T + tl - S.t, regard ? this : null, vise && !regard); } for (const id in this.omb) if (this.omb[id]) { const tl = this.heure(id, S.t); this.ombreDe(id).joue({ ...this.jeu[id], vers: null, ...this.omb[id] }, tl, T + tl - S.t, regard ? this : null, true); } };
     this.scene.updateMatrixWorld(true); acteurs(!vise); this.scene.updateMatrixWorld(true);
     for (const n in this.objets) { const g = this.objets[n], pl = g.userData.pl, tl = this.heure(n, S.t), Tl = T + tl - S.t; if (pl.mouv) { const m = pl.mouv(tl, Tl, S); if (m.pos) g.position.set(...m.pos); if (m.rot) g.rotation.set(...m.rot.map(rad)); if (m.ech != null) typeof m.ech === 'number' ? g.scale.setScalar(Math.max(m.ech, 1e-4)) : g.scale.set(...m.ech); if (m.visible != null) g.visible = m.visible; } g.userData.maj?.(tl, Tl, S); if (pl.tenu) this.tenir(g, pl); }
     { const tl = this.heure('decor', S.t); this.dg?.userData.maj?.(tl, T + tl - S.t, S); } P.maj?.(S.t, S); for (const l of this.lum.ext.children) if (l.userData.vacille) l.intensity = (l.userData.i ?? 6) * (1 + Math.sin(T * 9) * .04 + Math.sin(T * 23) * .03);
@@ -58,9 +66,9 @@ export class Monde {
     const e = this.A.etal, z = typeof P.etal === 'function' ? P.etal(S.t, S) : P.etal || {}; this.n.rendre(this.scene, this.cam, { ...this.gel(S.t, { ...e, ...z }), ...f, t: T });
     this.x.imageSmoothingEnabled = true; this.x.imageSmoothingQuality = 'high'; this.x.drawImage(this.gl, 0, 0, this.out.width, this.out.height); P.dessus?.(this.x, this.out.width, this.out.height, S.t, S); if (sousTitres) this.sousTitre(T); return p.id;
   }
-  /** objet tenu : 'nino.d', 'nino.g' ou 'nino.deux' ; reste droit sauf droit:false */
+  /** objet tenu : 'nino.d', 'nino.g', 'nino.deux' ou collé à la tête 'nino.tete' ; reste droit sauf droit:false */
   tenir(g, pl) {
-    const [id, m] = pl.tenu.split('.'), a = this.perso(id), V = THREE.Vector3; a.g.updateWorldMatrix(true, true); const base = m === 'deux' ? a.torse : a.b[m].m, mw = base.matrixWorld, q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(mw)), y = new THREE.Quaternion().setFromAxisAngle(new V(0, 1, 0), a.g.rotation.y);
+    const [id, m] = pl.tenu.split('.'), a = this.perso(id), V = THREE.Vector3; a.g.updateWorldMatrix(true, true); const base = m === 'deux' ? a.torse : m === 'tete' ? a.tete : a.b[m].m, mw = base.matrixWorld, q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(mw)), y = new THREE.Quaternion().setFromAxisAngle(new V(0, 1, 0), a.g.rotation.y);
     let c; if (m === 'deux') { const u = new V(), v = new V(); a.b.g.m.getWorldPosition(u); a.b.d.m.getWorldPosition(v); c = u.add(v).multiplyScalar(.5); } else c = new V().setFromMatrixPosition(mw);
     const rq = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(pl.rot || [0, 0, 0]).map(rad))), base2 = pl.droit === false ? q : y; g.quaternion.copy(base2).multiply(rq); const d = new V(...(pl.pos || [0, 0, 0])).multiplyScalar(a.T).applyQuaternion(pl.droit === false ? q : y); g.position.copy(c).add(d); if (pl.ech) typeof pl.ech === 'number' ? g.scale.setScalar(pl.ech) : g.scale.set(...pl.ech);
   }
