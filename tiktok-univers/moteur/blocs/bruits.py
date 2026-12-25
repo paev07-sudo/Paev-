@@ -132,6 +132,46 @@ def telephone(d=.9):
 def foule(d=.9): g = np.random.default_rng(37); t = T(d); return norme(salle(sum(bande(sum(sinus(f * (1 + .02 * np.sin(2 * np.pi * g.uniform(3, 6) * t + g.uniform(0, 6)) + .1 * np.sin(np.pi * t / d)) * k) / k for k in range(1, 12)), 380, 1500, 1) * bosse(d, g.uniform(.25, .5)) for f in g.uniform(125, 330, 9)), .5, .3))  # « ooooh »
 def cloche_ecole(): return norme(salle(pose(*[(i * .62, cloche(659.3, 1.6, .6, ((.5, .4), (1, 1), (1.19, .5), (1.5, .35), (2, .5), (2.74, .3))), 1 - i * .25) for i in range(2)]), 1.6, .5, 3000))
 
+# --- la nuit en bouteille : verre, pièces, bâillements, balle qui couine
+def verre(f=2350): return norme(salle(pose((0, cloche(f, .5, .09, ((1, 1), (2.32, .6), (4.25, .35), (6.63, .15))), .8), (0, bande(bruit(.01), 2500, 9000) * dec(.01, .002), .3)), .3, .2))
+def pieces(d=.7, n=13):
+    g = np.random.default_rng(41); return norme(salle(pose(*[(g.uniform(0, 1) ** 1.3 * d, cloche(g.uniform(3000, 6200), .28, g.uniform(.03, .07), ((1, 1), (1.53, .6), (2.41, .35))), g.uniform(.3, 1) * (1 - .5 * i / n)) for i in range(n)]), .3, .15))
+def casse_tirelire():
+    g = np.random.default_rng(42); return norme(salle(pose((0, sinus(90 + 260 * np.exp(-T(.2) / .012)) * dec(.2, .035), 1.1), (0, bande(bruit(.12, g), 900, 7500) * dec(.12, .018), .9), *[(g.uniform(.004, .3) ** 1.2, cloche(g.uniform(1300, 4600), .16, g.uniform(.01, .035), ((1, 1), (1.71, .7), (2.63, .5), (3.9, .3))), g.uniform(.15, .55)) for _ in range(22)]), .3, .2))
+def glouglou(d=.8):  # on boit à la bouteille
+    g = np.random.default_rng(43)
+    def c(k): t = T(.12); return sinus((175 + 40 * k) * (1 + 1.5 * (t / .12) ** 1.6)) * bosse(.12, .25, .8) + .35 * bande(bruit(.12, g), 300, 1300) * bosse(.12, .3)
+    n = max(2, int(d / .2)); return norme(salle(pose(*[(i * d / n + g.uniform(0, .02), c(g.uniform(0, 1)), g.uniform(.7, 1)) for i in range(n)]), .25, .2))
+def _voix(f, d, F, e):  # voyelles : harmoniques passées dans des formants qui bougent
+    r = np.zeros(len(f)); ph = 2 * np.pi * np.cumsum(f) / SR
+    for k in range(1, 26):
+        a = sum(g * np.exp(-((k * f - c) / b) ** 2) for c, b, g in F); r += np.sin(k * ph) * (a + .012) / k ** .35 * (k * f < 9000)
+    return r * e
+def baille(d=.9, f0=240., chat=False):  # inspiration, puis « aaaoh » qui retombe
+    n = int(d * SR); u = np.arange(n) / n; f = f0 * np.interp(u, [0, .3, .5, 1], [1.05, 1.3, 1.2, .62]) * (1 + .012 * np.sin(2 * np.pi * 5.5 * u * d)); k = 1.35 if chat else 1.
+    F1, F2 = np.interp(u, [0, .3, .65, 1], [480, 820, 760, 420]) * k, np.interp(u, [0, .3, .65, 1], [1500, 1350, 1150, 800]) * k
+    e = np.interp(u, [0, .16, .3, .7, 1], [0, .25, 1, .7, 0]) ** 1.2; x = _voix(f, d, ((F1, 190, 1), (F2, 230, .55), (2700 * k, 380, .16)), e); x /= np.abs(x).max(); h = bande(bruit(d, np.random.default_rng(44))[:n], 500, 3200); return norme(salle(x + h / np.abs(h).max() * np.interp(u, [0, .12, .3, .8, 1], [0, .5, .22, .3, 0]) * .5, .3, .2))
+def couine(f=1250):  # jouet qui couine : on appuie, on relâche
+    def c(d, a, b, v): t = T(d); y = f * np.interp(t / d, [0, .35, 1], [a, b, b * .93]) * (1 + .03 * np.sin(2 * np.pi * 38 * t)); return v * sum(sinus(y * k) / k ** 1.1 for k in (1, 2, 3, 4)) * bosse(d, .2, .5)
+    return norme(salle(pose((0, c(.13, .8, 1.35, 1.), 1), (.17, c(.1, 1.15, .82, .55), 1)), .2, .12))
+
+# --- vrais chats : Mixkit, « Sound Effects Free License » (https://mixkit.co/license/#sfxFree) : autorisés dans les vidéos,
+# même commerciales, mais interdits de redistribution seuls, dans un outil ou avec des fichiers sources.
+# Ils ne sont donc PAS dans le dépôt : téléchargés au premier usage dans sons-video/ (ignoré par git).
+MIXKIT = dict(miaou=93, miaou_appel=86, miaou_faim=45, ronron=3091)
+def mixkit(n):
+    import subprocess; d = os.path.join(ICI, 'sons-video'); f = os.path.join(d, n + '.wav')
+    if not os.path.exists(f):
+        os.makedirs(d, exist_ok=True); subprocess.run(['curl', '-fsS', '-m', '60', '--retry', '3', '-o', f + '.mp3', f'https://assets.mixkit.co/active_storage/sfx/{MIXKIT[n]}/{MIXKIT[n]}-preview.mp3'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f + '.mp3', '-ac', '1', '-ar', str(SR), f], check=True); os.remove(f + '.mp3')
+    w = wave.open(f); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; e = np.abs(x) > np.abs(x).max() * .04; i = np.flatnonzero(e); return x[max(0, i[0] - 240):i[-1] + 2400]
+def _fondu(x, a=.004, b=.06): x = x.copy(); n, m = int(a * SR), int(b * SR); x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m); return x
+def miaou(): return norme(salle(_fondu(mixkit('miaou')), .4, .2))
+def miaou_appel(): return norme(salle(_fondu(mixkit('miaou_appel')), .4, .2))
+def miaou_faim(): return norme(salle(_fondu(mixkit('miaou_faim')), .4, .2))
+def ronron(d=1.5, deb=.25):  # éclairci pour s'entendre sur un téléphone
+    x = mixkit('ronron'); i = int(deb * SR); x = x[i:i + int(d * SR)]; x = x + 2.2 * bande(x, 250, 900) + 3.2 * bande(x, 900, 3200); e = np.sqrt(bas(x ** 2, 6).clip(1e-9)); x = x / (e + .25 * e.max()); return norme(_fondu(np.tanh(x * 1.1), min(.12, d / 5), min(.25, d / 3)))
+
 # --- camion, pierre, foule, balance
 def moteur(d=1., v=10.5):  # vieux moteur qui peine : coups réguliers, grondement, tôle qui vibre
     g = np.random.default_rng(38); t = T(d); u = np.mod(t * v * (1 + .02 * np.sin(2 * np.pi * .7 * t)), 1); e = np.exp(-u / .26); x = bas(bruit(d, g), 240, 2) * e * 2.2 + sum(sinus(f0 + 0 * t) * a for f0, a in ((46, .5), (92, .32), (138, .16))) * (.35 + .65 * e) + bande(bruit(d, g), 900, 2400) * e ** 4 * .12
@@ -210,7 +250,7 @@ def son(nom, i=0, **o):
 
 if __name__ == '__main__':  # python3 bruits.py : essaie tous les sons
     import inspect
-    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier arret reprise eternue imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher crayonne photo tonnerre clic_lampe gargouillis roulette corne'.split():
+    for n in 'magie pling descend harpe caisse ding clochette klaxon sonnette aboie ouaf splat boing pop bisou souffle montee impact chute coeur papier arret reprise eternue imprime grince boite_ouvre cles neige confettis frotte mouette eclair cloche_ecole dents craque gele glacon goutte fonte splotch coin ronfle larsen frigo_ouvre telephone foule moteur fuite pierre applaudit bip clocher crayonne photo tonnerre clic_lampe gargouillis roulette corne verre pieces casse_tirelire glouglou baille couine miaou miaou_appel miaou_faim ronron'.split():
         x = son(n); assert np.isfinite(x).all() and .5 < np.abs(x).max() <= 1, n; print(f'{n:13s} {len(x) / SR:.2f} s')
     for n, (f, v) in AMBIANCES.items(): x = f(6.); assert np.isfinite(x).all(), n; print(f'ambiance {n:7s} rms {20 * np.log10(np.sqrt((x ** 2).mean())):.1f} dB')
     for n in FICHIERS: son(n)

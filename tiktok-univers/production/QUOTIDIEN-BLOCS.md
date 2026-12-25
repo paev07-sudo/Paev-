@@ -1,7 +1,7 @@
 # Production quotidienne — « Dans ma ville », nouveau style (à partir de l'épisode 005)
 
 Une histoire improbable par jour, en 3D façon blocs, avec de belles scènes : gros plans, lumières qui changent avec
-l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/010-poignet/` (le plus récent : rires puis larmes, retournement par l'image), `009-photo/` (géant et minuscule), `008-portes/`,
+l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/013-nuit/` (le plus récent : 50 plans, dix décors neufs, un animal pour héros, retournement par le rêve), `012-ombres/` (ombres qui jouent), `011-pause/` (monde figé), `010-poignet/`, `009-photo/` (géant et minuscule), `008-portes/`,
 `005-souvenirs/` (émotion) et `004-tchiki-brr/` (rires, tendance).
 Références du style (à ne jamais copier : ni personnages, ni histoires, ni phrases) : @novembreville et @cityofmoussa.
 
@@ -31,7 +31,7 @@ il n'y a rien à fabriquer.
 | 60-80 s | le **retournement** : on comprend autrement tout le début. La règle elle-même donne la solution |
 | fin | une phrase courte qui **reprend une blague ou un objet du début**. Jamais de morale expliquée |
 
-- 230 à 310 mots, 75 à 105 s, phrases de 3 à 12 mots, langage parlé, au présent. 170 à 210 mots/min.
+- 170 à 250 mots, 65 à 80 s (les trois derniers épisodes : 72, 68 et 76 s), phrases de 3 à 12 mots, langage parlé, au présent. 170 à 210 mots/min.
 - Un nouveau plan toutes les 1,5 à 2 s (45 à 65 plans). Jamais deux plans de suite avec le même cadrage.
 - 40 % de gros plans, 8 à 12 plans « objet » (ticket, écran, panneau, boîte) où **on lit** quelque chose.
 - La lumière raconte : clair et coloré → doré → violet/froid au plus bas → chaud à la fin. Flash-back en ambiance `souvenir`.
@@ -51,6 +51,7 @@ il n'y a rien à fabriquer.
 4. Écrire `episode.js` (copier les plans de l'épisode modèle qui conviennent et changer personnages, décors, angles).
    Ajouter au moins **un décor ou un objet nouveau** par épisode pour que la ville grandisse.
 5. Planches : `node …/rendu.mjs <ep> planche --u .1,.5,.95 --cols 9 --vw 222 --lignes 4 --jobs 4`. **Regarder toutes les pages**, corriger, recommencer.
+   Une seule commande `planche` à la fois par épisode (deux en parallèle s'effacent l'une l'autre). `ouv` = flou : 3 à 5 quand deux visages ou un objet lointain doivent rester nets, 8 à 14 pour isoler un visage.
    Sous-titres : jamais sur une bouche, et `st` au maximum .8 (plus bas, la description TikTok les cache) ; tête la plus haute sous y ≈ .17 s'il y a un compteur.
    Puis `node …/rendu.mjs <ep> constance --jobs 4` (« chaque image est indépendante ») et `node …/sons.mjs <ep>` (liste des sons sans erreur).
 6. `bash tiktok-univers/moteur/blocs/produire.sh <ep>` en tâche de fond suivie (délai maximum 7200000 ms ; relancer si elle s'arrête, elle reprend).
@@ -70,19 +71,9 @@ il n'y a rien à fabriquer.
 - [x] **Portes** → épisode 008, livré pour le 25 décembre.
 - [x] **Taille** → épisode 009, livré pour le 26 décembre.
 - [x] **Poignet** → épisode 010, livré pour le 27 décembre.
-- [ ] **Pause (pour le 28 décembre, épisode 011, voix 02, rires puis tendresse)** → **texte déjà écrit : `blocs/011-pause/texte.txt`** (« La pendule de la cuisine » ; relancer `voix.py --brouillon` avant de caler les images).
-  Chacun peut mettre le monde en pause une seule fois, une heure ; tout s'arrête sauf lui et ce qu'il touche. Papa a déjà utilisé la sienne et refuse de dire quand. La pendule de la cuisine a une heure d'avance :
-  il la tenait dans ses mains à ce moment-là. Au dos, une date. Un mardi. On mangeait des pâtes. « Je me suis assis. Et je vous ai regardés. »
-  **Le truc de la pause** : un gros « ⏸ » blanc et un compte à rebours (59:58…) en haut de l'image, comme sur une vidéo ; les figés ont `vie: 0`, une pose fixe et pas de clignement ; ce qui vole reste en l'air
-  (pigeon, goutte de café, ballon, spaghettis) ; seul celui qui a appuyé bouge et garde une petite lumière chaude. Première image : une rue entière figée en plein mouvement (un café renversé suspendu, un chien en l'air), un seul enfant qui marche au milieu.
-  Images à trouver : le nuage de farine de l'éternuement arrêté ; le boulanger qui s'excuse devant la file immobile ; la tante devant une montagne de coupes vides, puis le chien au coin, seul avec une cuillère ;
-  le gardien qui mesure, tire des ficelles, s'installe, puis plonge du mauvais côté ; papa qui fait non de la tête sur trois fonds ; les deux aiguilles, l'horloge du téléphone à côté ; la pendule décrochée, la date au dos ;
-  la cuisine figée vue par papa : la passoire en l'air, la sauce sur le nez, le rire, lui assis sur une chaise, la pendule sur les genoux qui fait tic-tac (seul bruit) ; « Les mardis, personne » : l'album photo, mariage, naissance, puis une page vide où il pose la date ;
-  dernière image : le chien devant la vitrine des desserts, bras croisés. Personnages neufs : narrateur aux cheveux très courts et pull rayé vert d'eau, petite sœur à deux nattes, maman au tablier, papa barbu en chemise à carreaux.
-- [ ] **Ombres (pour le 29 décembre, voix 04, rires puis tendresse)** : les ombres répètent tout. À midi, elles sont courtes, elles disent la vérité ; le soir, elles sont longues, elles exagèrent.
-  Drôle : le poisson de l'oncle (sardine à midi, requin le soir). Chaque soir, mamie dit « J'ai déjà mangé ». À midi, son ombre a dit non. Fin : l'enfant pousse son assiette, « J'ai plus faim », et son ombre se tait.
-- [ ] **Sommeil (pour le 30 décembre, voix 02)** : le sommeil se prête et se vend. Le plus riche de la ville est un chat. Un étudiant achète trois nuits avant l'examen. Maman, elle, prête toutes les siennes depuis neuf ans ;
-  l'enfant l'apprend en trouvant les reçus. Une nuit, il lui rend tout. Le chat a fait un prix.
+- [x] **Pause** → épisode 011, livré le 25 décembre.
+- [x] **Ombres** → épisode 012, livré pour le 26 décembre.
+- [x] **Sommeil** → épisode 013, livré pour le 27 décembre (l'idée des nuits prêtées par maman reste libre).
 - [ ] **Promesses (pour le 31 décembre, voix 04)** : une promesse non tenue devient un caillou dans ta chaussure ; le maire ne marche plus. Bonnes résolutions de l'an dernier. À écrire.
 - [ ] **Bonjour (pour le 1er janvier, voix 02)** : on n'a que mille « bonjour » par vie ; les « au revoir » sont gratuits. Le gardien de l'immeuble ne salue personne, on le croit méchant ; il a tout donné au même enfant,
   un par matin. Quand l'enfant revient, il ne lui en reste plus. « Alors il a dit au revoir. Et il est resté. »

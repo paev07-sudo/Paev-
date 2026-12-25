@@ -230,7 +230,7 @@ def main():
     for l, f in zip(lignes, fs):
         if f is None:
             for _, g, v in l['marques']:
-                if g == 'plan': coupes.append((v, fin_prec + .1 if T - fin_prec > .12 else T))
+                if g == 'plan': coupes.append((v, fin_prec + .1 if T - fin_prec > .12 and not (coupes and coupes[-1][1] > fin_prec) else T))  # deux plans muets de suite : le second commence après le silence du premier
                 elif g == 'evt': evts[v] = T
                 else: T += v
             continue

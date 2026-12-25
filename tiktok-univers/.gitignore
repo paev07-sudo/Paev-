@@ -5,3 +5,5 @@ episodes/*/video.js
 episodes/*/index.html
 *.mp4
 !site/media/*.mp4
+# sons Mixkit : utilisables dans les vidéos, pas redistribuables
+moteur/blocs/sons-video/
