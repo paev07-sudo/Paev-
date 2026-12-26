@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {Character, bodyFrame} from './rig/Character';
+import {Character, Spec, bodyFrame} from './rig/Character';
 import {CAST, CastId} from './rig/cast';
 import {Desk, DeskProps, DESK_Y, OfficeBack, SEATS} from './scene/Office';
 import {Viseme} from './rig/parts';
@@ -13,8 +13,13 @@ import {energyAt, speakingAt, visemeAt} from './data/time';
 import {theme} from './theme';
 
 const {Air, Back, Hat, Held, live} = Extra;
-// what happens to the things on the desk; optional: the episodes before 009 do not have it
-const things = (Extra as {things?: (t: number) => {hop?: number; mug?: boolean}}).things;
+// hooks that an episode may leave out (looked up by name: the bundler refuses a direct import of something that is not there)
+const optional = <T,>(name: string): T | undefined => (Extra as unknown as Record<string, T | undefined>)[name];
+// what happens to the things on the desk (episode 009)
+const things = optional<(t: number) => {hop?: number; mug?: boolean}>('things');
+// other clothes for a pupil, never for the mentor (episode 010)
+const outfit = optional<(id: CastId, t: number) => Spec | undefined>('outfit');
+const specOf = (id: CastId, t: number): Spec => (id === 'sacha' ? CAST.sacha : (outfit?.(id, t) ?? CAST[id]));
 
 const ORDER: CastId[] = ['nino', 'sacha', 'bertrand'];
 const SEED: Record<CastId, number> = {nino: 3, sacha: 11, bertrand: 23};
@@ -82,7 +87,7 @@ export const Scene: React.FC = () => {
 				const s = SEATS[c.id];
 				return (
 					<g key={c.id + 'b'} transform={`translate(${s.x + push(c.id)},${s.y}) scale(${s.s})`}>
-						<Character spec={CAST[c.id]} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="body" hat={<Hat id={c.id} t={t} />} />
+						<Character spec={specOf(c.id, t)} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="body" hat={<Hat id={c.id} t={t} />} />
 						<g transform={bodyFrame(c.pose, c.breath)}>
 							<Held id={c.id} t={t} pose={c.pose} layer="body" />
 						</g>
@@ -96,7 +101,7 @@ export const Scene: React.FC = () => {
 					const s = SEATS[c.id];
 					return (
 						<g key={c.id + 'a'} transform={`translate(${s.x + push(c.id)},${s.y}) scale(${s.s})`}>
-							<Character spec={CAST[c.id]} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="arms" />
+							<Character spec={specOf(c.id, t)} pose={c.pose} viseme={c.viseme} blink={c.blink} breath={c.breath} layer="arms" />
 							<g transform={bodyFrame(c.pose, c.breath)}>
 								<Held id={c.id} t={t} pose={c.pose} layer="arms" />
 							</g>

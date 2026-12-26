@@ -1,5 +1,4 @@
-// Episode 009 — the neighbour downstairs. Acting keys anchored on the spoken words. The jumps at each blow and the mug come from Extra.tsx.
-// The mentor never jumps: he has known this neighbour for years.
+// Episode 010 — l'escalator. Acting keys anchored on the spoken words. Bertrand's run and his fall come from Extra.tsx.
 import {BASE_POSE, EMO, arm} from '../rig/Character';
 import {Key, Pose} from '../rig/anim';
 import {L, W} from '../data/time';
@@ -8,7 +7,6 @@ import {reach} from '../rig/reach';
 import {theme} from '../theme';
 import {MENTOR_BASE, arms, emo, gaze, mentorCTA, set, sideCTA} from '../rig/keys';
 import {B} from './beats';
-import {GRAB} from './Extra';
 
 const E = theme.ease;
 const at = (side: 'l' | 'r', x: number, y: number, hand: string, wr = 0, bend: 1 | -1 = 1): Pose => {
@@ -17,9 +15,9 @@ const at = (side: 'l' | 'r', x: number, y: number, hand: string, wr = 0, bend: 1
 };
 
 export const BASES: Record<CastId, Pose> = {
-	nino: {...BASE_POSE, ...EMO.happy, ...arm('r', 'phone'), ...arm('l', 'tap'), gaze: 'phone', mouth: ''},
-	sacha: {...MENTOR_BASE, gaze: 'nino', turn: -0.35},
-	bertrand: {...BASE_POSE, ...EMO.listen, gaze: 'nino', turn: -0.3},
+	nino: {...BASE_POSE, ...EMO.happy, ...arm('r', 'desk'), ...arm('l', 'desk'), gaze: 'bertrand', turn: 0.3, mouth: ''},
+	sacha: {...MENTOR_BASE, gaze: 'cam', turn: 0},
+	bertrand: {...BASE_POSE, ...EMO.tense, gaze: 'down', turn: -0.35, sweat: 1},
 };
 
 // A pose that changes on a cut must be complete on the first image of the new shot, and invisible on the last one of the old.
@@ -27,269 +25,287 @@ const on = (cut: number) => Math.ceil(cut * 30 - 1e-6) / 30 - 0.015;
 const hands = (cut: number, p: Parameters<typeof arms>[2]): Key[] => [arms(on(cut), 'l', p, 0.01), arms(on(cut), 'r', p, 0.01)];
 const nod = (t: number, d = 7): Key[] => [set(t, {headY: d}, 0.12, E.snap), set(t + 0.15, {headY: 0}, 0.25)];
 
-const MUG = at('r', 64, 268, 'fist'); // in front of him
-const OFFER = at('r', -40, 236, 'fist', 0, 1); // held out to the newcomer
-const PICK = at('r', 146, 322, 'fist', 0, -1); // on the desk, where it always stands
+// both fists in the air. bend -1: they go up in front of his own chest, not across the mentor's face
+const up = (y: number) => ({l: at('l', -150, y, 'fist', 0, -1), r: at('r', 150, y, 'fist', 0, -1)});
 
 export const buildKeys = (): Record<CastId, Key[]> => {
-	const l03 = L('l03'), l04 = L('l04'), l06 = L('l06'), l07 = L('l07'), l08 = L('l08'), l09 = L('l09');
-	const l10 = L('l10'), l13 = L('l13'), l14 = L('l14');
-	const drop = W('l12', 'casse', 'e') + 0.2; // his eyes go down to the floor
+	const l02 = L('l02'), l05 = L('l05'), l06 = L('l06'), l08 = L('l08'), l10 = L('l10'), l15 = L('l15');
+	const talk = B.follow + 0.14; // the mentor's shot of l06
 
 	const nino: Key[] = [
-		// l01 he taps, it falls
-		set(B.buy - 0.1, {headY: 5}, 0.08, E.snap),
-		set(B.buy + 0.04, {headY: 0}, 0.16),
-		emo(B.boom1 + 0.02, 'shock', 0.1),
-		gaze(B.boom1 + 0.1, 'down'),
-		set(B.boom1, {tilt: -6}, 0.12, E.snap),
-		arms(B.boom1 + 0.12, 'l', 'shrug', 0.24),
-		gaze(W('l01', 'gold') - 0.12, 'cam'),
-		emo(W('l01', 'redescend') - 0.1, 'worried', 0.18),
-		set(W('l01', 'redescend') - 0.05, {tilt: 6, headY: 6}, 0.24),
-		set(W('l01', 'redescend') + 0.3, {sweat: 1}, 0.2),
-		// l02, l03 listens
-		arms(l03.start, 'l', 'desk', 0.3),
-		gaze(l03.start - 0.1, 'sacha'),
-		set(l03.start - 0.1, {turn: 0.3, tilt: 0, headY: 0}, 0.25),
-		emo(l03.start, 'listen'),
-		emo(B.boom2 + 0.02, 'shock', 0.1),
-		gaze(B.boom2 + 0.05, 'down'),
-		set(B.boom2 + 0.02, {sweat: 0}, 0.2),
-		gaze(l04.start + 0.1, 'sacha'),
-		emo(l04.start + 0.3, 'listen', 0.3),
-		// l06 and me?
-		gaze(on(B.where), 'cam'),
-		set(on(B.where), {turn: 0, tilt: -4, headY: 0, sweat: 0}, 0.01),
-		emo(on(B.where), 'worried', 0.01),
-		arms(on(B.where), 'l', 'desk', 0.01),
-		set(W('l06', 'moi') - 0.04, {headY: -5}, 0.14, E.back),
-		gaze(W('l06', 'acheté') - 0.05, 'phone'),
-		set(W('l06', 'acheté') - 0.05, {headY: 5, tilt: 5}, 0.2),
-		gaze(W('l06', 'où') - 0.08, 'cam'),
-		set(W('l06', 'où') - 0.08, {headY: -4}, 0.16, E.back),
-		// l07 the bill
-		gaze(l07.start + 0.1, 'sacha'),
-		set(l07.start + 0.1, {turn: 0.3, tilt: 0, headY: 0}, 0.25),
-		emo(B.down + 0.1, 'shock', 0.16),
-		// l08 to l11 follows
-		gaze(on(B.low), 'sacha'),
-		emo(on(B.low), 'listen', 0.01),
-		gaze(B.hop, 'down'),
-		gaze(B.sup, 'sacha'),
-		// l12 his question
+		// l03 the triumph of Bertrand: he does not believe it
+		gaze(on(B.yes), 'bertrand'),
+		emo(on(B.yes), 'sceptic', 0.01),
+		emo(B.win + 0.2, 'happy', 0.2),
+		// l05 he laughs, he points at the panel
+		gaze(on(B.run2), 'bertrand'),
+		set(on(B.run2), {turn: 0.3, tilt: -3, headY: 0}, 0.01),
+		emo(on(B.run2), 'happy', 0.01),
+		arms(on(B.run2), 'r', 'desk', 0.01),
+		arms(on(B.run2), 'l', 'desk', 0.01),
+		arms(l05.start + 0.1, 'r', 'tap', 0.22),
+		gaze(W('l05', 'doubler') - 0.1, 'cam'),
+		set(W('l05', 'doubler') - 0.1, {turn: 0, tilt: 4, headY: -4}, 0.16),
+		arms(W('l05', 'escargot') - 0.16, 'l', 'head', 0.2), // I can't believe it
+		set(W('l05', 'escargot') - 0.06, {headY: 8, tilt: -5}, 0.14, E.snap),
+		set(W('l05', 'escargot') + 0.16, {headY: -3, tilt: 5}, 0.18),
+		set(l05.end - 0.1, {headY: 6}, 0.12),
+		set(l05.end + 0.04, {headY: -2}, 0.12),
+		set(l05.end + 0.18, {headY: 5}, 0.12),
+		// l08, l09 he follows
+		...hands(B.lesson, 'desk'),
+		gaze(on(B.lesson), 'sacha'),
+		set(on(B.lesson), {turn: 0.3, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.lesson), 'listen', 0.01),
+		// l10 and me?
+		gaze(on(B.when), 'down'),
+		set(on(B.when), {turn: 0, tilt: -5, headY: 5}, 0.01),
+		emo(on(B.when), 'worried', 0.01),
+		gaze(W('l10', 'moi') - 0.02, 'cam'),
+		set(W('l10', 'moi') - 0.02, {headY: -4, tilt: 3}, 0.16, E.back),
+		gaze(W('l10', 'je') + 0.02, 'down'),
+		set(W('l10', 'monte') - 0.04, {headY: 6, tilt: -4}, 0.18),
+		gaze(W('l10', 'quand') - 0.02, 'sacha'),
+		set(W('l10', 'quand') - 0.04, {headY: -3, tilt: 4, turn: 0.35}, 0.16, E.back),
+		// l11 yes
+		gaze(on(B.breathe - 0.2), 'sacha'),
+		emo(on(B.breathe - 0.2), 'listen', 0.01),
+		set(on(B.breathe - 0.2), {headY: 0, tilt: 0}, 0.01),
+		...nod(W('l11', 'souffle', 'e') + 0.1, 6),
+		emo(B.buy, 'happy', 0.2),
+		gaze(B.bar + 0.1, 'down'),
+		// l12 and under it?
 		gaze(on(B.ask), 'cam'),
-		set(on(B.ask), {turn: 0, tilt: 0, headY: 0, lookY: 0}, 0.01),
+		set(on(B.ask), {turn: 0, tilt: -3, headY: 0}, 0.01),
 		emo(on(B.ask), 'sceptic', 0.01),
-		arms(on(B.ask), 'r', 'desk', 0.01),
-		set(W('l12', 'jour') - 0.1, {tilt: 6}, 0.24),
-		set(W('l12', 'plafond') - 0.12, {lookY: -0.75, headY: -5}, 0.18),
-		emo(W('l12', 'casse') - 0.06, 'worried', 0.18),
-		set(W('l12', 'casse') - 0.04, {lookY: 0, headY: 0, tilt: 2}, 0.16),
-		// the silence: he looks at us, then very slowly at the floor
-		emo(drop - 0.08, 'tense', 0.2),
-		gaze(drop + 0.12, 'down'),
-		set(drop + 0.1, {headY: 7, sweat: 1}, 0.24),
-		// crac
-		gaze(on(B.crash - 0.03), 'sacha'),
-		set(on(B.crash - 0.03), {lean: -7, headY: -8, tilt: -5, turn: 0.35, sweat: 0}, 0.01),
-		emo(on(B.crash - 0.03), 'shock', 0.01),
-		arms(on(B.crash - 0.03), 'r', 'stop', 0.01),
-		arms(on(B.crash - 0.03), 'l', 'desk', 0.01),
-		set(B.land + 0.25, {lean: 0, headY: 0, tilt: 0}, 0.4),
-		arms(B.land + 0.3, 'r', 'desk', 0.34),
-		set(B.land, {lookY: 0.4}, 0.2),
-		emo(l13.start + 0.5, 'listen', 0.3),
-		emo(l14.start, 'happy', 0.2),
-		set(L('cta').start - 0.12, {lookY: 0}, 0.1),
+		...hands(B.ask, 'desk'),
+		set(W('l12', 'passe') - 0.06, {tilt: 4}, 0.2),
+		gaze(W('l12', 'dessous') - 0.1, 'down'),
+		set(W('l12', 'dessous') - 0.12, {headY: 9, tilt: -7, lean: 3}, 0.22),
+		emo(W('l12', 'dessous') - 0.06, 'worried', 0.18),
+		emo(B.snap + 0.02, 'shock', 0.08),
+		set(B.snap + 0.02, {headY: -9, tilt: 4, lean: 0}, 0.12, E.back),
+		arms(B.snap + 0.04, 'l', 'shrug', 0.16),
+		// l13, l14
+		gaze(on(B.out - 0.04), 'sacha'),
+		set(on(B.out - 0.04), {turn: 0.3, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.out - 0.04), 'listen', 0.01),
+		...hands(B.out - 0.04, 'desk'),
+		// l15, then his own hoodie, then us
+		gaze(on(B.look), 'bertrand'),
+		set(on(B.look), {turn: 0.35, tilt: -4, headY: -2, mouth: 'X'}, 0.01),
+		emo(on(B.look), 'sceptic', 0.01),
+		gaze(B.mine - 0.04, 'down'),
+		set(B.mine - 0.04, {turn: 0, tilt: 3, headY: 10}, 0.18, E.snap),
+		gaze(B.us - 0.02, 'cam'),
+		set(B.us - 0.02, {headY: 0, tilt: 0}, 0.2, E.snap),
+		emo(B.us - 0.06, 'deadpan', 0.14),
+		set(L('cta').start - 0.12, {mouth: ''}, 0.01),
 		...sideCTA(),
 	];
 
 	const sacha: Key[] = [
-		// l01 he looks at him, he knows; the blow does not move him
-		emo(0, 'listen', 0.01),
-		emo(B.boom1 + 0.1, 'sceptic', 0.18),
-		gaze(W('l01', 'redescend') + 0.1, 'cam'),
-		set(W('l01', 'redescend') + 0.1, {turn: 0}, 0.2),
-		// l03 the neighbour
-		gaze(on(l03.start - 0.04), 'cam'),
-		set(on(l03.start - 0.04), {turn: 0, tilt: 0}, 0.01),
-		emo(on(l03.start - 0.04), 'neutral', 0.01),
-		...nod(W('l03', 'gold') - 0.02, 6),
-		arms(B.neighbour - 0.1, 'l', 'tap', 0.24),
-		gaze(W('l03', 'dessous') - 0.1, 'down'),
-		set(W('l03', 'dessous') - 0.1, {headY: 5, tilt: 4}, 0.18),
-		gaze(W('l03', 'dessous', 'e') + 0.1, 'cam'),
-		set(W('l03', 'dessous', 'e') + 0.1, {headY: 0, tilt: 0}, 0.2),
-		arms(W('l03', 'cogne') - 0.32, 'l', 'desk', 0.24),
-		set(W('l03', 'cogne') - 0.24, at('r', 170, 122, 'fist', 0, -1), 0.2, E.back),
-		set(W('l03', 'cogne') + 0.02, at('r', 170, 84, 'fist', 0, -1), 0.1, E.snap),
-		set(W('l03', 'cogne') + 0.16, at('r', 170, 122, 'fist', 0, -1), 0.16),
-		set(W('l03', 'plafond') + 0.04, at('r', 170, 84, 'fist', 0, -1), 0.1, E.snap),
-		set(W('l03', 'plafond') + 0.2, at('r', 170, 122, 'fist', 0, -1), 0.16),
-		emo(B.boom2 + 0.06, 'smug', 0.16), // and there he goes again
-		arms(B.boom2 - 0.02, 'r', 'desk', 0.2),
-		// l04 three, same price
-		emo(l04.start - 0.02, 'neutral', 0.2),
-		gaze(l04.start - 0.02, 'cam'),
-		set(B.bumps - 0.2, at('r', 172, 88, 'three', 0, -1), 0.22, E.back),
-		...nod(B.bumps, 6),
-		set(W('l04', 'toujours') - 0.1, at('r', 70, 236, 'flat', -90), 0.22), // one height, always the same
-		set(W('l04', 'même') - 0.14, at('r', 114, 236, 'flat', -90), 0.34),
-		...nod(W('l04', 'prix') - 0.02, 7),
-		// l05 its name
-		...hands(B.ceiling - 0.04, 'desk'),
-		set(on(B.ceiling - 0.04), {tilt: -4, headY: 0, turn: 0}, 0.01),
-		emo(on(B.ceiling - 0.04), 'neutral', 0.01),
-		set(W('l05', 'plafond') - 0.06, {lookY: -0.7, headY: -5}, 0.16),
-		set(W('l05', 'est') - 0.02, {lookY: 0, headY: 0, tilt: 3}, 0.2),
-		emo(B.res, 'happy', 0.2),
-		set(B.res + 0.06, {headY: 7}, 0.12, E.snap),
-		set(B.res + 0.24, {headY: 0}, 0.25),
-		// l06 looks at Nino, l07 the two amounts
-		gaze(l06.start, 'nino'),
-		set(on(l07.start - 0.04), {turn: -0.3, tilt: 0, headY: 0}, 0.01),
-		emo(on(l07.start - 0.04), 'sceptic', 0.01),
-		gaze(W('l07', 'plafond') - 0.05, 'cam'),
-		set(W('l07', 'plafond') - 0.05, {turn: 0}, 0.2),
-		set(B.up - 0.2, at('r', 170, 104, 'point', 0, -1), 0.24, E.back), // ten, up there
-		set(B.up + 0.06, {headY: -6}, 0.16, E.back),
-		set(B.up + 0.4, {headY: 0}, 0.24),
-		arms(B.down - 0.22, 'r', 'desk', 0.22),
-		arms(B.down - 0.14, 'l', 'tap', 0.22), // fifty, down there
-		emo(B.down - 0.1, 'stern', 0.16),
-		...nod(W('l07', 'tomber') - 0.04, 8),
-		// l08 the floor
-		...hands(B.low, 'desk'),
-		emo(on(B.low), 'neutral', 0.01),
-		arms(l08.start + 0.02, 'l', 'tap', 0.24),
-		gaze(W('l08', 'bas') - 0.1, 'down'),
-		gaze(B.hop + 0.1, 'cam'),
-		set(B.hop, {headY: -7}, 0.18, E.out),
-		set(B.hop + 0.18, {headY: 6}, 0.18),
-		set(B.hop + 0.36, {headY: 0}, 0.2, E.back),
-		arms(W('l08', 'plancher') - 0.1, 'l', 'deskFlat', 0.24),
-		emo(B.sup - 0.05, 'happy', 0.2),
-		...nod(B.sup + 0.04, 7),
-		// l09 eyes shut? l10 no
-		gaze(on(l10.start - 0.04), 'bertrand'),
-		set(on(l10.start - 0.04), {turn: 0.42, tilt: 0, headY: 0}, 0.01),
-		emo(on(l10.start - 0.04), 'stern', 0.01),
-		...hands(l10.start - 0.04, 'desk'),
-		...nod(B.open - 0.04, 6),
-		gaze(W('l10', 'ton') - 0.16, 'cam'),
-		set(W('l10', 'ton') - 0.16, {turn: 0, tilt: 4}, 0.2),
-		emo(W('l10', 'ton') - 0.1, 'neutral', 0.2),
-		arms(B.stop - 0.16, 'l', 'tap', 0.22),
-		...nod(B.stop + 0.04, 7),
-		// l11 the rule: his eyes do what he says
-		...hands(B.rule, 'desk'),
+		// l01 to us, then he shows him
+		emo(0, 'neutral', 0.01),
+		...nod(W('l01', 'bitcoin') - 0.02, 5),
+		set(W('l01', 'monte') - 0.04, {tilt: 4}, 0.2),
+		arms(W('l01', 'ressemble') - 0.3, 'r', 'open', 0.24),
+		gaze(W('l01', 'ressemble') - 0.16, 'bertrand'),
+		set(W('l01', 'ressemble') - 0.16, {turn: 0.35, tilt: 0}, 0.2),
+		gaze(W('l01', 'ça.') - 0.08, 'cam'),
+		set(W('l01', 'ça.') - 0.08, {turn: 0, tilt: -4}, 0.18),
+		emo(W('l01', 'ça.') - 0.1, 'smug', 0.16),
+		// l03 he lets him talk
+		gaze(on(B.yes), 'bertrand'),
+		set(on(B.yes), {turn: 0.4, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.yes), 'sceptic', 0.01),
+		...hands(B.yes, 'desk'),
+		// l04 to us
+		gaze(on(B.calm), 'bertrand'),
+		set(on(B.calm), {turn: 0.35, tilt: -3, headY: 0}, 0.01),
+		emo(on(B.calm), 'sceptic', 0.01),
+		gaze(W('l04', 'souffle') + 0.06, 'cam'),
+		set(W('l04', 'souffle') + 0.06, {turn: 0, tilt: 3}, 0.2),
+		...nod(W('l04', 'tout') - 0.04, 6),
+		// the belt starts again: he does not move
+		set(on(B.jolt - 0.02), {turn: 0.4, tilt: 0, headY: 0}, 0.01),
+		gaze(on(B.jolt - 0.02), 'bertrand'),
+		emo(on(B.jolt - 0.02), 'smug', 0.01),
+		// l05 looks at Nino
+		gaze(on(B.run2), 'nino'),
+		set(on(B.run2), {turn: -0.35}, 0.01),
+		emo(on(B.run2), 'happy', 0.01),
+		// l06 him, at least
+		gaze(on(talk), 'cam'),
+		set(on(talk), {turn: 0, tilt: -3, headY: 0}, 0.01),
+		emo(on(talk), 'neutral', 0.01),
+		...hands(talk, 'desk'),
+		arms(l06.start - 0.02, 'l', 'tap', 0.24), // the one down there
+		gaze(l06.start + 0.02, 'down'),
+		gaze(W('l06', 'moins') - 0.1, 'cam'),
+		emo(W('l06', 'moins') - 0.1, 'sceptic', 0.2),
+		set(W('l06', 'moins') - 0.05, {tilt: 4}, 0.2),
+		arms(W('l06', 'il') - 0.2, 'l', 'desk', 0.26),
+		set(W('l06', 'il') - 0.12, at('r', 96, 262, 'flat', -48), 0.24), // the slope, with his hand
+		set(W('l06', 'bon') - 0.1, at('r', 196, 118, 'flat', -48), 0.34, E.out),
+		emo(W('l06', 'bon'), 'happy', 0.2),
+		...nod(W('l06', 'sens') - 0.02, 6),
+		// l07 looks at Bertrand
+		gaze(on(B.sit), 'bertrand'),
+		set(on(B.sit), {turn: 0.4, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.sit), 'listen', 0.01),
+		// l08 three steps, higher each time
+		gaze(on(B.lesson), 'cam'),
+		set(on(B.lesson), {turn: 0, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.lesson), 'neutral', 0.01),
+		...hands(B.lesson, 'desk'),
+		arms(l08.start + 0.1, 'l', 'tap', 0.24),
+		gaze(W('l08', 'prix') - 0.2, 'down'),
+		set(W('l08', 'retombe') - 0.12, at('r', 150, 282, 'flat', -90), 0.22, E.snap),
+		gaze(W('l08', 'retombe', 'e') + 0.02, 'cam'),
+		set(B.low2 - 0.16, at('r', 156, 212, 'flat', -90), 0.18, E.back),
+		...nod(B.low2 - 0.04, 5),
+		set(B.low3 - 0.16, at('r', 162, 136, 'flat', -90), 0.18, E.back),
+		emo(B.low3 - 0.1, 'happy', 0.2),
+		// l09 its name
+		...hands(B.name, 'desk'),
+		gaze(on(B.name), 'cam'),
+		set(on(B.name), {turn: 0, tilt: -4, headY: 0}, 0.01),
+		emo(on(B.name), 'neutral', 0.01),
+		...nod(W('l09', 'creux') - 0.02, 5),
+		set(W('l09', 'montent') - 0.04, {headY: -7, tilt: 3}, 0.2, E.back),
+		set(W('l09', 'montent', 'e') - 0.1, {headY: 0}, 0.24),
+		emo(W('l09', 'tendance') - 0.04, 'happy', 0.2),
+		...nod(W('l09', 'tendance') + 0.04, 8),
+		// l11 when it breathes, and the stop
+		gaze(on(l10.start), 'nino'),
+		set(on(B.breathe - 0.2), {turn: -0.35, tilt: 0, headY: 0}, 0.01),
+		gaze(on(B.breathe - 0.2), 'nino'),
+		emo(on(B.breathe - 0.2), 'neutral', 0.01),
+		...hands(B.breathe - 0.2, 'desk'),
+		set(W('l11', 'souffle') - 0.16, at('l', -58, 196, 'flat', 90), 0.2, E.back),
+		set(W('l11', 'souffle') + 0.12, at('l', -58, 286, 'flat', 90), 0.42),
+		...nod(W('l11', 'souffle') + 0.1, 6),
+		arms(W('l11', 'et') - 0.1, 'l', 'desk', 0.24),
+		gaze(W('l11', 'ton') - 0.06, 'cam'),
+		set(W('l11', 'ton') - 0.06, {turn: 0, tilt: 4}, 0.2),
+		arms(W('l11', 'stop') - 0.18, 'r', 'tap', 0.2),
+		...nod(W('l11', 'stop') + 0.02, 7),
+		gaze(W('l11', 'sous') - 0.02, 'down'),
+		set(W('l11', 'dernier') - 0.02, {headY: 6}, 0.2),
+		gaze(W('l11', 'creux') + 0.1, 'cam'),
+		set(W('l11', 'creux') + 0.1, {headY: 0, tilt: 0}, 0.2),
+		// l12 looks at Nino
+		gaze(on(B.ask), 'nino'),
+		set(on(B.ask), {turn: -0.35, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.ask), 'listen', 0.01),
+		...hands(B.ask, 'desk'),
+		gaze(B.snap + 0.06, 'down'),
+		// l13 maybe over
+		gaze(on(B.out - 0.04), 'cam'),
+		set(on(B.out - 0.04), {turn: 0, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.out - 0.04), 'neutral', 0.01),
+		set(W('l13', 'peut') - 0.2, at('r', 150, 176, 'flat', -90), 0.22, E.back),
+		set(W('l13', 'peut') + 0.04, at('r', 150, 176, 'flat', -66), 0.14),
+		set(W('l13', 'peut') + 0.2, at('r', 150, 176, 'flat', -112), 0.16),
+		set(W('l13', 'finie') - 0.02, at('r', 150, 176, 'flat', -90), 0.16),
+		set(W('l13', 'peut') - 0.1, {tilt: -5}, 0.24),
+		emo(W('l13', 'finie'), 'sceptic', 0.2),
+		set(W('l13', 'tu') - 0.12, at('r', 128, 296, 'flat', -120), 0.34, E.inOut), // down
+		set(W('l13', 'tu') - 0.08, {tilt: 3}, 0.2),
+		emo(W('l13', 'tu') - 0.04, 'stern', 0.18),
+		...nod(W('l13', 'descends') + 0.02, 8),
+		// l14 the rule
 		gaze(on(B.rule), 'cam'),
-		set(on(B.rule), {turn: 0, tilt: -4, headY: 0, lookY: 0}, 0.01),
+		set(on(B.rule), {turn: 0, tilt: -4, headY: 0}, 0.01),
 		emo(on(B.rule), 'neutral', 0.01),
-		...nod(W('l11', 'cliquer') - 0.02, 6),
-		set(B.look, {tilt: 3}, 0.24),
-		set(B.top, {lookY: -0.9, headY: -7}, 0.16, E.back),
-		set(B.bottom - 0.06, {lookY: 0.85, headY: 8}, 0.18, E.snap),
-		set(B.bottom + 0.32, {lookY: 0, headY: 0, tilt: 0}, 0.24),
-		emo(B.bottom + 0.3, 'happy', 0.2),
-		// the crash: he only turns his head
-		gaze(on(B.crash - 0.03), 'cam'),
-		set(on(B.crash - 0.03), {turn: 0, tilt: 0, lookY: 0}, 0.01),
-		emo(on(B.crash - 0.03), 'neutral', 0.01),
-		gaze(B.crash + 0.2, 'bertrand'),
-		set(B.crash + 0.2, {turn: 0.4, lookY: 0.3}, 0.24),
-		emo(B.crash + 0.25, 'sceptic', 0.2),
-		// l13 to us
-		gaze(l13.start - 0.06, 'cam'),
-		set(l13.start - 0.06, {turn: 0, lookY: 0}, 0.22),
-		emo(l13.start, 'neutral', 0.2),
-		set(W('l13', 'plafond') - 0.1, at('l', -168, 100, 'flat', 90, -1), 0.24, E.back),
-		set(W('l13', 'souvent') - 0.06, at('l', -168, 262, 'flat', 90, -1), 0.36),
-		...nod(W('l13', 'plancher') - 0.02, 8),
-		emo(W('l13', 'plancher'), 'happy', 0.2),
-		// l14 looks at the two of them, then at us
-		...hands(B.hello, 'desk'),
-		gaze(on(B.hello), 'bertrand'),
-		set(on(B.hello), {turn: 0.4, tilt: 0, headY: 0, lookY: 0.15}, 0.01),
-		emo(on(B.hello), 'listen', 0.01),
-		gaze(B.smile - 0.1, 'cam'),
-		set(B.smile - 0.1, {turn: 0, lookY: 0, tilt: 3}, 0.2),
-		emo(B.smile - 0.05, 'smug', 0.18),
+		...hands(B.rule, 'desk'),
+		...nod(W('l14', 'tendance') + 0.02, 5),
+		emo(W('l14', 'amie') - 0.06, 'happy', 0.2),
+		set(W('l14', 'amie') - 0.04, {tilt: 4}, 0.22),
+		set(W('l14', 'trade') - 0.24, at('r', 170, 96, 'one', 0, -1), 0.22, E.back),
+		...nod(W('l14', 'trade') + 0.02, 6),
+		emo(W('l14', 'trade') - 0.04, 'neutral', 0.2),
+		...nod(W('l14', 'sens') - 0.02, 8),
+		// l15 what is that?
+		gaze(on(B.shop), 'bertrand'),
+		set(on(B.shop), {turn: 0.4, tilt: 0, headY: 0}, 0.01),
+		emo(on(B.shop), 'listen', 0.01),
+		...hands(B.shop, 'desk'),
+		emo(l15.start + 0.3, 'shock', 0.16),
+		gaze(W('l15', 'tendance') + 0.24, 'cam'),
+		set(W('l15', 'tendance') + 0.24, {turn: 0, tilt: -4}, 0.2),
+		emo(W('l15', 'tendance') + 0.2, 'sceptic', 0.18),
 		...mentorCTA(),
 	];
 
 	const bertrand: Key[] = [
-		// the blow under his feet
-		emo(B.boom1 + 0.02, 'shock', 0.1),
-		gaze(B.boom1 + 0.05, 'down'),
-		set(B.boom1 + 0.05, {turn: 0}, 0.1),
-		// l02 what is that noise?
-		emo(on(B.noise), 'shock', 0.01),
-		gaze(on(B.noise), 'down'),
-		set(on(B.noise), {turn: 0, tilt: -5, headY: 6}, 0.01),
-		gaze(W('l02', 'quoi') - 0.02, 'cam'),
-		set(W('l02', 'quoi') - 0.02, {tilt: 4, headY: -4}, 0.18, E.back),
-		emo(W('l02', 'ce') - 0.05, 'sceptic', 0.18),
-		set(W('l02', 'bruit') - 0.06, {turn: 0.4, lookX: 0.7, headY: 3}, 0.16),
-		set(W('l02', 'bruit', 'e') - 0.02, {turn: -0.35, lookX: -0.7}, 0.2),
-		// l03 a neighbour?
-		set(l03.start + 0.1, {turn: -0.35, lookX: 0, tilt: 0, headY: 0}, 0.2),
-		gaze(l03.start + 0.1, 'sacha'),
-		emo(l03.start + 0.1, 'listen', 0.2),
-		emo(B.boom2 + 0.02, 'shock', 0.1),
-		gaze(B.boom2 + 0.05, 'down'),
-		arms(B.boom2 + 0.14, 'l', 'stop', 0.16), // the other hand would leave the frame
-		arms(l04.start + 0.24, 'l', 'desk', 0.3),
-		gaze(l04.start + 0.3, 'sacha'),
-		emo(l04.start + 0.4, 'listen', 0.3),
-		// l07, l08
-		gaze(on(B.low), 'sacha'),
-		set(on(B.low), {turn: -0.35, tilt: 0, headY: 0, lookX: 0}, 0.01),
-		emo(on(B.low), 'listen', 0.01),
-		emo(B.sup + 0.1, 'proud', 0.24), // an idea
-		// l09 eyes shut
-		gaze(on(l09.start - 0.04), 'cam'),
-		set(on(l09.start - 0.04), {turn: 0, tilt: -4, headY: 0}, 0.01),
-		emo(on(l09.start - 0.04), 'proud', 0.01),
-		...nod(W('l09', 'achète') - 0.02, 7),
-		set(W('l09', 'plancher') - 0.06, {tilt: 4}, 0.22),
-		set(W('l09', 'les') - 0.04, at('r', 160, 104, 'point', 0, -1), 0.24, E.back),
-		set(B.blind - 0.06, {eOpen: 0, eLow: 0, bIn: 0.4, bOut: 0.7, headY: -7}, 0.12, E.snap),
-		set(B.blind + 0.24, at('r', 160, 74, 'point', 0, -1), 0.2),
-		// l10 open them
-		set(on(l10.start - 0.04), {eOpen: 0, eLow: 0, headY: -4, tilt: 5}, 0.01),
-		set(on(l10.start - 0.04), at('r', 160, 74, 'point', 0, -1), 0.01),
-		set(B.open + 0.06, {eOpen: 1.15, headY: 0, tilt: 0}, 0.1, E.snap),
-		gaze(B.open + 0.1, 'sacha'),
-		set(B.open + 0.1, {turn: -0.35}, 0.2),
-		arms(B.open + 0.16, 'r', 'desk', 0.26),
-		emo(B.open + 0.34, 'listen', 0.2),
-		gaze(B.stop, 'down'),
-		...nod(B.stop + 0.3, 7),
-		// crac
-		arms(on(B.crash - 0.03), 'l', 'stop', 0.01),
-		arms(on(B.crash - 0.03), 'r', 'desk', 0.01),
-		gaze(on(B.crash - 0.03), 'sacha'),
-		set(on(B.crash - 0.03), {lean: 7, headY: -9, tilt: 6, turn: -0.35}, 0.01),
-		emo(on(B.crash - 0.03), 'shock', 0.01),
-		set(B.land, {lookY: 0.35}, 0.2),
-		arms(B.crash + 0.36, 'l', 'desk', 0.3), // down before the gold lands in front of it
-		set(B.land + 0.25, {lean: 0, headY: 0, tilt: 0}, 0.4),
-		emo(l13.start + 0.7, 'listen', 0.3),
-		set(GRAB - 0.3, PICK, 0.28),
-		// l14 delighted
-		set(on(B.hello), {...MUG, turn: -0.35, tilt: -3, headY: 0, lookY: 0.3}, 0.01),
-		emo(on(B.hello), 'happy', 0.01),
-		set(l14.start + 0.04, {headY: 13, tilt: -7}, 0.2, E.snap), // a small bow
-		set(l14.start + 0.42, {headY: 0, tilt: 3}, 0.26, E.back),
-		...nod(W('l14', 'voisin') - 0.02, 6),
-		set(B.cup, OFFER, 0.3, E.back),
-		set(B.cup + 0.05, {tilt: 6, headY: 4}, 0.24),
-		set(L('cta').start - 0.12, {lookY: 0}, 0.1),
+		// l01 he runs, his eyes far down
+		gaze(0, 'cam'),
+		set(0, {turn: -0.4, lookX: -0.6, lookY: 0.4}, 0.01),
+		// l02 stubborn
+		gaze(on(B.close), 'cam'),
+		set(on(B.close), {turn: -0.2, lookX: 0, lookY: 0}, 0.01),
+		emo(on(B.close), 'stern', 0.01),
+		...nod(W('l02', 'trop') - 0.02, 7),
+		emo(W('l02', 'je') - 0.06, 'smug', 0.18),
+		set(W('l02', 'redescend') - 0.1, {turn: -0.5, lookX: -0.7, lookY: 0.55, headY: 6}, 0.18),
+		set(l02.end - 0.02, {headY: 0, lookY: 0.2}, 0.2),
+		emo(B.stop + 0.16, 'shock', 0.12),
+		// l03 at last
+		gaze(on(B.yes), 'cam'),
+		set(on(B.yes), {turn: 0, lookX: 0, lookY: 0.2, headY: 0, tilt: 0}, 0.01),
+		emo(on(B.yes), 'happy', 0.01),
+		set(B.yes + 0.1, {lookY: 0}, 0.2),
+		gaze(W('l03', 'vous') + 0.05, 'sacha'),
+		set(W('l03', 'vous') + 0.05, {turn: -0.35}, 0.18),
+		set(B.win - 0.2, {...up(-34).l, ...up(-34).r}, 0.2, E.out),
+		set(B.win + 0.2, {...up(4).l, ...up(4).r}, 0.12), // he shakes them
+		set(B.win + 0.34, {...up(-34).l, ...up(-34).r}, 0.13, E.out),
+		set(B.win + 0.56, {...up(0).l, ...up(0).r}, 0.12),
+		set(B.win + 0.7, {...up(-34).l, ...up(-34).r}, 0.13, E.out),
+		gaze(B.win - 0.06, 'cam'),
+		set(B.win - 0.06, {turn: 0, tilt: -5, headY: -6}, 0.16, E.back),
+		set(B.win + 0.24, {tilt: 5}, 0.2),
+		set(B.win + 0.5, {tilt: -3, headY: 0}, 0.24),
+		emo(B.win + 0.1, 'proud', 0.2),
+		// the belt starts again
+		emo(on(B.jolt - 0.02), 'proud', 0.01),
+		set(on(B.jolt - 0.02), {turn: 0, tilt: 0, headY: 0}, 0.01),
+		emo(B.jolt + 0.04, 'shock', 0.08),
+		gaze(B.jolt + 0.1, 'down'),
+		// l05: he goes on running outside the picture; l07 exhausted
+		...hands(B.run2 + 0.02, 'desk'),
+		gaze(on(B.sit), 'down'),
+		set(on(B.sit), {turn: -0.15, tilt: 8, headY: 14, lean: -2, sweat: 1, lookY: -0.3}, 0.01),
+		emo(on(B.sit), 'sad', 0.01),
+		set(on(B.sit), at('l', -30, 178, 'fist', -8, -1), 0.01),
+		gaze(W('l07', 'comment') - 0.04, 'sacha'),
+		set(W('l07', 'comment') - 0.04, {headY: 9, lookY: 0}, 0.2),
+		gaze(W('l07', 'trouve') + 0.1, 'cam'),
+		emo(W('l07', 'le') - 0.1, 'worried', 0.2),
+		set(W('l07', 'sens') - 0.06, {headY: 13, tilt: 11}, 0.24),
+		// l11 he listens from his desk
+		...hands(B.lesson, 'desk'),
+		gaze(on(B.lesson), 'sacha'),
+		set(on(B.lesson), {turn: -0.35, tilt: 0, headY: 0, lean: 0, sweat: 0, lookY: 0}, 0.01),
+		emo(on(B.lesson), 'listen', 0.01),
+		...nod(W('l11', 'dernier') + 0.1, 6),
+		emo(W('l14', 'amie'), 'happy', 0.2),
+		// l15 the outfit
+		gaze(on(B.shop), 'cam'),
+		set(on(B.shop), {turn: 0, tilt: 0, headY: 4, lookY: 0}, 0.01),
+		emo(on(B.shop), 'proud', 0.01),
+		...hands(B.shop, 'desk'),
+		set(l15.start - 0.02, {headY: -7}, 0.2, E.back),
+		arms(l15.start + 0.02, 'l', 'thumb', 0.24),
+		set(l15.start + 0.4, {headY: 0, tilt: -4}, 0.24),
+		set(W('l15', 'suis') - 0.14, at('r', 206, 118, 'two', 8, -1), 0.26, E.back),
+		set(W('l15', 'tendance') - 0.06, {tilt: 7, headY: -4}, 0.18, E.back),
+		emo(W('l15', 'tendance') + 0.1, 'happy', 0.2),
+		set(l15.end - 0.05, {tilt: 3, headY: 0}, 0.24),
 		...hands(L('cta').start - 0.1, 'desk'),
 		...sideCTA(),
 	];
-
 	return {nino, sacha, bertrand};
 };

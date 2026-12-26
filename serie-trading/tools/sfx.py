@@ -258,6 +258,58 @@ def crack():  # a slab and a desk that break: two dry cracks, the blow, then pie
         y[i:i + m] += (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.71 * u) + 0.5 * rng.standard_normal(m)) * env(m, 0.0005, 0.013) * rng.uniform(0.12, 0.4) * np.exp(-at / 0.8)
     return y * 0.8
 
+# ---- the escalator of episode 010 ----
+def slow():  # a motor that loses its breath: the hum slides down, the steps click slower and slower, then a sigh
+    n = int(0.75 * SR); t = np.arange(n) / SR
+    f = np.interp(t, [0, 0.5, 0.75], [165, 52, 40])
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = (np.sin(ph) + 0.55 * np.sin(2 * ph) + 0.35 * np.sin(3.01 * ph)) * np.interp(t, [0, 0.05, 0.42, 0.62, 0.75], [0, 1, 0.75, 0.15, 0])
+    at, gap = 0.02, 0.055
+    while at < 0.6:
+        m = int(0.04 * SR); i = int(at * SR)
+        y[i:i + m] += 0.7 * metal(m, [(1250, 1), (2140, 0.6)], 0.012)[:max(0, n - i)][:m]
+        at += gap; gap *= 1.34
+    i = int(0.42 * SR); m = n - i
+    y[i:] += 0.5 * band(m, [(2600, 1200, 1)]) * np.sin(np.pi * np.arange(m) / m) ** 2
+    return y * 0.8
+
+def clonk():  # the belt starts again under his feet: a blow of metal, a chain that bites, the hum that climbs
+    n = int(0.95 * SR); t = np.arange(n) / SR
+    y = 1.1 * np.sin(2 * np.pi * np.cumsum(62 + 120 * np.exp(-t / 0.022)) / SR) * env(n, 0.001, 0.09)
+    y += 0.55 * metal(n, [(318, 1), (742, 0.8), (1406, 0.6), (2630, 0.35)], 0.1)
+    f = np.interp(t, [0, 0.5, 0.95], [48, 176, 184])
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y += 0.42 * (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3.01 * ph)) * np.interp(t, [0, 0.08, 0.5, 0.95], [0, 0.6, 1, 0])
+    for k in range(9):
+        i = int((0.09 + 0.075 * k ** 0.92) * SR); m = int(0.035 * SR)
+        y[i:i + m] += 0.4 * metal(m, [(rng.uniform(1000, 1500), 1), (rng.uniform(2000, 2600), 0.6)], 0.01)
+    return y * 0.85
+
+def bounce(f=520):  # a coin that lands on a step: a round note with a little metal on top
+    n = int(0.36 * SR); t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.5 * np.exp(-t / 0.012))) / SR) * env(n, 0.0015, 0.085)
+    y += 0.3 * np.sin(2 * np.pi * 2 * f * t) * env(n, 0.001, 0.05) + 0.32 * coin(f * 5.2, n) + 0.5 * np.sin(2 * np.pi * 92 * t) * env(n, 0.001, 0.03)
+    return y * np.minimum(1, (0.36 - t) / 0.05) * 0.6
+
+def snap():  # the bar gives way: a dry crack, the metal rings, the coin rolls away below
+    n = int(0.95 * SR); t = np.arange(n) / SR
+    y = 0.9 * np.sin(2 * np.pi * np.cumsum(82 + 170 * np.exp(-t / 0.02)) / SR) * env(n, 0.0008, 0.06)
+    y += 0.85 * band(n, [(1700, 700, 1), (3900, 1200, 0.6)]) * env(n, 0.0003, 0.014)
+    y += 0.5 * metal(n, [(523, 1), (1187, 0.8), (2210, 0.5)], 0.05)  # short: the mentor speaks just after
+    for k, f in enumerate((3000, 2720, 2480, 2300)):
+        i = int((0.2 + 0.15 * k) * SR); c = coin(f, int(0.2 * SR)); m = min(len(c), n - i)
+        y[i:i + m] += c[:m] * 0.16 * 0.7 ** k
+    return y * 0.85
+
+def shutup():  # a metal shutter that goes up: the slats rattle faster and faster, and it stops against its box
+    n = int(0.85 * SR); y = np.zeros(n)
+    for k in range(13):
+        i = int(0.5 * (k / 13) ** 0.8 * SR); m = int(0.045 * SR)
+        y[i:i + m] += (0.5 * metal(m, [(rng.uniform(800, 1250), 1), (rng.uniform(1900, 2700), 0.7)], 0.016) + 0.35 * rng.standard_normal(m) * env(m, 0.0004, 0.005)) * (0.55 + 0.03 * k)
+    i = int(0.5 * SR); m = n - i; u = np.arange(m) / SR
+    y[i:] += 0.8 * np.sin(2 * np.pi * np.cumsum(105 + 90 * np.exp(-u / 0.02)) / SR) * env(m, 0.0008, 0.05) + 0.4 * metal(m, [(655, 1), (1320, 0.7), (2440, 0.4)], 0.1)
+    return y * 0.8
+
 def pops3():  # one, two, three
     y = np.zeros(int(0.68 * SR))
     for k, f in enumerate((660, 784, 988)):
@@ -267,10 +319,10 @@ def pops3():  # one, two, three
 
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter | boom | boing | crack | pops3. 3-8 accents per episode on visible events, plus the CTA tap (always).
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter | boom | boing | crack | slow | clonk | bounce:<hz> | snap | shutup | pops3. 3-8 accents per episode on visible events, plus the CTA tap (always).
 FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle, 'photo': photo, 'switch': switch, 'suspense': suspense, 'tictac': tictac,
       'flaps': flaps, 'gate': gate, 'coins3': coins3, 'tolls': tolls, 'vroom': vroom, 'skid': skid, 'stack': stack, 'shutter': shutter,
-      'boom': boom, 'boing': boing, 'crack': crack, 'pops3': pops3}
+      'boom': boom, 'boing': boing, 'crack': crack, 'slow': slow, 'clonk': clonk, 'bounce': bounce, 'snap': snap, 'shutup': shutup, 'pops3': pops3}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []
@@ -278,7 +330,7 @@ name_at = {}
 for c in cues:
     t0 = c['t'] if 't' in c else (W(c['line'], c['word']) if c.get('word') else L[c['line']]['start']) + c.get('offset', 0)
     name, _, arg = c['fx'].partition(':')
-    fn = (lambda g=FX[name], v=float(arg): g(v)) if arg else FX[name]  # pop:<hz>, tolls:<seconds>
+    fn = (lambda g=FX[name], v=float(arg): g(v)) if arg else FX[name]  # pop:<hz>, bounce:<hz>, tolls:<seconds>
     events.append((t0, fn, c.get('gain', 0.3)))
     name_at[t0] = c['fx']
 
