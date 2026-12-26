@@ -17,7 +17,7 @@ NAMES = {  # trial number: French name, one plain sentence
     10: ("Tendance 20 jours sur 15 cryptos", "Chute deux fois moins que le panier, mais la chance reste possible."),
     11: ("Acheter les plus fortes, vendre les plus faibles", "Aurait presque ruiné le compte : -90 % au pire moment."),
     12: ("Acheter les plus calmes, vendre les plus agitées", "La meilleure piste pour l'instant, mais sous la barre."),
-    13: ("Classer les cryptos selon leur funding", "Règle figée, en attente de ses données."),
+    13: ("Classer les cryptos selon leur funding", "Un petit gain, que les frais mangent presque entièrement."),
 }
 
 

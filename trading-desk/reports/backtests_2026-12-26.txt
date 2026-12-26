@@ -78,3 +78,11 @@ PRACTICE: round trips=125  t=1.92  t without the market=2.32  bar=3.00 (13 trial
   market beta=-0.11  coins held per day=8.0  days invested=99%
   2020: +71%  2021: -25%  2022: +20%  2023: +41%  2024: +72%  2025: +53%  2026: -27%
 EXAM: NOT ENOUGH DATA, 54 days of 365. Not opened.
+
+funding_carry: 2023-06-01 -> 2026-10-31, 0.1% per side, shorts pay 10% a year
+PRACTICE: round trips=362  t=0.52  t without the market=0.47  bar=3.00 (13 trials)  -> REJECT
+  rule           per year=  +3.9%  Sharpe= 0.28  t= 0.52  worst drawdown=37%
+  without costs  per year= +13.7%  Sharpe= 0.70  t= 1.29  worst drawdown=30%
+  market beta=+0.02  coins held per day=4.9  days invested=95%
+  2023: +4%  2024: +30%  2025: -14%  2026: -3%
+EXAM: NOT ENOUGH DATA, 54 days of 365. Not opened.
