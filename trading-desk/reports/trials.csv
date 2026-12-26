@@ -1,6 +1,10 @@
 trial,date,market,rule,change,practice_t,exam_t,bar,trades,verdict
-1,2026-12-26,ETH-USD,Donchian 20d trend,new idea,5.02,,3.00,164,PRACTICE PASS; exam closed (55 of 365 days); Skeptic pending
+1,2026-12-26,ETH-USD,Donchian 20d trend,new idea,5.02,,3.00,164,"REJECTED by Skeptic: 82 round trips, 5 trades make 71% of log growth, t=0.63 since 2022"
 2,2026-12-26,ETH-USD,Crash-hour snap-back,new idea,1.22,,3.00,798,REJECT
 3,2026-12-26,ETH-USD,Monthly expiry rebound,new idea,-0.86,,3.00,140,REJECT
 4,2026-12-26,ETH-USD,Overnight rebound after weak day,new idea,,,,,NOT TESTED: read paper first
 5,2026-12-26,ETH-USD,Negative funding long,new idea,,,,,NOT TESTED: funding data missing
+6,2026-12-26,ETH-USD,Donchian 20d trend,lookback 10 days,4.38,,3.00,340,"SKEPTIC VARIANT: robustness only, not a candidate"
+7,2026-12-26,ETH-USD,Donchian 20d trend,lookback 30 days,5.15,,3.00,94,"SKEPTIC VARIANT: robustness only, not a candidate"
+8,2026-12-26,ETH-USD,Donchian 20d trend,lookback 40 days,4.88,,3.00,70,"SKEPTIC VARIANT: robustness only, not a candidate"
+9,2026-12-26,ETH-USD,Donchian 20d trend,stop fixed the day before,5.01,,3.00,162,"SKEPTIC VARIANT: robustness only, not a candidate"
