@@ -2,7 +2,7 @@
 # Prépare le moteur « blocs » (idempotent) : three.js, police, voix. SANS_CHATTERBOX=1 pour s'en tenir aux voix rapides.
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"; M="$(dirname "$ICI")/modeles"; mkdir -p "$M"
-[ -f "$ICI/node_modules/three/package.json" ] && [ -f "$ICI/node_modules/@fontsource/special-elite/package.json" ] || ( cd "$ICI" && npm ci --no-audit --no-fund )
+[ -f "$ICI/node_modules/three/package.json" ] && [ -f "$ICI/node_modules/@fontsource/caveat/package.json" ] || ( cd "$ICI" && npm ci --no-audit --no-fund )
 python3 -c "import piper, faster_whisper, scipy, numpy, PIL" 2>/dev/null || python3 -m pip install -q piper-tts faster-whisper scipy numpy pillow
 HF=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR
 for v in upmc/medium/fr_FR-upmc-medium siwis/medium/fr_FR-siwis-medium gilles/low/fr_FR-gilles-low; do

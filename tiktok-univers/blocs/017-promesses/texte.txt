@@ -1,0 +1,47 @@
+# Épisode 017 — « Le caillou dans la chaussure »
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 02 vitesse=1.16 pause=0.1
+@maire 04 vitesse=1.12 hauteur=-1
+@oncle 04 vitesse=1.05 hauteur=-2.5
+@soeur 02-jessica vitesse=1.0 hauteur=4.5 emotion=0.6
+@papi 02-gilles vitesse=0.92 hauteur=-2 emotion=0.55
+@moi 02-jessica vitesse=1.0 hauteur=3 emotion=0.5
+
+{ville} Dans ma ville, quand tu ne tiens pas une promesse, {caillou} elle devient un caillou dans ta chaussure.
+[0.2]
+{janvier} Le premier janvier, tout le monde promet. {deux} Le deux janvier, toute la ville boite.
+[0.2]
+{maire} Notre maire, lui, ne marche plus. {pousse} On le pousse.
+{oncle} Mon oncle avait promis la lune à sa femme. {pied} Il n'arrive plus à mettre le pied dans sa chaussure.
+{soeur} Ma sœur, elle, prend toujours deux tailles de trop.
+soeur: {cas} C'est au cas où.
+[0.25]
+{secoue} Et ça ne sert à rien de secouer. {revient} Le caillou revient.
+{seul} Il ne part que si tu tiens ta promesse. {tard} Même en retard.
+[0.35]
+{papi} Mon papi, lui, marche avec une canne. {age} Je croyais que c'était l'âge.
+[0.2]
+{lacet} Un soir, je l'ai aidé à enlever ses chaussures.
+{tombe} [0.9]
+{petit} Un caillou. Tout petit. Tout lisse.
+moi: {combien} Tu le portes depuis quand ?
+papi: {soixante} Soixante ans.
+[0.3]
+papi: {promis} J'avais promis la mer à ta mamie.
+[0.25]
+{temps} Il y a eu les enfants. {travail} Le travail. {mamie} Et puis, un jour, il n'y a plus eu mamie.
+moi: {retard} Papi. Même en retard, ça compte.
+[0.3]
+{nuit} On a roulé toute la nuit.
+{mer} [1.3]
+{photo} Il a posé sa photo face aux vagues. {voila} Et il a lancé le caillou.
+papi: {promise} Voilà, ma belle.
+[0.5]
+{canne} Il est rentré sans sa canne.
+[0.3]
+{plage} C'est là que j'ai regardé la plage. {galets} Des galets. Des millions de galets.
+{tenues} Toutes les promesses que quelqu'un a fini par tenir.
+[0.5]
+{retour} Depuis, notre maire a promis de tenir toutes les siennes.
+maire: {aie} Aïe.
+{fin} [0.9]

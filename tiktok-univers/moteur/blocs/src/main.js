@@ -11,7 +11,7 @@ import './decors2.js';
 import './hiver.js';
 import './noel.js';
 import './portes.js';
-import './tailles.js'; import './poignets.js'; import './pause.js'; import './ombres.js'; import './nuits.js'; import './meteo.js'; import './perdus.js';
+import './tailles.js'; import './poignets.js'; import './pause.js'; import './ombres.js'; import './nuits.js'; import './meteo.js'; import './perdus.js'; import './lettres.js';
 
 /** matière invisible qui projette quand même son ombre */
 const INVISIBLE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); INVISIBLE.side = THREE.DoubleSide;
