@@ -77,4 +77,4 @@ il n'y a rien à fabriquer.
 - [ ] **Promesses (pour le 31 décembre, voix 04)** : une promesse non tenue devient un caillou dans ta chaussure ; le maire ne marche plus. Bonnes résolutions de l'an dernier. À écrire.
 - [ ] **Bonjour (pour le 1er janvier, voix 02)** : on n'a que mille « bonjour » par vie ; les « au revoir » sont gratuits. Le gardien de l'immeuble ne salue personne, on le croit méchant ; il a tout donné au même enfant,
   un par matin. Quand l'enfant revient, il ne lui en reste plus. « Alors il a dit au revoir. Et il est resté. »
-- [ ] **Nuage (voix 04)** : chacun a sa météo au-dessus de la tête. La présentatrice sourit, il pleut sur elle. Tout le monde envie le garçon au grand soleil ; en vrai, à chaque câlin, il prend le nuage de l'autre et le vide seul le soir.
+- [x] **Nuage (voix 04)** → épisode 014 « Grand soleil » : chacun a sa météo au-dessus de la tête. La présentatrice sourit, il pleut sur elle. Tout le monde envie le garçon au grand soleil ; en vrai, à chaque câlin, il prend le nuage de l'autre et le vide seul le soir.

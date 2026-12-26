@@ -1,0 +1,51 @@
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+# « Grand soleil »
+@voix 04 vitesse=1.13 pause=0.09 silence=0.26
+@moi 02-jessica vitesse=1.0 hauteur=4 emotion=0.6
+@sacha 02-jessica vitesse=0.95 hauteur=2.6 emotion=0.55
+@soeur 02-jessica vitesse=1.08 hauteur=1.2 emotion=0.65
+
+{ville} Dans ma ville, chacun a sa météo {tete} au-dessus de la tête.
+[0.15]
+{content} T'es content, il fait soleil. {triste} T'es triste, il pleut. {colere} T'es en colère ? {foudre} On s'écarte.
+[0.25]
+{tele} À la télé, la dame de la météo sourit. {pluie} Il pleut sur elle.
+[0.25]
+soeur: {soeur} Moi, je suis pas amoureuse.
+{arc} Elle ment très mal.
+[0.3]
+{bus} Le chauffeur du bus est dans le brouillard. {mardi} On l'attend depuis mardi.
+[0.25]
+{regle} Et un nuage, ça ne disparaît jamais. {passe} Ça change juste de tête. {hamster} Mon voisin a donné le sien à son hamster.
+[0.4]
+{sacha} Dans ma classe, il y a Sacha. {bronze} Il fait tellement beau avec lui, {serviette} qu'on bronze à la récré.
+[0.2]
+{envie} Tout le monde voudrait être Sacha.
+[0.35]
+{moi} Moi, j'avais un gros nuage. {papi} Depuis que mon papi n'est plus là.
+[0.3]
+{calin} Un matin, Sacha m'a serré dans ses bras. {parti} Et mon nuage est parti.
+[0.4]
+{cantine} Le midi, il a serré la dame de la cantine. {cantine2} Fini, la pluie. {maitre} Puis le maître. {maitre2} Fini aussi.
+[0.3]
+{pense} Et là, j'ai pensé au hamster.
+{hamster2} [1.1]
+{suivi} Le soir, je l'ai suivi. {porte} Il est monté dans sa chambre. {ferme} Il a fermé la porte.
+[0.4]
+{orage} [1.9]
+{tous} Tous nos nuages étaient là. {garde} Il les avait gardés pour lui.
+[0.5]
+moi: {pourquoi} Pourquoi tu l'as pas dit ?
+sacha: {reponse} Vous étiez tellement contents.
+[0.6]
+{serre} Alors, c'est moi qui l'ai serré. {repris} Et j'ai repris mon nuage. {retreci} Il avait rétréci.
+[0.6]
+{classe} Le lendemain, toute la classe est venue. {chacun} Chacun a repris le sien.
+[0.3]
+{partage} Un orage, partagé en trente, {ombre} c'est juste un peu d'ombre.
+[0.7]
+{eclaircie} Depuis, Sacha a des nuages et du soleil. [0.1]
+{monde} Comme tout le monde.
+[0.4]
+{bus2} Et si vous croisez le bus, {fin} dites-lui qu'on est rentrés à pied.
+[2.0]
