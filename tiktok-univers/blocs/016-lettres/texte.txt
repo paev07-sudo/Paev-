@@ -22,7 +22,7 @@ pere: {cava2} Ça va.
 [0.25]
 {longue} C'était notre plus longue conversation.
 [0.3]
-{attends} Alors, chaque matin, j'attendais une lettre de lui. {rien} Rien. {rien2} Toujours rien.
+{attends} Alors, chaque matin, j'attendais une lettre de lui. {rien} Et rien. {rien2} Toujours rien.
 [0.3]
 {croire} J'ai fini par croire qu'il n'avait rien à me dire.
 [0.5]
