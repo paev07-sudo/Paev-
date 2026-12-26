@@ -1,48 +1,50 @@
 format: drama
-length: 49s
+length: 45s
 ratio: 9:16
 wpm: 240
 max_shot: 7
 facts: facts.md
-viewer: débutants qui achètent le gold quand il monte et le voient redescendre aussitôt, sans comprendre pourquoi
-promise: si ça baisse dès que tu achètes, c'est que tu achètes sous un plafond ; cherche d'abord où le prix a déjà rebondi, en haut et en bas
+viewer: débutants qui vendent le Bitcoin parce qu'il a « trop monté », et qui le regardent monter encore
+promise: vendre quand le prix monte par paliers, c'est courir à contresens ; regarde ses creux, puis trade dans le sens de la tendance
 strategy: question-ladder
 cta: formation, lien en bio (fin fixe de la série)
 
 | # | time | spoken | on screen | visual | sound |
 |---|---|---|---|---|---|
-| 1 | 0:00.0-0:02.7 | NINO: "Dès que j'achète, le gold redescend !" | J’ACHÈTE, ÇA BAISSE ! · PLAFOND · PLANCHER · BOUM ! · NINO +10 $ puis −50 $ | l'écran est un immeuble en coupe : en haut le bureau, en bas l'étage du dessous, où un lingot avec des yeux saute en laissant derrière lui la courbe du prix ; Nino clique, BOUM, le lingot se cogne au plafond, le bureau saute, le lingot retombe : −50 $ | coup sourd sous le bureau |
-| 2 | 0:02.7-0:04.4 | BERTRAND: "C'est quoi, ce bruit ?" | Aïe ! | sa tasse danse encore ; il regarde sous la table ; en bas, le lingot dit « Aïe ! » |  |
-| 3 | 0:04.4-0:08.7 | SACHA: "C'est le gold, le voisin du dessous. Il se cogne au plafond." | LE VOISIN DU DESSOUS · BOUM ! | en bas, le lingot nous fait coucou, prend son élan et recommence : BOUM, juste après « plafond » ; tout le monde sursaute sauf Sacha | coup sourd |
-| 4 | 0:08.7-0:11.8 | SACHA: "Regarde : trois bosses, toujours au même prix." | 3 BOSSES, 1 PRIX · 1 · 2 · 3 · PLAFOND · 3 660 $ | la courbe s'arrête ; les trois impacts du plafond s'allument l'un après l'autre, puis « 3 660 $ » s'écrit dans la dalle | trois petits pops |
-| 5 | 0:11.8-0:14.1 | SACHA: "Ce plafond, c'est une résistance." | PLAFOND = RÉSISTANCE · RÉSISTANCE · 3 660 $ | dans l'épaisseur de la dalle, « PLAFOND » se retourne et devient « RÉSISTANCE » | volet |
-| 6 | 0:14.1-0:15.7 | NINO: "Et moi, j'ai acheté où ?" | TROP PRÈS DU PLAFOND · 3 650 $ | la tête de Nino revient sur la courbe, à l'endroit exact de son clic, serrée contre le plafond ; son prix s'écrit au bout d'une ligne pointillée |  |
-| 7 | 0:15.7-0:20.1 | SACHA: "Juste sous le plafond : 10 $ pour monter, 50 pour tomber." | +10 $ · −50 $ pour tomber | une petite flèche mesure la place sous le plafond, puis deux blocs à l'échelle depuis son prix : un petit vert au-dessus, un énorme rouge en dessous | chute |
-| 8 | 0:20.1-0:23.8 | SACHA: "Et en bas, il rebondit : le plancher, c'est le support." | PLANCHER = SUPPORT · 1 · 2 · 3 · SUPPORT · 3 600 $ | le lingot fait un petit bond sur le plancher ; les trois rebonds s'allument ; « SUPPORT · 3 600 $ » s'écrit dans le plancher | rebond, volet |
-| 9 | 0:23.8-0:26.1 | BERTRAND: "Alors j'achète au plancher, les yeux fermés !" | ACHETER AU PLANCHER ? · 3 610 $ | Bertrand lève le doigt et ferme les yeux ; en bas, sa tête et son prix glissent du plafond vers le plancher, puis tanguent, les yeux fermés |  |
-| 10 | 0:26.1-0:29.1 | SACHA: "Les yeux ouverts. Et ton stop juste en dessous." | OUI, AVEC UN STOP · STOP · 3 595 $ · −15 $ · +30 $ | Bertrand rouvre les yeux d'un coup ; le stop se plante sous le plancher, dans la dalle, puis les deux blocs à l'échelle | déclic |
-| 11 | 0:29.1-0:33.0 | SACHA: "Avant de cliquer, cherche les bosses : en haut, et en bas." | LA RÈGLE DU JOUR · AVANT DE CLIQUER, CHERCHE LES BOSSES · ✓ · ✓ | une loupe passe sur les impacts du plafond, puis sur ceux du plancher ; chaque étage se coche |  |
-| 12 | 0:33.0-0:37.3 | NINO: "Et si un jour, le plafond casse ?" | ET S’IL CASSE ? · CRAC ! · IL A CASSÉ LE PLAFOND ! | le lingot l'a entendu : un casque de chantier lui tombe sur la tête, il s'accroupit, la lumière se resserre sur lui ; silence ; CRAC : il traverse la dalle et surgit du bureau, entre Sacha et Bertrand, dans une gerbe de planches | déclic du casque, craquement |
-| 13 | 0:37.3-0:40.1 | SACHA: "Alors, le plafond devient souvent le plancher." | SOUVENT, LE NOUVEAU PLANCHER · SUPPORT · 3 660 $ · À LOUER | le lingot est debout sur les planches cassées, sur l'ancien plafond ; dans la dalle, « RÉSISTANCE » se retourne et devient « SUPPORT » ; l'étage du dessous est vide, avec une pancarte « À LOUER » | volet |
-| 14 | 0:40.1-0:43.3 | BERTRAND: "Enchanté, voisin ! Un petit café ?" | LE VOISIN DU DESSUS | Bertrand, très poli, tend sa tasse au lingot ; plan muet : le lingot nous regarde, puis sourit | tintement |
-| 15 | 0:43.3-0:48.7 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots | tap |
+| 1 | 0:00.0-0:03.5 | SACHA: "Vendre le Bitcoin quand il monte, ça ressemble à ça." | VENDRE QUAND ÇA MONTE · BTC/USD 49 100 $ · BERTRAND −10 $ puis −20 $ | l'écran est un escalator qui monte ; Bertrand le descend en courant, cravate au vent, et recule vers le haut ; une mamie immobile derrière son journal le dépasse ; en haut, il court aussi, derrière son bureau | ronron de l'escalator |
+| 2 | 0:03.5-0:06.5 | BERTRAND: "Il a trop monté ! Je parie qu'il redescend !" | VENDU ICI · 49 000 $ · −35 $ | gros plan : il sue, à bout de souffle, têtu ; en bas, la plaque de son prix de vente s'éloigne derrière lui |  |
+| 3 | 0:06.5-0:08.7 | BERTRAND: "Ah ! Vous voyez ! Il redescend !" | −20 $ | l'escalator s'arrête ; il dévale trois marches, lève les bras au ciel : il triomphe, et il perd toujours 20 $ | le moteur ralentit |
+| 4 | 0:08.7-0:10.9 | SACHA: "Il souffle, c'est tout." | IL SOUFFLE, C’EST TOUT · −50 $ | gros plan de Sacha, un sourcil levé ; puis l'escalator repart d'un coup : Bertrand bat des bras et remonte à reculons | déclic, le moteur repart |
+| 5 | 0:10.9-0:12.8 | NINO: "Il s'est fait doubler par un escargot !" | DOUBLÉ PAR UN ESCARGOT | un escargot, posé sur sa marche, passe devant Bertrand qui court toujours ; il le regarde, tranquille ; Nino est plié de rire |  |
+| 6 | 0:12.8-0:15.7 | SACHA: "Lui, au moins, il est dans le bon sens." | ↑ | l'escargot nous fait un clin d'œil et disparaît vers le haut ; une grande flèche verte s'allume le long de la rampe |  |
+| 7 | 0:15.7-0:18.3 | BERTRAND: "Et comment on trouve le bon sens ?" | LE BON SENS ? | Bertrand s'est assis sur sa marche, vidé ; il monte malgré lui, le menton dans la main |  |
+| 8 | 0:18.3-0:21.2 | SACHA: "Regarde où le prix retombe : chaque fois plus haut." | OÙ LE PRIX RETOMBE · 49 200 $ · 49 400 $ · 49 600 $ | une pièce de Bitcoin rebondit de palier en palier en laissant sa courbe orange derrière elle ; à chaque chute, la marche s'allume, plus haut que la précédente | trois notes qui montent |
+| 9 | 0:21.2-0:23.9 | SACHA: "Des creux qui montent, c'est une tendance." | CREUX · CREUX · CREUX · TENDANCE HAUSSIÈRE | la vue s'élargit ; une ligne verte se tire sous les trois creux : c'est la pente de l'escalator |  |
+| 10 | 0:23.9-0:25.6 | NINO: "Et moi, je monte quand ?" | MONTER QUAND ? | à l'étage, le petit Nino avance un pied vers les marches qui défilent, le retire, recommence |  |
+| 11 | 0:25.6-0:29.0 | SACHA: "Quand il souffle. Et ton stop, sous le dernier creux." | QUAND IL SOUFFLE · ACHAT 49 850 $ · STOP 49 750 $ · −10 $ | la pièce retombe sur le palier et se pose, l'escalator ralentit, Nino monte dessus sans se presser ; une barre rouge se verrouille sous sa marche | le moteur ralentit, verrou |
+| 12 | 0:29.0-0:30.6 | NINO: "Et s'il passe en dessous ?" | ET EN DESSOUS ? | Nino se penche et regarde sous la barre ; la pièce tremble au bord de la marche |  |
+| 13 | 0:30.6-0:33.1 | SACHA: "La tendance est peut-être finie : tu descends." | SOUS LE CREUX, TU SORS · −10 $ | la pièce tombe et casse la barre ; Nino s'assoit sur la rampe et glisse jusqu'à l'étage : il ne perd que 10 $ | craquement |
+| 14 | 0:33.1-0:36.0 | SACHA: "La tendance est ton amie : trade dans son sens." | LA RÈGLE DU JOUR · ELLE MONTE : ACHETER · ELLE DESCEND : VENDRE | gros plan de Sacha, un doigt levé ; deux escalators côte à côte, un qui monte, un qui descend, chacun avec son bouton ; Bertrand fait enfin demi-tour | déclic |
+| 15 | 0:36.0-0:39.5 | BERTRAND: "Ça y est : je suis la tendance !" | JE SUIS LA TENDANCE ! · −50 % | la boutique « TENDANCE » lève son rideau ; en haut, Bertrand a le même sweat moutarde que Nino, un bob rose, des lunettes fluo, l'étiquette qui pend, et l'escargot sur la tête avec les mêmes lunettes ; plan muet : Nino regarde son propre sweat, puis nous | carillon de la boutique |
+| 16 | 0:39.5-0:44.8 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots | tap |
 
 ## Hooks
 
-1. NINO: "Dès que j'achète, le gold redescend !" (retenu : c'est mot pour mot la plainte du débutant ; l'image la prouve pendant qu'il la dit, et le coup sourd sous le bureau ouvre la question suivante)
-2. BERTRAND: "C'est quoi, ce bruit ?" (drôle et étrange, mais rien ne dit qu'on parle de trading : devient la réplique 2)
-3. SACHA: "T'as acheté ton gold collé au plafond." (bonne image, mais elle donne la réponse avant la question : devient la réplique 7)
+1. SACHA: "Vendre le Bitcoin quand il monte, ça ressemble à ça." (retenu : le sujet, l'erreur et l'image dans la même phrase ; un homme en cravate qui descend un escalator qui monte se comprend sans le son)
+2. BERTRAND: "Il a trop monté ! Je parie qu'il redescend !" (les mots exacts du débutant, mais sans l'image de l'erreur ; devient la réplique 2)
+3. SACHA: "Il court, et un escargot le double." (étrange et drôle, mais rien ne dit qu'on parle de trading ; devient la réplique 5)
 
-Écartées : « Le gold me déteste ! » (l'épisode 007 l'accusait déjà), « Pourquoi le prix fait demi-tour quand tu achètes ? » (question de prof), « J'achète, ça baisse ; je vends, ça monte » (deux idées, l'image n'en montre qu'une), « On a des souris ? » (hors sujet), « Tu vois ce prix ? Il s'y est cogné trois fois » (il faut déjà savoir lire un graphique).
+Écartées : « Pourquoi ça monte dès que tu vends ? » (l'accroche de l'épisode 009 à l'envers), « Tu prends l'escalator à l'envers » (donne l'image sans le sujet), « Regarde-le bien : il vient de vendre le Bitcoin » (on ne sait pas encore ce qui cloche), « Le Bitcoin est trop haut ! » (trois mots, sort mal en voix), « La tendance est ton amie » (c'est la réponse, pas la question).
 
 ## Chutes
 
-1. BERTRAND: "Enchanté, voisin ! Un petit café ?" (retenue : le « voisin du dessous » de la réplique 3 est maintenant sur le bureau ; la politesse de Bertrand au milieu des planches cassées fait la blague, et l'image montre la règle : l'ancien plafond est devenu son plancher)
-2. BERTRAND: "Moi, j'ai mis un casque !" (drôle, mais il achèterait encore sous le plafond : il n'a rien appris)
-3. NINO: "Et au dernier étage, il y a quoi ?" (jolie question, mais elle laisse croire que ça monte toujours)
+1. BERTRAND: "Ça y est : je suis la tendance !" (retenue : « suivre » et « être » se disent pareil ; il a compris la phrase, mais dans la boutique de mode aperçue dès la première image ; l'escargot sur sa tête répond au gag du milieu)
+2. NINO: "Hé ! C'est mon sweat !" (vrai et drôle, mais son regard muet le dit mieux)
+3. BERTRAND: "Et l'escalier de secours, il va où ?" (il n'a rien appris, et ça ouvre un autre sujet)
 
 ## Sources
 
-- Support = plancher, résistance = plafond, rebonds répétés, résistance cassée qui devient souvent support : voir facts.md, avec les liens.
-- 3 660 − 3 650 = 10 ; 3 650 − 3 600 = 50 ; 3 640 − 3 610 = 30 ; 3 610 − 3 595 = 15 : exemple fictif, 0,01 lot (1 once), 1 $ de mouvement = 1 $, voir facts.md.
+- Tendance haussière = des creux (et des sommets) de plus en plus hauts ; un creux plus bas est un signe, pas une preuve, d'où « peut-être » : voir facts.md, avec les liens.
+- « Vendre » = parier sur la baisse : facts.md.
+- (49 000 − 49 500) × 0,1 = −50 ; (49 850 − 49 750) × 0,1 = 10 : exemple fictif, 0,1 BTC, voir facts.md.
 - Mention à l'écran : « Exemple fictif, pas un conseil en investissement. » + statistique ESMA 2018.

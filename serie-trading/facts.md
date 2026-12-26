@@ -1,40 +1,47 @@
-# facts.md — épisode 009, supports et résistances (gold)
+# facts.md — épisode 010, la tendance (Bitcoin)
 
 Règle de la série depuis le 23/12/2026 : les exemples parlent de trading sur le gold, le Bitcoin ou le Nasdaq, jamais d'actions.
 
 ## Les nombres de l'exemple (fictif, aucun courtier réel)
 
-Gold (XAU/USD), taille 0,01 lot = 1 once : 1 $ de mouvement = 1 $ sur le compte.
+Bitcoin (BTC/USD), taille 0,1 BTC : 100 $ de mouvement = 10 $ sur le compte.
 
-| | prix | rôle |
-|---|---|---|
-| Plafond | 3 660 $ | la résistance : le prix s'y est cogné trois fois |
-| Nino achète | 3 650 $ | 10 $ sous le plafond |
-| Plancher | 3 600 $ | le support : le prix y a rebondi trois fois |
+- Bertrand **vend** à 49 000 $ : il parie sur la baisse. Il gagne si le prix descend, il perd si le prix monte.
+  - prix 49 350 $ : (49 000 − 49 350) × 0,1 = −35 $ ;
+  - le prix souffle, 49 200 $ : (49 000 − 49 200) × 0,1 = −20 $ (il triomphe, alors qu'il perd toujours) ;
+  - il repart, 49 500 $ : (49 000 − 49 500) × 0,1 = −50 $.
+- Les creux du prix : 49 200 $, 49 400 $, 49 600 $, puis 49 800 $. Chacun est 200 $ plus haut que le précédent.
+  Les sommets aussi montent : 49 350 $, 49 550 $, 49 750 $, 49 950 $.
+- Nino **achète** quand le prix souffle : 49 850 $, stop à 49 750 $, juste sous le dernier creux (49 800 $).
+  Risque : (49 850 − 49 750) × 0,1 = 10 $.
+- L'escalator de l'écran est à l'échelle : une marche = 50 $.
+- Prix proches du marché du 26/12/2026, lus dans les résultats de recherche (pages non ouvertes, ces sites sont bloqués ici) :
+  environ 49 467 $ (https://www.coingecko.com/en/coins/bitcoin), 49 780 $ (https://www.coinglass.com/currencies/BTC),
+  49 605 $ à 02:52 UTC (https://www.bitcoin.com/price/bitcoin/) ; écart sur 24 h d'environ 49 167 à 50 633 $.
+- Le Bitcoin se négocie jour et nuit, 7 jours sur 7 : le seul des trois marchés de la série ouvert ce week-end.
 
-- Place pour monter : 3 660 − 3 650 = 10 $. Place pour tomber : 3 650 − 3 600 = 50 $. Le gold redescend au plancher : 3 600 − 3 650 = −50 $.
-- L'exemple de Sacha, près du plancher : achat 3 610 $, stop 3 595 $ (5 $ sous le plancher), objectif 3 640 $ (avant le plafond).
-  Risque : 3 610 − 3 595 = 15 $. Gain visé : 3 640 − 3 610 = 30 $, soit 2 fois le risque (la règle de l'épisode 002).
-- Le nombre de bosses (trois) est celui de l'exemple, pas un minimum officiel.
-- Prix proches du marché du 24/12/2026 : gold à 3 638,64 $ (https://tradingeconomics.com/commodity/gold) ; journée entre 3 606,56 $ et 3 662,76 $,
-  dernier 3 639,72 $ (https://www.investing.com/currencies/xau-usd-historical-data). Lus dans le résumé du moteur de recherche, pages non ouvertes.
+## « Vendre » = parier sur la baisse
 
-## « Ce plafond, c'est une résistance » / « le plancher, c'est le support »
+- Vendre un CFD sur le Bitcoin, c'est ouvrir une position qui gagne si le prix baisse et perd s'il monte :
+  https://www.ig.com/fr/strategies-de-trading/comment-vendre-le-bitcoin-a-decouvert---221117 et https://cryptoast.fr/trading-short-definition/
+  (résultats de recherche, pages non ouvertes). La réplique 2 le dit en clair : « Je parie qu'il redescend ! »
 
-- Le support est présenté comme le « plancher » sous les prix, la résistance comme le « plafond » :
-  https://capital.com/fr-int/learn/technical-analysis/support-and-resistance-trading-strategy
-- Le prix touche plusieurs fois le même niveau sans le franchir et rebondit : https://www.babypips.com/fr/learn/forex/support-and-resistance
-- (Résumés du moteur de recherche, pages non ouvertes.)
+## « Des creux qui montent, c'est une tendance »
 
-## « Et ton stop juste en dessous »
+- Tendance haussière : des sommets et des creux de plus en plus hauts ; elle est considérée comme intacte tant que cela continue :
+  https://www.babypips.com/fr/forexpedia/uptrend ; théorie de Dow, « points bas de moins en moins bas » :
+  https://www.ig.com/fr/ig-academy/les-bases-de-l-analyse-technique/tendances-et-canaux (résultats de recherche, pages non ouvertes).
+- L'épisode ne montre que les creux, pour rester simple ; les sommets montent aussi dans l'image. L'écran dit « tendance haussière ».
+- Une ligne tracée sous au moins deux creux de plus en plus hauts : https://www.wealthsimple.com/fr-ca/learn/identifying-trends (idem).
 
-- Un niveau n'est jamais une garantie, il peut casser : Babypips, même page. Le stop sous le plancher dit où l'idée est fausse. Règle de prudence de la série (épisode 001).
+## « La tendance est peut-être finie »
 
-## « Le plafond devient souvent le plancher »
+- Un creux plus bas est un signe que la hausse s'affaiblit ou s'inverse, pas une certitude : Babypips et Wealthsimple, mêmes pages. D'où « peut-être ».
 
-- Une résistance cassée devient support, et l'inverse : https://www.cmcmarkets.com/fr-fr/formation-trading-forex/support-resistance et
-  https://www.cmegroup.com/fr/education/courses/technical-analysis/support-and-resistance.html (résumés du moteur de recherche, pages non ouvertes). « Souvent », pas « toujours ».
-- La cassure de l'épisode est un gag : ni un avis sur le prix du gold, ni un signal d'achat.
+## « La tendance est ton amie : trade dans son sens »
+
+- Adage de traders très connu (« the trend is your friend »). La règle marche dans les deux sens : l'écran montre « elle monte : acheter »
+  et « elle descend : vendre ». Ce n'est pas un avis sur la direction du Bitcoin.
 
 ## Mention à l'écran
 
