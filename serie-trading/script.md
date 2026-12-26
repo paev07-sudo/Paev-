@@ -1,50 +1,48 @@
 format: drama
-length: 54s
+length: 49s
 ratio: 9:16
 wpm: 240
 max_shot: 7
 facts: facts.md
-viewer: débutants qui font beaucoup de petits trades sur le Nasdaq, ont souvent raison sur le sens, et perdent quand même sans comprendre pourquoi
-promise: le spread est un péage payé à chaque trade ; regarde-le avant de cliquer et vise dix fois plus, sinon avoir raison ne suffit pas
+viewer: débutants qui achètent le gold quand il monte et le voient redescendre aussitôt, sans comprendre pourquoi
+promise: si ça baisse dès que tu achètes, c'est que tu achètes sous un plafond ; cherche d'abord où le prix a déjà rebondi, en haut et en bas
 strategy: question-ladder
 cta: formation, lien en bio (fin fixe de la série)
 
 | # | time | spoken | on screen | visual | sound |
 |---|---|---|---|---|---|
-| 1 | 0:00.0-0:02.3 | BERTRAND: "J'ai eu raison 40 fois sur le Nasdaq !" | 40 FOIS RAISON, −40 $ ? · NASDAQ · 40 trades, raison 40 fois · MON COMPTE −40 $ | Bertrand brandit une coupe ; en bas, quarante coches vertes et, au-dessus, un compte à −40 $ : la contradiction se lit sans le son dès la première image |  |
-| 2 | 0:02.3-0:05.7 | SACHA: "Et t'as perdu 40 $. T'as payé 40 péages." | −3 $ (sur chaque case) | Sacha, calme ; sur « péages », les quarante coches se retournent en vague : derrière chacune, une petite barrière et « −3 $ » | vague de volets |
-| 3 | 0:05.7-0:08.3 | BERTRAND: "40 péages ? J'en ai pas vu un seul !" |  | gros plan : la coupe redescend, il cherche des yeux à droite, à gauche, puis nous regarde, sûr de lui |  |
-| 4 | 0:08.3-0:11.1 | NINO: "Bonjour ! 3 $, s'il vous plaît !" | LE PÉAGE INVISIBLE · PÉAGE · 3 $ | CLAC : une barrière rouge et blanche tombe, le bureau est devenu une autoroute ; Bertrand au volant d'une décapotable, Sacha à côté en moniteur, Nino en péagiste dans sa cabine ; en bas, trois pièces tombent dans la fente de la borne | barrière, trois pièces |
-| 5 | 0:11.1-0:13.9 | SACHA: "Sur ton appli, le Nasdaq a deux prix." | NASDAQ 100 · VENDRE 27 860 · ACHETER 27 863 | retour au bureau ; l'écran d'ordre de l'appli, deux gros boutons, un prix sur chacun |  |
-| 6 | 0:13.9-0:16.7 | SACHA: "Tu achètes au plus cher. Tu revends au moins cher." | LE PLUS CHER · LE MOINS CHER | chaque bouton s'allume sur ses mots, l'autre s'éteint |  |
-| 7 | 0:16.7-0:20.0 | SACHA: "L'écart, c'est le spread : le péage du courtier." | SPREAD = 3 $ · PÉAGE | les deux boutons s'écartent ; entre eux, la même barrière se baisse, avec « 3 $ » | barrière |
-| 8 | 0:20.0-0:22.4 | SACHA: "Voilà pourquoi tu commences toujours dans le rouge." | DANS LE ROUGE TOUT DE SUITE · Ton trade, ouvert il y a 1 seconde · −3 $ | sur « commences », le doigt de Sacha appuie sur Acheter ; le résultat s'affiche tout de suite : −3 $, en rouge | tap |
-| 9 | 0:22.4-0:25.0 | BERTRAND: "Mais ça montait de 2 $ à chaque fois !" | IL AVAIT RAISON… · le Nasdaq monte de +2 $ · il manque 1 $ | Bertrand au volant, vexé ; en bas, une petite voiture monte l'escalier du prix (−3 $, −2 $, −1 $, 0 $) de deux marches et s'arrête une marche sous la barrière |  |
-| 10 | 0:25.0-0:29.9 | SACHA: "Tu paies 3 $ pour gagner 2 $. 40 fois." | UN TRADE = UN PÉAGE · −3 $ · +2 $ · = −1 $ par trade · TRADES 40 · PÉAGES −120 $ · GAGNÉ +80 $ · il te reste −40 $ | trois pièces sortent, deux rentrent ; puis plan muet : les péages défilent de plus en plus vite, la barrière claque, les pièces volent dans la cabine, le compteur court jusqu'à 40 et retombe sur −40 $, le nombre de la première seconde | cascade qui accélère |
-| 11 | 0:29.9-0:32.4 | BERTRAND: "Alors j'en fais 80, pour me rattraper !" | 80 TRADES = 80 PÉAGES · −240 $ · +160 $ · il te reste −80 $ | il baisse ses lunettes de pilote et fait rugir le moteur ; le compteur repart et finit à −80 $ | moteur |
-| 12 | 0:32.4-0:33.7 | NINO: "Excellente idée, monsieur !" | TRADES 80 · il te reste −80 $ | gros plan Nino, ravi, derrière une montagne de pièces |  |
-| 13 | 0:33.7-0:37.2 | SACHA: "Surtout pas ! Moins de trades, mieux choisis." | MOINS DE PÉAGES · 40 péages, −120 $ → 2 péages, −6 $ | coup de frein, tout le monde pique du nez ; en bas, la grille du début : 38 barrières tombent, il en reste deux, avec leur coche | coup de frein |
-| 14 | 0:37.2-0:41.6 | SACHA: "Avant de cliquer, regarde ton péage. Vise dix fois plus." | LA RÈGLE DU JOUR · PÉAGE 3 $ · OBJECTIF 30 $ | le péage entouré en rouge sur l'écran d'ordre ; une pile de trois pièces à gauche, et à droite dix emplacements vides qui se remplissent un par un | dix piles qui montent |
-| 15 | 0:41.6-0:46.4 | BERTRAND: "J'ai tout compris. Et au péage… ils embauchent ?" | BERTRAND A UNE IDÉE · CANDIDATURE · Poste : péagiste · Expérience : 40 passages · Côté : le mauvais · COMPLET | Bertrand a déjà mis la casquette de péagiste et tend sa candidature ; plan muet : Nino, dans son tas de pièces, le regarde et baisse le rideau de fer : COMPLET | rideau de fer |
-| 16 | 0:46.4-0:53.8 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots | tap |
+| 1 | 0:00.0-0:02.7 | NINO: "Dès que j'achète, le gold redescend !" | J’ACHÈTE, ÇA BAISSE ! · PLAFOND · PLANCHER · BOUM ! · NINO +10 $ puis −50 $ | l'écran est un immeuble en coupe : en haut le bureau, en bas l'étage du dessous, où un lingot avec des yeux saute en laissant derrière lui la courbe du prix ; Nino clique, BOUM, le lingot se cogne au plafond, le bureau saute, le lingot retombe : −50 $ | coup sourd sous le bureau |
+| 2 | 0:02.7-0:04.4 | BERTRAND: "C'est quoi, ce bruit ?" | Aïe ! | sa tasse danse encore ; il regarde sous la table ; en bas, le lingot dit « Aïe ! » |  |
+| 3 | 0:04.4-0:08.7 | SACHA: "C'est le gold, le voisin du dessous. Il se cogne au plafond." | LE VOISIN DU DESSOUS · BOUM ! | en bas, le lingot nous fait coucou, prend son élan et recommence : BOUM, juste après « plafond » ; tout le monde sursaute sauf Sacha | coup sourd |
+| 4 | 0:08.7-0:11.8 | SACHA: "Regarde : trois bosses, toujours au même prix." | 3 BOSSES, 1 PRIX · 1 · 2 · 3 · PLAFOND · 3 660 $ | la courbe s'arrête ; les trois impacts du plafond s'allument l'un après l'autre, puis « 3 660 $ » s'écrit dans la dalle | trois petits pops |
+| 5 | 0:11.8-0:14.1 | SACHA: "Ce plafond, c'est une résistance." | PLAFOND = RÉSISTANCE · RÉSISTANCE · 3 660 $ | dans l'épaisseur de la dalle, « PLAFOND » se retourne et devient « RÉSISTANCE » | volet |
+| 6 | 0:14.1-0:15.7 | NINO: "Et moi, j'ai acheté où ?" | TROP PRÈS DU PLAFOND · 3 650 $ | la tête de Nino revient sur la courbe, à l'endroit exact de son clic, serrée contre le plafond ; son prix s'écrit au bout d'une ligne pointillée |  |
+| 7 | 0:15.7-0:20.1 | SACHA: "Juste sous le plafond : 10 $ pour monter, 50 pour tomber." | +10 $ · −50 $ pour tomber | une petite flèche mesure la place sous le plafond, puis deux blocs à l'échelle depuis son prix : un petit vert au-dessus, un énorme rouge en dessous | chute |
+| 8 | 0:20.1-0:23.8 | SACHA: "Et en bas, il rebondit : le plancher, c'est le support." | PLANCHER = SUPPORT · 1 · 2 · 3 · SUPPORT · 3 600 $ | le lingot fait un petit bond sur le plancher ; les trois rebonds s'allument ; « SUPPORT · 3 600 $ » s'écrit dans le plancher | rebond, volet |
+| 9 | 0:23.8-0:26.1 | BERTRAND: "Alors j'achète au plancher, les yeux fermés !" | ACHETER AU PLANCHER ? · 3 610 $ | Bertrand lève le doigt et ferme les yeux ; en bas, sa tête et son prix glissent du plafond vers le plancher, puis tanguent, les yeux fermés |  |
+| 10 | 0:26.1-0:29.1 | SACHA: "Les yeux ouverts. Et ton stop juste en dessous." | OUI, AVEC UN STOP · STOP · 3 595 $ · −15 $ · +30 $ | Bertrand rouvre les yeux d'un coup ; le stop se plante sous le plancher, dans la dalle, puis les deux blocs à l'échelle | déclic |
+| 11 | 0:29.1-0:33.0 | SACHA: "Avant de cliquer, cherche les bosses : en haut, et en bas." | LA RÈGLE DU JOUR · AVANT DE CLIQUER, CHERCHE LES BOSSES · ✓ · ✓ | une loupe passe sur les impacts du plafond, puis sur ceux du plancher ; chaque étage se coche |  |
+| 12 | 0:33.0-0:37.3 | NINO: "Et si un jour, le plafond casse ?" | ET S’IL CASSE ? · CRAC ! · IL A CASSÉ LE PLAFOND ! | le lingot l'a entendu : un casque de chantier lui tombe sur la tête, il s'accroupit, la lumière se resserre sur lui ; silence ; CRAC : il traverse la dalle et surgit du bureau, entre Sacha et Bertrand, dans une gerbe de planches | déclic du casque, craquement |
+| 13 | 0:37.3-0:40.1 | SACHA: "Alors, le plafond devient souvent le plancher." | SOUVENT, LE NOUVEAU PLANCHER · SUPPORT · 3 660 $ · À LOUER | le lingot est debout sur les planches cassées, sur l'ancien plafond ; dans la dalle, « RÉSISTANCE » se retourne et devient « SUPPORT » ; l'étage du dessous est vide, avec une pancarte « À LOUER » | volet |
+| 14 | 0:40.1-0:43.3 | BERTRAND: "Enchanté, voisin ! Un petit café ?" | LE VOISIN DU DESSUS | Bertrand, très poli, tend sa tasse au lingot ; plan muet : le lingot nous regarde, puis sourit | tintement |
+| 15 | 0:43.3-0:48.7 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots | tap |
 
 ## Hooks
 
-1. BERTRAND: "J'ai eu raison 40 fois sur le Nasdaq !" / SACHA: "Et t'as perdu 40 $. T'as payé 40 péages." (retenu : une victoire contredite par un compte rouge dès la première image, puis un mot qui n'a rien à faire là, « péages », et qu'on veut comprendre)
-2. SACHA: "Pourquoi ton trade commence toujours dans le rouge ?" (bonne question, mais elle suppose qu'on l'a déjà remarqué ; elle devient la révélation de la réplique 8)
-3. NINO: "Bonjour ! 3 $, s'il vous plaît !" (drôle et étrange, mais rien ne dit qu'on parle de trading : devient la réponse à « j'en ai pas vu un seul »)
+1. NINO: "Dès que j'achète, le gold redescend !" (retenu : c'est mot pour mot la plainte du débutant ; l'image la prouve pendant qu'il la dit, et le coup sourd sous le bureau ouvre la question suivante)
+2. BERTRAND: "C'est quoi, ce bruit ?" (drôle et étrange, mais rien ne dit qu'on parle de trading : devient la réplique 2)
+3. SACHA: "T'as acheté ton gold collé au plafond." (bonne image, mais elle donne la réponse avant la question : devient la réplique 7)
 
-Écartées : « Ton courtier te prend 3 $ à chaque clic » (accuse et donne l'idée tout de suite), « 40 trades gagnants, zéro bénéfice » (faux : ils perdent chacun 1 $), « Le spread, tu connais ? » (question de prof), « J'ai gagné 80 $ et j'ai perdu 40 $ » (deux nombres avant l'image).
+Écartées : « Le gold me déteste ! » (l'épisode 007 l'accusait déjà), « Pourquoi le prix fait demi-tour quand tu achètes ? » (question de prof), « J'achète, ça baisse ; je vends, ça monte » (deux idées, l'image n'en montre qu'une), « On a des souris ? » (hors sujet), « Tu vois ce prix ? Il s'y est cogné trois fois » (il faut déjà savoir lire un graphique).
 
 ## Chutes
 
-1. BERTRAND: "J'ai tout compris. Et au péage… ils embauchent ?" (retenue : il a compris qui gagne à tous les coups et il en tire la mauvaise conclusion ; l'image finit la blague, Nino baisse son rideau : COMPLET)
-2. BERTRAND: "Un seul trade par jour. Promis… sur 40 comptes !" (reprend le 40, mais ressemble à la fin de l'épisode 6)
-3. NINO: "Et 120 ! Merci Bertrand, à demain !" (jolie caisse, mais Bertrand n'y apprend rien)
+1. BERTRAND: "Enchanté, voisin ! Un petit café ?" (retenue : le « voisin du dessous » de la réplique 3 est maintenant sur le bureau ; la politesse de Bertrand au milieu des planches cassées fait la blague, et l'image montre la règle : l'ancien plafond est devenu son plancher)
+2. BERTRAND: "Moi, j'ai mis un casque !" (drôle, mais il achèterait encore sous le plafond : il n'a rien appris)
+3. NINO: "Et au dernier étage, il y a quoi ?" (jolie question, mais elle laisse croire que ça monte toujours)
 
 ## Sources
 
-- Prix, spread, « commence dans le rouge », moins de trades : voir facts.md, avec les liens.
-- 27 860 − 27 863 = −3 ; 27 862 − 27 863 = −1 ; 40 × 2 − 40 × 3 = 80 − 120 = −40 ; 80 × (−1) = −80 ; 2 × 3 = 6 ; 10 × 3 = 30 : exemple fictif, 1 point = 1 $, voir facts.md.
-- « Vise dix fois plus » est le repère de Sacha, pas une règle officielle.
+- Support = plancher, résistance = plafond, rebonds répétés, résistance cassée qui devient souvent support : voir facts.md, avec les liens.
+- 3 660 − 3 650 = 10 ; 3 650 − 3 600 = 50 ; 3 640 − 3 610 = 30 ; 3 610 − 3 595 = 15 : exemple fictif, 0,01 lot (1 once), 1 $ de mouvement = 1 $, voir facts.md.
 - Mention à l'écran : « Exemple fictif, pas un conseil en investissement. » + statistique ESMA 2018.

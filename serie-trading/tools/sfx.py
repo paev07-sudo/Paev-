@@ -229,11 +229,48 @@ def shutter():  # a metal shutter: the slats rattle down for 0.2 s, then the bar
         y[i:i + m] += g * (body + 0.5 * metal(m, [(286, 1), (642, 0.9), (1187, 0.6), (2210, 0.4)], 0.14) + 0.45 * rng.standard_normal(m) * env(m, 0.0004, 0.012))
     return y * 0.75
 
+# ---- the neighbour downstairs of episode 009 ----
+def boom():  # a head that hits the ceiling below: a deep wooden blow, then the cups and the keyboard rattle on the desk
+    n = int(0.75 * SR); t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * np.cumsum(58 + 95 * np.exp(-t / 0.028)) / SR) * env(n, 0.0012, 0.13)
+    wood = band(n, [(190, 60, 1), (430, 120, 0.7), (980, 260, 0.35)]) * env(n, 0.0006, 0.035)
+    y = 1.05 * body + 0.8 * wood
+    for at, f, g in ((0.09, 2350, 0.2), (0.15, 1720, 0.15), (0.24, 2620, 0.13), (0.31, 1890, 0.09), (0.41, 2480, 0.05)):
+        m = int(0.12 * SR); i = int(at * SR)
+        y[i:i + m] += g * metal(m, [(f, 1), (f * 2.32, 0.5), (f * 3.7, 0.25)], 0.03)
+    return y * 0.95
+
+def boing():  # a small spring: the pitch wobbles, slower and slower
+    n = int(0.55 * SR); t = np.arange(n) / SR
+    f = 250 + 90 * np.exp(-t / 0.16) * np.sin(2 * np.pi * (15 * t - 6 * t ** 2)) + 60 * t
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)) * env(n, 0.002, 0.16) * np.minimum(1, (0.55 - t) / 0.08)
+
+def crack():  # a slab and a desk that break: two dry cracks, the blow, then pieces of wood that fall
+    n = int(1.7 * SR); t = np.arange(n) / SR
+    y = 1.1 * np.sin(2 * np.pi * np.cumsum(50 + 110 * np.exp(-t / 0.035)) / SR) * env(n, 0.001, 0.2)
+    y += 0.75 * band(n, [(900, 500, 1), (2300, 900, 0.7), (260, 120, 0.8)]) * env(n, 0.0005, 0.09)
+    for at, g in ((0.0, 1.0), (0.055, 0.8), (0.12, 0.55)):
+        m = int(0.07 * SR); i = int(at * SR)
+        y[i:i + m] += g * band(m, [(1500, 600, 1), (3600, 1100, 0.6)]) * env(m, 0.0003, 0.008)
+    for _ in range(17):
+        at = 0.22 + 1.15 * rng.uniform(0, 1) ** 1.25; m = int(0.09 * SR); i = int(at * SR); f = rng.uniform(320, 900); u = np.arange(m) / SR
+        y[i:i + m] += (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.71 * u) + 0.5 * rng.standard_normal(m)) * env(m, 0.0005, 0.013) * rng.uniform(0.12, 0.4) * np.exp(-at / 0.8)
+    return y * 0.8
+
+def pops3():  # one, two, three
+    y = np.zeros(int(0.68 * SR))
+    for k, f in enumerate((660, 784, 988)):
+        s = pop(f); i = int(0.24 * k * SR)
+        y[i:i + len(s)] += s
+    return y
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter. 3-8 accents per episode on visible events, plus the CTA tap (always).
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter | boom | boing | crack | pops3. 3-8 accents per episode on visible events, plus the CTA tap (always).
 FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle, 'photo': photo, 'switch': switch, 'suspense': suspense, 'tictac': tictac,
-      'flaps': flaps, 'gate': gate, 'coins3': coins3, 'tolls': tolls, 'vroom': vroom, 'skid': skid, 'stack': stack, 'shutter': shutter}
+      'flaps': flaps, 'gate': gate, 'coins3': coins3, 'tolls': tolls, 'vroom': vroom, 'skid': skid, 'stack': stack, 'shutter': shutter,
+      'boom': boom, 'boing': boing, 'crack': crack, 'pops3': pops3}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []

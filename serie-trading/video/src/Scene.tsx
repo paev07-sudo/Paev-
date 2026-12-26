@@ -7,10 +7,14 @@ import {Viseme} from './rig/parts';
 import {blinkAt, hash, sampleTrack} from './rig/anim';
 import {BASES, buildKeys} from './episode/acting';
 import {SHOTS} from './episode/camera';
-import {Air, Back, Hat, Held, live} from './episode/Extra';
+import * as Extra from './episode/Extra';
 import {viewAt} from './scene/camera';
 import {energyAt, speakingAt, visemeAt} from './data/time';
 import {theme} from './theme';
+
+const {Air, Back, Hat, Held, live} = Extra;
+// what happens to the things on the desk; optional: the episodes before 009 do not have it
+const things = (Extra as {things?: (t: number) => {hop?: number; mug?: boolean}}).things;
 
 const ORDER: CastId[] = ['nino', 'sacha', 'bertrand'];
 const SEED: Record<CastId, number> = {nino: 3, sacha: 11, bertrand: 23};
@@ -86,7 +90,7 @@ export const Scene: React.FC = () => {
 				);
 			})}
 			<Desk />
-			<DeskProps />
+			<DeskProps {...things?.(t)} />
 			<g clipPath="url(#aboveDesk)">
 				{posed.map((c) => {
 					const s = SEATS[c.id];

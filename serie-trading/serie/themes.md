@@ -21,7 +21,7 @@ Chaque ligne : thème · marché de l'exemple · l'erreur que joue l'élève · 
 | 6 | Un marché, un plan | les trois, puis gold | Bertrand ouvre trois trades et jongle | choisir un seul marché, écrire stop et objectif AVANT de cliquer (FAIT, 006) |
 | 7 | Le journal de trading | gold | Nino accuse le gold de ses 180 $ perdus ; Bertrand mène l'enquête, le coupable est l'ennui | noter chaque trade : raison, résultat, émotion (FAIT, 007) |
 | 8 | Le spread et les frais | Nasdaq | Bertrand a raison 40 fois sur le Nasdaq (+2 $) et perd 40 $ : il paie 3 $ de péage à chaque trade | regarder son péage (le spread) avant de cliquer, viser dix fois plus ; moins de trades, mieux choisis (FAIT, 008) |
-| 9 | Supports et résistances | gold | Nino achète le gold pile sous une résistance | repérer les zones où le prix a déjà rebondi |
+| 9 | Supports et résistances | gold | Nino achète à 10 $ du plafond et 50 $ du plancher ; le gold est le voisin du dessous, il se cogne trois fois puis casse le plafond | avant de cliquer, chercher les bosses en haut et en bas ; stop juste sous le plancher (FAIT, 009) |
 | 10 | La tendance | Bitcoin | Bertrand vend le Bitcoin en pleine hausse | « la tendance est ton amie » : trader dans son sens |
 | 11 | Les bougies japonaises | gold | Nino ne sait pas lire une mèche | corps = ouverture/clôture, mèche = rejet |
 | 12 | Les unités de temps | Nasdaq | Nino regarde le Nasdaq en 1 minute | décider sur une unité plus large, entrer sur une plus petite |

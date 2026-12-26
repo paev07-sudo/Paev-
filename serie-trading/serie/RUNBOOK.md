@@ -93,8 +93,7 @@ contraire (« Surtout pas ! Moins de trades. » s'entendait « Surtout pas moins
 ## 4. Image (skills : `remotion-motion-graphics`, `stickman-video` § 4 pour le jeu, `caption-styles`, `title-design`, `maps-and-data-motion`, `social-overlays`, `transition-craft`)
 
 Partir de `serie/modele/` et réécrire les fichiers de `video/src/episode/` pour le thème du jour. Supprimer d'abord de
-`video/src/episode/` ce qui n'appartient qu'à l'épisode précédent (`Booth.tsx`, `Car.tsx`, `Road.tsx`, `motion.ts`, `Cells.tsx`, `Climb.tsx`, `Count.tsx`,
-`Job.tsx`, `Order.tsx`, `Terminal.tsx`… : une copie est dans son dossier `src/`).
+`video/src/episode/` ce qui n'appartient qu'à l'épisode précédent (`Flat.tsx`, `Guy.tsx`, `Money.tsx`, `motion.ts`… : une copie est dans son dossier `src/`).
 Les fichiers à écrire :
 
 - `beats.ts` : `B`, les moments de l'épisode ancrés sur les mots (`W('l04', 'mot')` ; `W('l04', 'mot', 's', 1)` = la deuxième fois que ce mot est dit), et `SFX`, 4 à 8 sons
@@ -103,7 +102,8 @@ Les fichiers à écrire :
   `down` (perte), `rise` (hausse), `rewind` (retour en arrière), `buzz` (notification), `bonk` (objet qui tombe sur une tête),
   `jingle` (grelots), `photo` (flash), `switch` (interrupteur), `suspense` (note grave), `tictac` (attente), `gate` (barrière), `coins3`
   (trois pièces), `flaps` (cases qui se retournent), `stack` (piles posées), `shutter` (rideau de fer), `vroom`, `skid` (freinage),
-  `tolls:<durée>` (péages en accéléré). Un son fait par un objet du décor, pas du panneau : `scene: true`
+  `tolls:<durée>` (péages en accéléré), `boom` (coup sourd sous le plancher), `boing` (rebond), `pops3` (trois petits pops), `crack`
+  (planches qui cassent). Un son fait par un objet du décor, pas du panneau : `scene: true`
   (le contrôle regarde alors la scène). `mix` affiche « À BAISSER » si un
   son long couvre la voix : baisser son `gain`, ou lui donner son propre silence (`pause` de la réplique d'avant) s'il doit être fort.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
@@ -120,17 +120,18 @@ Les fichiers à écrire :
   (anticiper, agir vite, tenir), rien d'immobile plus de 2,5 s, celui qui écoute réagit aussi.
   Sacha finit TOUJOURS par `...mentorCTA()`, chaque élève par `...sideCTA()`.
   Helpers : `emo`, `arms`, `both`, `set`, `gaze` (`rig/keys.ts`), poses `ARMS`/`EMO` (`rig/Character.tsx`).
-  En plan large, grands gestes avec le bras côté Sacha (Nino `r`, Bertrand `l`) : l'autre sort du cadre.
+  En plan large, grands gestes avec le bras côté Sacha (Nino `r`, Bertrand `l`) : l'autre sort du cadre, il reste sur le bureau (`desk`).
   Une pose qui change sur une coupe doit être complète dès la première image du nouveau plan : `on(coupe)` et `hands(coupe, pose)`
   dans `episodes/008-frais/src/acting.ts` (`both` décale le bras droit de 0,07 s, ça se voit). Mains qui s'écartent pour montrer
   un écart : `palms`, même fichier (les avant-bras tournent par l'extérieur, +360, au lieu de croiser la poitrine).
   Mains levées qui doivent redescendre en plan large : coude à 190 au lieu de -170 (même dessin), elles passent devant la
   poitrine au lieu de balayer le voisin.
-- `Extra.tsx` : ce que l'épisode ajoute dans le bureau, par cinq crochets que `Scene.tsx` appelle : `live` (un bras qui suit
+- `Extra.tsx` : ce que l'épisode ajoute dans le bureau, par les crochets que `Scene.tsx` appelle : `live` (un bras qui suit
   un objet), `Held` (un objet tenu), `Hat` (sur une tête), `Back` (sur le mur, derrière tout le monde : une autre pièce, la lumière
-  éteinte), `Air` (par-dessus tout, par exemple de la neige). Le fichier doit exister : `serie/modele/Extra.tsx` est la version
+  éteinte), `Air` (par-dessus tout, par exemple de la neige), `things` (facultatif : les objets du bureau sautent, la tasse disparaît). Le fichier doit exister : `serie/modele/Extra.tsx` est la version
   vide. Exemples complets : `episodes/006-plan/src/` (objets jonglés), `episodes/007-journal/src/` (lampe qui tourne, souvenirs
-  chez Nino, lingot avec des yeux : `GoldGuy`), `episodes/008-frais/src/` (tout le décor change : route, voiture, guérite de péage).
+  chez Nino, lingot avec des yeux : `GoldGuy`), `episodes/008-frais/src/` (tout le décor change : route, voiture, guérite de péage),
+  `episodes/009-support/src/` (le bureau et le panneau sont un seul immeuble : un lingot saute en bas, puis traverse le bureau).
   Jamais sur Sacha. En gros plan, rien ne passe devant un visage (pièce, coupe, sangle), et une casquette cache le haut du front :
   regarder les cheveux en grand (`SCALE=1`). Une main tenue près de son épaule (carnet, loupe) :
   `reach(côté, x, y, -1)`, sinon le bras passe devant la bouche.
@@ -143,6 +144,8 @@ Les fichiers à écrire :
   Les trois marchés dessinés : `Piece` dans `ui/markets.tsx`. Un trade dans une appli (entrée, stop, objectif, bouton) : `Plan` dans
   `episodes/006-plan/src/Panel.tsx`.
   Pas d'effet d'une seule image (ampoule qui scintille, éclair) : ça se voit comme un accroc de la vidéo. La lumière s'éteint ou s'allume d'un coup.
+  Quand un personnage du panneau passe à un prix, ce qui est posé là (la tête d'un élève, son clic) se dessine derrière lui, jamais sur
+  ses yeux (009 : `Flat`, `Click`, `Front`, `Money`, dans cet ordre).
   Changer de visuel sans trou : l'ancien reste jusqu'à l'image où le nouveau arrive (pas de fondu de sortie avant une coupe) ; si le
   nouveau se remplit mot par mot, montrer d'abord ses cases vides (cartes « en chargement » : `Rows` dans l'épisode 006).
   L'échelle ne change jamais pendant que des bougies bougent ; un chiffre important reste au moins 1,5 s.

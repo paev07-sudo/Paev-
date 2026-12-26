@@ -83,21 +83,24 @@ export const Desk: React.FC = () => (
 );
 
 // Props that sit on the desk, drawn after the arms where hands do not reach.
-export const DeskProps: React.FC = () => (
+// `hop`: how high they jump (px) when something hits the desk; `mug` false: somebody has taken it.
+export const DeskProps: React.FC<{hop?: number; mug?: boolean}> = ({hop = 0, mug = true}) => (
 	<g>
 		{/* Sacha's laptop, seen from behind */}
-		<g transform={`translate(540,${DESK_Y})`}>
+		<g transform={`translate(540,${DESK_Y - hop * 0.45})`}>
 			<path d="M-96,-6 L-84,-72 L84,-72 L96,-6 Z" fill="#B9C0C8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
 			<circle cx={0} cy={-40} r={9} fill="#E9EDF1" stroke={INK} strokeWidth={3} />
 		</g>
 		{/* Bertrand's mug */}
-		<g transform={`translate(1020,${DESK_Y - 10})`}>
-			<rect x={-22} y={-50} width={44} height={52} rx={6} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
-			<path d="M22,-38 q18,0 18,14 q0,14 -18,14" fill="none" stroke={INK} strokeWidth={5} />
-			<path d="M-10,-62 q6,-8 0,-16 M6,-62 q6,-8 0,-16" stroke={INK} strokeWidth={3} fill="none" opacity={0.4} strokeLinecap="round" />
-		</g>
+		{mug ? (
+			<g transform={`translate(1020,${DESK_Y - 10 - hop}) rotate(${hop * 0.45})`}>
+				<rect x={-22} y={-50} width={44} height={52} rx={6} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+				<path d="M22,-38 q18,0 18,14 q0,14 -18,14" fill="none" stroke={INK} strokeWidth={5} />
+				<path d="M-10,-62 q6,-8 0,-16 M6,-62 q6,-8 0,-16" stroke={INK} strokeWidth={3} fill="none" opacity={0.4} strokeLinecap="round" />
+			</g>
+		) : null}
 		{/* Nino's energy drink */}
-		<g transform={`translate(52,${DESK_Y - 10})`}>
+		<g transform={`translate(52,${DESK_Y - 10 - hop * 1.2}) rotate(${-hop * 0.4})`}>
 			<rect x={-17} y={-62} width={34} height={64} rx={6} fill="#7A3CE0" stroke={INK} strokeWidth={5} />
 			<path d="M-17,-40 H17" stroke="#C8F04A" strokeWidth={8} />
 		</g>

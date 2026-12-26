@@ -252,6 +252,27 @@ def analyse(line, f, dur):
     return found
 
 
+def on_sound(words, y, sr):
+    """After a pause, whisper starts a word at the beginning of the silence: the caption (and the picture anchored on it) would come
+    up to 0.4 s before the voice. A word that starts with 0.12 s of silence or more starts at its first sound instead."""
+    hop = int(0.01 * sr)
+    loud = [float(np.sqrt((y[k:k + 2 * hop] ** 2).mean())) > 10 ** (-45 / 20) for k in range(0, max(1, len(y) - 2 * hop), hop)]
+    out = [dict(w) for w in words]
+    for i in range(1, len(out)):
+        a, b = int(out[i]['s'] * 100), min(len(loud), int(out[i]['e'] * 100))
+        k = a
+        while k < b and not loud[k]:
+            k += 1
+        if k - a < 12 or k >= b:
+            continue
+        q = a
+        while q > 0 and not loud[q - 1]:
+            q -= 1
+        out[i]['s'] = k / 100 - 0.02
+        out[i - 1]['e'] = max(out[i - 1]['s'] + 0.05, min(out[i - 1]['e'], q / 100 + 0.02))
+    return out
+
+
 def main():
     t = cfg['start']
     timeline = []
@@ -263,6 +284,7 @@ def main():
         y, sr = sf.read(f, dtype='float32')
         dur = len(y) / SR
         found = analyse(line, f, dur)
+        found['words'] = on_sound(found['words'], y, sr)
         timeline.append({
             'id': line['id'], 'who': line['who'], 'text': line['text'],
             'start': round(t, 3), 'end': round(t + dur, 3),
