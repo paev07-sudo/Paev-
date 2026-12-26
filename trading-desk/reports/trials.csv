@@ -9,3 +9,6 @@ trial,date,market,rule,change,practice_t,exam_t,bar,round_trips,verdict
 8,2026-12-26,ETH-USD,Donchian 20d trend,lookback 40 days,4.88,,3.00,35,"SKEPTIC VARIANT: robustness only, not a candidate"
 9,2026-12-26,ETH-USD,Donchian 20d trend,stop fixed the day before,5.01,,3.00,81,"SKEPTIC VARIANT: robustness only, not a candidate"
 10,2026-12-26,15 coins listed on Coinbase at end 2019,Donchian 20d trend,"same rule on an equal-weight basket, from 2020-01-01",2.36,,3.00,820,REJECT: timing t=1.71
+11,2026-12-26,15 coins listed on Coinbase at end 2019,Two-week relative momentum,new idea,,,,,"FROZEN, NOT TESTED"
+12,2026-12-26,15 coins listed on Coinbase at end 2019,Low volatility long/short,new idea,,,,,"FROZEN, NOT TESTED"
+13,2026-12-26,15 coins listed on Coinbase at end 2019,Funding carry long/short,new idea,,,,,"FROZEN, NOT TESTED"
