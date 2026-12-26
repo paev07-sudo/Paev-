@@ -14,6 +14,12 @@ const at = (side: 'l' | 'r', x: number, y: number, hand: string, wr = 0, bend: 1
 	return {[side + 'Sh']: p.sh, [side + 'El']: p.el, [side + 'Wr']: p.up + wr, [side + 'Hand']: hand};
 };
 
+// the right hand shown high or on the side: the elbow stays low (above the shoulder it hides the jaw), and the angles never jump by a turn
+const low = (x: number, y: number, wr: number): Pose => {
+	const p = reach('r', x, y, -1), k = p.el < 90 ? 360 : 0;
+	return {rSh: p.sh, rEl: p.el + k, rWr: p.up + k + wr, rHand: 'flat'};
+};
+
 export const BASES: Record<CastId, Pose> = {
 	nino: {...BASE_POSE, ...EMO.happy, ...arm('r', 'desk'), ...arm('l', 'desk'), gaze: 'bertrand', turn: 0.3, mouth: ''},
 	sacha: {...MENTOR_BASE, gaze: 'cam', turn: 0},
@@ -147,13 +153,14 @@ export const buildKeys = (): Record<CastId, Key[]> => {
 		set(W('l06', 'moins') - 0.05, {tilt: 4}, 0.2),
 		arms(W('l06', 'il') - 0.2, 'l', 'desk', 0.26),
 		set(W('l06', 'il') - 0.12, at('r', 96, 262, 'flat', -48), 0.24), // the slope, with his hand
-		set(W('l06', 'bon') - 0.1, at('r', 196, 118, 'flat', -48), 0.34, E.out),
+		set(W('l06', 'bon') - 0.1, low(202, 112, -48), 0.34, E.out),
 		emo(W('l06', 'bon'), 'happy', 0.2),
 		...nod(W('l06', 'sens') - 0.02, 6),
 		// l07 looks at Bertrand
 		gaze(on(B.sit), 'bertrand'),
 		set(on(B.sit), {turn: 0.4, tilt: 0, headY: 0}, 0.01),
 		emo(on(B.sit), 'listen', 0.01),
+		...hands(B.sit, 'desk'), // not in his neighbour's close-up
 		// l08 three steps, higher each time
 		gaze(on(B.lesson), 'cam'),
 		set(on(B.lesson), {turn: 0, tilt: 0, headY: 0}, 0.01),
@@ -161,11 +168,11 @@ export const buildKeys = (): Record<CastId, Key[]> => {
 		...hands(B.lesson, 'desk'),
 		arms(l08.start + 0.1, 'l', 'tap', 0.24),
 		gaze(W('l08', 'prix') - 0.2, 'down'),
-		set(W('l08', 'retombe') - 0.12, at('r', 150, 282, 'flat', -90), 0.22, E.snap),
+		set(W('l08', 'retombe') - 0.12, low(158, 286, -90), 0.22, E.snap),
 		gaze(W('l08', 'retombe', 'e') + 0.02, 'cam'),
-		set(B.low2 - 0.16, at('r', 156, 212, 'flat', -90), 0.18, E.back),
+		set(B.low2 - 0.16, low(172, 208, -90), 0.18, E.back),
 		...nod(B.low2 - 0.04, 5),
-		set(B.low3 - 0.16, at('r', 162, 136, 'flat', -90), 0.18, E.back),
+		set(B.low3 - 0.16, low(186, 124, -90), 0.18, E.back),
 		emo(B.low3 - 0.1, 'happy', 0.2),
 		// l09 its name
 		...hands(B.name, 'desk'),
@@ -205,13 +212,13 @@ export const buildKeys = (): Record<CastId, Key[]> => {
 		gaze(on(B.out - 0.04), 'cam'),
 		set(on(B.out - 0.04), {turn: 0, tilt: 0, headY: 0}, 0.01),
 		emo(on(B.out - 0.04), 'neutral', 0.01),
-		set(W('l13', 'peut') - 0.2, at('r', 150, 176, 'flat', -90), 0.22, E.back),
-		set(W('l13', 'peut') + 0.04, at('r', 150, 176, 'flat', -66), 0.14),
-		set(W('l13', 'peut') + 0.2, at('r', 150, 176, 'flat', -112), 0.16),
-		set(W('l13', 'finie') - 0.02, at('r', 150, 176, 'flat', -90), 0.16),
+		set(W('l13', 'peut') - 0.2, low(160, 176, -90), 0.22, E.back),
+		set(W('l13', 'peut') + 0.04, low(160, 176, -66), 0.14),
+		set(W('l13', 'peut') + 0.2, low(160, 176, -112), 0.16),
+		set(W('l13', 'finie') - 0.02, low(160, 176, -90), 0.16),
 		set(W('l13', 'peut') - 0.1, {tilt: -5}, 0.24),
 		emo(W('l13', 'finie'), 'sceptic', 0.2),
-		set(W('l13', 'tu') - 0.12, at('r', 128, 296, 'flat', -120), 0.34, E.inOut), // down
+		set(W('l13', 'tu') - 0.12, low(168, 292, -120), 0.34, E.inOut), // down
 		set(W('l13', 'tu') - 0.08, {tilt: 3}, 0.2),
 		emo(W('l13', 'tu') - 0.04, 'stern', 0.18),
 		...nod(W('l13', 'descends') + 0.02, 8),
@@ -223,9 +230,9 @@ export const buildKeys = (): Record<CastId, Key[]> => {
 		...nod(W('l14', 'tendance') + 0.02, 5),
 		emo(W('l14', 'amie') - 0.06, 'happy', 0.2),
 		set(W('l14', 'amie') - 0.04, {tilt: 4}, 0.22),
-		set(W('l14', 'trade') - 0.24, at('r', 170, 96, 'one', 0, -1), 0.22, E.back),
-		...nod(W('l14', 'trade') + 0.02, 6),
-		emo(W('l14', 'trade') - 0.04, 'neutral', 0.2),
+		set(W('l14', 'va') - 0.24, at('r', 170, 96, 'one', 0, -1), 0.22, E.back),
+		...nod(W('l14', 'va') + 0.02, 6),
+		emo(W('l14', 'va') - 0.04, 'neutral', 0.2),
 		...nod(W('l14', 'sens') - 0.02, 8),
 		// l15 what is that?
 		gaze(on(B.shop), 'bertrand'),
@@ -279,7 +286,7 @@ export const buildKeys = (): Record<CastId, Key[]> => {
 		gaze(on(B.sit), 'down'),
 		set(on(B.sit), {turn: -0.15, tilt: 8, headY: 14, lean: -2, sweat: 1, lookY: -0.3}, 0.01),
 		emo(on(B.sit), 'sad', 0.01),
-		set(on(B.sit), at('l', -30, 178, 'fist', -8, -1), 0.01),
+		set(on(B.sit), at('l', -34, 190, 'fist', 6), 0.01), // his chin on his fist, the elbow on the desk
 		gaze(W('l07', 'comment') - 0.04, 'sacha'),
 		set(W('l07', 'comment') - 0.04, {headY: 9, lookY: 0}, 0.2),
 		gaze(W('l07', 'trouve') + 0.1, 'cam'),
@@ -300,7 +307,7 @@ export const buildKeys = (): Record<CastId, Key[]> => {
 		set(l15.start - 0.02, {headY: -7}, 0.2, E.back),
 		arms(l15.start + 0.02, 'l', 'thumb', 0.24),
 		set(l15.start + 0.4, {headY: 0, tilt: -4}, 0.24),
-		set(W('l15', 'suis') - 0.14, at('r', 206, 118, 'two', 8, -1), 0.26, E.back),
+		set(W('l15', 'suis') - 0.14, at('r', 196, 186, 'two', 8, -1), 0.26, E.back),
 		set(W('l15', 'tendance') - 0.06, {tilt: 7, headY: -4}, 0.18, E.back),
 		emo(W('l15', 'tendance') + 0.1, 'happy', 0.2),
 		set(l15.end - 0.05, {tilt: 3, headY: 0}, 0.24),

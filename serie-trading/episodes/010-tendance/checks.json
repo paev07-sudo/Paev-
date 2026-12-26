@@ -1,0 +1,17 @@
+{
+ "duration": 47.02,
+ "lufs": -14.0,
+ "freezes_over_2_5s": 0,
+ "qa": {
+  "ok": true,
+  "fails": [],
+  "warnings": [
+   "son « ding » à 38.76 s posé sur un mouvement du décor : le vérifier sur moments_*.png",
+   "blanc de 1.2 s entre l04 et l05",
+   "blanc de 1.5 s entre l15 et cta"
+  ],
+  "shots": 17,
+  "sounds": 12,
+  "panel_fill_median": 0.926
+ }
+}

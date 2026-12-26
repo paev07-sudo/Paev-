@@ -155,9 +155,9 @@ const SHOP: Cam = {x: X1 + 170, y: -LAND * SY, ax: 540, ay: 1462, z: 1.15};
 
 export const view = (t: number): Cam => {
 	if (t < B.sit) return mix(on(late(t), 1), on(snail(t), 1.42, 520, 1322), ci(t, B.follow, B.follow + 0.7, 0, 1, E.inOut));
-	if (t < B.lesson) return on(bert(t), ci(t, B.sit, B.lesson, 1.16, 1.24, (v) => v), 560, 1330);
+	if (t < B.lesson) return on(bert(t), ci(t, B.sit, B.lesson, 1.16, 1.24, (v) => v), 560, 1308);
 	if (t < B.when) {
-		const start = mix(on(bert(B.lesson), 1.24, 560, 1330), {x: 4 * SX, y: -4 * SY, ax: 372, ay: 1344, z: 0.92}, ci(t, B.lesson, B.lesson + 0.42, 0, 1, E.inOut));
+		const start = mix(on(bert(B.lesson), 1.24, 560, 1308), {x: 4 * SX, y: -4 * SY, ax: 372, ay: 1344, z: 0.92}, ci(t, B.lesson, B.lesson + 0.42, 0, 1, E.inOut));
 		return mix(start, LOWS, ci(t, B.low1 - 0.05, B.low3 + 0.1, 0, 1, E.inOut));
 	}
 	if (t < B.shop) return mix(FLOOR, EDGE, ci(t, B.when, B.rule, 0, 1, (v) => v));

@@ -103,7 +103,8 @@ Les fichiers à écrire :
   `jingle` (grelots), `photo` (flash), `switch` (interrupteur), `suspense` (note grave), `tictac` (attente), `gate` (barrière), `coins3`
   (trois pièces), `flaps` (cases qui se retournent), `stack` (piles posées), `shutter` (rideau de fer), `vroom`, `skid` (freinage),
   `tolls:<durée>` (péages en accéléré), `boom` (coup sourd sous le plancher), `boing` (rebond), `pops3` (trois petits pops), `crack`
-  (planches qui cassent). Un son fait par un objet du décor, pas du panneau : `scene: true`
+  (planches qui cassent), `slow` (un moteur qui ralentit et s'arrête), `clonk` (il repart d'un coup), `bounce:<Hz>` (une pièce qui rebondit ;
+  520, 620, 720 = trois notes qui montent), `snap` (une barre de métal qui casse), `shutup` (un rideau de boutique qui se lève). Un son fait par un objet du décor, pas du panneau : `scene: true`
   (le contrôle regarde alors la scène). `mix` affiche « À BAISSER » si un
   son long couvre la voix : baisser son `gain`, ou lui donner son propre silence (`pause` de la réplique d'avant) s'il doit être fort.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
@@ -124,14 +125,22 @@ Les fichiers à écrire :
   Une pose qui change sur une coupe doit être complète dès la première image du nouveau plan : `on(coupe)` et `hands(coupe, pose)`
   dans `episodes/008-frais/src/acting.ts` (`both` décale le bras droit de 0,07 s, ça se voit). Mains qui s'écartent pour montrer
   un écart : `palms`, même fichier (les avant-bras tournent par l'extérieur, +360, au lieu de croiser la poitrine).
+  Bras (`reach(côté, x, y, sens)`) : poings en l'air ou main montrée sur le côté = sens -1, le coude reste bas et dehors (`up` et `low` dans
+  `episodes/010-tendance/src/acting.ts`) ; avec +1 le coude monte plus haut que l'épaule et l'avant-bras balaie le visage. Menton posé
+  sur le poing = +1, coude sur le bureau. Perdre l'équilibre : `wobble` (`Extra.tsx` du 010). Vérifier avec `node hands.mjs` dans `video/`
+  (quelques secondes, sans rendu).
+  Avant le gros plan d'un voisin, reposer les mains de l'autre SUR la coupe : une main restée levée entre dans le cadre du voisin.
   Mains levées qui doivent redescendre en plan large : coude à 190 au lieu de -170 (même dessin), elles passent devant la
   poitrine au lieu de balayer le voisin.
 - `Extra.tsx` : ce que l'épisode ajoute dans le bureau, par les crochets que `Scene.tsx` appelle : `live` (un bras qui suit
   un objet), `Held` (un objet tenu), `Hat` (sur une tête), `Back` (sur le mur, derrière tout le monde : une autre pièce, la lumière
-  éteinte), `Air` (par-dessus tout, par exemple de la neige), `things` (facultatif : les objets du bureau sautent, la tasse disparaît). Le fichier doit exister : `serie/modele/Extra.tsx` est la version
+  éteinte), `Air` (par-dessus tout, par exemple de la neige), `things` (facultatif : les objets du bureau sautent, la tasse disparaît),
+  `outfit(id, t)` (facultatif : un élève change de tenue ; ignoré pour Sacha). Les deux facultatifs sont cherchés par leur nom dans `Scene.tsx` :
+  un fichier qui ne les a pas marche aussi. Le fichier doit exister : `serie/modele/Extra.tsx` est la version
   vide. Exemples complets : `episodes/006-plan/src/` (objets jonglés), `episodes/007-journal/src/` (lampe qui tourne, souvenirs
   chez Nino, lingot avec des yeux : `GoldGuy`), `episodes/008-frais/src/` (tout le décor change : route, voiture, guérite de péage),
-  `episodes/009-support/src/` (le bureau et le panneau sont un seul immeuble : un lingot saute en bas, puis traverse le bureau).
+  `episodes/009-support/src/` (le bureau et le panneau sont un seul immeuble : un lingot saute en bas, puis traverse le bureau),
+  `episodes/010-tendance/src/` (de petits élèves en pied sur un escalator qui défile, `People.tsx` ; une tenue et un chapeau achetés dans la boutique du panneau).
   Jamais sur Sacha. En gros plan, rien ne passe devant un visage (pièce, coupe, sangle), et une casquette cache le haut du front :
   regarder les cheveux en grand (`SCALE=1`). Une main tenue près de son épaule (carnet, loupe) :
   `reach(côté, x, y, -1)`, sinon le bras passe devant la bouche.
@@ -178,7 +187,8 @@ Vérifier ce qu'un script ne voit pas :
 1. sans le son, on comprend l'erreur puis la règle rien qu'avec les images et les sous-titres ;
 2. à chaque instant, l'image montre ce que la voix dit (le mot « pip » arrive avec un pip à l'écran) ;
 3. aucun texte coupé, à la ligne tout seul, ni recouvert par un tampon ou une main ; rien qui dépasse derrière une carte
-   (un graphique caché doit disparaître complètement, pas rester estompé) ;
+   (un graphique caché doit disparaître complètement, pas rester estompé) ; dans une petite étiquette, lire le texte en grand (`SCALE=1`) : il ne
+   touche aucun bord, et les milliers se séparent (« 49 000 » avec une vraie espace insécable, l'espace fine se referme) ;
 4. pas de main ni de visage coupé de façon gênante par le bord du cadre ;
 5. les personnages regardent la bonne personne et leur émotion colle à la réplique ;
 6. la chute fait sourire : gros plan sur la réaction, tenu au moins 1 s ; encore mieux si la dernière image répond à la première

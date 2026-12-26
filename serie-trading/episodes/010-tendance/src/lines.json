@@ -1,0 +1,141 @@
+{
+ "start": 0.15,
+ "voices": {
+  "sacha": {
+   "ref": "ref_sacha.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "nino": {
+   "ref": "ref_nino.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "bertrand": {
+   "ref": "ref_bertrand.wav",
+   "ex": 0.55,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": -1.5
+  }
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "who": "sacha",
+   "text": "Vendre le Bitcoin quand il monte, ça ressemble à ça.",
+   "say": "Vendre le Bitcoin quand il monte, ça ressemble à ça.",
+   "pause": 0.3
+  },
+  {
+   "id": "l02",
+   "who": "bertrand",
+   "text": "Il a trop monté ! Je parie qu'il redescend !",
+   "say": "Il a trop monté ! Je parie qu'il redescend !",
+   "pause": 0.55
+  },
+  {
+   "id": "l03",
+   "who": "bertrand",
+   "text": "Ah ! Vous voyez ! Il redescend !",
+   "say": "Ah ! Vous voyez ! Il redescend !",
+   "pause": 0.3
+  },
+  {
+   "id": "l04",
+   "who": "sacha",
+   "text": "Il souffle, c'est tout.",
+   "say": "Il souffle, c'est tout.",
+   "pause": 1.2
+  },
+  {
+   "id": "l05",
+   "who": "nino",
+   "text": "Il s'est fait doubler par un escargot !",
+   "say": "Il s'est fait doubler par un escargot !",
+   "pause": 0.25
+  },
+  {
+   "id": "l06",
+   "who": "sacha",
+   "text": "Lui, au moins, il est dans le bon sens.",
+   "say": "Lui, au moins, il est dans le bon sens.",
+   "pause": 0.25
+  },
+  {
+   "id": "l07",
+   "who": "bertrand",
+   "text": "Et comment on trouve le bon sens ?",
+   "say": "Et comment on trouve le bon sens ?",
+   "pause": 0.3
+  },
+  {
+   "id": "l08",
+   "who": "sacha",
+   "text": "Regarde où le prix retombe : chaque fois plus haut.",
+   "say": "Regarde où le prix retombe : chaque fois plus haut.",
+   "pause": 0.3
+  },
+  {
+   "id": "l09",
+   "who": "sacha",
+   "text": "Des creux qui montent, c'est une tendance.",
+   "say": "Des creux qui montent, c'est une tendance.",
+   "pause": 0.25
+  },
+  {
+   "id": "l10",
+   "who": "nino",
+   "text": "Et moi, je monte quand ?",
+   "say": "Et moi, je monte quand ?",
+   "pause": 0.3
+  },
+  {
+   "id": "l11",
+   "who": "sacha",
+   "text": "Quand il souffle. Et ton stop, sous le dernier creux.",
+   "say": "Quand il souffle. Et ton stop, sous le dernier creux.",
+   "pause": 0.25
+  },
+  {
+   "id": "l12",
+   "who": "nino",
+   "text": "Et s'il passe en dessous ?",
+   "say": "Et s'il passe en dessous ?",
+   "pause": 0.45
+  },
+  {
+   "id": "l13",
+   "who": "sacha",
+   "text": "La tendance est peut-être finie : tu descends.",
+   "say": "La tendance est peut-être finie : tu descends.",
+   "pause": 0.35
+  },
+  {
+   "id": "l14",
+   "who": "sacha",
+   "text": "La tendance est ton amie : va dans son sens.",
+   "say": "La tendance est ton amie : va dans son sens.",
+   "pause": 0.35
+  },
+  {
+   "id": "l15",
+   "who": "bertrand",
+   "text": "Ça y est : je suis la tendance !",
+   "say": "Ça y est : je suis la tendance !",
+   "pause": 1.5
+  },
+  {
+   "id": "cta",
+   "who": "sacha",
+   "text": "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !",
+   "say": "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !",
+   "pause": 0,
+   "fixed": "sound/fixed/cta_sacha_2.wav"
+  }
+ ]
+}

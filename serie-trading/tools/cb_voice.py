@@ -4,6 +4,7 @@ best take is kept (fewest wrong words, clearest without knowing the script, then
 the model) is cut after the last scripted word.
 
 Usage: HF_HUB_DISABLE_XET=1 /opt/serie/venv/bin/python tools/cb_voice.py [takes=3] [ids,...]
+ALL=1 records every take instead of stopping at the first good one (to choose between them on the finished sound).
 Voice refs: sound/refs/ref_<who>.wav (LOCKED for sacha). Lines with "fixed" are never generated.
 Reads sound/lines.json (voices.<who>.ref, .ex, .cfg ; lines[].ex overrides), writes sound/cb/<id>.wav
 and sound/cb/report.json. tools/voice.py then uses these files instead of Piper.
@@ -111,7 +112,7 @@ for line in cfg['lines']:
         ta.save(os.path.join(out, 'takes', f"{line['id']}_{k}.wav"), torch.from_numpy(y[: int(dur * model.sr)]).unsqueeze(0), model.sr)
         if best is None or score < best[0]:
             best = (score, y[: int(dur * model.sr)], dict(take=k, miss=miss, extra=extra, tail=tail, dur=round(dur, 2), clear=round(clear, 2), heard=cold))
-        if miss == 0 and extra == 0 and tail == 0 and not cut and clear > 0.97 and 2.6 < wps < 4.4:
+        if not os.environ.get('ALL') and miss == 0 and extra == 0 and tail == 0 and not cut and clear > 0.97 and 2.6 < wps < 4.4:
             break
     ta.save(os.path.join(out, line['id'] + '.wav'), torch.from_numpy(best[1]).unsqueeze(0), model.sr)
     if os.path.exists(rep_path): report = json.load(open(rep_path))  # another run may have finished other lines

@@ -41,7 +41,7 @@ export const live = (id: CastId, pose: Pose, t: number): Pose => {
 		return mix(pose, {bodyY: n('bodyY') - 13 - 13 * Math.cos(2 * Math.PI * s), headY: n('headY') + 5 * Math.cos(2 * Math.PI * s - 0.9), tilt: n('tilt') + a * 3, lean: -3 + a * 1.6, ...hand('l', -92, 252 + 50 * a, 'fist'), ...hand('r', 92, 252 - 50 * a, 'fist')}, run);
 	}
 	const j = t - B.jolt;
-	const fall = ci(t, B.jolt, B.jolt + 0.08, 0, 1) * ci(t, B.run2 - 0.02, B.run2 + 0.3, 1, 0);
+	const fall = (t < Math.ceil((B.jolt - 0.02) * 30 - 1e-6) / 30 - 0.01 ? 0 : 1) * ci(t, B.run2 - 0.02, B.run2 + 0.3, 1, 0); // off balance from the first image of his shot
 	if (fall > 0) {
 		return mix(pose, {lean: -9 * Math.exp(-j * 1.2) * Math.cos(j * 8), tilt: -9 * Math.cos(j * 7), bodyY: -10 * Math.abs(Math.sin(j * 9)), ...wobble(j * 14)}, fall);
 	}
@@ -56,7 +56,7 @@ export const Hat: React.FC<{id: CastId; t: number}> = ({id, t}) =>
 		<g>
 			<Shades />
 			<Bucket />
-			<g transform="translate(146,-34)">
+			<g transform="translate(136,-34)">
 				<PriceTag swing={Math.sin((t - B.shop) * 5.4) * 12 * (0.35 + 0.65 * Math.exp(-(t - B.shop) * 0.9)) + 4} />
 			</g>
 			<Snail t={t} x={-6} y={-147} s={0.56} look={t < B.us ? -0.5 : 0} smile={0.9} shades />

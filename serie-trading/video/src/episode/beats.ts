@@ -44,7 +44,7 @@ export const B = {
 	slide: W('l13', 'tu') - 0.14,
 	landed: W('l13', 'descends') + 0.44,
 	rule: cut('l14'),
-	turn: W('l14', 'trade') - 0.06, // Bertrand turns round
+	turn: W('l14', 'va') - 0.06, // Bertrand turns round
 	buttons: W('l14', 'son') - 0.1,
 	shop: cut('l15'),
 	open: L('l15').start + 0.06, // the shutter goes up

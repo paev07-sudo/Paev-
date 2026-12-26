@@ -9,7 +9,8 @@ Bitcoin (BTC/USD), taille 0,1 BTC : 100 $ de mouvement = 10 $ sur le compte.
 - Bertrand **vend** à 49 000 $ : il parie sur la baisse. Il gagne si le prix descend, il perd si le prix monte.
   - prix 49 350 $ : (49 000 − 49 350) × 0,1 = −35 $ ;
   - le prix souffle, 49 200 $ : (49 000 − 49 200) × 0,1 = −20 $ (il triomphe, alors qu'il perd toujours) ;
-  - il repart, 49 500 $ : (49 000 − 49 500) × 0,1 = −50 $.
+  - il repart, 49 500 $ : (49 000 − 49 500) × 0,1 = −50 $ ;
+  - assis sur sa marche, il monte avec elle : 49 510 $ (−51 $) à 49 570 $ (−57 $).
 - Les creux du prix : 49 200 $, 49 400 $, 49 600 $, puis 49 800 $. Chacun est 200 $ plus haut que le précédent.
   Les sommets aussi montent : 49 350 $, 49 550 $, 49 750 $, 49 950 $.
 - Nino **achète** quand le prix souffle : 49 850 $, stop à 49 750 $, juste sous le dernier creux (49 800 $).
@@ -38,7 +39,7 @@ Bitcoin (BTC/USD), taille 0,1 BTC : 100 $ de mouvement = 10 $ sur le compte.
 
 - Un creux plus bas est un signe que la hausse s'affaiblit ou s'inverse, pas une certitude : Babypips et Wealthsimple, mêmes pages. D'où « peut-être ».
 
-## « La tendance est ton amie : trade dans son sens »
+## « La tendance est ton amie : va dans son sens »
 
 - Adage de traders très connu (« the trend is your friend »). La règle marche dans les deux sens : l'écran montre « elle monte : acheter »
   et « elle descend : vendre ». Ce n'est pas un avis sur la direction du Bitcoin.

@@ -65,7 +65,7 @@ const Up: React.FC<{t: number}> = ({t}) => {
 	const end = from + (to - from) * line;
 	return (
 		<g>
-			<Wall c={c} posters={t < B.lesson} />
+			<Wall c={c} posters={t < B.sit} />
 			<World c={c}>
 				<FlightBack {...f} />
 				{t >= B.arrow && t < B.sit ? <Chevrons t={t} u0={10 + (B.arrow - B.pass) * 3.2} /> : null}
@@ -209,8 +209,8 @@ const FloorTags: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---- the rule: with the slope, both ways
-const Way: React.FC<{t: number; up: boolean; x: number; at: number}> = ({t, up, x, at}) => {
-	const w = 408, h = FRAME.h, k = ci(t, at, at + 0.34, 0, 1, E.enter);
+const Way: React.FC<{t: number; up: boolean; x: number}> = ({t, up, x}) => {
+	const w = 408, h = FRAME.h, k = ci(t, B.rule - 0.05, B.rule + (up ? 0.2 : 0.28), 0, 1, E.enter);
 	const turn = ci(t, B.turn, B.turn + 0.34, 0, 1, E.inOut);
 	const press = pulse(t, B.buttons + (up ? 0 : 0.42), 0.13);
 	const d = up ? 1 : -1;
@@ -224,7 +224,7 @@ const Way: React.FC<{t: number; up: boolean; x: number; at: number}> = ({t, up, 
 	const wall = dist * SX * 0.5;
 	const id = up ? 'way-up' : 'way-down';
 	return (
-		<div style={{position: 'absolute', left: x, top: FRAME.y, width: w, height: h, opacity: k, translate: `0 ${(1 - k) * 60}px`}}>
+		<div style={{position: 'absolute', left: x, top: FRAME.y, width: w, height: h, scale: `${0.93 + 0.07 * k}`}}>
 			<svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
 				<clipPath id={id}>
 					<rect x={3} y={3} width={w - 6} height={h - 6} rx={34} />
@@ -297,8 +297,8 @@ export const Panel: React.FC = () => {
 						{t >= B.when && t < B.rule ? <FloorTags t={t} /> : null}
 						{t >= B.rule && t < B.shop ? (
 							<>
-								<Way t={t} up x={f.x} at={B.rule - 0.1} />
-								<Way t={t} up={false} x={f.x + f.w - 408} at={B.rule + 0.02} />
+								<Way t={t} up x={f.x} />
+								<Way t={t} up={false} x={f.x + f.w - 408} />
 							</>
 						) : null}
 					</>
@@ -308,8 +308,8 @@ export const Panel: React.FC = () => {
 					t={t}
 					items={[
 						{a: -1, b: B.calm, text: 'VENDRE QUAND ÇA MONTE'},
-						{a: B.calm, b: B.jolt + 0.3, text: 'IL SOUFFLE, C’EST TOUT'},
-						{a: B.jolt + 0.3, b: B.follow, text: 'DOUBLÉ PAR UN ESCARGOT'},
+						{a: B.calm, b: B.run2 - 0.06, text: 'IL SOUFFLE, C’EST TOUT'},
+						{a: B.run2 - 0.06, b: B.follow, text: 'DOUBLÉ PAR UN ESCARGOT'},
 						{a: B.follow, b: B.lesson, text: 'LE BON SENS ?'},
 						{a: B.lesson, b: B.name, text: 'OÙ LE PRIX RETOMBE'},
 						{a: B.name, b: B.when, text: 'TENDANCE HAUSSIÈRE'},

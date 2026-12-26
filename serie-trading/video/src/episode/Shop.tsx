@@ -34,9 +34,9 @@ export const Shades: React.FC<{gap?: number}> = ({gap = 46}) => (
 export const PriceTag: React.FC<{swing: number}> = ({swing}) => (
 	<g transform={`rotate(${swing})`}>
 		<path d="M0,0 V42" stroke={C.ink} strokeWidth={4} />
-		<path d="M-22,56 L0,38 L22,56 L22,60 H48 V104 H-48 V60 H-22 Z" fill="#fff" {...ink} />
+		<path d="M-22,56 L0,38 L22,56 L22,60 H56 V106 H-56 V60 H-22 Z" fill="#fff" {...ink} />
 		<circle cy={53} r={4.5} fill={C.ink} />
-		<text x={0} y={94} fontSize={33} fill={C.redText} {...type}>
+		<text x={0} y={94.5} fontSize={31} fill={C.redText} {...type}>
 			−50 %
 		</text>
 	</g>

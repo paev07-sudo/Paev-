@@ -34,7 +34,7 @@ export const bertrandAt = (t: number): MiniProps => {
 			hip: 26,
 			feet: [{x: -100, y: SY + 2, r: 0}, {x: -76, y: SY + 8, r: 0}],
 			emo: 'sad',
-			pose: {turn: -0.35, tilt: 7 + sigh, lean: -4, headY: 9 + sigh * 2, lookX: 0, lookY: 0.1, sweat: 1, rest: 'frown', ...hand('l', -34, 176, 'fist', -8, -1), ...hand('r', 40, 330, 'rest', 180)},
+			pose: {turn: -0.35, tilt: 7 + sigh, lean: -4, headY: 9 + sigh * 2, lookX: 0, lookY: 0.1, sweat: 1, rest: 'frown', ...hand('l', -34, 190, 'fist', 6), ...hand('r', 40, 330, 'rest', 180)},
 		};
 	}
 	const k = stands(t);
