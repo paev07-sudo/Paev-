@@ -24,7 +24,7 @@ src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'video/public/aud
 raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', src, '-ar', str(SR), '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True)
 audio = np.frombuffer(raw.stdout, np.float32)
 timeline = json.load(open(os.path.join(ROOT, 'video/src/data/timeline.json')))
-say = {l['id']: l['say'] for l in json.load(open(os.path.join(ROOT, 'sound/lines.json')))['lines']}
+wanted = {l['id']: (l['say'], l['text']) for l in json.load(open(os.path.join(ROOT, 'sound/lines.json')))['lines']}
 model = WhisperModel(WM, device='cpu', compute_type='int8')
 
 
@@ -33,7 +33,8 @@ def listen(line, **hint):
     part = audio[int(max(0, line['start'] - 0.03) * SR):int((line['end'] + 0.1) * SR)]  # not the end of the line before
     segs, _ = model.transcribe(np.concatenate([quiet, part, quiet]), language='fr', **hint)
     text = ' '.join(s.text.strip() for s in segs)
-    return text, *match(say[line['id']], text)
+    # `say` is spelled for the voice (« trèdeur »): the line is also right when the model writes the real word (« trader »)
+    return text, *max((match(w, text) for w in wanted[line['id']]), key=lambda m: m[0])
 
 
 weak, jargon = [], []

@@ -365,13 +365,97 @@ def squeak(d=0.9):  # a cloth that polishes something very smooth: there, back, 
         y[j:j + m] += s[:max(0, n - j)][:m]
     return y * 0.45
 
+# ---- the bath of episode 012 ----
+def bubble(f=420, d=0.05, up=1.6):  # one drop or one bubble: a round note that climbs while it dies
+    m = int(4 * d * SR); u = np.arange(m) / SR
+    return np.sin(2 * np.pi * np.cumsum(f * (1 + (up - 1) * np.minimum(1, u / (2.2 * d)))) / SR) * env(m, 0.002, d)
+
+def lay(y, s, at, g=1.0):  # puts a sample in another one, cut at the end if it is too long
+    i = int(at * SR); m = min(len(s), len(y) - i)
+    if m > 0: y[i:i + m] += g * s[:m]
+
+def breaker(d=1.9):  # a wave that comes, breaks and draws back on the sand
+    n = int(d * SR); t = np.arange(n) / SR; u = t / d
+    low = band(n, [(260, 150, 1)]); mid = band(n, [(900, 420, 1)]); high = band(n, [(3600, 1500, 1)])
+    swell = np.interp(u, [0, 0.12, 0.42, 0.6, 1], [0, 0.35, 1, 0.55, 0])
+    y = 0.8 * low * swell + mid * swell ** 1.6 + 0.55 * high * np.interp(u, [0, 0.3, 0.46, 0.7, 1], [0, 0.05, 1, 0.4, 0]) ** 1.3
+    return y / np.abs(y).max() * 0.8
+
+def slide(d=1.15):  # a slide whistle that goes down: the picture backs away, and backs away again
+    n = int((d + 0.05) * SR); t = np.arange(n) / SR; u = np.minimum(1, t / d); e = u * u * (3 - 2 * u)
+    f = 1480 * (390 / 1480) ** e * (1 + 0.012 * np.sin(2 * np.pi * 6.2 * t) * np.minimum(1, t / 0.25))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(ph) + 0.16 * np.sin(2 * ph) + 0.05 * np.sin(3 * ph) + 0.05 * band(n, [(2400, 900, 1)])
+    return y * np.interp(t, [0, 0.03, d * 0.75, d, d + 0.05], [0, 1, 0.85, 0.25, 0]) * 0.6
+
+def duck():  # a rubber duck: pressed (coin), then it breathes in again
+    y = np.zeros(int(0.52 * SR))
+    for at, d, f0, f1, g in ((0.0, 0.17, 980, 1240, 1.0), (0.2, 0.17, 1180, 860, 0.5)):
+        m = int(d * SR); u = np.arange(m) / SR; x = u / d
+        f = f0 + (f1 - f0) * np.sin(np.pi * np.minimum(1, x * 1.1) / 1.6)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        reed = np.sin(ph) + 0.55 * np.sin(2 * ph) + 0.42 * np.sin(3 * ph) + 0.22 * np.sin(4 * ph) + 0.12 * np.sin(6 * ph)
+        shape = np.interp(x, [0, 0.08, 0.55, 0.8, 1], [0, 1, 0.95, 0.4, 0]) ** 1.3  # the air runs out, it does not stop dead
+        lay(y, (reed * (0.85 + 0.15 * np.sin(2 * np.pi * 78 * u)) + 0.1 * rng.standard_normal(m)) * shape, at, g)
+    k = np.arange(int(0.16 * SR)) / SR  # the tiles of the bathroom answer, very softly
+    echo = np.convolve(y, rng.standard_normal(len(k)) * np.exp(-k / 0.035))[:len(y)]
+    y += echo / np.abs(echo).max() * 0.07 * np.abs(y).max()
+    y[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
+    return y / np.abs(y).max() * 0.75
+
+def drain(d=1.5):  # a bath that empties: bubbles closer and closer, then the long gulp of the hole
+    n = int(d * SR); y = np.zeros(n); t = np.arange(n) / SR
+    at = 0.02
+    while at < d * 0.66:
+        k = at / (d * 0.66)
+        lay(y, bubble(rng.uniform(170, 300) + 190 * k, rng.uniform(0.022, 0.042), rng.uniform(1.5, 2.1)), at, rng.uniform(0.55, 1) * (0.55 + 0.45 * k))
+        at += (0.13 - 0.085 * k) * rng.uniform(0.75, 1.25)
+    a = d * 0.6; m = n - int(a * SR); u = np.arange(m) / SR; x = u / (d - a)
+    f = 150 + 330 * x ** 1.7
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    gulp = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * (0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(17 + 15 * x) / SR)) + 0.55 * band(m, [(720, 300, 1)])
+    lay(y, gulp * np.interp(x, [0, 0.25, 0.86, 0.97, 1], [0, 0.8, 1, 0.15, 0]), a, 0.75)
+    y += 0.12 * band(n, [(520, 260, 1)]) * np.interp(t, [0, 0.2, d * 0.7, d], [0, 1, 1, 0])
+    return y / np.abs(y).max() * np.interp(t, [0, 0.46, 0.68], [0.28, 0.28, 0.85])  # it starts softly: somebody is finishing a sentence
+
+def plug():  # a rubber plug out of the water: plop, then its little chain
+    y = np.zeros(int(0.55 * SR)); m = int(0.16 * SR); u = np.arange(m) / SR
+    lay(y, np.sin(2 * np.pi * np.cumsum(190 + 620 * (u / 0.16) ** 1.6) / SR) * env(m, 0.0015, 0.045) + 0.25 * rng.standard_normal(m) * env(m, 0.0005, 0.006), 0)
+    for i in range(7):
+        lay(y, metal(int(0.07 * SR), [(rng.uniform(4200, 6400), 1), (rng.uniform(6800, 8200), 0.5)], 0.016), 0.1 + 0.043 * i + rng.uniform(0, 0.012), 0.2 * (1 - i / 9))
+    lay(y, bubble(620, 0.025, 1.7), 0.2, 0.35)
+    return y * 0.85
+
+def tap(d=2.6):  # water that runs from a tap into a bath: the handle, then the stream and its bubbles
+    n = int(d * SR); t = np.arange(n) / SR
+    y = (0.55 * band(n, [(1500, 520, 1)]) + 0.35 * band(n, [(3300, 1100, 1)]) + 0.5 * band(n, [(420, 170, 1)])) * (0.86 + 0.14 * band(n, [(7, 4, 1)]))
+    at = 0.18
+    while at < d - 0.25:
+        lay(y, bubble(rng.uniform(380, 820), rng.uniform(0.012, 0.026), rng.uniform(1.4, 1.9)), at, rng.uniform(0.15, 0.42)); at += rng.uniform(0.045, 0.11)
+    return y * np.interp(t, [0, 0.12, 0.3, d - 0.45, d], [0, 0.35, 1, 0.9, 0]) * 0.8
+
+def splash():  # a wave that rises under the board: a rush upwards, then the drops that fall back
+    n = int(0.95 * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    y += band(n, [(700, 330, 1)]) * np.interp(t, [0, 0.16, 0.42, 0.7], [0, 0.8, 0.35, 0]) + 0.9 * band(n, [(2900, 1300, 1)]) * np.interp(t, [0, 0.09, 0.22, 0.4, 0.8], [0, 0.25, 1, 0.4, 0])
+    for _ in range(11):
+        lay(y, bubble(rng.uniform(700, 1500), rng.uniform(0.008, 0.018), 1.5), rng.uniform(0.34, 0.82), rng.uniform(0.12, 0.3))
+    return y / np.abs(y).max() * 0.85
+
+def spoon():  # a spoon against a bowl, out of the soup, and what drips from it
+    y = np.zeros(int(0.95 * SR)); m = int(0.5 * SR)
+    lay(y, metal(m, [(2140, 1), (3480, 0.7), (5230, 0.45), (7020, 0.25)], 0.12) + 0.5 * metal(m, [(1260, 1), (2710, 0.5)], 0.06), 0, 0.55)
+    lay(y, band(int(0.3 * SR), [(620, 260, 1)]) * np.sin(np.pi * np.arange(int(0.3 * SR)) / (0.3 * SR)), 0.06, 0.4)
+    for at, f, g in ((0.36, 760, 0.6), (0.54, 940, 0.5), (0.74, 830, 0.36)): lay(y, bubble(f, 0.022, 1.8), at, g)
+    return y / np.abs(y).max() * 0.85
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter | boom | boing | crack | slow | clonk | bounce:<hz> | snap | shutup | pops3 | clank | crash | bell | ticks2 | squeak:<s>. 3-8 accents per episode on visible events, plus the CTA tap (always).
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter | boom | boing | crack | slow | clonk | bounce:<hz> | snap | shutup | pops3 | clank | crash | bell | ticks2 | squeak:<s> | wave | slide | duck | drain | plug | tap:<s> | splash | spoon. 3-8 accents per episode on visible events, plus the CTA tap (always).
 FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle, 'photo': photo, 'switch': switch, 'suspense': suspense, 'tictac': tictac,
       'flaps': flaps, 'gate': gate, 'coins3': coins3, 'tolls': tolls, 'vroom': vroom, 'skid': skid, 'stack': stack, 'shutter': shutter,
       'boom': boom, 'boing': boing, 'crack': crack, 'slow': slow, 'clonk': clonk, 'bounce': bounce, 'snap': snap, 'shutup': shutup, 'pops3': pops3,
-      'clank': clank, 'crash': crash, 'bell': bell, 'ticks2': ticks2, 'squeak': squeak}
+      'clank': clank, 'crash': crash, 'bell': bell, 'ticks2': ticks2, 'squeak': squeak,
+      'wave': breaker, 'slide': slide, 'duck': duck, 'drain': drain, 'plug': plug, 'tap': tap, 'splash': splash, 'spoon': spoon}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []
@@ -379,7 +463,7 @@ name_at = {}
 for c in cues:
     t0 = c['t'] if 't' in c else (W(c['line'], c['word']) if c.get('word') else L[c['line']]['start']) + c.get('offset', 0)
     name, _, arg = c['fx'].partition(':')
-    fn = (lambda g=FX[name], v=float(arg): g(v)) if arg else FX[name]  # pop:<hz>, bounce:<hz>, tolls:<seconds>, squeak:<seconds>
+    fn = (lambda g=FX[name], v=float(arg): g(v)) if arg else FX[name]  # pop:<hz>, bounce:<hz>, tolls:<seconds>, squeak:<seconds>, tap:<seconds>
     events.append((t0, fn, c.get('gain', 0.3)))
     name_at[t0] = c['fx']
 

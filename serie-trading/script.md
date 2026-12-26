@@ -1,50 +1,49 @@
 format: drama
-length: 46s
+length: 51s
 ratio: 9:16
 wpm: 240
 max_shot: 7
 facts: facts.md
-viewer: débutants qui achètent le gold dès qu'une bougie verte grandit, et qui la voient fondre dans leur dos
-promise: une bougie ne se lit que quand elle est finie : le corps, c'est ce qui a tenu ; la mèche, c'est ce qui a lâché
+viewer: débutants qui regardent le Nasdaq en bougies d'une minute et achètent dès que ça bouge
+promise: regarde d'abord en grand pour savoir si ça monte ou si ça descend, puis en petit pour choisir le moment
 strategy: question-ladder
 cta: formation, lien en bio (fin fixe de la série)
 
 | # | time | spoken | on screen | visual | sound |
 |---|---|---|---|---|---|
-| 1 | 0:00.0-0:02.4 | BERTRAND: "Personne ne soulève le gold comme moi !" | N'ACHÈTE PAS CETTE BOUGIE · GOLD 1 H · FIN DANS 0:09 | Bertrand en maillot d'haltérophile bleu, bandeau au front, pousse au-dessus de sa tête une barre faite de lingots ; en bas, le même en pied sur une estrade, et sur l'écran géant la bougie verte grandit exactement avec la barre | la barre qui se verrouille |
-| 2 | 0:02.4-0:04.5 | NINO: "La bougie est énorme ! J'achète !" | ACHETER · ACHAT 3 660 $ | Nino ouvre les mains : énorme ; son doigt écrase le bouton, sa tête se pose en haut de la bougie | clic |
-| 3 | 0:04.5-0:06.2 | SACHA: "Attends. Elle est pas finie." | ELLE N'EST PAS FINIE · FIN DANS 0:04 | gros plan de Sacha, calme, un doigt levé ; en bas le minuteur passe au rouge, la barre monte encore et tremble : +25 $ |  |
-| 4 | 0:06.2-0:09.6 | BERTRAND: "C'est trop lourd… Je lâche tout !" | FIN DANS 0:01 · −75 $ | gros plan : il est écarlate, il tremble, il sue ; la barre lui tombe dessus et l'emporte derrière le bureau, nuage de poussière ; en bas il finit sur le dos, la barre sur le ventre ; la bougie retombe avec elle, Nino reste en l'air sur un trait | fracas de métal, puis la cloche |
-| 5 | 0:09.6-0:11.7 | NINO: "Ma belle bougie ! Elle a fondu !" | ELLE A FONDU · 3 645 $ | Nino, les mains sur la tête ; le haut de la bougie dégouline comme de la cire |  |
-| 6 | 0:11.7-0:15.5 | SACHA: "Ici, une bougie, c'est une heure : ouverture… clôture." | COMMENT LIRE UNE BOUGIE · 1 BOUGIE = 1 HEURE · OUVERTURE 3 640 $ · CLÔTURE 3 645 $ | l'aiguille d'une horloge fait un tour ; une étiquette se colle en bas du corps, puis une autre en haut, chacune sur son mot ; Sacha pose une main basse, puis plus haute | deux petits pops |
-| 7 | 0:15.5-0:18.0 | SACHA: "Le corps, c'est ce qu'il a tenu." | LE CORPS · TENU | le corps vert s'allume ; le pouce de Bertrand sort de derrière le bureau : jusque-là, il a tenu |  |
-| 8 | 0:18.0-0:20.3 | SACHA: "La mèche, c'est ce qu'il a lâché." | LA MÈCHE · LÂCHÉ | le trait s'allume en orange ; le fantôme de la barre redescend le long de la mèche ; le pouce retombe |  |
-| 9 | 0:20.3-0:23.4 | SACHA: "Et toi, t'as acheté la mèche." | IL A ACHETÉ LA MÈCHE · ACHAT 3 660 $ · −75 $ | la tête de Nino est plantée en haut du trait ; une flamme s'allume sur ses cheveux ; gros plan muet : il comprend | perte |
-| 10 | 0:23.4-0:25.5 | NINO: "Ça remonte ! Cette fois, j'achète ?" | LA BOUGIE SUIVANTE · ACHETER | une mamie en jupe violette prend la barre sur le ventre de Bertrand, d'une main, sans quitter son journal ; une deuxième bougie grandit ; le doigt de Nino revient sur le bouton |  |
-| 11 | 0:25.5-0:30.5 | SACHA: "Attends la clôture. Une bougie se lit quand elle est finie." | ATTENDS LA CLÔTURE · FIN DANS 0:03 | Sacha l'arrête de la main ; le doigt recule ; le bouton devient gris ; la barre monte sans trembler ; puis tout le monde retient son souffle, Bertrand le menton sur le bureau, la mamie derrière lui | tic, tac, puis la cloche |
-| 12 | 0:30.5-0:33.6 | NINO: "Elle a tout tenu : zéro mèche, que du corps !" | ELLE EST FINIE · ZÉRO MÈCHE · QUE DU CORPS | la bougie se fige, pleine de bas en haut ; à côté, la première, avec son petit corps et sa longue mèche ; Nino lit tout seul, fier, et montre son biceps |  |
-| 13 | 0:33.6-0:37.4 | SACHA: "Au Japon, cette bougie s'appelle : crâne rasé." | SON NOM AU JAPON · MARUBOZU = CRÂNE RASÉ | à côté de Sacha qui parle, Bertrand astique son crâne avec sa serviette ; ses yeux, puis sa tête, tournent vers lui ; la bougie prend les sourcils et la moustache de Bertrand | petit couinement de chiffon |
-| 14 | 0:37.4-0:40.4 | BERTRAND: "Quoi ? Pourquoi vous me regardez ?" | MÊME COIFFURE | silence, un éclat brille sur son crâne et sur la bougie en même temps ; Nino et Sacha le regardent, sans un mot | éclat |
-| 15 | 0:40.4-0:45.8 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots | tap |
+| 1 | 0:00.0-0:03.2 | NINO: "Quelle vague sur le Nasdaq ! Regarde, je surfe !" | CETTE VAGUE EST UN PIÈGE · 1 MIN · ACHAT 28 000 | plein cadre : Nino en combinaison, le pouce et le petit doigt levés, la mer et des mouettes derrière lui ; en bas il surfe une vague géante faite de bougies vertes, sous un soleil jaune, entre des rochers roses | une vague |
+| 2 | 0:03.2-0:07.4 | SACHA: "Nino… dézoome un tout petit peu." | CETTE VAGUE EST UN PIÈGE · 1 MIN, puis C'ÉTAIT UNE BAIGNOIRE · 1 H | gros plan de Sacha, calme, deux doigts qui se rapprochent ; un tout petit pas en arrière et le soleil a un œil ; puis tout recule d'un coup, en haut et en bas : la mer est un rideau de douche, la vague est une ride dans une baignoire | sifflet qui descend, puis canard en plastique |
+| 3 | 0:07.4-0:09.4 | BERTRAND: "On frappe avant d'entrer dans mon bain !" | C'ÉTAIT UNE BAIGNOIRE · 1 H | Bertrand, bonnet de bain et maillot rayé, brosse à la main, dans une baignoire derrière le bureau ; en bas, ses orteils étaient les rochers, son canard était le soleil |  |
+| 4 | 0:09.4-0:12.0 | NINO: "Une baignoire ? Mais j'ai déjà acheté !" | C'ÉTAIT UNE BAIGNOIRE · 1 H · ACHAT 28 000 | il touche le rideau du doigt, puis nous regarde ; en bas il est minuscule sur sa ride, l'étiquette de son achat à côté de lui |  |
+| 5 | 0:12.0-0:14.8 | SACHA: "En bougies d'une minute, tu vois une vague." | VU DE TRÈS PRÈS · 1 MIN · 1 BOUGIE = 1 MINUTE · ÇA MONTE | l'image se rapproche : la vague est redevenue géante, dix petites bougies la dessinent, une flèche verte monte ; la main de Sacha monte aussi |  |
+| 6 | 0:14.8-0:19.1 | SACHA: "En bougies d'une heure, tu vois le bain. Et il se vide." | VU DE PLUS LOIN · 1 H · 1 BOUGIE = 1 HEURE · ÇA DESCEND, puis LE BAIN SE VIDE · −80 $ | l'image recule : sur le carrelage, de grandes bougies rouges descendent jusqu'à l'eau ; puis le niveau baisse et Nino descend avec, en tournant ; en haut, il coule aussi derrière le bureau | un pop, puis l'eau qui s'en va |
+| 7 | 0:19.1-0:21.7 | BERTRAND: "Oups… c'est moi, j'ai tiré le bouchon." | LE BAIN SE VIDE · −80 $ | Bertrand sort le bouchon de l'eau au bout de sa chaîne ; il le regarde, puis nous | pop du bouchon |
+| 8 | 0:21.7-0:24.2 | NINO: "Mes 80 dollars ! Partis dans le tuyau !" | PARTIS DANS LE TUYAU · −80 $ | des billets passent un par un dans le tuyau sous la baignoire, qui gonfle à chaque fois ; Nino, une main sur la tête, les regarde partir |  |
+| 9 | 0:24.2-0:28.5 | SACHA: "D'abord, regarde en grand : le bain monte ou il descend ?" | 1 · REGARDE EN GRAND · 1 H · IL MONTE ? IL DESCEND ? IL MONTE ! | Sacha ouvre les deux mains, lève un doigt, puis le baisse ; en bas, le bouchon est remis, le robinet coule, l'eau remonte et la bougie d'une heure devient verte | l'eau du robinet |
+| 10 | 0:28.5-0:31.9 | SACHA: "Ensuite, regarde en petit : tu attends ta vague." | 2 · ATTENDS TA VAGUE · 5 MIN · ATTENDS | l'image se rapproche ; Nino est assis sur sa planche, le menton sur le poing, une bougie rouge le fait descendre, il attend |  |
+| 11 | 0:31.9-0:35.4 | NINO: "Le bain se remplit… voilà ma vague ! Je surfe !" | 2 · ATTENDS TA VAGUE, puis DANS LE BON SENS · ACHETER · ACHAT 27 955 · +40 $ | le bouton gris devient vert, son doigt appuie, il se lève et monte avec la vague | clic, puis une vague |
+| 12 | 0:35.4-0:38.3 | SACHA: "Décide en grand, clique en petit." | LA RÈGLE · 1 H = LE SENS · 5 MIN = LE MOMENT | deux fenêtres côte à côte : la baignoire avec une flèche, la vague avec un doigt |  |
+| 13 | 0:38.3-0:41.0 | NINO: "Et si on dézoome encore ?" | ET SI ON DÉZOOME ENCORE ? · 1 J | Nino rapproche deux doigts ; tout recule encore : la baignoire flotte dans une assiette de soupe aux lettres | sifflet qui descend |
+| 14 | 0:41.0-0:45.3 | MAMIE: "Garçon ! Il y a un trader dans ma soupe !" | ET SI ON DÉZOOME ENCORE ? puis IL Y A UN TRADER DANS LA SOUPE | la mamie de la série baisse son journal : deux yeux énormes derrière ses lunettes, dans la soupe les lettres N A S D A Q ; sa cuillère soulève la baignoire, le bureau tremble ; à la fenêtre, un œil géant regarde Bertrand, qui rentre dans sa mousse | cuillère sur l'assiette, puis le canard |
+| 15 | 0:45.3-0:50.6 | SACHA: "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !" | REJOINS MA FORMATION · LIEN EN BIO | fin fixe de la série : carte formation, tap sur « Lien en bio », les cases se cochent sur les mots ; l'œil géant regarde Sacha, puis nous | tap |
 
 ## Hooks
 
-1. BERTRAND: "Personne ne soulève le gold comme moi !" (retenu : un comptable chauve en maillot bleu qui soulève deux lingots au bureau, ça arrête le pouce ; la barre monte, la bougie monte : l'idée de tout l'épisode est dans la première image)
-2. NINO: "Une bougie verte, énorme, sur le gold ! J'achète !" (l'erreur exacte du débutant, mais c'est l'accroche de l'épisode 005 ; devient la réplique 2)
-3. SACHA: "Cette bougie va fondre dans quatre secondes." (bon suspense, mais on ne sait pas pourquoi avant de voir Bertrand ; le minuteur à l'écran fait ce travail)
+1. NINO: "Quelle vague sur le Nasdaq ! Regarde, je surfe !" (retenu : l'erreur est jouée avec le sourire, et l'image ment au spectateur comme le graphique d'une minute ment à Nino ; six secondes plus tard, on recule et on comprend tout sans un mot)
+2. SACHA: "Cette vague géante fait trois centimètres." (belle énigme, mais elle raconte la surprise avant de la montrer ; l'idée passe dans la légende du post)
+3. BERTRAND: "Qui a mis un surfeur dans mon bain ?" (drôle, mais il faut avoir vu la vague d'abord)
 
-Écartées : « Tu sais lire une bougie japonaise ? » (question d'école), « Regarde cette bougie : tu achètes ? » (sans image forte), « La mèche, personne ne la regarde » (on ne sait pas de quoi on parle), « 100 kilos de gold ! » (poids inventé, et trop court pour la voix).
+Écartées : « Tu regardes quelle unité de temps ? » (question d'école), « En une minute, tout est vert » (sans image), « Le Nasdaq explose, j'achète ! » (l'accroche de l'épisode 005).
 
 ## Chutes
 
-1. SACHA: "Au Japon, cette bougie s'appelle : crâne rasé." puis BERTRAND: "Quoi ? Pourquoi vous me regardez ?" (retenue : le fait est vrai, il se retient et se raconte ; la chute vient d'un regard, pas d'un mot, elle marche sans le son)
-2. BERTRAND: "Moi, j'ai pas de mèche : que du corps !" (bon jeu de mots, mais il a déjà compris : moins drôle que lui qui ne comprend pas ; Nino en dit la moitié à la réplique 12)
-3. NINO: "Bon… je vais vendre la mèche." (double sens réussi à l'écrit ; gardé pour la légende du post)
+1. MAMIE: "Garçon ! Il y a un trader dans ma soupe !" (retenue : le même mouvement que l'accroche, une fois de trop ; tout le monde connaît la mouche dans la soupe ; et la mamie au journal, muette jusqu'ici, parle enfin)
+2. BERTRAND: "La prochaine fois, tu frappes avant d'entrer." (double sens d'« entrer » pour un trader ; trop bon pour attendre la fin : devient la réplique 3)
+3. NINO: "Et maintenant, qui me rend mes 80 dollars ?" (vrai, mais sans image)
 
 ## Sources
 
-- Corps = entre l'ouverture et la clôture ; mèche = le plus haut et le plus bas touchés ; longue mèche en haut = prix repoussé : voir facts.md, avec les liens.
-- Attendre que la bougie soit fermée avant de la lire : facts.md.
-- « Marubozu » = tête rasée, bougie sans mèche : facts.md.
-- (3 645 − 3 660) × 5 onces = −75 : exemple fictif, 0,05 lot, voir facts.md.
+- Même marché, deux unités de temps, deux directions ; unité supérieure pour le sens, inférieure pour l'entrée ; couple 1 heure et 5 minutes : voir facts.md, avec les liens.
+- 27 920 − 28 000 = −80 ; 27 995 − 27 955 = +40 : exemple fictif, 1 point = 1 $, voir facts.md.
+- Prix du moment (28 003,51 points à la clôture du 24/12/2026) : facts.md.
 - Mention à l'écran : « Exemple fictif, pas un conseil en investissement. » + statistique ESMA 2018.

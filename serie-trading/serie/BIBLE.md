@@ -40,6 +40,9 @@ Ils font les erreurs, Sacha les corrige. Deux élèves par épisode (à gauche e
 - **Bertrand**, 52 ans : têtu et sûr de lui, chauve, moustache grise, lunettes sur le front, chemise bleu clair,
   cravate bordeaux desserrée. Voix : `ref_bertrand.wav` (grave). Erreurs typiques : pas de stop, « il va remonter », moyenne à la baisse.
 
+- **La mamie** (invitée, 012) : chignon, grosses lunettes rondes, journal. Elle ne trade pas ; une réplique de chute, de temps en temps.
+  Fiche `serie/cast/mamie.md`, voix `ref_mamie.wav`.
+
 Un nouvel élève peut remplacer Nino ou Bertrand pour un épisode (ex. une étudiante, un retraité, une
 mère de famille qui trade sur sa pause) : fiche `character-passport` (skill) dans `serie/cast/<id>.md`,
 dessin dans `cast.tsx` avec les mêmes pièces (`Head`, `Ear`, `Neck`, `Curls`), voix = une nouvelle référence

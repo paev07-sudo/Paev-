@@ -50,10 +50,12 @@ Lire `.claude/skills/video-script/SKILL.md` et l'appliquer. Écrire :
   `python3 ../.claude/skills/video-script/scripts/check_script.py script.md` → 0 FAIL.
 - `sound/lines.json` : garder le bloc `voices` tel quel (Sacha verrouillé). Une entrée par réplique :
   `id` (l01, l02…), `who`, `text` (affiché, sous-titres), `say` (pour la voix : chiffres en toutes lettres,
-  « trade » s'écrit « trède », « gold » en milieu de phrase « golde », « % » s'écrit « pour cent », « $ » « dollars »), `pause` (0.1 à 0.45 s).
+  « trade » s'écrit « trède », « trader » « trèdeur », « gold » en milieu de phrase « golde », « % » s'écrit « pour cent », « $ » « dollars »), `pause` (0.1 à 0.45 s,
+  le silence APRÈS la réplique ; plus long si un gag se joue sans voix).
+  Ne pas mettre « trade » dans la règle du jour : l'écoute sans le texte l'entend « traite ».
   La **dernière** entrée est toujours la ligne `cta` copiée telle quelle de l'épisode précédent
   (`"fixed": "sound/fixed/cta_sacha_2.wav"`, la phrase demandée par la personne à partir de l’épisode 006). Ne jamais la régénérer.
-- Pour un nouvel élève : fiche `serie/cast/<id>.md` (skill `character-passport`), dessin dans
+- Pour un nouvel élève ou un invité (exemple : `serie/cast/mamie.md`) : fiche `serie/cast/<id>.md` (skill `character-passport`), dessin dans
   `video/src/rig/cast.tsx` (ne pas toucher au bloc SACHA), entrée dans `CAST`, `SEATS`, `ORDER`/`SEED` de
   `Scene.tsx`, voix de référence `sound/refs/ref_<id>.wav` + `voices.<id>` (`ref`, `ex` 0.6, `cfg` 0.5).
 
@@ -69,6 +71,7 @@ bash tools/produce.sh hear              # après `mix` : réécoute sans donner 
 Une réplique de deux mots (« Ça baisse ! », « Je gère ! ») sort presque toujours mal, même répétée : en écrire quatre ou plus
 (« Attends, ça baisse ! », « Pas de panique, je gère ! »).
 Pas de « -en » ni de « -y » collé au verbe dans une réplique clé : « choisis-en un » s'entend « choisissant un » → « Choisis un seul marché. »
+`ALL=1 bash tools/produce.sh voices 5 l14` enregistre toutes les prises au lieu de s'arrêter à la première bonne (pour choisir sur le son fini) ; le journal reste vide jusqu'à la fin.
 Les voix prennent 15 à 20 minutes : les lancer en tâche de fond, à deux processus de 2 threads au plus
 (`OMP_NUM_THREADS=2 MKL_NUM_THREADS=2`, une liste de répliques chacun), et travailler l'image pendant ce temps avec
 `bash tools/produce.sh guess` (temps estimés). Toujours refaire `timeline` avec les vraies voix avant le brouillon.
@@ -76,8 +79,9 @@ Les voix prennent 15 à 20 minutes : les lancer en tâche de fond, à deux proce
 `timeline` connaît le script : il « entend » même un mot mal articulé. Seuls `hear` et la note `clear` de `voices`
 (0 à 1, écoute sans le texte) disent si un inconnu comprend. « PERDU » : `bash tools/produce.sh voices 8 l07`, puis
 `timeline`, `mix`, `hear` (toutes les prises restent dans `sound/cb/takes/`). Si 8 prises ne suffisent pas, changer la phrase (mots plus simples, moins de syllabes collées).
-La voix de Bertrand est baissée après la prise : un mot limite (« péages ») peut se perdre à ce moment-là. Départager ses prises
-sur les fichiers de `video/public/audio/lines/` (après `timeline`), pas sur la note de `voices`.
+La voix de Bertrand est baissée après la prise : un mot limite (« péages ») peut se perdre à ce moment-là. Départager les prises avec
+`/opt/serie/venv/bin/python tools/takes.py l15` (toutes les prises de la réplique, comme dans le fichier livré), pas sur la note de `voices`.
+Après chaque `timeline` : `python3 tools/script_times.py` remet les vraies secondes dans `script.md`.
 
 Chaque ligne affichée par `timeline` doit être entendue mot pour mot (colonne `heard` ; de petites variantes
 d'orthographe comme « trèdes »/« trades » ou « 4 »/« quatre » sont normales, un mot manquant ou ajouté ne l'est pas). Si une réplique
@@ -106,8 +110,11 @@ Les fichiers à écrire :
   (planches qui cassent), `slow` (un moteur qui ralentit et s'arrête), `clonk` (il repart d'un coup), `bounce:<Hz>` (une pièce qui rebondit ;
   520, 620, 720 = trois notes qui montent), `snap` (une barre de métal qui casse), `shutup` (un rideau de boutique qui se lève),
   `clank` (une barre chargée qui se verrouille), `crash` (elle tombe au sol), `bell` (deux coups de cloche), `ticks2` (tic, tac),
-  `squeak:<durée>` (un chiffon qui frotte). Un son fait par un objet du décor, pas du panneau : `scene: true`
-  (le contrôle regarde alors la scène). `mix` affiche « À BAISSER » si un
+  `squeak:<durée>` (un chiffon qui frotte), `wave` (une vague qui casse), `slide` (un sifflet qui descend, pour un dézoom), `duck` (un canard en
+  plastique), `drain` (l'eau qui s'en va), `plug` (un bouchon qui saute), `tap:<durée>` (un robinet), `splash` (un bond dans l'eau),
+  `spoon` (une cuillère sur une assiette). Un son fait par un objet du décor, pas du panneau : `scene: true`
+  (le contrôle regarde alors la scène). Un bruitage ne s'arrête jamais net : il s'éteint
+  en 0,05 s au moins (`media-judge` le mesure : `audio_dropouts`). `mix` affiche « À BAISSER » si un
   son long couvre la voix : baisser son `gain`, ou lui donner son propre silence (`pause` de la réplique d'avant) s'il doit être fort.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
   - `wide` : tout le monde. Quand le panneau porte l'information (calcul, graphique).
@@ -144,6 +151,9 @@ Les fichiers à écrire :
   `episodes/009-support/src/` (le bureau et le panneau sont un seul immeuble : un lingot saute en bas, puis traverse le bureau),
   `episodes/010-tendance/src/` (de petits élèves en pied sur un escalator qui défile, `People.tsx` ; une tenue et un chapeau achetés dans la boutique du panneau).
   `episodes/011-bougies/src/` (le même objet au même moment dans la scène et dans le panneau : une barre, `Lifter.tsx` ; un corps entier en pied, assis ou sur le dos).
+  `episodes/012-dezoome/src/` (un seul monde dessiné une fois et regardé de plus ou moins loin : `world.ts` donne la caméra du panneau, avec un
+  zoom en échelle logarithmique ; le décor du bureau révèle la même chose au même moment ; un invité à table dans le panneau, `Soup.tsx`).
+  Mains en plus des poses : `pinch` et `pinchOpen` (deux doigts qui zooment), `shaka` (`rig/parts.tsx`) ; `armK` dans une pose allonge (plus de 1) ou raccourcit (moins de 1) les bras.
   Jamais sur Sacha. En gros plan, rien ne passe devant un visage (pièce, coupe, sangle), et une casquette cache le haut du front :
   regarder les cheveux en grand (`SCALE=1`). Une main tenue près de son épaule (carnet, loupe) :
   `reach(côté, x, y, -1)`, sinon le bras passe devant la bouche.
@@ -181,7 +191,8 @@ main ou visage coupé, deux éléments superposés pendant un changement). En gr
 Les gestes rapides ne se voient sur aucune planche : le brouillon affiche `mains : …` (`video/hands.mjs` lit le jeu et liste les bras qui
 passent devant un visage ou un cou). Regarder chaque passage image par image, `stills <dir> 45.1..45.4` (une plage = toutes ses images),
 et faire pareil pour tout objet tenu ou tiré : dans le 008, Nino avait deux mains droites pendant cinq images quand le rideau tombait
-(celle du personnage et celle dessinée par-dessus la barre). Une main redessinée devant un objet se pose exactement sur l'autre.
+(celle du personnage et celle dessinée par-dessus la barre). Une main redessinée devant un objet se pose exactement sur l'autre. Un objet qui pivote près d'un visage (la cuillère du 012) : le raccourcir pendant qu'il tourne,
+comme vu de face, pour qu'il passe à côté des yeux.
 Sur le rendu final, une fois : `produce.sh strip <mp4> <dir>` (la scène à 10 images/s, le panneau à 5) et ouvrir toutes les bandes. C'est là
 qu'on voit ce qui ne dure qu'un quart de seconde, comme la petite barrière du 008 qui cachait le « 3 » de « 3 $ » avant de tomber : un
 chiffre se dessine toujours devant ce qui bouge, avec un contour couleur panneau (`paintOrder: 'stroke fill'`).
@@ -209,7 +220,8 @@ bash tools/produce.sh render episodes/NNN-slug      # MP4, .srt, contact.png, ch
 ```
 
 Lancer le rendu en tâche de fond (3 min) et regarder le reste pendant ce temps. `REUSE=1 bash tools/produce.sh render …` refait
-seulement l'export et les contrôles, sans recalculer les images.
+seulement l'export et les contrôles, sans recalculer les images. Après une dernière correction :
+`python3 tools/samepix.py avant.mp4 après.mp4` liste les moments et les zones qui ont changé (rien d'autre ne doit avoir bougé).
 
 `checks.json` : durée 35-55 s, `lufs` entre -15 et -13, `freezes_over_2_5s` = 0, `qa.ok` = true. Regarder `contact.png`.
 Réécouter le fichier livré sans le texte : `bash tools/produce.sh hear episodes/NNN-slug/NNN-slug.mp4` (la compression fait

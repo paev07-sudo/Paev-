@@ -1,0 +1,21 @@
+{
+ "duration": 52.59,
+ "lufs": -14.0,
+ "freezes_over_2_5s": 0,
+ "qa": {
+  "ok": true,
+  "fails": [],
+  "warnings": [
+   "son « plug » à 20.77 s posé sur un mouvement du décor : le vérifier sur moments_*.png",
+   "son « duck » à 44.38 s posé sur un mouvement du décor : le vérifier sur moments_*.png",
+   "blanc de 1.6 s entre l02 et l03",
+   "blanc de 1.1 s entre l06 et l07",
+   "blanc de 0.7 s entre l11 et l12",
+   "blanc de 1.4 s entre l13 et l14",
+   "blanc de 1.6 s entre l14 et cta"
+  ],
+  "shots": 17,
+  "sounds": 12,
+  "panel_fill_median": 0.98
+ }
+}

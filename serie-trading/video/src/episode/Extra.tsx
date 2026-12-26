@@ -1,171 +1,253 @@
-// What this episode adds to the scene (see serie/modele/Extra.tsx for the hooks): Bertrand in his singlet lifts the same bar as the little one of
-// the panel, at the same moment, falls behind his desk with it, and comes back to polish his head; the old lady holds the bar behind him.
+// What this episode adds to the scene (see serie/modele/Extra.tsx for the hooks): the sea behind Nino is a shower curtain, Bertrand takes his bath
+// behind his desk, and at the end an enormous eye looks through the window.
 import React from 'react';
-import {Pose} from '../rig/anim';
+import {L, VOICE_END} from '../data/time';
+import {Pose, hash} from '../rig/anim';
 import {Spec} from '../rig/Character';
-import {CastId} from '../rig/cast';
+import {BERTRAND, CastId} from '../rig/cast';
 import {Hand} from '../rig/parts';
-import {reach} from '../rig/reach';
+import {wristOf} from '../rig/reach';
 import {DESK_Y, SEATS} from '../scene/Office';
+import {viewAt} from '../scene/camera';
 import {C, E, ci} from '../ui/kit';
-import {Dust} from './Arena';
+import {handFrame} from './Bath';
 import {B} from './beats';
-import {Barbell, Granny, GrannyFist, PANEL_BAR, SCENE_BAR, grip, lifter} from './Lifter';
-import {S, barBody, hip, strain} from './motion';
+import {SHOTS} from './camera';
+import {BLINK, GiantEye} from './Soup';
+import {BATHER, Brush, Cap, Duck, Plug, SURFER} from './Swim';
 
-const ink = {stroke: C.ink, strokeWidth: 5, strokeLinejoin: 'round', strokeLinecap: 'round'} as const;
-const after = (cut: number) => Math.ceil(cut * 30 - 1e-6) / 30 - 0.015; // the first image of a shot
-const hand = (side: 'l' | 'r', x: number, y: number, h: string, wr = 0): Pose => {
-	const p = reach(side, x, y, -1);
-	return {[side + 'Sh']: p.sh, [side + 'El']: p.el, [side + 'Wr']: p.up + wr, [side + 'Hand']: h};
+const INK = C.ink;
+const ink = {stroke: INK, strokeWidth: 5, strokeLinejoin: 'round', strokeLinecap: 'round'} as const;
+// the eye at the window: Bertrand, then Sacha who talks (like everybody), then us
+const CTA = L('cta').start;
+const eyeLook = (t: number) => {
+	if (t < B.stare + 0.25) return {lookX: -0.75, lookY: 0};
+	const down = 0.3 + 0.55 * ci(t, B.stare + 0.5, B.stare + 1.05, 0, 1, E.inOut);
+	const him = ci(t, CTA + 0.3, CTA + 0.5, 0, 1, E.inOut), us = ci(t, VOICE_END + 0.3, VOICE_END + 0.5, 0, 1, E.inOut);
+	const mix = (a: number, b: number, c: number) => (a + (b - a) * him) * (1 - us) + c * us;
+	return {lookX: mix(-0.1, -0.92, 0), lookY: mix(down, 0.4, 0.05)};
 };
+const after = (cut: number) => Math.ceil(cut * 30 - 1e-6) / 30 - 0.015; // the first image of a shot
+const push = (t: number) => viewAt(SHOTS, t).push; // a neighbour who leaves the frame takes his things with him
 
-// the bar falls on him, then takes him down behind the desk
-const fall = (t: number) => (t - B.drop) / 0.26;
-const barAt = (t: number) => (t < B.drop ? barBody(t) : barBody(B.drop) + 330 * Math.min(1, fall(t)) ** 2);
-const down = (t: number) => (t < B.drop ? 0 : 640 * Math.max(0, Math.min(1, (fall(t) - 0.52) / 0.48)) ** 1.6);
-const tremble = (t: number) => (t > B.lock && t < B.drop ? Math.sin(t * 43) * (0.5 + 3 * strain(t)) : 0);
-
-// the cloth goes left, right, left on his skull
-const rub = (t: number) => Math.sin((t - B.japan) * 15);
+// ---- how full Bertrand's bath is: 1 = foam over the edge, 0 = nothing to see
+const foam = (t: number) => 1 - ci(t, B.drain, B.oops + 0.1, 0, 1, E.inOut) + ci(t, B.big, B.press, 0, 1, E.inOut);
+// he slides down into it when he sees the eye
+const sink = (t: number) => (t < after(B.stare) ? 0 : 24 * ci(t, B.stare + 0.3, B.stare + 0.5, 0, 1, E.inOut) + 84 * ci(t, B.stare + 0.5, B.stare + 1.05, 0, 1, E.inOut));
 
 export const live = (id: CastId, pose: Pose, t: number): Pose => {
-	if (id !== 'bertrand') return pose;
 	const n = (k: string) => pose[k] as number;
-	if (t < B.drop) {
-		return {...pose, ...grip(barAt(t)), bodyY: n('bodyY') + (172 - hip(t)) * 0.9, lean: tremble(t) * 0.25, headY: n('headY') + tremble(t) * 0.6, sweat: ci(t, B.heavy - 0.1, B.heavy + 0.2, 0, 1)};
+	const jolt = t > B.lift ? 26 * Math.exp(-(t - B.lift) * 4.5) * Math.abs(Math.cos((t - B.lift) * 12)) : 0; // the office leaves the soup
+	if (id === 'nino') {
+		// on a wave: up, down, and never straight
+		const ride = t < B.out + 0.5 ? 1 - ci(t, B.out, B.out + 0.5, 0, 1) : t > B.stand && t < after(B.rule) ? 1 : 0;
+		if (ride > 0) return {...pose, bodyY: n('bodyY') + ride * (16 * Math.sin(t * 3.4) - 8), lean: n('lean') + ride * 7 * Math.sin(t * 2.5 + 0.6), tilt: n('tilt') - ride * 6 * Math.sin(t * 2.5 + 0.3), ...(t < after(B.zoom) ? {lWr: n('lWr') + 9 * Math.sin(t * 13)} : {})};
+		// the water leaves: he goes down behind his desk
+		if (t >= after(B.empties) && t < after(B.oops)) return {...pose, bodyY: 150 * ci(t, B.drain, B.empty, 0, 1, E.inOut), lean: 5 * Math.sin(t * 11) * ci(t, B.drain, B.drain + 0.3, 0, 1), tilt: 6 * Math.sin(t * 11 + 0.8)};
+		if (t > B.lift) return {...pose, bodyY: n('bodyY') - jolt};
 	}
-	if (t < after(B.hush)) {
-		const y = Math.min(1, fall(t));
-		return {...pose, armK: 1, bodyY: down(t), headY: 0, tilt: 0, lean: 0, sweat: 1, ...hand('l', -205 + 40 * y, 90 + 60 * y, 'open'), ...hand('r', 205 - 40 * y, 90 + 60 * y, 'open')};
-	}
-	if (t < after(B.read)) {
-		// his chin on the desk: he looks up at her
-		return {...pose, bodyY: 214, lean: 0, sweat: 0.7, ...hand('l', -146, 166, 'fist'), ...hand('r', 146, 166, 'fist')};
-	}
-	if (t >= after(B.japan) && t < after(B.alone)) {
-		const r = rub(t);
-		return {...pose, bodyY: Math.abs(r) * 4, tilt: n('tilt') + r * 6, headY: n('headY') + 3 * Math.abs(r), ...hand('l', -152, 4 + 44 * r, 'fist'), ...hand('r', 152, 4 - 44 * r, 'fist')};
+	if (id === 'bertrand') {
+		// in a bath the hands stay in the water, unless they hold something
+		const wet = (side: 'l' | 'r'): Pose => {
+			const deep = Math.max(0, Math.min(1, (wristOf(side, pose).y - 290) / 60));
+			return deep > 0 ? {[side + 'El']: n(side + 'El') + 46 * deep} : {};
+		};
+		const drop = 34 * (1 - Math.min(1, foam(t))) * (t < after(B.big) ? 1 : 0.4);
+		return {...pose, ...wet('l'), ...wet('r'), armK: 1 - (0.75 * sink(t)) / 108, bodyY: n('bodyY') + drop * (t < after(B.oops) ? 1 : 0.5) + sink(t) - jolt};
 	}
 	return pose;
 };
 
-// his sports clothes from the first image to the last one; the headband goes away before he polishes
-const red = (t: number) => Math.round((t < B.drop + 0.3 ? strain(t) * 0.95 : t < B.read ? 0.35 : 0.08) * 20) / 20;
-export const outfit = (id: CastId, t: number): Spec | undefined => (id === 'bertrand' ? lifter('bertrand', red(t), t < after(B.read)) : undefined);
+export const outfit = (id: CastId): Spec | undefined => (id === 'nino' ? SURFER : id === 'bertrand' ? BATHER : undefined);
+export const Hat: React.FC<{id: CastId; t: number}> = ({id}) => (id === 'bertrand' ? <Cap /> : null);
+export const things = (t: number): {hop?: number; mug?: boolean} => ({mug: false, hop: t > B.lift ? 34 * Math.exp(-(t - B.lift) * 5) * Math.abs(Math.cos((t - B.lift) * 13)) : 0});
 
-export const Hat: React.FC<{id: CastId; t: number}> = () => null;
-
-// a white towel: on his skull, then round his neck
-const Towel: React.FC<{t: number; pose: Pose}> = ({t, pose}) => {
-	const hy = pose.headY as number, tilt = pose.tilt as number;
-	if (t >= after(B.japan) && t < after(B.alone)) {
-		const r = rub(t), l = 4 + 44 * r - 31, k = 4 - 44 * r - 31;
-		const top = -127 + hy;
-		const d = `M-152,${l} C-146,${l - 62} -104,${top + 6 + tilt} ${r * 10},${top} C104,${top + 6 - tilt} 146,${k - 62} 152,${k}`;
-		const ends = `M-152,${l} q${-10 + 12 * r},44 ${-4 + 16 * r},86 M152,${k} q${10 + 12 * r},44 ${4 + 16 * r},86`;
-		return (
-			<g fill="none" strokeLinecap="round" strokeLinejoin="round">
-				<path d={ends} stroke={C.ink} strokeWidth={47} />
-				<path d={ends} stroke="#fff" strokeWidth={37} />
-				<path d={d} stroke={C.ink} strokeWidth={47} />
-				<path d={d} stroke="#fff" strokeWidth={37} />
-				<path d={d} stroke="#2F5FE3" strokeWidth={6} strokeDasharray="16 14" strokeDashoffset={-r * 44} transform="translate(0,-9)" opacity={0.85} />
-			</g>
-		);
-	}
+// ---- the curtain: a printed sea on a rail
+const RAIL = 116, X0 = -52, X1 = 392;
+const Curtain: React.FC<{t: number}> = ({t}) => {
+	const known = ci(t, B.out + 0.1, B.out + 0.7, 0.16, 1); // from near, it is a sea; from far, one sees the folds
+	const swell = 1 - ci(t, B.out - 0.1, B.out + 0.3, 0, 1);
+	const y = 11 * Math.sin(t * 3.4 + 2.6) * swell, r = 3.4 * Math.sin(t * 2.5) * swell;
+	const air = 5 * Math.sin(t * 1.3) + (t > B.what && t < B.minute ? 9 * Math.exp(-(t - B.what - 0.25) * 2.4) * Math.sin((t - B.what) * 13) * (t > B.what + 0.2 ? 1 : 0) : 0);
+	const edge = `C${X1 + 12 + air},${RAIL + 160} ${X1 - 14 + air},${RAIL + 330} ${X1 + 6 + air * 1.4},${DESK_Y + 40}`;
+	const rings = Array.from({length: 11}, (_, i) => X0 + 12 + i * 42);
+	const topEdge = rings.map((x, i) => (i ? `Q${x - 21},${RAIL + 30} ${x},${RAIL + 14}` : `M${x},${RAIL + 14}`)).join(' ');
+	const cloth = `${topEdge} L${X1},${RAIL + 16} ${edge} L${X0},${DESK_Y + 40} Z`;
 	return (
 		<g>
-			{[-1, 1].map((k) => (
-				<g key={k} transform={`scale(${k},1)`}>
-					<path d="M42,142 C76,140 98,158 101,190 L104,322 L56,322 C60,266 58,214 34,172 Z" fill="#fff" {...ink} />
-					<path d="M58,160 C74,172 78,196 79,226 L81,292" fill="none" stroke="#2F5FE3" strokeWidth={6} strokeDasharray="16 14" opacity={0.85} />
-					<path d="M66,322 v12 M80,322 v12 M94,322 v12" stroke={C.ink} strokeWidth={4} strokeLinecap="round" />
+			<clipPath id="cloth">
+				<path d={cloth} />
+			</clipPath>
+			<linearGradient id="print-sky" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stopColor="#7CCDF2" />
+				<stop offset="1" stopColor="#D8F3FC" />
+			</linearGradient>
+			<path d={cloth} fill="#fff" />
+			<g clipPath="url(#cloth)">
+				<g transform={`translate(0,${y}) rotate(${r} 205 420)`}>
+					<rect x={X0 - 200} y={RAIL - 60} width={900} height={400} fill="url(#print-sky)" />
+					{([[20, 236, 1.1], [300, 200, 1.3], [160, 176, 0.8], [378, 330, 0.9], [-30, 330, 1]] as const).map(([x, cy, s], i) => (
+						<path key={i} d="M0,0 h74 a18,18 0 0 0 -4,-34 a24,24 0 0 0 -44,-5 a19,19 0 0 0 -28,18 a11,11 0 0 0 2,21 Z" transform={`translate(${x},${cy}) scale(${s})`} fill="#fff" />
+					))}
+					{([[92, 214, 1], [128, 238, 0.7], [336, 250, 0.9]] as const).map(([x, gy, s], i) => (
+						<path key={i} d="M-24,-6 Q-12,-18 0,0 Q12,-18 24,-6" transform={`translate(${x},${gy}) scale(${s})`} fill="none" stroke="#33506B" strokeWidth={6} strokeLinecap="round" />
+					))}
+					<path d={`M${X0 - 200},402 Q-100,390 0,400 T200,400 T400,402 T700,398 V800 H${X0 - 200} Z`} fill="#2E9AD8" />
+					<path d={`M${X0 - 200},470 Q-60,440 40,468 T240,464 T440,470 T700,466 V800 H${X0 - 200} Z`} fill="#1F82C4" />
+					{[418, 446, 500, 548, 604, 650].map((wy, i) => (
+						<path key={wy} d={`M${-40 + (i % 2) * 60},${wy} q20,-14 40,0 t40,0 M${200 + (i % 3) * 40},${wy + 8} q20,-14 40,0 t40,0`} fill="none" stroke="#9FE0F8" strokeWidth={6} strokeLinecap="round" />
+					))}
+				</g>
+				{/* the folds */}
+				{Array.from({length: 11}, (_, i) => {
+					const x = X0 + 12 + i * 42 + air * (i / 11);
+					return (
+						<g key={i} opacity={known}>
+							<path d={`M${x},${RAIL} C${x + 7},${RAIL + 200} ${x - 7},${RAIL + 380} ${x + 3},${DESK_Y + 40}`} fill="none" stroke="#0E3A5C" strokeWidth={13} opacity={0.17} />
+							<path d={`M${x + 17},${RAIL} C${x + 23},${RAIL + 200} ${x + 11},${RAIL + 380} ${x + 20},${DESK_Y + 40}`} fill="none" stroke="#fff" strokeWidth={12} opacity={0.3} />
+						</g>
+					);
+				})}
+			</g>
+			<path d={cloth} fill="none" {...ink} />
+			<path d={`M${X0 - 40},${RAIL - 14} H${X1 + 26}`} stroke={INK} strokeWidth={19} strokeLinecap="round" />
+			<path d={`M${X0 - 40},${RAIL - 14} H${X1 + 26}`} stroke="#D3DAE3" strokeWidth={10} strokeLinecap="round" />
+			<circle cx={X1 + 32} cy={RAIL - 14} r={13} fill="#D3DAE3" {...ink} />
+			{rings.map((x) => (
+				<g key={x}>
+					<circle cx={x} cy={RAIL + 1} r={15} fill="none" stroke={INK} strokeWidth={9} />
+					<circle cx={x} cy={RAIL + 1} r={15} fill="none" stroke="#fff" strokeWidth={4} />
 				</g>
 			))}
 		</g>
 	);
 };
 
-export const Held: React.FC<{id: CastId; t: number; pose: Pose; layer: 'body' | 'arms'}> = ({id, t, pose, layer}) => {
-	if (id !== 'bertrand' || layer !== 'body') return null;
-	if (t < after(B.bang)) return <Barbell y={barAt(t)} {...SCENE_BAR} sag={3 + 4 * strain(t) + tremble(t) * 0.6 + (t > B.lock ? 6 * Math.exp(-(t - B.lock) * 4) * Math.cos((t - B.lock) * 26) : 0)} />;
-	return t >= after(B.read) ? <Towel t={t} pose={pose} /> : null;
-};
-
-// the old lady behind him, while everybody holds their breath
-const GS = 1.3;
 export const Back: React.FC<{t: number}> = ({t}) => {
-	if (t < after(B.hush) || t >= after(B.read)) return null;
-	const x = 850, y = 694;
-	const bar = 448; // px above her feet at scale 1, like in the panel
+	const eye = t >= after(B.lift + 0.55);
 	return (
 		<g>
-			<Granny t={t} x={x} y={y} s={GS} hand={{x: 28, y: -bar}} behind />
-			<g transform={`translate(${x + 14 * GS},${y}) scale(${GS * S})`}>
-				<Barbell y={-bar / S} {...PANEL_BAR} sag={3} />
+			<g transform={`translate(${push(t).nino},0)`}>
+				<Curtain t={t} />
 			</g>
-			<GrannyFist x={x + 28 * GS} y={y - bar * GS} s={GS * 0.92} />
+			{/* spray, behind him: it crosses the picture from the right */}
+			{t < B.zoom || (t > B.stand && t < B.rule)
+				? Array.from({length: 11}, (_, i) => {
+						const d = 0.95 + 0.4 * hash(i * 3.1), u = (t / d + hash(i * 7.7)) % 1;
+						return <Drop key={i} x={440 - 580 * u} y={210 + 230 * hash(i * 2.3) - 150 * u * (1 - u) * 2 + 120 * u * u} s={1 + 0.8 * hash(i)} r={-70 - 40 * u} />;
+					})
+				: null}
+			{eye ? (
+				<GiantEye
+					dx={-150 * ci(t, B.lift + 0.55, B.lift + 0.95, 1, 0, E.out)}
+					{...eyeLook(t)}
+					open={[BLINK, CTA + 2.9].some((b) => t > b && t < b + 0.15) ? 0.05 : t < B.stare ? 1 : 0.92}
+				/>
+			) : null}
 		</g>
 	);
 };
 
-const Star: React.FC<{x: number; y: number; k: number; s: number}> = ({x, y, k, s}) =>
-	k <= 0 || k >= 1 ? null : (
-		<g transform={`translate(${x},${y}) rotate(${k * 70}) scale(${s * Math.sin(Math.PI * k)})`}>
-			<path d="M0,-42 C4,-10 10,-4 42,0 C10,4 4,10 0,42 C-4,10 -10,4 -42,0 C-10,-4 -4,-10 0,-42 Z" fill="#fff" {...ink} />
+// ---- the bath of the office (frame of Bertrand's seat): it stays still while he breathes
+const RIM = 244;
+const breathOf = (t: number) => Math.sin((t / 3.1) * Math.PI * 2 + 23) * 0.5 + 0.5;
+const BUBBLES: [number, number, number][] = [[-150, 0, 21], [-120, -12, 27], [-86, -4, 24], [-54, -18, 29], [-18, -8, 26], [16, -20, 28], [50, -8, 25], [82, -20, 27], [114, -8, 24], [146, -14, 25], [172, 0, 19], [-102, -32, 18], [-34, -42, 17], [34, -44, 18], [98, -40, 17], [-68, -44, 13]];
+const Tub: React.FC<{t: number}> = ({t}) => {
+	const f = Math.min(1, foam(t)) + 0.9 * ci(t, B.stare + 0.3, B.stare + 1.05, 0, 1, E.inOut);
+	const y0 = RIM + 12 + 52 * (1 - Math.min(1, f)) - 34 * Math.max(0, f - 1);
+	const wob = (i: number) => 2.4 * Math.sin(t * 2.2 + i * 1.7);
+	const squash = t > B.stare + 0.58 ? 0.34 * Math.exp(-(t - B.stare - 0.62) * 5) * Math.cos((t - B.stare - 0.62) * 17) : 0;
+	return (
+		<g>
+			<clipPath id="tub-cut">
+				<rect x={-400} y={-300} width={800} height={(DESK_Y - 14 - SEATS.bertrand.y) / SEATS.bertrand.s + 300} />
+			</clipPath>
+			<clipPath id="tub-foam">
+				<rect x={-400} y={-300} width={800} height={RIM + 304} />
+			</clipPath>
+			<g clipPath="url(#tub-cut)">
+				<g clipPath="url(#tub-foam)">
+					{BUBBLES.map(([x, y, r], i) => (
+						<circle key={i} cx={x} cy={y0 + y + wob(i)} r={r} fill="#fff" {...ink} />
+					))}
+					{BUBBLES.map(([x, y, r], i) => (
+						<circle key={i} cx={x} cy={y0 + y + wob(i)} r={r - 1.5} fill="#fff" />
+					))}
+					<rect x={-170} y={y0} width={350} height={200} fill="#fff" />
+					{BUBBLES.filter((_, i) => i % 2 === 0).map(([x, y, r], i) => (
+						<path key={i} d={`M${x - r * 0.5},${y0 + y + wob(i * 2) - r * 0.2} a${r * 0.55},${r * 0.55} 0 0 1 ${r * 0.6},${-r * 0.4}`} stroke="#A8DCF2" strokeWidth={5} fill="none" strokeLinecap="round" />
+					))}
+				</g>
+				<g transform={`translate(120,${Math.min(RIM - 8, y0 - 26) + 2 * Math.sin(t * 2.4)}) rotate(${-4 + 3 * Math.sin(t * 1.8)}) scale(${0.62 * (1 + squash * 0.5)},${0.62 * (1 - squash)})`}>
+					<Duck x={0} y={0} lookX={t > B.stare ? 0.2 : -0.6} blink={t > B.stare + 0.58 && t < B.stare + 0.84 ? 1 : 0} />
+				</g>
+				<path d={`M-172,${RIM + 8} C-170,${RIM + 60} -160,${RIM + 110} -140,${RIM + 150} H160 C182,${RIM + 110} 190,${RIM + 60} 192,${RIM + 8} Z`} fill="#F7FAFB" {...ink} />
+				<path d={`M120,${RIM + 12} C120,${RIM + 60} 112,${RIM + 110} 96,${RIM + 150} H160 C182,${RIM + 110} 190,${RIM + 60} 192,${RIM + 8} Z`} fill="#C7D8E2" opacity={0.75} />
+				<path d={`M-140,${RIM + 36} C-136,${RIM + 66} -130,${RIM + 84} -122,${RIM + 98}`} fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" />
+				<rect x={-190} y={RIM - 12} width={400} height={29} rx={14.5} fill="#fff" {...ink} />
+				<path d={`M-172,${RIM - 2} H60`} stroke="#DCE8EE" strokeWidth={6} strokeLinecap="round" />
+			</g>
 		</g>
 	);
+};
+
+export const Held: React.FC<{id: CastId; t: number; pose: Pose; layer: 'body' | 'arms'}> = ({id, t, pose, layer}) => {
+	if (id !== 'bertrand' || layer !== 'arms') return null;
+	const f = handFrame('r', pose);
+	const plug = t >= after(B.oops) && t < after(B.pipe);
+	const brush = !plug && f.y < 190; // the brush only when his hand is out of the water
+	const swing = t < B.plug + 0.1 ? 3 * Math.sin(t * 5) : 17 * Math.sin((t - B.plug) * 7.5) * Math.exp(-(t - B.plug) * 1.1);
+	return (
+		<g>
+			{brush ? (
+				<g transform={`translate(${f.x},${f.y}) rotate(${f.r}) translate(0,30) rotate(180) scale(-1,1)`}>
+					<Brush />
+				</g>
+			) : null}
+			{plug ? (
+				<g transform={`translate(${f.x},${f.y - 24})`}>
+					<Plug swing={swing} />
+				</g>
+			) : null}
+			{brush || plug ? (
+				<g transform={`translate(${f.x},${f.y}) rotate(${f.r})`}>
+					<Hand shape="fist" skin={BERTRAND.skin} side={1} />
+				</g>
+			) : null}
+			<g transform={`rotate(${-(pose.lean as number)} 0 360) translate(0,${-((pose.bodyY as number) + breathOf(t) * 3)})`}>
+				<Tub t={t} />
+			</g>
+		</g>
+	);
+};
+
+const Drop: React.FC<{x: number; y: number; s: number; r?: number; o?: number}> = ({x, y, s, r = 0, o = 1}) => (
+	<g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`} opacity={o}>
+		<path d="M0,-15 C4,-6 8.5,-2 8.5,4 A8.5,8.5 0 0 1 -8.5,4 C-8.5,-2 -4,-6 0,-15 Z" fill="#6FCBF2" {...ink} strokeWidth={3.6} />
+		<path d="M-3.8,5 a4,4 0 0 0 3,3" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />
+	</g>
+);
 
 export const Air: React.FC<{t: number}> = ({t}) => {
 	const s = SEATS.bertrand;
-	// his thumb, above the edge of the desk; then the wrist gives up, and the arm goes down
-	const upK = ci(t, B.held - 0.02, B.held + 0.2, 0, 1, E.back) - ci(t, B.gone + 0.2, B.gone + 0.6, 0, 1, (x) => x * x);
-	const limp = ci(t, B.gone, B.gone + 0.16, 0, 1, E.back);
-	const shake = t > B.held + 0.2 && t < B.gone ? Math.sin(t * 34) * 2.4 : 0;
-	const skin = lifter('x', 0.35).skin;
 	return (
 		<g>
-			<clipPath id="overDesk">
-				<rect x={600} y={0} width={600} height={DESK_Y - 12} />
-			</clipPath>
-			{upK > 0.001 ? (
-				<g clipPath="url(#overDesk)">
-					<g transform={`translate(${s.x + 76 + shake},${DESK_Y + 90 - 226 * upK}) rotate(${limp * 7} 0 200)`}>
-						<path d="M0,0 V240" stroke={C.ink} strokeWidth={66} strokeLinecap="round" />
-						<path d="M0,0 V240" stroke={skin} strokeWidth={56} strokeLinecap="round" />
-						<path d="M17,40 V240" stroke={lifter('x', 0.35).skinShade} strokeWidth={14} opacity={0.5} />
-						<rect x={-35} y={62} width={70} height={34} rx={11} fill="#fff" {...ink} />
-						{t < B.gone ? (
-							<g transform="translate(0,-2)">
-								{/* outline first, then the skin: one single shape */}
-								<g fill={C.ink} stroke={C.ink} strokeWidth={10} strokeLinejoin="round">
-									<rect x={-37} y={-34} width={74} height={66} rx={25} />
-									<rect x={-33} y={-88} width={31} height={78} rx={15.5} transform="rotate(-7 -18 -20)" />
-								</g>
-								<g fill={skin}>
-									<rect x={-37} y={-34} width={74} height={66} rx={25} />
-									<rect x={-33} y={-88} width={31} height={78} rx={15.5} transform="rotate(-7 -18 -20)" />
-								</g>
-								<path d="M4,-14 H33 M2,1 H35 M4,16 H32" stroke={C.ink} strokeWidth={4} strokeLinecap="round" fill="none" />
-								<path d="M-30,-78 q6,-6 13,-2" stroke="#fff" strokeWidth={5} strokeLinecap="round" fill="none" opacity={0.6} />
-							</g>
-						) : (
-							<g transform={`translate(4,-6) rotate(${-28 - 26 * limp}) scale(1.5)`}>
-								<Hand shape="rest" skin={skin} side={1} />
-							</g>
-						)}
-					</g>
-				</g>
-			) : null}
-			<Dust t={t} at={B.bang - 0.02} x={s.x} y={DESK_Y - 26} s={1.25} color="#F1E6D2" />
-			<Star x={s.x - 34} y={s.y - 104 * s.s} k={(t - B.shine) / 0.7} s={0.95} />
+			{/* bubbles over the bath */}
+			{t > B.out - 0.1
+				? [0, 1, 2, 3, 4].map((i) => {
+						const u = (t * 0.33 + i * 0.21) % 1;
+						const k = Math.min(1, foam(t)) * Math.sin(Math.PI * u);
+						return <circle key={i} cx={s.x + push(t).bertrand + [-176, -146, 0, 142, 178][i] + 9 * Math.sin(t * 1.7 + i * 2)} cy={s.y + (i > 2 ? 130 : 230) - 300 * u} r={(9 + 5 * hash(i)) * (0.6 + 0.4 * u)} fill="#E8F8FE" fillOpacity={0.55} stroke="#6FB9D8" strokeWidth={4} opacity={k * (i === 2 ? 0 : 1)} />;
+					})
+				: null}
+			{/* the plug leaves the water */}
+			{t > B.plug - 0.02 && t < B.plug + 0.75
+				? [0, 1, 2, 3, 4, 5].map((i) => {
+						const u = (t - B.plug - [0.05, 0, 0.09, 0.02, 0.13, 0.07][i]) / 0.6;
+						if (u < 0.04 || u > 1) return null;
+						return <Drop key={i} x={s.x + 182 + (i - 2.5) * (16 + 62 * u)} y={s.y + 118 - (110 + 30 * (i % 3)) * u + 330 * u * u} s={1.1 - 0.4 * u} r={(i - 2.5) * 22 * u} o={1 - u * u} />;
+					})
+				: null}
 		</g>
 	);
-};
-
-// nothing on his side of the desk: he needs the room; the rest jumps when the bar lands
-export const things = (t: number): {hop?: number; mug?: boolean} => {
-	const u = t - B.bang;
-	return {mug: false, hop: u < 0 ? 0 : 40 * Math.exp(-u * 5.5) * Math.abs(Math.cos(u * 13))};
 };

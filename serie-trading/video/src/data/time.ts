@@ -3,7 +3,9 @@ import {CastId} from '../rig/cast';
 
 export type Word = {w: string; s: number; e: number};
 export type Cue = {s: number; e: number; v: string};
-export type Line = {id: string; who: CastId; text: string; start: number; end: number; words: Word[]; mouth: Cue[]};
+// `mamie` speaks from the panel (episode 012, serie/cast/mamie.md): she has a voice, but no seat in the office
+export type Speaker = CastId | 'mamie';
+export type Line = {id: string; who: Speaker; text: string; start: number; end: number; words: Word[]; mouth: Cue[]};
 
 export const LINES = tl.lines as Line[];
 export const VOICE_END = tl.duration;
@@ -27,7 +29,7 @@ export const W = (id: string, needle: string, which: 's' | 'e' = 's', nth = 0) =
 
 export const speakingAt = (t: number): Line | undefined => LINES.find((l) => t >= l.start && t < l.end);
 
-export const visemeAt = (who: CastId, t: number) => {
+export const visemeAt = (who: Speaker, t: number) => {
 	for (const l of LINES) {
 		if (l.who !== who || t < l.start - 0.05 || t > l.end + 0.05) continue;
 		const c = l.mouth.find((m) => t >= m.s && t < m.e);
@@ -38,7 +40,7 @@ export const visemeAt = (who: CastId, t: number) => {
 
 // 0..1 "how open is the mouth" around t, used to bob the head with the speech.
 const OPEN: Record<string, number> = {A: 0, B: 0.3, C: 0.6, D: 1, E: 0.7, F: 0.4, G: 0.3, H: 0.7, X: 0};
-export const energyAt = (who: CastId, t: number) => {
+export const energyAt = (who: Speaker, t: number) => {
 	let s = 0;
 	for (let k = -3; k <= 0; k++) s += OPEN[visemeAt(who, t + k / 30)] ?? 0;
 	return s / 4;

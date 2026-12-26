@@ -173,7 +173,7 @@ export const Brow: React.FC<{side: -1 | 1; inner: number; outer: number; furrow:
 };
 
 // ---------- Arm (two bones, angles in degrees, 0 = down, + = toward the character's outside) ----------
-export type HandShape = 'rest' | 'fist' | 'point' | 'open' | 'flat' | 'phone' | 'one' | 'two' | 'three' | 'thumb';
+export type HandShape = 'rest' | 'fist' | 'point' | 'open' | 'flat' | 'phone' | 'one' | 'two' | 'three' | 'thumb' | 'pinch' | 'pinchOpen' | 'shaka';
 
 const dir = (deg: number) => {
 	const r = (deg * Math.PI) / 180;
@@ -299,6 +299,29 @@ export const Hand: React.FC<{shape: HandShape; skin: string; side: -1 | 1}> = ({
 					<path d="M-18,92 L-8,80 L2,86 L18,62" stroke="#FFFFFF" strokeWidth={4} fill="none" strokeLinecap="round" />
 					<rect x={-24} y={6} width={48} height={40} rx={17} {...s} />
 					<rect x={t * 24 - 7} y={30} width={14} height={30} rx={7} {...s} />
+				</g>
+			);
+		case 'pinch': // thumb and index, almost closed or open (episode 012)
+		case 'pinchOpen': {
+			const g = shape === 'pinch' ? 0 : 1;
+			return (
+				<g>
+					<path d={`M${-t * 8},30 Q${-t * (16 + g * 6)},${62 + g * 4} ${t * (2 - g * 18)},${78 + g * 6}`} fill="none" stroke={INK} strokeWidth={22} strokeLinecap="round" />
+					<path d={`M${t * 14},26 Q${t * (32 + g * 10)},${44 - g * 6} ${t * (19 + g * 22)},${60 - g * 8}`} fill="none" stroke={INK} strokeWidth={22} strokeLinecap="round" />
+					<rect x={-22} y={4} width={44} height={42} rx={17} {...s} />
+					<path d={`M${-t * 8},30 Q${-t * (16 + g * 6)},${62 + g * 4} ${t * (2 - g * 18)},${78 + g * 6}`} fill="none" stroke={skin} strokeWidth={13} strokeLinecap="round" />
+					<path d={`M${t * 12},24 Q${t * (32 + g * 10)},${44 - g * 6} ${t * (19 + g * 22)},${60 - g * 8}`} fill="none" stroke={skin} strokeWidth={13} strokeLinecap="round" />
+					<path d={`M${-t * 20},18 q${t * 10},4 ${t * 14},0 M${-t * 20},29 q${t * 8},4 ${t * 12},0`} stroke={INK} strokeWidth={2.5} fill="none" opacity={0.45} strokeLinecap="round" />
+				</g>
+			);
+		}
+		case 'shaka': // thumb and little finger out: the surfer's hello (episode 012)
+			return (
+				<g>
+					<rect x={-6.5} y={0} width={13} height={42} rx={6.5} transform={`translate(${t * 17},22) rotate(${-t * 66})`} {...s} />
+					<rect x={-6} y={0} width={12} height={40} rx={6} transform={`translate(${-t * 15},34) rotate(${t * 30})`} {...s} />
+					<rect x={-23} y={6} width={46} height={44} rx={17} {...s} />
+					<path d="M-9,34 v14 M2,34 v15 M12,33 v14" stroke={INK} strokeWidth={2.5} opacity={0.5} strokeLinecap="round" />
 				</g>
 			);
 		case 'fist':
