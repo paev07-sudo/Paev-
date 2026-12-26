@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk papier en direct</title>
+<style>
+:root{color-scheme:dark;--bg:#111315;--panel:#1a1d20;--line:#2c3136;--ink:#f1f3f4;--mut:#a3abb2;--up:#45d19a;--down:#ff7b72;--acc:#8ab8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.sim{background:#ffd84d;color:#1a1600;font-weight:600;text-align:center;padding:8px 16px;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:28px}
+h1{font-size:18px;margin:0;font-weight:600}h2{font-size:18px;margin:0 0 10px;font-weight:600}p{margin:0}.mut{color:var(--mut);font-size:14px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#link::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:8px}
+#link.on::before{background:var(--up)}#link.off::before{background:var(--down)}
+#eq{font-size:clamp(44px,13vw,84px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+#pl{font-size:22px;font-weight:600}.up{color:var(--up)}.down{color:var(--down)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;border-block:1px solid var(--line);padding:16px 0}
+.facts b{display:block;font-size:20px;font-weight:600}
+svg{display:block;width:100%;height:220px}svg text{fill:var(--mut);font-size:13px}
+.pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--panel);border-radius:12px;padding:16px}.card header{display:flex;justify-content:space-between;font-size:20px;font-weight:600}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:10px 0 0;font-size:15px}dt{color:var(--mut)}dd{margin:0;text-align:right}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.row b{font-weight:600}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px}
+#err{background:#4a1f1c;border-radius:10px;padding:14px 16px}
+</style></head><body>
+<div class="sim">Argent fictif. Aucun ordre réel n'est envoyé.</div>
+<main>
+<div class="top"><h1>Tendance 20 jours sur 10 cryptos</h1><span id="link" class="mut">Connexion…</span></div>
+<p id="err" hidden></p>
+<section><div id="eq">—</div><div id="pl">—</div></section>
+<section class="facts">
+  <div><span class="mut">Si on avait tout acheté sans rien faire</span><b id="hold">—</b></div>
+  <div><span class="mut">Argent investi</span><b id="inv">—</b></div>
+  <div><span class="mut">Frais payés</span><b id="fees">—</b></div>
+  <div><span class="mut">Prochaine décision dans</span><b id="next">—</b></div>
+</section>
+<section><h2>Valeur du compte, heure par heure</h2><div id="chart"></div></section>
+<section><h2>Positions ouvertes</h2><div id="pos" class="pos"></div></section>
+<div class="two">
+<section><h2>En attente d'un signal</h2><p class="mut">Le desk achète si le prix de clôture atteint son plus haut de 20 jours.</p><div id="wait"></div></section>
+<section><h2>Journal des trades</h2><div id="log"></div></section>
+</div>
+<p class="mut">Cette stratégie a été rejetée par nos tests (score 2,36 pour une barre de 3, sur 15 cryptos). Elle tourne ici pour montrer un desk en marche, pas comme conseil. Départ : 1 000 $ fictifs le <span id="since"></span>. Prix publics d'Hyperliquid, frais de 0,1 % par côté, une décision par jour à minuit UTC. Sans levier. Le glissement des prix et le funding ne sont pas comptés.</p>
+</main>
+<script>/*START*/</script>
+<script>/*ENGINE*/</script>
+<script>
+const $ = (i) => document.getElementById(i), COINS = Object.keys(START.coins), DAY = 864e5, HOUR = 36e5, N = COINS.length;
+const nf = (v, d) => v.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const usd = (v) => nf(v, 2) + ' $', price = (v) => nf(v, v >= 1000 ? 1 : v >= 10 ? 2 : 4) + ' $';
+const pct = (v) => (v >= 0 ? '+' : '−') + nf(Math.abs(100 * v), 2) + ' %';
+const when = (t) => new Date(t).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const tone = (v) => v >= 0 ? 'up' : 'down', pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const holdValue = (px) => COINS.reduce((s, c) => s + START.cash * .999 / N * px[c] / START.coins[c].px, 0);
+let mids = Object.fromEntries(COINS.map((c) => [c, START.coins[c].px])), book = null, curve = [], tick = 0, day = 0;
+
+async function ask(body) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch('https://api.hyperliquid.xyz/info', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+      if (r.ok) return await r.json();
+      throw new Error('réponse ' + r.status);
+    } catch (e) { if (i === 7) throw e; await pause(700 * (i + 1)); }
+  }
+}
+async function candles(interval, from) {              // closed bars only: {closing time: {coin: close}}
+  const out = new Map(), now = Date.now();
+  for (const c of COINS) for (const b of await ask({type: 'candleSnapshot', req: {coin: c, interval, startTime: from, endTime: now}}))
+    if (b.T < now) { if (!out.has(b.T)) out.set(b.T, {}); out.get(b.T)[c] = +b.c; }
+  return [...out].sort((a, b) => a[0] - b[0]).map(([t, px]) => ({t, px}));
+}
+async function rebuild() {
+  try {
+    const days = await candles('1d', START.t - 32 * DAY), hours = await candles('1h', Math.max(START.t, Date.now() - 200 * DAY));
+    book = play(START, days); day = Math.floor(Date.now() / DAY);
+    const last = Object.fromEntries(COINS.map((c) => [c, START.coins[c].px]));
+    curve = [{t: START.t, v: START.cash, h: START.cash}];
+    for (const h of hours) {
+      if (h.t <= START.t) continue;
+      Object.assign(last, h.px);
+      const b = book.books.findLast((x) => x.t <= h.t);
+      curve.push({t: h.t, v: COINS.reduce((s, c) => s + b.units[c] * last[c], b.cash), h: holdValue(last)});
+    }
+    $('err').hidden = true; still(); draw();
+  } catch (e) {
+    $('err').textContent = 'Impossible de lire les prix d’Hyperliquid (' + e.message + '). Si tu vois cette page dans l’application Claude, ouvre-la plutôt dans Chrome ou Safari.';
+    $('err').hidden = false; setTimeout(rebuild, 20000);
+  }
+}
+function still() {                                     // parts that change once a day
+  $('pos').replaceChildren(...COINS.filter((c) => book.units[c]).map((c) => {
+    const k = el('div', 'card'), h = el('header'), dl = el('dl'), g = el('span'); g.id = 'g-' + c;
+    h.append(el('span', '', c), g);
+    for (const [a, id, t] of [['Prix actuel', 'p-' + c], ['Prix d’achat', '', price(book.avg[c])], ['Valeur', 'v-' + c], ['Vendu si la clôture passe sous', '', price(book.stop[c])]]) {
+      const d = el('dd', '', t); if (id) d.id = id; dl.append(el('dt', '', a), d); }
+    k.append(h, dl); return k; }));
+  if (!$('pos').children.length) $('pos').append(el('p', 'mut', 'Aucune position : tout est en liquide.'));
+  $('wait').replaceChildren(...COINS.filter((c) => !book.units[c]).map((c) => { const r = el('div', 'row'), p = el('span', 'mut'); p.id = 'w-' + c;
+    r.append(el('b', '', c), p, el('span', '', 'achat à ' + price(book.entry[c]))); return r; }));
+  $('log').replaceChildren(...[...book.journal].reverse().slice(0, 40).map((j) => { const r = el('div', 'row');
+    r.append(el('b', '', j.c), el('span', '', (j.side === 'achat' ? 'Achat' : 'Vente') + ' à ' + price(j.px) + (j.gain == null ? '' : ', ' + pct(j.gain))), el('span', 'mut', when(j.t))); return r; }));
+  $('fees').textContent = usd(book.fees); $('since').textContent = when(START.t);
+}
+function live() {
+  const left = DAY - Date.now() % DAY; $('next').textContent = Math.floor(left / HOUR) + ' h ' + String(Math.floor(left % HOUR / 6e4)).padStart(2, '0') + ' min';
+  const on = Date.now() - tick < 20000; $('link').className = 'mut ' + (on ? 'on' : tick ? 'off' : ''); $('link').textContent = on ? 'En direct' : tick ? 'Prix en pause depuis ' + when(tick) : 'Connexion…';
+  if (!book || !tick) return;
+  const v = book.value(mids), g = v / START.cash - 1, h = holdValue(mids);
+  $('eq').textContent = usd(v); $('pl').textContent = (g >= 0 ? '+' : '−') + usd(Math.abs(v - START.cash)) + ' (' + pct(g) + ') depuis le départ'; $('pl').className = tone(g);
+  $('hold').textContent = usd(h); $('inv').textContent = nf(100 * (1 - book.cash / v), 0) + ' %';
+  for (const c of COINS) if (book.units[c]) { const q = mids[c] / book.avg[c] - 1;
+      $('g-' + c).textContent = pct(q); $('g-' + c).className = tone(q); $('p-' + c).textContent = price(mids[c]); $('v-' + c).textContent = usd(book.units[c] * mids[c]);
+    } else $('w-' + c).textContent = price(mids[c]);
+}
+function draw() {
+  if (!book) return;
+  const pts = tick ? [...curve, {t: Date.now(), v: book.value(mids), h: holdValue(mids)}] : curve;
+  const W = $('chart').clientWidth, H = 220, all = pts.flatMap((p) => [p.v, p.h]), lo = Math.min(...all), hi = Math.max(...all), m = Math.max((hi - lo) * .12, 1);
+  const x = (t) => 64 + (W - 150) * (t - START.t) / Math.max(pts.at(-1).t - START.t, 1), y = (v) => H - 28 - (H - 44) * (v - lo + m) / (hi - lo + 2 * m);
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), add = (t, a, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; s.append(e); };
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Compte ' + usd(pts.at(-1).v) + ', tout acheter ' + usd(pts.at(-1).h));
+  for (const v of [lo, (lo + hi) / 2, hi].slice(hi - lo < .05 ? 2 : 0)) { add('line', {x1: 64, x2: W - 86, y1: y(v), y2: y(v), stroke: '#2c3136'}); add('text', {x: 56, y: y(v) + 4, 'text-anchor': 'end'}, nf(v, 1)); }
+  for (const [k, c, w] of [['h', '#a3abb2', 1.5], ['v', '#8ab8ff', 2.5]]) add('polyline', {fill: 'none', stroke: c, 'stroke-width': w, points: pts.map((p) => x(p.t) + ',' + y(p[k])).join(' ')});
+  const a = y(pts.at(-1).v), b = y(pts.at(-1).h), gap = Math.abs(a - b) < 16 ? (a <= b ? 8 : -8) : 0;
+  add('text', {x: W - 80, y: a + 4 - gap, style: 'fill:#8ab8ff'}, 'Desk'); add('text', {x: W - 80, y: b + 4 + gap}, 'Tout acheter');
+  add('text', {x: 64, y: H - 6}, when(START.t)); add('text', {x: W - 86, y: H - 6, 'text-anchor': 'end'}, 'maintenant');
+  $('chart').replaceChildren(s);
+}
+const take = (all) => { for (const c of COINS) if (+all[c] > 0) mids[c] = +all[c]; tick = Date.now(); live(); };
+function stream() {
+  const ws = new WebSocket('wss://api.hyperliquid.xyz/ws');
+  const ping = setInterval(() => ws.readyState === 1 && ws.send('{"method":"ping"}'), 30000);
+  ws.onopen = () => ws.send('{"method":"subscribe","subscription":{"type":"allMids"}}');
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.channel === 'allMids') take(m.data.mids); };
+  ws.onclose = () => { clearInterval(ping); setTimeout(stream, 4000); };
+}
+stream(); rebuild();
+setInterval(() => { if (Date.now() - tick > 12000) ask({type: 'allMids'}).then(take, () => {}); }, 6000);      // backup if the stream is cut
+setInterval(() => { live(); if (book && Math.floor(Date.now() / DAY) > day && Date.now() % DAY > 6e4) { day++; rebuild(); } }, 1000);
+setInterval(draw, 15000); setInterval(rebuild, HOUR); addEventListener('resize', draw);
+</script></body></html>
