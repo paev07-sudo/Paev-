@@ -12,7 +12,7 @@ const headPath = (w: number, top: number, chin: number, j: number) =>
    C${-j - 26},${chin - 6} ${-w},${chin - 70} ${-w},${10}
    C${-w},${top + 60} ${-w * 0.62},${top} 0,${top} Z`;
 
-const Head: React.FC<{w: number; top: number; chin: number; j: number; skin: string; shade: string}> = ({w, top, chin, j, skin, shade}) => {
+export const Head: React.FC<{w: number; top: number; chin: number; j: number; skin: string; shade: string}> = ({w, top, chin, j, skin, shade}) => {
 	const d = headPath(w, top, chin, j);
 	return (
 		<g>
@@ -28,14 +28,14 @@ const Head: React.FC<{w: number; top: number; chin: number; j: number; skin: str
 	);
 };
 
-const Ear: React.FC<{x: number; y: number; skin: string; flip: 1 | -1}> = ({x, y, skin, flip}) => (
+export const Ear: React.FC<{x: number; y: number; skin: string; flip: 1 | -1}> = ({x, y, skin, flip}) => (
 	<g transform={`translate(${x},${y}) scale(${flip},1)`}>
 		<path d="M0,-26 C22,-34 34,-6 22,16 C14,30 0,26 -4,18 Z" fill={skin} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
 		<path d="M6,-12 C18,-12 20,6 10,12" fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" opacity={0.6} />
 	</g>
 );
 
-const Neck: React.FC<{w: number; skin: string; shade: string}> = ({w, skin, shade}) => (
+export const Neck: React.FC<{w: number; skin: string; shade: string}> = ({w, skin, shade}) => (
 	<g>
 		<path d={`M${-w},80 L${-w},160 L${w},160 L${w},80 Z`} fill={skin} stroke={INK} strokeWidth={SW} />
 		<path d={`M${-w + 2},92 Q0,118 ${w - 2},92 L${w - 2},120 L${-w + 2},120 Z`} fill={shade} opacity={0.6} />

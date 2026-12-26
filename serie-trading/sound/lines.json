@@ -26,108 +26,101 @@
  "lines": [
   {
    "id": "l01",
-   "who": "sacha",
-   "text": "Vendre le Bitcoin quand il monte, ça ressemble à ça.",
-   "say": "Vendre le Bitcoin quand il monte, ça ressemble à ça.",
-   "pause": 0.3
+   "who": "bertrand",
+   "text": "Personne ne soulève le gold comme moi !",
+   "say": "Personne ne soulève le golde comme moi !",
+   "pause": 0.2
   },
   {
    "id": "l02",
-   "who": "bertrand",
-   "text": "Il a trop monté ! Je parie qu'il redescend !",
-   "say": "Il a trop monté ! Je parie qu'il redescend !",
-   "pause": 0.55
+   "who": "nino",
+   "text": "La bougie est énorme ! J'achète !",
+   "say": "La bougie est énorme ! J'achète !",
+   "pause": 0.15
   },
   {
    "id": "l03",
-   "who": "bertrand",
-   "text": "Ah ! Vous voyez ! Il redescend !",
-   "say": "Ah ! Vous voyez ! Il redescend !",
-   "pause": 0.3
+   "who": "sacha",
+   "text": "Attends. Elle est pas finie.",
+   "say": "Attends. Elle est pas finie.",
+   "pause": 0.25
   },
   {
    "id": "l04",
-   "who": "sacha",
-   "text": "Il souffle, c'est tout.",
-   "say": "Il souffle, c'est tout.",
-   "pause": 1.2
+   "who": "bertrand",
+   "text": "C'est trop lourd… Je lâche tout !",
+   "say": "C'est trop lourd… Je lâche tout !",
+   "pause": 1.35
   },
   {
    "id": "l05",
    "who": "nino",
-   "text": "Il s'est fait doubler par un escargot !",
-   "say": "Il s'est fait doubler par un escargot !",
-   "pause": 0.25
+   "text": "Ma belle bougie ! Elle a fondu !",
+   "say": "Ma belle bougie ! Elle a fondu !",
+   "pause": 0.3
   },
   {
    "id": "l06",
    "who": "sacha",
-   "text": "Lui, au moins, il est dans le bon sens.",
-   "say": "Lui, au moins, il est dans le bon sens.",
-   "pause": 0.25
+   "text": "Ici, une bougie, c'est une heure : ouverture… clôture.",
+   "say": "Ici, une bougie, c'est une heure : ouverture… clôture.",
+   "pause": 0.3
   },
   {
    "id": "l07",
-   "who": "bertrand",
-   "text": "Et comment on trouve le bon sens ?",
-   "say": "Et comment on trouve le bon sens ?",
+   "who": "sacha",
+   "text": "Le corps, c'est ce qu'il a tenu.",
+   "say": "Le corps, c'est ce qu'il a tenu.",
    "pause": 0.3
   },
   {
    "id": "l08",
    "who": "sacha",
-   "text": "Regarde où le prix retombe : chaque fois plus haut.",
-   "say": "Regarde où le prix retombe : chaque fois plus haut.",
-   "pause": 0.3
+   "text": "La mèche, c'est ce qu'il a lâché.",
+   "say": "La mèche, c'est ce qu'il a lâché.",
+   "pause": 0.35
   },
   {
    "id": "l09",
    "who": "sacha",
-   "text": "Des creux qui montent, c'est une tendance.",
-   "say": "Des creux qui montent, c'est une tendance.",
-   "pause": 0.25
+   "text": "Et toi, t'as acheté la mèche.",
+   "say": "Et toi, t'as acheté la mèche.",
+   "pause": 1.1
   },
   {
    "id": "l10",
    "who": "nino",
-   "text": "Et moi, je monte quand ?",
-   "say": "Et moi, je monte quand ?",
-   "pause": 0.3
+   "text": "Ça remonte ! Cette fois, j'achète ?",
+   "say": "Ça remonte ! Cette fois, j'achète ?",
+   "pause": 0.2
   },
   {
    "id": "l11",
    "who": "sacha",
-   "text": "Quand il souffle. Et ton stop, sous le dernier creux.",
-   "say": "Quand il souffle. Et ton stop, sous le dernier creux.",
-   "pause": 0.25
+   "text": "Attends la clôture. Une bougie se lit quand elle est finie.",
+   "say": "Attends la clôture. Une bougie se lit quand elle est finie.",
+   "pause": 1.7
   },
   {
    "id": "l12",
    "who": "nino",
-   "text": "Et s'il passe en dessous ?",
-   "say": "Et s'il passe en dessous ?",
-   "pause": 0.45
+   "text": "Elle a tout tenu : zéro mèche, que du corps !",
+   "say": "Elle a tout tenu : zéro mèche, que du corps !",
+   "pause": 0.3
   },
   {
    "id": "l13",
    "who": "sacha",
-   "text": "La tendance est peut-être finie : tu descends.",
-   "say": "La tendance est peut-être finie : tu descends.",
-   "pause": 0.35
+   "text": "Au Japon, cette bougie s'appelle : crâne rasé.",
+   "say": "Au Japon, cette bougie s'appelle : crâne rasé.",
+   "pause": 0.9
   },
   {
    "id": "l14",
-   "who": "sacha",
-   "text": "La tendance est ton amie : va dans son sens.",
-   "say": "La tendance est ton amie : va dans son sens.",
-   "pause": 0.35
-  },
-  {
-   "id": "l15",
    "who": "bertrand",
-   "text": "Ça y est : je suis la tendance !",
-   "say": "Ça y est : je suis la tendance !",
-   "pause": 1.5
+   "text": "Quoi ? Pourquoi vous me regardez ?",
+   "say": "Quoi ? Pourquoi vous me regardez ?",
+   "pause": 1.4
   },
   {
    "id": "cta",

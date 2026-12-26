@@ -99,7 +99,8 @@ export const Character: React.FC<Props> = ({spec, pose, viseme, blink, breath, l
 	const fx = turn * 16; // face features slide toward the turn
 
 	if (layer === 'arms') {
-		const common = {sleeve: spec.sleeve, sleeveShade: spec.sleeveShade, skin: spec.skin, cuff: spec.cuff, width: spec.armWidth ?? 46};
+		const k = (pose.armK as number | undefined) ?? 1; // arms that stretch, for a load held above the head (episode 011)
+		const common = {upper: 118 * k, fore: 108 * k, sleeve: spec.sleeve, sleeveShade: spec.sleeveShade, skin: spec.skin, cuff: spec.cuff, width: spec.armWidth ?? 46};
 		return (
 			<g transform={`translate(0,${bodyY}) rotate(${lean} 0 360)`}>
 				<Arm side={-1} sx={-112} sy={178} sh={n('lSh')} el={n('lEl')} wrist={n('lWr')} hand={pose.lHand as HandShape} {...common} />

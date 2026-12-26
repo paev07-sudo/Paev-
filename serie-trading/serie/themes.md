@@ -23,7 +23,7 @@ Chaque ligne : thème · marché de l'exemple · l'erreur que joue l'élève · 
 | 8 | Le spread et les frais | Nasdaq | Bertrand a raison 40 fois sur le Nasdaq (+2 $) et perd 40 $ : il paie 3 $ de péage à chaque trade | regarder son péage (le spread) avant de cliquer, viser dix fois plus ; moins de trades, mieux choisis (FAIT, 008) |
 | 9 | Supports et résistances | gold | Nino achète à 10 $ du plafond et 50 $ du plancher ; le gold est le voisin du dessous, il se cogne trois fois puis casse le plafond | avant de cliquer, chercher les bosses en haut et en bas ; stop juste sous le plancher (FAIT, 009) |
 | 10 | La tendance | Bitcoin | Bertrand vend le Bitcoin en pleine hausse : il descend en courant un escalator qui monte, un escargot le double | regarder où le prix retombe (des creux de plus en plus hauts = tendance haussière), entrer quand il souffle, stop sous le dernier creux, trader dans son sens (FAIT, 010) |
-| 11 | Les bougies japonaises | gold | Nino ne sait pas lire une mèche | corps = ouverture/clôture, mèche = rejet |
+| 11 | Les bougies japonaises | gold | Nino achète une bougie pas finie et se retrouve sur la mèche ; Bertrand, haltérophile, soulève la barre de lingots qui fait le prix, puis lâche tout | corps = ce qui a tenu, mèche = ce qui a lâché ; attendre la clôture, une bougie se lit quand elle est finie (FAIT, 011) |
 | 12 | Les unités de temps | Nasdaq | Nino regarde le Nasdaq en 1 minute | décider sur une unité plus large, entrer sur une plus petite |
 | 13 | Le stop trop serré | gold | Bertrand met son stop à 1 $ du prix, le gold respire et le sort | le stop se met là où l'idée est fausse, pas « au plus près » |
 | 14 | Déplacer son stop | Bitcoin | Nino recule son stop « juste un peu » | un stop se rapproche, il ne s'éloigne jamais |

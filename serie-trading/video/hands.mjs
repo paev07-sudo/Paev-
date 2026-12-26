@@ -44,7 +44,7 @@ for (let f = 0; f < Math.round(m.DURATION * FPS); f++) {
 		for (const side of ['l', 'r']) {
 			const k = side === 'r' ? 1 : -1;
 			const w = m.wristOf(side, p);
-			const e = {x: k * (112 + Math.sin(rad(p[side + 'Sh'])) * 118), y: 178 + Math.cos(rad(p[side + 'Sh'])) * 118};
+			const e = {x: k * (112 + Math.sin(rad(p[side + 'Sh'])) * 118 * (p.armK ?? 1)), y: 178 + Math.cos(rad(p[side + 'Sh'])) * 118 * (p.armK ?? 1)};
 			const along = (u) => ({x: e.x + (w.x - e.x) * u, y: e.y + (w.y - e.y) * u});
 			const points = [[along(1.24), 32], [w, 25], [along(0.5), 25]]; // the hand, the wrist, the middle of the forearm
 			for (const other of ids) {

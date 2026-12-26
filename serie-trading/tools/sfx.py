@@ -317,12 +317,61 @@ def pops3():  # one, two, three
         y[i:i + len(s)] += s
     return y
 
+# ---- the barbell of episode 011 ----
+def clank():  # a loaded bar locked above the head: the gold bars knock together, the steel shivers
+    n = int(0.55 * SR); y = np.zeros(n)
+    for at, g in ((0.0, 1.0), (0.075, 0.5), (0.13, 0.22)):
+        m = n - int(at * SR); i = int(at * SR)
+        y[i:] += g * (metal(m, [(386, 1), (911, 0.85), (1640, 0.6), (2875, 0.35), (4120, 0.2)], 0.085) + 0.35 * rng.standard_normal(m) * env(m, 0.0004, 0.005))
+    t = np.arange(n) / SR
+    return (y + 0.5 * np.sin(2 * np.pi * np.cumsum(110 + 60 * np.exp(-t / 0.02)) / SR) * env(n, 0.001, 0.05)) * 0.6
+
+def crash():  # a hundred kilos of gold on a wooden floor: a deep blow, the metal rings, one bounce, the things on the desk rattle
+    n = int(1.15 * SR); t = np.arange(n) / SR
+    y = 1.25 * np.sin(2 * np.pi * np.cumsum(46 + 120 * np.exp(-t / 0.03)) / SR) * env(n, 0.001, 0.17)
+    y += 0.7 * band(n, [(240, 90, 1), (760, 300, 0.6), (2100, 700, 0.35)]) * env(n, 0.0005, 0.045)
+    for at, g in ((0.0, 0.75), (0.2, 0.3), (0.33, 0.12)):
+        i = int(at * SR); m = n - i
+        y[i:] += g * metal(m, [(298, 1), (704, 0.9), (1385, 0.65), (2460, 0.4), (3570, 0.2)], 0.2 if at == 0 else 0.1)
+        if at:
+            u = np.arange(m) / SR
+            y[i:] += g * 0.9 * np.sin(2 * np.pi * np.cumsum(60 + 50 * np.exp(-u / 0.02)) / SR) * env(m, 0.001, 0.06)
+    return y * np.minimum(1, (1.15 - t) / 0.2) * 0.75
+
+def bell():  # the bell at the end of the hour: two strikes, ding ding
+    n = int(1.0 * SR); y = np.zeros(n)
+    for at, g in ((0.0, 1.0), (0.22, 0.8)):
+        i = int(at * SR); m = n - i; u = np.arange(m) / SR
+        strike = sum(a * np.sin(2 * np.pi * f * u) * np.exp(-u / d) for f, a, d in ((1046, 1, 0.24), (1051, 0.5, 0.24), (2093 * 1.19, 0.6, 0.15), (2093 * 1.51, 0.35, 0.11), (2093 * 2.05, 0.22, 0.07)))
+        y[i:] += g * (strike * np.minimum(1, u / 0.0007) + 0.3 * rng.standard_normal(m) * env(m, 0.0003, 0.003))
+    return y * np.minimum(1, (1.0 - np.arange(n) / SR) / 0.3) * 0.4
+
+def ticks2():  # the last second that everybody counts: tic, tac (then the bell)
+    y = np.zeros(int(0.6 * SR))
+    for k, f in enumerate((2100, 1500)):
+        m = int(0.06 * SR); i = int(k * 0.48 * SR); u = np.arange(m) / SR
+        y[i:i + m] += (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.4 * u) + 0.25 * rng.standard_normal(m)) * env(m, 0.0004, 0.012)
+    return y
+
+def squeak(d=0.9):  # a cloth that polishes something very smooth: there, back, there
+    n = int(d * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    k = max(2, int(round(d / 0.21)))
+    for i in range(k):
+        a = i * d / k; m = int(0.13 * SR); j = int(a * SR); u = np.arange(m) / SR
+        f0 = 1180 if i % 2 == 0 else 1390
+        f = f0 + (430 if i % 2 == 0 else -260) * u / 0.13 + 25 * np.sin(2 * np.pi * 70 * u)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        s = (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * np.sin(np.pi * u / 0.13) ** 0.8 * (0.75 + 0.25 * np.sign(np.sin(2 * np.pi * 95 * u)))
+        y[j:j + m] += s[:max(0, n - j)][:m]
+    return y * 0.45
+
 # Episode cues live in sound/sfx.json, written by video/cues.mjs from src/episode/beats.ts: [{"t": 12.4, "fx": "down", "gain": 0.28}, ...]
 # (older episodes: {"line": "l04", "word": "800", "offset": 0} instead of "t")
-# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter | boom | boing | crack | slow | clonk | bounce:<hz> | snap | shutup | pops3. 3-8 accents per episode on visible events, plus the CTA tap (always).
+# fx: click | pop | pop:<hz> | thud | ding | down | rise | rewind | buzz | sniff | fire | bonk | jingle | photo | switch | suspense | tictac | flaps | gate | coins3 | tolls:<s> | vroom | skid | stack | shutter | boom | boing | crack | slow | clonk | bounce:<hz> | snap | shutup | pops3 | clank | crash | bell | ticks2 | squeak:<s>. 3-8 accents per episode on visible events, plus the CTA tap (always).
 FX = {'click': click, 'thud': thud, 'ding': ding, 'down': down, 'pop': pop, 'rise': rise, 'rewind': rewind, 'buzz': buzz, 'sniff': sniff, 'fire': fire, 'bonk': bonk, 'jingle': jingle, 'photo': photo, 'switch': switch, 'suspense': suspense, 'tictac': tictac,
       'flaps': flaps, 'gate': gate, 'coins3': coins3, 'tolls': tolls, 'vroom': vroom, 'skid': skid, 'stack': stack, 'shutter': shutter,
-      'boom': boom, 'boing': boing, 'crack': crack, 'slow': slow, 'clonk': clonk, 'bounce': bounce, 'snap': snap, 'shutup': shutup, 'pops3': pops3}
+      'boom': boom, 'boing': boing, 'crack': crack, 'slow': slow, 'clonk': clonk, 'bounce': bounce, 'snap': snap, 'shutup': shutup, 'pops3': pops3,
+      'clank': clank, 'crash': crash, 'bell': bell, 'ticks2': ticks2, 'squeak': squeak}
 cues = json.load(open(f'{vd}/../sound/sfx.json'))
 cues.append({'line': 'cta', 'word': 'bio', 'fx': 'click', 'gain': 0.35})
 events = []
@@ -330,7 +379,7 @@ name_at = {}
 for c in cues:
     t0 = c['t'] if 't' in c else (W(c['line'], c['word']) if c.get('word') else L[c['line']]['start']) + c.get('offset', 0)
     name, _, arg = c['fx'].partition(':')
-    fn = (lambda g=FX[name], v=float(arg): g(v)) if arg else FX[name]  # pop:<hz>, bounce:<hz>, tolls:<seconds>
+    fn = (lambda g=FX[name], v=float(arg): g(v)) if arg else FX[name]  # pop:<hz>, bounce:<hz>, tolls:<seconds>, squeak:<seconds>
     events.append((t0, fn, c.get('gain', 0.3)))
     name_at[t0] = c['fx']
 

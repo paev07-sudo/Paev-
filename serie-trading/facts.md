@@ -1,48 +1,51 @@
-# facts.md — épisode 010, la tendance (Bitcoin)
+# facts.md — épisode 011, les bougies japonaises (gold)
 
 Règle de la série depuis le 23/12/2026 : les exemples parlent de trading sur le gold, le Bitcoin ou le Nasdaq, jamais d'actions.
 
 ## Les nombres de l'exemple (fictif, aucun courtier réel)
 
-Bitcoin (BTC/USD), taille 0,1 BTC : 100 $ de mouvement = 10 $ sur le compte.
+Gold (XAU/USD), taille 0,05 lot = 5 onces : 1 $ de mouvement = 5 $ sur le compte.
 
-- Bertrand **vend** à 49 000 $ : il parie sur la baisse. Il gagne si le prix descend, il perd si le prix monte.
-  - prix 49 350 $ : (49 000 − 49 350) × 0,1 = −35 $ ;
-  - le prix souffle, 49 200 $ : (49 000 − 49 200) × 0,1 = −20 $ (il triomphe, alors qu'il perd toujours) ;
-  - il repart, 49 500 $ : (49 000 − 49 500) × 0,1 = −50 $ ;
-  - assis sur sa marche, il monte avec elle : 49 510 $ (−51 $) à 49 570 $ (−57 $).
-- Les creux du prix : 49 200 $, 49 400 $, 49 600 $, puis 49 800 $. Chacun est 200 $ plus haut que le précédent.
-  Les sommets aussi montent : 49 350 $, 49 550 $, 49 750 $, 49 950 $.
-- Nino **achète** quand le prix souffle : 49 850 $, stop à 49 750 $, juste sous le dernier creux (49 800 $).
-  Risque : (49 850 − 49 750) × 0,1 = 10 $.
-- L'escalator de l'écran est à l'échelle : une marche = 50 $.
-- Prix proches du marché du 26/12/2026, lus dans les résultats de recherche (pages non ouvertes, ces sites sont bloqués ici) :
-  environ 49 467 $ (https://www.coingecko.com/en/coins/bitcoin), 49 780 $ (https://www.coinglass.com/currencies/BTC),
-  49 605 $ à 02:52 UTC (https://www.bitcoin.com/price/bitcoin/) ; écart sur 24 h d'environ 49 167 à 50 633 $.
-- Le Bitcoin se négocie jour et nuit, 7 jours sur 7 : le seul des trois marchés de la série ouvert ce week-end.
+- Première bougie d'une heure : ouverture 3 640 $, plus haut 3 665 $, clôture 3 645 $.
+  Corps : 5 $ (de 3 640 à 3 645). Mèche haute : 20 $ (de 3 645 à 3 665), quatre fois le corps.
+- Nino **achète** à 3 660 $, pendant que la bougie grandit. À la clôture : (3 645 − 3 660) × 5 = −75 $.
+- Deuxième bougie d'une heure : ouverture 3 645 $ (là où la première a fermé), plus haut 3 665 $, clôture 3 665 $. Aucune mèche.
+  Nino n'a pas racheté avant la cloche. L'épisode ne dit pas d'acheter après : il apprend à lire, ce n'est pas un signal.
+- L'image est à l'échelle : la barre, la bougie et les étiquettes partagent la même hauteur, 16 px pour 1 $.
+- Prix proches du marché du moment, lus dans les résultats de recherche du 26/12/2026 (pages non ouvertes) : environ 3 648 à 3 653 $
+  l'once le 24/12/2026, https://financefeeds.com/gold-price-today-3650-christmas-eve-core-pce/ ; 3 624 $ dans
+  https://www.isabullion.com/reports/daily-gold-and-silver-market-analysis-24-december-2026/.
+- Le gold se négocie du dimanche soir au vendredi soir : fermé le week-end du 26 et 27/12/2026.
 
-## « Vendre » = parier sur la baisse
+- Minuteur « FIN DANS 0:09 » … « 0:00 » : les vraies secondes de la vidéo avant la cloche. L'heure est raccourcie, c'est une image ; les horloges
+  de la leçon (10 h → 11 h) montrent la durée réelle.
 
-- Vendre un CFD sur le Bitcoin, c'est ouvrir une position qui gagne si le prix baisse et perd s'il monte :
-  https://www.ig.com/fr/strategies-de-trading/comment-vendre-le-bitcoin-a-decouvert---221117 et https://cryptoast.fr/trading-short-definition/
-  (résultats de recherche, pages non ouvertes). La réplique 2 le dit en clair : « Je parie qu'il redescend ! »
+## « Le corps, c'est ce qu'il a tenu. La mèche, c'est ce qu'il a lâché. »
 
-## « Des creux qui montent, c'est une tendance »
+- Le corps va du prix d'ouverture au prix de clôture ; la mèche haute va jusqu'au prix le plus haut touché :
+  https://www.ig.com/fr/strategies-de-trading/comprendre-les-figures-en-chandeliers-190419 (résultats de recherche, pages non ouvertes).
+- Longue mèche en haut, petit corps en bas : le prix est monté, puis les vendeurs l'ont repoussé avant la clôture (« étoile filante » après
+  une hausse) : https://newtrading.fr/etoile-filante-trading et https://www.abcbourse.com/apprendre/10_etoile_filante.html (idem).
+  C'est un indice, pas une certitude : la même forme se lit autrement en bas d'une baisse (marteau inversé,
+  https://newtrading.fr/marteau-inverse-trading). L'épisode ne dit donc pas « ça va baisser ».
+- Une mèche en bas raconte l'inverse : le prix est descendu, puis remonté. Question posée dans la légende.
 
-- Tendance haussière : des sommets et des creux de plus en plus hauts ; elle est considérée comme intacte tant que cela continue :
-  https://www.babypips.com/fr/forexpedia/uptrend ; théorie de Dow, « points bas de moins en moins bas » :
-  https://www.ig.com/fr/ig-academy/les-bases-de-l-analyse-technique/tendances-et-canaux (résultats de recherche, pages non ouvertes).
-- L'épisode ne montre que les creux, pour rester simple ; les sommets montent aussi dans l'image. L'écran dit « tendance haussière ».
-- Une ligne tracée sous au moins deux creux de plus en plus hauts : https://www.wealthsimple.com/fr-ca/learn/identifying-trends (idem).
+## « Ici, une bougie, c'est une heure »
 
-## « La tendance est peut-être finie »
+- « Ici » = sur ce graphique, réglé sur 1 heure (« 1 H » à l'écran). Une bougie peut durer une minute, un jour, une semaine : c'est l'épisode suivant.
 
-- Un creux plus bas est un signe que la hausse s'affaiblit ou s'inverse, pas une certitude : Babypips et Wealthsimple, mêmes pages. D'où « peut-être ».
+## « Attends la clôture. Une bougie se lit quand elle est finie. »
 
-## « La tendance est ton amie : va dans son sens »
+- Attendre que le chandelier soit fermé et complètement formé avant d'agir : https://www.babypips.com/fr/learn/forex/japanese-candlestick-trading-mistakes
+  (résultats de recherche, page non ouverte).
+- La cloche de l'épisode est une image (la fin de l'heure) : une appli n'en sonne pas.
 
-- Adage de traders très connu (« the trend is your friend »). La règle marche dans les deux sens : l'écran montre « elle monte : acheter »
-  et « elle descend : vendre ». Ce n'est pas un avis sur la direction du Bitcoin.
+## « Au Japon, cette bougie s'appelle : crâne rasé »
+
+- Une bougie sans mèche s'appelle un marubozu, du japonais 丸坊主, « tête rasée » : https://newtrading.fr/marubozu (« rasé de près, chauve,
+  ou tondu »), https://www.Wikipedia.org/wiki/Candlestick_pattern (« close-cropped head ») (résultats de recherche, pages non ouvertes).
+  L'écran donne le mot exact : MARUBOZU.
+- Marubozu vert : ouverture au plus bas, clôture au plus haut de la période. C'est le cas de la deuxième bougie.
 
 ## Mention à l'écran
 

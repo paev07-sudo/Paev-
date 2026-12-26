@@ -104,7 +104,9 @@ Les fichiers à écrire :
   (trois pièces), `flaps` (cases qui se retournent), `stack` (piles posées), `shutter` (rideau de fer), `vroom`, `skid` (freinage),
   `tolls:<durée>` (péages en accéléré), `boom` (coup sourd sous le plancher), `boing` (rebond), `pops3` (trois petits pops), `crack`
   (planches qui cassent), `slow` (un moteur qui ralentit et s'arrête), `clonk` (il repart d'un coup), `bounce:<Hz>` (une pièce qui rebondit ;
-  520, 620, 720 = trois notes qui montent), `snap` (une barre de métal qui casse), `shutup` (un rideau de boutique qui se lève). Un son fait par un objet du décor, pas du panneau : `scene: true`
+  520, 620, 720 = trois notes qui montent), `snap` (une barre de métal qui casse), `shutup` (un rideau de boutique qui se lève),
+  `clank` (une barre chargée qui se verrouille), `crash` (elle tombe au sol), `bell` (deux coups de cloche), `ticks2` (tic, tac),
+  `squeak:<durée>` (un chiffon qui frotte). Un son fait par un objet du décor, pas du panneau : `scene: true`
   (le contrôle regarde alors la scène). `mix` affiche « À BAISSER » si un
   son long couvre la voix : baisser son `gain`, ou lui donner son propre silence (`pause` de la réplique d'avant) s'il doit être fort.
 - `camera.ts` : `SHOTS`, les plans. La caméra recadre le même décor, les personnages ne changent pas.
@@ -141,6 +143,7 @@ Les fichiers à écrire :
   chez Nino, lingot avec des yeux : `GoldGuy`), `episodes/008-frais/src/` (tout le décor change : route, voiture, guérite de péage),
   `episodes/009-support/src/` (le bureau et le panneau sont un seul immeuble : un lingot saute en bas, puis traverse le bureau),
   `episodes/010-tendance/src/` (de petits élèves en pied sur un escalator qui défile, `People.tsx` ; une tenue et un chapeau achetés dans la boutique du panneau).
+  `episodes/011-bougies/src/` (le même objet au même moment dans la scène et dans le panneau : une barre, `Lifter.tsx` ; un corps entier en pied, assis ou sur le dos).
   Jamais sur Sacha. En gros plan, rien ne passe devant un visage (pièce, coupe, sangle), et une casquette cache le haut du front :
   regarder les cheveux en grand (`SCALE=1`). Une main tenue près de son épaule (carnet, loupe) :
   `reach(côté, x, y, -1)`, sinon le bras passe devant la bouche.
@@ -210,7 +213,8 @@ seulement l'export et les contrôles, sans recalculer les images.
 
 `checks.json` : durée 35-55 s, `lufs` entre -15 et -13, `freezes_over_2_5s` = 0, `qa.ok` = true. Regarder `contact.png`.
 Réécouter le fichier livré sans le texte : `bash tools/produce.sh hear episodes/NNN-slug/NNN-slug.mp4` (la compression fait
-ressortir un mot faible que `hear` seul avait laissé passer). « PERDU » : refaire la prise, comme au § 3, puis le rendu.
+ressortir un mot faible que `hear` seul avait laissé passer). « PERDU » : essayer d'abord une autre prise de `sound/cb/takes/` (la copier dans
+`sound/cb/lNN.wav`, corriger `take` et `dur` dans `sound/cb/report.json`, puis `timeline`, `mix`), sinon refaire la réplique ; puis le rendu.
 « À froid : … » : du jargon que le modèle ne connaît pas (« trades »), compris dès qu'il sait que ça parle de trading ; garder
 la meilleure prise et demander à la personne d'écouter ce mot.
 Juger la vidéo avec le skill `media-judge` (lire son SKILL.md, `--platform tiktok --size 1080x1920`) : **ouvrir la preuve
