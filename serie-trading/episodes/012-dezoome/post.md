@@ -10,7 +10,7 @@ Exemple fictif, pas un conseil en investissement.
 Ma formation : lien en bio 🔗
 
 **Avant de publier**
-- Écoute d'abord la réplique à 0:41 : la mamie au journal parle pour la première fois, avec une voix toute neuve. Si elle ne te plaît pas, dis-le moi.
+- Écoute d'abord la réplique à 0:41 : la mamie au journal parle pour la première fois, avec une voix toute neuve. Si elle ne te plaît pas, dis-le-moi.
 - Couverture : l'image à 0:01 (« Cette vague est un piège », Nino surfe une vague géante).
 - Réponse à la question de la légende, si on te la demande : il n'y a pas une seule bonne réponse. L'idée de la vidéo : une grande unité pour
   le sens, une petite pour le moment. 1 heure et 5 minutes, c'est un exemple courant, pas le seul.

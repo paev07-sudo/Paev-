@@ -248,6 +248,8 @@ puis regrouper toutes les corrections dans un seul dernier rendu.
 - Envoyer à la personne, avec l'outil d'envoi de fichiers : le MP4 et `post.md`. Message court : le thème,
   la règle du jour, la durée, ce qui a été vérifié, les défauts qui restent s'il y en a, et ce qu'elle doit
   écouter elle-même (la voix générée n'est pas écoutée par l'agent, seulement transcrite).
+- Un épisode en retard : chercher la vraie cause avant de l'expliquer. Le 25/12/2026, la conversation n'était pas « en veille » : l'abonnement avait
+  atteint sa limite d'utilisation (« You've hit your weekly limit » dans la conversation), et aucun déclenchement ne pouvait travailler.
 
 ## Interdits
 
