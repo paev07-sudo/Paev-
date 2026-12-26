@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Python of the trading environment created by .claude/trading/setup.sh
+P="${TRADING_VENV:-$HOME/.venvs/trading}/bin/python"
+[ -x "$P" ] || { echo "TRADING_ENV_MISSING: run bash .claude/trading/setup.sh" >&2; exit 1; }
+exec "$P" "$@"

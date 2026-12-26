@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "defeatbeta": { "command": "${HOME}/.venvs/trading/bin/defeatbeta-mcp" }
+  }
+}
