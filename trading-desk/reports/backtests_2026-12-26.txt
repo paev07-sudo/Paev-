@@ -1,0 +1,41 @@
+donchian: 2016-05-18 -> 2026-10-31, 0.1% per side
+PRACTICE (before cutoff): trades=164  t=5.02  bar=3.00  -> PASS
+  rule          per year=+114.2%  Sharpe= 1.55  t= 5.02  worst drawdown=49%  time in market=39%
+  without costs per year=+117.6%  Sharpe= 1.58  t= 5.11  worst drawdown=48%  time in market=39%
+  buy and hold  per year= +63.8%  Sharpe= 1.00  t= 3.22  worst drawdown=94%  time in market=100%
+  t of timing alone (vs holding the same average amount) = 4.09
+EXAM (after cutoff): NOT ENOUGH DATA, 55 days of 365. Not opened.
+
+crash_rebound: 2016-05-18 -> 2026-10-31, 0.1% per side
+PRACTICE (before cutoff): trades=798  t=1.22  bar=3.00  -> REJECT
+  rule          per year=  +6.7%  Sharpe= 0.38  t= 1.22  worst drawdown=86%  time in market=11%
+  without costs per year= +15.2%  Sharpe= 0.54  t= 1.73  worst drawdown=82%  time in market=11%
+  buy and hold  per year= +63.8%  Sharpe= 1.00  t= 3.22  worst drawdown=94%  time in market=100%
+  t of timing alone (vs holding the same average amount) = 0.60
+EXAM (after cutoff): NOT ENOUGH DATA, 55 days of 365. Not opened.
+
+expiry_rebound: 2021-01-01 -> 2026-10-31, 0.1% per side
+PRACTICE (before cutoff): trades=140  t=-0.86  bar=3.00  -> REJECT
+  rule          per year=  -2.0%  Sharpe=-0.36  t=-0.86  worst drawdown=24%  time in market=0%
+  without costs per year=  +0.4%  Sharpe= 0.10  t= 0.25  worst drawdown=20%  time in market=0%
+  buy and hold  per year= +21.1%  Sharpe= 0.63  t= 1.53  worst drawdown=81%  time in market=100%
+  t of timing alone (vs holding the same average amount) = -0.92
+EXAM (after cutoff): NOT ENOUGH DATA, 55 days of 365. Not opened.
+
+DIAGNOSTIC donchian (no rule change)
+  growth: engine x2842 | independent daily recount x2842, 164 entries+exits
+        rule    hold share_in
+time                         
+2016     -4%    -37%     +14%
+2017  +8367%  +8984%     +70%
+2018    +55%    -82%     +17%
+2019    +38%     -2%     +33%
+2020   +228%   +474%     +57%
+2021   +317%   +398%     +49%
+2022     -7%    -67%     +26%
+2023    +37%    +91%     +46%
+2024     -2%    +46%     +37%
+2025    +14%    -11%     +29%
+2026    -16%    -24%     +36%
+  2016-2020: rule t=4.70 Sharpe=2.19 per year=+297% dd=45% | hold Sharpe=1.34 per year=+140% dd=94%
+  2021-2026: rule t=2.01 Sharpe=0.83 per year=+32% dd=49% | hold Sharpe=0.63 per year=+21% dd=81%
