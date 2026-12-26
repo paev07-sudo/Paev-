@@ -101,7 +101,7 @@ export class Perso {
       const h = groupe({ pos: [s * W * .255, 0, 0], dans: bs }), court = bas.type === 'short' || bas.type === 'jupe';
       boite(W * .46, hj + .08, D * .86, court && bas.type === 'jupe' ? P : cB, { r: .06, pos: [0, -hj / 2 + .02, 0], dans: h, ...sat });
       const n = groupe({ pos: [0, -hj + .02, 0], dans: h }); boite(W * .45, hj + .04, D * .84, court ? P : cB, { r: .06, pos: [0, -hj / 2 + .02, 0], dans: n, ...sat });
-      const pied = groupe({ pos: [0, -hj, 0], dans: n }); boite(W * .47, .13, .4, ch, { r: .055, pos: [0, -.015, .045], dans: pied, rugo: .42 }); boite(W * .485, .045, .42, d.semelle || teinte(ch, ch === '#ffffff' ? -.16 : .55), { r: .02, pos: [0, -.06, .045], dans: pied });
+      const c1 = Array.isArray(ch) ? ch[k === 'g' ? 0 : 1] : ch, pied = groupe({ pos: [0, -hj, 0], dans: n }); boite(W * .47, .13, .4, c1, { r: .055, pos: [0, -.015, .045], dans: pied, rugo: .42 }); boite(W * .485, .045, .42, d.semelle || teinte(c1, c1 === '#ffffff' ? -.16 : .55), { r: .02, pos: [0, -.06, .045], dans: pied }); if ((d.bottes || '').includes(k)) { boite(W * .5, .21, D * .95, c1, { r: .06, pos: [0, .1, 0], dans: pied, rugo: .3 }); boite(W * .52, .045, D * .99, teinte(c1, .45), { r: .02, pos: [0, .2, 0], dans: pied }); }
       this.j[k] = { h, n, pied };
     }
     if (bas.type === 'jupe') this.jupe = evase(W * 1.0, W * 1.42, .34, D * 1.02, D * 1.75, cB, { pos: [0, -.12, 0], r: .05, dans: bs, ...sat });
@@ -130,7 +130,7 @@ export class Perso {
     for (const [k, s] of [['g', 1], ['d', -1]]) {
       const e = groupe({ pos: [s * (W / 2 + bw / 2 + .012), this.epH, 0], dans: t }); boite(bw, .36, .255, cH, { r: .075, seg: 4, pos: [0, -.105, 0], dans: e, ...sat });
       const c = groupe({ pos: [0, -this.L1 + .045, 0], dans: e }), lg = manche === 'longues'; boite(bw * .97, .27, .245, lg ? cH : P, { r: .07, seg: 4, pos: [0, -.095, 0], dans: c, ...(lg ? sat : { rugo: .4 }) }); if (lg) boite(bw * 1.03, .06, .26, haut.poignets || colH, { r: .028, pos: [0, -.215, 0], dans: c });
-      const m = groupe({ pos: [0, -.3, 0], dans: c }); boite(bw * .93, .17, .235, d.gants || P, { r: .065, seg: 4, pos: [0, 0, 0], dans: m, rugo: .4 }); this.b[k] = { e, c, m, s };
+      const m = groupe({ pos: [0, -.3, 0], dans: c }); boite(bw * .93, .17, .235, (Array.isArray(d.gants) ? d.gants[k === 'g' ? 0 : 1] : d.gants) || P, { r: .065, seg: 4, pos: [0, 0, 0], dans: m, rugo: .4 }); this.b[k] = { e, c, m, s };
       if (manche === 'courtes') boite(bw * 1.04, .05, .265, colH, { r: .024, pos: [0, -.255, 0], dans: e });
     }
     if (manche === 'courtes') for (const k of 'gd') { const e = this.b[k].e; e.children[0].scale.y = .95; }
@@ -145,6 +145,7 @@ export class Perso {
     g.scale.setScalar(T); this.graine = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7); this.hauteurTete = () => (this.HB + .06 + HT + .055 + TETE.h / 2 * K) * T;
     const al = alea(this.graine); this.clins = []; for (let x = al() * 2 + .6; x < 400; x += 1.7 + al() * 2.8) this.clins.push(x);
     this.dt = al() * 10; this.tenus = {};
+    if (d.seul) g.traverse(m => { if (!m.isMesh) return; let q = m; while (q && q !== this.tete && q !== g) q = q.parent; if ((q === this.tete) !== (d.seul === 'tete')) m.visible = false; }); // seul: 'tete' (une tête posée) ou 'corps' (il a perdu la tête)
   }
   // ------------------------------------------------------------ poses
   _bras(P, k) { // -> quaternion d'épaule + pli du coude ; accepte des angles ou une cible de main

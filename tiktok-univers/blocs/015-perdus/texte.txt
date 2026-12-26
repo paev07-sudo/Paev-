@@ -1,0 +1,41 @@
+# Épisode 015 — « Le bureau des objets perdus »
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 02 vitesse=1.16 pause=0.1
+@maire 04 vitesse=1.12 hauteur=-1
+@guichet 02-gilles vitesse=0.98 hauteur=-1 emotion=0.55
+@dame 02-siwis vitesse=1.0 hauteur=0
+@soeur 02-jessica vitesse=1.0 hauteur=4.5 emotion=0.6
+
+{ville} Dans ma ville, tout ce qu'on perd {bureau} arrive au bureau des objets perdus. {tout} Vraiment tout. [0.5]
+{tete} Hier, le maire a perdu la tête.
+maire: {gauche} À gauche ! {gauche2} L'autre gauche !
+{kilos} Une dame a perdu dix kilos. {kilos2} Elle n'est jamais venue les chercher.
+{tel} Moi, j'ai perdu trois heures sur mon téléphone. {queue} Pour les récupérer, {queue2} j'ai fait trois heures de queue.
+{regle} Et pour reprendre un objet, il faut bien le décrire.
+guichet: {chaussette} Elle est comment, votre chaussette ?
+dame: {seule} Toute seule.
+{reste} Ce que personne ne réclame, {reste2} ça reste là. Pour toujours.
+{soeur} Ma petite sœur, elle, perd tout. {gant} Lundi, un gant. {botte} Mardi, une botte. {une} Une seule.
+{soir} Alors chaque soir, elle va au guichet. {choco} Le monsieur lui fait un chocolat. {sucre} Avec beaucoup trop de sucre.
+{noel} Il ne ferme jamais. {noel2} Même à Noël.
+soeur: {question} Et toi, tu rentres quand ?
+guichet: {attends} J'attends quelqu'un.
+{lit} Un soir, elle a lu l'étiquette sur sa veste. {badge} On croyait tous que c'était son badge.
+{l1} Garçon, quatre ans. {l2} Trouvé à la gare. {l3} Jamais réclamé.
+{vide} [1.0]
+{travail} Il ne travaillait pas aux objets perdus. {etait} Il en était un.
+[0.25]
+{ans} Ça faisait cinquante ans {porte} qu'il regardait la porte.
+{lendemain} Le lendemain, ma sœur est revenue. {gants} Avec ses deux gants. {bottes} Et ses deux bottes.
+guichet: {quoi} Tu as perdu quoi ?
+soeur: {quelquun} J'ai perdu quelqu'un.
+guichet: {comment} Il est comment ?
+soeur: {d1} Il a une grosse moustache. {d2} Il met trop de sucre partout. {d3} Et il attend depuis trop longtemps.
+{stylo} [1.0]
+guichet: {aqui} Et… il est à qui ?
+soeur: {nous} Il est à nous.
+{ferme} Ce soir-là, pour la première fois, {ferme2} le bureau a fermé.
+{excuse} Depuis, ma sœur ne perd plus rien. {excuse2} Elle n'a plus besoin d'excuse.
+{dix} Et les dix kilos de la dame ? {dix2} C'est lui qui les a pris. {fin} Maman cuisine trop bien.
+{bouton} [0.7]
+{bac} [0.95]

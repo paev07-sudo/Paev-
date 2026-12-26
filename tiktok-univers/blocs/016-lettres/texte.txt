@@ -1,0 +1,56 @@
+# Épisode 016 — « Les lettres jamais écrites »
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 04 vitesse=1.12 pause=0.12
+@moi 04 vitesse=1.05 hauteur=2.5
+@pere 02-gilles vitesse=0.94 hauteur=-2.5 emotion=0.55
+@factrice 02-siwis vitesse=1.05 hauteur=0
+@poisson 02-jessica vitesse=0.95 hauteur=5 emotion=0.5
+@chat 02-gilles vitesse=0.9 hauteur=-4 emotion=0.4
+
+{ville} Dans ma ville, la factrice apporte les lettres {jamais} qu'on n'a jamais osé écrire.
+[0.2]
+{directeur} Hier, mon directeur en a reçu quatre cents. {directeur2} Elles commencent toutes par : franchement.
+[0.25]
+{voisins} Mes deux voisins sont fâchés depuis vingt ans. {voisins2} Ils se sont écrit la même lettre. {dabord} Toi d'abord.
+[0.25]
+{chat} Même le chat a reçu une lettre. {poisson} Du poisson rouge.
+poisson: {vois} Je te vois.
+[0.4]
+{pere} Mon père, lui, ne dit jamais rien.
+moi: {cava} Ça va ?
+pere: {cava2} Ça va.
+[0.25]
+{longue} C'était notre plus longue conversation.
+[0.3]
+{attends} Alors, chaque matin, j'attendais une lettre de lui. {rien} Rien. {rien2} Toujours rien.
+[0.3]
+{croire} J'ai fini par croire qu'il n'avait rien à me dire.
+[0.5]
+{demande} Un jour, j'ai demandé à la factrice.
+moi: {jamaisrien} Et de mon père, il n'y a jamais rien ?
+factrice: {tonpere} De ton père ? {viens} Viens voir.
+{hangar} [0.7]
+{avalanche} [1.4]
+factrice: {boite} Ça n'a jamais tenu dans la boîte.
+[0.3]
+{une} Il y en avait une par jour. {ne} Depuis ma naissance.
+[0.3]
+pere: {l1} Aujourd'hui, tu as marché.
+[0.2]
+pere: {l2} Aujourd'hui, tu as pleuré. Je n'ai pas su quoi dire.
+[0.2]
+pere: {l3} Aujourd'hui, tu n'as pas voulu me donner la main. {l4} C'est normal. Tu grandis.
+{larmes} [1.0]
+{table} Le soir, à table, je l'ai regardé.
+moi: {cava3} Ça va ?
+pere: {cava4} Ça va.
+[0.4]
+{entendu} Et cette fois, j'ai tout entendu.
+[0.6]
+{lendemain} Le lendemain, mon père a reçu une lettre. {mots} Elle faisait deux mots.
+moi: {aussi} Moi aussi.
+[0.3]
+{main} [1.7]
+{chat2} Et le chat a répondu au poisson.
+chat: {fin} Moi aussi.
+[1.3]
