@@ -1,0 +1,48 @@
+# Épisode 018 — « Mille bonjours »
+# {plan} = nouveau plan · {+repère} = moment précis · [0.5] = silence en secondes · « nom: » en début de ligne = un personnage parle
+@voix 04 vitesse=1.1 pause=0.12
+@gardien 02-gilles vitesse=1.0 hauteur=-1 emotion=0.55
+@maire 02 vitesse=1.05 hauteur=1 emotion=0.7
+@moi 02-jessica vitesse=1.0 hauteur=4 emotion=0.65
+@perroquet 02-siwis vitesse=1.3 hauteur=6 emotion=0.8
+
+{ville} Dans ma ville, on n'a que mille bonjours {vie} pour toute la vie. {fini} Après, c'est fini.
+{gratuit} Les au revoir, eux, sont gratuits.
+[0.2]
+{economise} Alors, on économise. {economise2} [0.8]
+{maitresse} Notre maîtresse dit bonjour une fois par an. {septembre} En septembre.
+{maire} Notre maire a tout dépensé le jour des élections. {arrive} Alors maintenant, quand il arrive...
+maire: {aurevoir} Au revoir !
+[0.2]
+{oiseau} Et le perroquet du deuxième a tout dit {oiseau2} en une matinée.
+perroquet: {oiseau3} Bonjour ! Bonjour ! Bonjour ! Bonjour !
+{muet} [0.9]
+{gardien} Le gardien de mon immeuble, lui, ne dit bonjour à personne. {cache} Il cache même son compteur. {mechant} Tout le monde le croit méchant.
+[0.2]
+{saufmoi} Mais moi, tous les matins, j'y ai droit.
+gardien: {bonjour} Bonjour, petite.
+{repond} Moi, je ne répondais jamais. {jeco} J'économisais.
+[0.35]
+{matin} Et puis, un matin, il n'a rien dit.
+{rien} [1.1]
+{veste} Il a ouvert sa veste. {zero} Zéro.
+[0.4]
+{garde} Toute sa vie, il les avait gardés. {qui} Il ne savait pas pour qui.
+[0.2]
+{arrivee} Et puis je suis arrivée.
+gardien: {premier} Bonjour, toi.
+{mille1} Mille matins. {mille2} Mille bonjours. {mille3} Tous pour moi.
+[0.5]
+{moi} Et moi, il m'en restait mille.
+[0.3]
+moi: {dis} Bonjour !
+{echo} [1.2]
+{regarde} Il m'a regardée longtemps.
+gardien: {adieu} Au revoir.
+{reste} Et il est resté.
+[0.4]
+{depuis} Depuis, c'est moi qui le dis. {encore} On en a encore pour mille matins.
+[0.3]
+{oiseau4} Et le perroquet, lui, a découvert les au revoir.
+perroquet: {fin} Au revoir ! Au revoir ! Au revoir !
+{fin2} [0.5]

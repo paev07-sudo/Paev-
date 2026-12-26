@@ -11,7 +11,7 @@ import './decors2.js';
 import './hiver.js';
 import './noel.js';
 import './portes.js';
-import './tailles.js'; import './poignets.js'; import './pause.js'; import './ombres.js'; import './nuits.js'; import './meteo.js'; import './perdus.js'; import './lettres.js';
+import './tailles.js'; import './poignets.js'; import './pause.js'; import './ombres.js'; import './nuits.js'; import './meteo.js'; import './perdus.js'; import './lettres.js'; import './promesses.js';
 
 /** matière invisible qui projette quand même son ombre */
 const INVISIBLE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); INVISIBLE.side = THREE.DoubleSide;
@@ -66,11 +66,11 @@ export class Monde {
     const e = this.A.etal, z = typeof P.etal === 'function' ? P.etal(S.t, S) : P.etal || {}; this.n.rendre(this.scene, this.cam, { ...this.gel(S.t, { ...e, ...z }), ...f, t: T });
     this.x.imageSmoothingEnabled = true; this.x.imageSmoothingQuality = 'high'; this.x.drawImage(this.gl, 0, 0, this.out.width, this.out.height); P.dessus?.(this.x, this.out.width, this.out.height, S.t, S); if (sousTitres) this.sousTitre(T); return p.id;
   }
-  /** objet tenu : 'nino.d', 'nino.g', 'nino.deux' ou collé à la tête 'nino.tete' ; reste droit sauf droit:false */
+  /** objet tenu : 'nino.d', 'nino.g', 'nino.deux' ou collé à la tête 'nino.tete' ; reste droit sauf droit:false. 'nino.pg' / 'nino.pd' : au pied, dont il suit l'inclinaison (sauf droit:true) */
   tenir(g, pl) {
-    const [id, m] = pl.tenu.split('.'), a = this.perso(id), V = THREE.Vector3; a.g.updateWorldMatrix(true, true); const base = m === 'deux' ? a.torse : m === 'tete' ? a.tete : a.b[m].m, mw = base.matrixWorld, q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(mw)), y = new THREE.Quaternion().setFromAxisAngle(new V(0, 1, 0), a.g.rotation.y);
+    const [id, m] = pl.tenu.split('.'), a = this.perso(id), V = THREE.Vector3; a.g.updateWorldMatrix(true, true); const pied = m === 'pg' || m === 'pd', libre = pl.droit === false || (pied && pl.droit !== true), base = m === 'deux' ? a.torse : m === 'tete' ? a.tete : pied ? a.j[m[1]].pied : a.b[m].m, mw = base.matrixWorld, q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(mw)), y = new THREE.Quaternion().setFromAxisAngle(new V(0, 1, 0), a.g.rotation.y);
     let c; if (m === 'deux') { const u = new V(), v = new V(); a.b.g.m.getWorldPosition(u); a.b.d.m.getWorldPosition(v); c = u.add(v).multiplyScalar(.5); } else c = new V().setFromMatrixPosition(mw);
-    const rq = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(pl.rot || [0, 0, 0]).map(rad))), base2 = pl.droit === false ? q : y; g.quaternion.copy(base2).multiply(rq); const d = new V(...(pl.pos || [0, 0, 0])).multiplyScalar(a.T).applyQuaternion(pl.droit === false ? q : y); g.position.copy(c).add(d); if (pl.ech) typeof pl.ech === 'number' ? g.scale.setScalar(pl.ech) : g.scale.set(...pl.ech);
+    const rq = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(pl.rot || [0, 0, 0]).map(rad))), base2 = libre ? q : y; g.quaternion.copy(base2).multiply(rq); const d = new V(...(pl.pos || [0, 0, 0])).multiplyScalar(a.T).applyQuaternion(base2); g.position.copy(c).add(d); if (pl.ech) typeof pl.ech === 'number' ? g.scale.setScalar(pl.ech) : g.scale.set(...pl.ech);
   }
   sousTitre(T) {
     const m = this.tim.mots, x = this.x, W = this.out.width, H = this.out.height; let k = -1; for (let i = 0; i < m.length; i++) if (T >= m[i].d - .02) k = i; else break; if (k < 0) return; const w = m[k]; if (T > w.f + .28 || w.f < this.tim.plans[this.plan].debut + .05) return; if (!w.txt) return;

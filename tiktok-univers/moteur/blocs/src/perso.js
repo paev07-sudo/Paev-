@@ -101,7 +101,7 @@ export class Perso {
       const h = groupe({ pos: [s * W * .255, 0, 0], dans: bs }), court = bas.type === 'short' || bas.type === 'jupe';
       boite(W * .46, hj + .08, D * .86, court && bas.type === 'jupe' ? P : cB, { r: .06, pos: [0, -hj / 2 + .02, 0], dans: h, ...sat });
       const n = groupe({ pos: [0, -hj + .02, 0], dans: h }); boite(W * .45, hj + .04, D * .84, court ? P : cB, { r: .06, pos: [0, -hj / 2 + .02, 0], dans: n, ...sat });
-      const c1 = Array.isArray(ch) ? ch[k === 'g' ? 0 : 1] : ch, pied = groupe({ pos: [0, -hj, 0], dans: n }); boite(W * .47, .13, .4, c1, { r: .055, pos: [0, -.015, .045], dans: pied, rugo: .42 }); boite(W * .485, .045, .42, d.semelle || teinte(c1, c1 === '#ffffff' ? -.16 : .55), { r: .02, pos: [0, -.06, .045], dans: pied }); if ((d.bottes || '').includes(k)) { boite(W * .5, .21, D * .95, c1, { r: .06, pos: [0, .1, 0], dans: pied, rugo: .3 }); boite(W * .52, .045, D * .99, teinte(c1, .45), { r: .02, pos: [0, .2, 0], dans: pied }); }
+      const c1 = Array.isArray(ch) ? ch[k === 'g' ? 0 : 1] : ch, pied = groupe({ pos: [0, -hj, 0], dans: n }); if (d.pieds !== false) { boite(W * .47, .13, .4, c1, { r: .055, pos: [0, -.015, .045], dans: pied, rugo: .42 }); boite(W * .485, .045, .42, d.semelle || teinte(c1, c1 === '#ffffff' ? -.16 : .55), { r: .02, pos: [0, -.06, .045], dans: pied }); } if ((d.bottes || '').includes(k)) { boite(W * .5, .21, D * .95, c1, { r: .06, pos: [0, .1, 0], dans: pied, rugo: .3 }); boite(W * .52, .045, D * .99, teinte(c1, .45), { r: .02, pos: [0, .2, 0], dans: pied }); }
       this.j[k] = { h, n, pied };
     }
     if (bas.type === 'jupe') this.jupe = evase(W * 1.0, W * 1.42, .34, D * 1.02, D * 1.75, cB, { pos: [0, -.12, 0], r: .05, dans: bs, ...sat });
