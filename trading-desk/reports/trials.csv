@@ -12,3 +12,4 @@ trial,date,market,rule,change,practice_t,exam_t,bar,round_trips,verdict
 11,2026-12-26,15 coins listed on Coinbase at end 2019,Two-week relative momentum,new idea,-1.57,,3.00,1474,REJECT
 12,2026-12-26,15 coins listed on Coinbase at end 2019,Low volatility long/short,new idea,1.92,,3.00,125,REJECT: t without the market=2.32
 13,2026-12-26,15 coins listed on Coinbase at end 2019,Funding carry long/short,new idea,0.52,,3.00,362,REJECT: t without the market=0.47
+14,2026-12-26,BTC ETH HYPE DOGE,EMA 12/48 cross on 5-minute bars,"screen demo only, never backtested",,,,,"DEMO: not a candidate, forward paper only"
