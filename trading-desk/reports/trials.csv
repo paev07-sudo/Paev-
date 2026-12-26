@@ -1,1 +1,6 @@
 trial,date,market,rule,change,practice_t,exam_t,bar,trades,verdict
+1,2026-12-26,ETH-USD,Donchian 20d trend,new idea,,,,,NOT TESTED
+2,2026-12-26,ETH-USD,Crash-hour snap-back,new idea,,,,,NOT TESTED
+3,2026-12-26,ETH-USD,Monthly expiry rebound,new idea,,,,,NOT TESTED
+4,2026-12-26,ETH-USD,Overnight rebound after weak day,new idea,,,,,NOT TESTED: read paper first
+5,2026-12-26,ETH-USD,Negative funding long,new idea,,,,,NOT TESTED: funding data missing
