@@ -1,5 +1,8 @@
 # Production quotidienne — « Dans ma ville », nouveau style (à partir de l'épisode 005)
 
+> **EN PAUSE depuis le 26 décembre 2026.** L'utilisateur a demandé de ne plus faire de vidéos tant qu'il ne le redemande pas : ne rien fabriquer, ne rien envoyer, ne pas réactiver la tâche de nuit sans son accord.
+> Travail mis de côté : épisode 017 « Le caillou dans la chaussure » (texte, voix, mise en scène et bruitages finis, il ne manque que le rendu avec `produire.sh`) ; épisode 018 « Mille bonjours » (texte et premier jet de mise en scène dans `blocs/018-bonjour/`, module `bonjour.js` à copier dans `moteur/blocs/src/` et `main.js.diff` à appliquer, pas de voix, plans jamais regardés).
+
 Une histoire improbable par jour, en 3D façon blocs, avec de belles scènes : gros plans, lumières qui changent avec
 l'émotion, objets lisibles à l'image. Moteur : `tiktok-univers/moteur/blocs/` (lire `LISEZMOI.md`). Modèles : `tiktok-univers/blocs/013-nuit/` (le plus récent : 50 plans, dix décors neufs, un animal pour héros, retournement par le rêve), `012-ombres/` (ombres qui jouent), `011-pause/` (monde figé), `010-poignet/`, `009-photo/` (géant et minuscule), `008-portes/`,
 `005-souvenirs/` (émotion) et `004-tchiki-brr/` (rires, tendance).

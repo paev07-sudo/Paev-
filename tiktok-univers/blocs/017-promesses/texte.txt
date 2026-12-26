@@ -11,11 +11,14 @@
 {janvier} Le premier janvier, tout le monde promet. {deux} Le deux janvier, toute la ville boite.
 [0.2]
 {maire} Notre maire, lui, ne marche plus. {pousse} On le pousse.
+[0.25]
 {oncle} Mon oncle avait promis la lune à sa femme. {pied} Il n'arrive plus à mettre le pied {pied2} dans sa chaussure.
+[0.2]
 {soeur} Ma sœur, elle, prend toujours {tailles} deux tailles de trop.
 soeur: {cas} C'est au cas où.
 [0.25]
 {secoue} Et ça ne sert à rien de secouer. {revient} Le caillou revient.
+[0.2]
 {seul} Il ne part que si tu tiens ta promesse. {tard} Même en retard.
 [0.35]
 {papi} Mon papi, lui, {papi2} marche avec une canne. {age} Je croyais que c'était l'âge.
@@ -27,20 +30,22 @@ moi: {combien} Tu le portes depuis quand ?
 papi: {soixante} Depuis soixante ans.
 [0.3]
 papi: {promis} J'avais promis la mer {promis2} à ta mamie. {temps} Il y a eu les enfants. {travail} Le travail. {mamie} Et puis, un jour, il n'y a plus eu mamie.
-[0.35]
+[0.5]
 moi: {retard} Papi. {retard2} Même en retard, {compte} ça compte.
-[0.3]
+[0.5]
 {nuit} On a roulé toute la nuit.
 [0.5]
 {mer} [1.4]
 {photo} Il a posé la photo de mamie face aux vagues. {voila} Et il a lancé le caillou.
+[0.7]
 papi: {promise} Elle est à toi, ma belle.
 [0.5]
 {plage} Et là, j'ai regardé la plage. {galets} Des galets. Tout lisses. {millions} Des millions.
+[0.45]
 {tenues} Toutes les promesses {tenues2} que quelqu'un a fini par tenir.
 [0.45]
 {canne} Papi est rentré sans sa canne.
 [0.4]
 {retour} Depuis, notre maire a promis {retour2} de tenir toutes les siennes.
-maire: {aie} Aïe aïe aïe.
+maire: {aie} Aïe, aïe, aïe !
 {fin} [0.9]
