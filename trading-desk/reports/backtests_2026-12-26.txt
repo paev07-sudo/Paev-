@@ -62,3 +62,19 @@ day
 2025    -5%   -38%
 2026    -5%   -16%
 EXAM: NOT ENOUGH DATA, 54 days of 365. Not opened.
+
+momentum: 2020-01-01 -> 2026-10-31, 0.1% per side, shorts pay 10% a year
+PRACTICE: round trips=1474  t=-1.57  t without the market=-1.51  bar=3.00 (13 trials)  -> REJECT
+  rule           per year= -24.1%  Sharpe=-0.60  t=-1.57  worst drawdown=90%
+  without costs  per year= -15.6%  Sharpe=-0.30  t=-0.79  worst drawdown=82%
+  market beta=-0.02  coins held per day=8.3  days invested=100%
+  2020: +33%  2021: -49%  2022: -35%  2023: +21%  2024: -9%  2025: -7%  2026: -66%
+EXAM: NOT ENOUGH DATA, 54 days of 365. Not opened.
+
+low_volatility: 2020-01-01 -> 2026-10-31, 0.1% per side, shorts pay 10% a year
+PRACTICE: round trips=125  t=1.92  t without the market=2.32  bar=3.00 (13 trials)  -> REJECT
+  rule           per year= +23.3%  Sharpe= 0.73  t= 1.92  worst drawdown=58%
+  without costs  per year= +30.4%  Sharpe= 0.88  t= 2.30  worst drawdown=56%
+  market beta=-0.11  coins held per day=8.0  days invested=99%
+  2020: +71%  2021: -25%  2022: +20%  2023: +41%  2024: +72%  2025: +53%  2026: -27%
+EXAM: NOT ENOUGH DATA, 54 days of 365. Not opened.
