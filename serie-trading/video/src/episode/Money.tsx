@@ -109,9 +109,9 @@ export const Money: React.FC<{t: number}> = ({t}) => {
 	return (
 		<>
 			{t >= B.buy && t < B.bumps ? (
-				<div style={{position: 'absolute', left: COL.x - 6, width: COL.w + 12, top: 1112, textAlign: 'center', ...live, fontFamily: GEIST}}>
+				<div style={{position: 'absolute', left: COL.x - 18, width: COL.w + 12, top: 1116, textAlign: 'center', ...live, fontFamily: GEIST}}>
 					<div style={{fontSize: 40, fontWeight: 700, color: C.text, letterSpacing: '0.02em'}}>NINO</div>
-					<div style={{fontSize: 104, lineHeight: 1.02, fontWeight: 800, letterSpacing: '-0.03em', color: now > 0.5 ? C.greenText : now < -0.5 ? C.redText : C.text, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', scale: `${1 + hit * 0.12}`}}>{money(now)}</div>
+					<div style={{fontSize: 94, lineHeight: 1.04, fontWeight: 800, letterSpacing: '-0.03em', color: now > 0.5 ? C.greenText : now < -0.5 ? C.redText : C.text, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', scale: `${1 + hit * 0.1}`}}>{money(now)}</div>
 				</div>
 			) : null}
 			{/* what the noise was */}

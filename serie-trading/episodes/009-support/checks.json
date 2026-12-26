@@ -1,0 +1,17 @@
+{
+ "duration": 50.6,
+ "lufs": -14.0,
+ "freezes_over_2_5s": 0,
+ "qa": {
+  "ok": true,
+  "fails": [],
+  "warnings": [
+   "son « crack » à 36.13 s posé sur un mouvement du décor : le vérifier sur moments_*.png",
+   "blanc de 2.0 s entre l12 et l13",
+   "blanc de 0.9 s entre l14 et cta"
+  ],
+  "shots": 14,
+  "sounds": 12,
+  "panel_fill_median": 0.994
+ }
+}

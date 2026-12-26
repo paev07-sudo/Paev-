@@ -1,0 +1,137 @@
+{
+ "start": 0.15,
+ "voices": {
+  "sacha": {
+   "ref": "ref_sacha.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "nino": {
+   "ref": "ref_nino.wav",
+   "ex": 0.6,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": 0.0
+  },
+  "bertrand": {
+   "ref": "ref_bertrand.wav",
+   "ex": 0.55,
+   "cfg": 0.5,
+   "tempo": 1.0,
+   "semitones": -1.5
+  }
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "who": "nino",
+   "text": "Dès que j'achète, le gold redescend !",
+   "say": "Dès que j'achète, le golde redescend !",
+   "breath": {
+    "1": 0.5
+   },
+   "pause": 0.4
+  },
+  {
+   "id": "l02",
+   "who": "bertrand",
+   "text": "C'est quoi, ce bruit ?",
+   "say": "C'est quoi, ce bruit ?",
+   "pause": 0.25
+  },
+  {
+   "id": "l03",
+   "who": "sacha",
+   "text": "C'est le gold, le voisin du dessous. Il se cogne au plafond.",
+   "say": "C'est le golde, le voisin du dessous. Il se cogne au plafond.",
+   "pause": 0.65
+  },
+  {
+   "id": "l04",
+   "who": "sacha",
+   "text": "Regarde : trois bosses, toujours au même prix.",
+   "say": "Regarde : trois bosses, toujours au même prix.",
+   "pause": 0.2
+  },
+  {
+   "id": "l05",
+   "who": "sacha",
+   "text": "Ce plafond, c'est une résistance.",
+   "say": "Ce plafond, c'est une résistance.",
+   "pause": 0.25
+  },
+  {
+   "id": "l06",
+   "who": "nino",
+   "text": "Et moi, j'ai acheté où ?",
+   "say": "Et moi, j'ai acheté où ?",
+   "pause": 0.2
+  },
+  {
+   "id": "l07",
+   "who": "sacha",
+   "text": "Juste sous le plafond : 10 $ pour monter, 50 pour tomber.",
+   "say": "Juste sous le plafond : dix dollars pour monter, cinquante pour tomber.",
+   "pause": 0.25
+  },
+  {
+   "id": "l08",
+   "who": "sacha",
+   "text": "Et en bas, il rebondit : le plancher, c'est le support.",
+   "say": "Et en bas, il rebondit : le plancher, c'est le support.",
+   "pause": 0.2
+  },
+  {
+   "id": "l09",
+   "who": "bertrand",
+   "text": "Alors j'achète au plancher, les yeux fermés !",
+   "say": "Alors j'achète au plancher, les yeux fermés !",
+   "pause": 0.2
+  },
+  {
+   "id": "l10",
+   "who": "sacha",
+   "text": "Les yeux ouverts. Et ton stop juste en dessous.",
+   "say": "Les yeux ouverts. Et ton stop juste en dessous.",
+   "pause": 0.25
+  },
+  {
+   "id": "l11",
+   "who": "sacha",
+   "text": "Avant de cliquer, cherche les bosses : en haut, et en bas.",
+   "say": "Avant de cliquer, cherche les bosses : en haut, et en bas.",
+   "pause": 0.3
+  },
+  {
+   "id": "l12",
+   "who": "nino",
+   "text": "Et si un jour, le plafond casse ?",
+   "say": "Et si un jour, le plafond casse ?",
+   "pause": 2.0
+  },
+  {
+   "id": "l13",
+   "who": "sacha",
+   "text": "Alors, le plafond devient souvent le plancher.",
+   "say": "Alors, le plafond devient souvent le plancher.",
+   "pause": 0.35
+  },
+  {
+   "id": "l14",
+   "who": "bertrand",
+   "text": "Enchanté, voisin ! Un petit café ?",
+   "say": "Enchanté, voisin ! Un petit café ?",
+   "pause": 0.9
+  },
+  {
+   "id": "cta",
+   "who": "sacha",
+   "text": "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !",
+   "say": "Tu veux rejoindre ma formation ? T'as le lien en bio, avec tous les détails et comment gérer ton argent !",
+   "pause": 0,
+   "fixed": "sound/fixed/cta_sacha_2.wav"
+  }
+ ]
+}
