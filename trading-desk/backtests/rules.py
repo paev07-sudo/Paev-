@@ -42,9 +42,17 @@ def expiry_rebound(df):
     return pd.Series((last_friday & np.isin(i.hour, [7, 8])).astype(float), index=i)
 
 
+def negative_funding(df, hours=168):
+    """Idea 5: at 00:00 UTC, long while the 7-day average of hourly funding is below zero."""
+    avg = df["funding"].rolling(hours, min_periods=160).mean()
+    at_midnight = avg.where(df.index.hour == 23)           # known when the 23:00 bar closes
+    return (at_midnight.ffill() < 0).astype(float)
+
+
 # name: (rule, first day tested). Expiry starts with the study period it comes from.
 RULES = {
     "donchian": (donchian, "2016-05-18"),
     "crash_rebound": (crash_rebound, "2016-05-18"),
     "expiry_rebound": (expiry_rebound, "2021-01-01"),
+    "negative_funding": (negative_funding, "2023-06-01"),   # Hyperliquid funding history starts in May 2023
 }

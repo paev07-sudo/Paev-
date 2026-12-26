@@ -1,11 +1,13 @@
 # backtests/run.py: one rule, real costs, an exam on data the model has never seen
-# Usage: python backtests/run.py data/ETH-1h.csv <rule> <trials so far> <exam start>
-import math, sys
+# Usage: python backtests/run.py <rule>   (log the idea in reports/trials.csv first)
+import csv, math, sys
 from pathlib import Path
 import pandas as pd
 from scipy.stats import norm
 
+ROOT = Path(__file__).resolve().parent.parent
 HOURS_PER_YEAR = 24 * 365
+MIN_ROUND_TRIPS = 100
 MIN_EXAM_DAYS = 365          # below this the exam stays closed: looking at it early would spend it
 
 
@@ -34,11 +36,20 @@ def max_drawdown(pnl):
     return float((1 - eq / eq.cummax().clip(lower=1)).max())
 
 
-def verdict(pnl, pos, label, trials):
-    t, bar = t_stat(pnl), max(3.0, luck_bar(trials))
-    trades = int((pos.diff().abs() > 0).sum())          # entries + exits
-    ok = t > bar and trades >= 100
-    print(f"{label}: trades={trades}  t={t:.2f}  bar={bar:.2f}  -> {'PASS' if ok else 'REJECT'}")
+def round_trips(pos):
+    """A buy and its sale are ONE bet."""
+    return int(((pos != 0) & (pos.shift(1).fillna(0) != pos)).sum())
+
+
+def timing(pnl, pos, hold):
+    """What is left after removing the same average amount simply held."""
+    return pnl - pos.mean() * hold
+
+
+def verdict(pnl, pos, hold, label, trials):
+    t, tt, n, bar = t_stat(pnl), t_stat(timing(pnl, pos, hold)), round_trips(pos), max(3.0, luck_bar(trials))
+    ok = t > bar and tt > bar and n >= MIN_ROUND_TRIPS
+    print(f"{label}: round trips={n}  t={t:.2f}  timing t={tt:.2f}  bar={bar:.2f} ({trials} trials)  -> {'PASS' if ok else 'REJECT'}")
     return ok
 
 
@@ -51,23 +62,27 @@ def summary(name, pnl, pos):
 
 if __name__ == "__main__":
     from rules import RULES
-    path, name, trials, exam = sys.argv[1], sys.argv[2], int(sys.argv[3]), pd.Timestamp(sys.argv[4])
+    name = sys.argv[1]
+    exam = pd.Timestamp((ROOT / "data" / "EXAM_START").read_text().strip())
+    with open(ROOT / "reports" / "trials.csv") as f:
+        trials = len(list(csv.DictReader(f)))
     rule, start = RULES[name]
-    df = pd.read_csv(path, index_col=0, parse_dates=True)
+    df = pd.read_csv(ROOT / "data" / "ETH-1h.csv", index_col=0, parse_dates=True)
+    funding = ROOT / "data" / "ETH-funding.csv"
+    if funding.exists():
+        df = df.join(pd.read_csv(funding, index_col=0, parse_dates=True))
     exam_days = (df.index[-1] - exam).days
     df = df[df.index < exam]                            # exam prices are dropped before any rule runs
     signal = rule(df)
     keep = df.index >= pd.Timestamp(start)
     pnl, pos = backtest(df[keep], signal[keep])
     print(f"{name}: {df.index[keep][0].date()} -> {df.index[-1].date()}, 0.1% per side")
-    verdict(pnl, pos, "PRACTICE (before cutoff)", trials)
-    hold = pd.Series(1.0, index=pnl.index)
-    hp, hpos = backtest(df[keep], hold)
+    hp, hpos = backtest(df[keep], pd.Series(1.0, index=pnl.index))
+    verdict(pnl, pos, hp, "PRACTICE (before cutoff)", trials)
     free, _ = backtest(df[keep], signal[keep], fee_bps=0)
     summary("rule", pnl, pos)
     summary("without costs", free, pos)
     summary("buy and hold", hp, hpos)
-    print(f"  t of timing alone (vs holding the same average amount) = {t_stat(pnl - pos.mean() * hp):.2f}")
     if exam_days < MIN_EXAM_DAYS:
         print(f"EXAM (after cutoff): NOT ENOUGH DATA, {exam_days} days of {MIN_EXAM_DAYS}. Not opened.")
     else:

@@ -10,10 +10,11 @@ Why rejected (partly a judgement call, said so by the Skeptic):
 In its favour: full-sample timing t=4.12 (3.48 corrected for autocorrelation), survives 0.3% costs (t=4.78),
 and 10/30/40-day versions give similar results (t=4.38 / 5.15 / 4.88), so 20 days is not an isolated peak.
 
-Defects in the tester, not fixed yet:
-- High: the 100-trade minimum counts entries and exits separately.
-- High: the verdict compares with zero, not with holding ETH (buy and hold alone has t=3.22 and would pass).
-- Medium: the trial count is typed by hand; the t-stat ignores autocorrelation.
+Defects in the tester:
+- FIXED 2026-12-26: the 100-trade minimum counted entries and exits separately.
+- FIXED 2026-12-26: the verdict compared with zero, not with holding ETH (buy and hold alone has t=3.22 and would pass).
+- FIXED 2026-12-26: the trial count was typed by hand.
+- Medium: the t-stat ignores autocorrelation.
 - Low: stop order not stated in the rule; no test for missing hours or for the verdict itself.
 
 Not checked: the cited paper, real 2016-17 fees and slippage, other coins, the exam (closed).

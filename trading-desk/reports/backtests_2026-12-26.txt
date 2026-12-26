@@ -39,3 +39,10 @@ time
 2026    -16%    -24%     +36%
   2016-2020: rule t=4.70 Sharpe=2.19 per year=+297% dd=45% | hold Sharpe=1.34 per year=+140% dd=94%
   2021-2026: rule t=2.01 Sharpe=0.83 per year=+32% dd=49% | hold Sharpe=0.63 per year=+21% dd=81%
+
+negative_funding: 2023-06-01 -> 2026-10-31, 0.1% per side
+PRACTICE (before cutoff): round trips=16  t=0.04  timing t=-0.12  bar=3.00 (9 trials)  -> REJECT
+  rule          per year=  -1.7%  Sharpe= 0.02  t= 0.04  worst drawdown=34%  time in market=7%
+  without costs per year=  -0.8%  Sharpe= 0.07  t= 0.12  worst drawdown=33%  time in market=7%
+  buy and hold  per year=  +5.5%  Sharpe= 0.40  t= 0.73  worst drawdown=69%  time in market=100%
+EXAM (after cutoff): NOT ENOUGH DATA, 55 days of 365. Not opened.
