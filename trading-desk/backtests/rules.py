@@ -4,10 +4,9 @@ import numpy as np
 import pandas as pd
 
 
-def donchian(df, days=20):
-    """Idea 1: long at a 20-day high of daily closes, trailing stop at the channel midpoint."""
-    day = df.index.normalize()
-    close = df["close"].groupby(day).last()
+def channel_state(close, days=20):
+    """Daily closes in, 1.0/0.0 out: in at a 20-day high, out below a trailing channel midpoint.
+    The stop is raised with today's close first, then tested against it."""
     hi, lo = close.rolling(days).max(), close.rolling(days).min()
     state, long, stop = [], False, -np.inf
     for c, h, l in zip(close, hi, lo):
@@ -17,7 +16,13 @@ def donchian(df, days=20):
         elif c == h:
             long, stop = True, (h + l) / 2
         state.append(float(long))
-    state = pd.Series(state, index=close.index)
+    return pd.Series(state, index=close.index)
+
+
+def donchian(df, days=20):
+    """Idea 1: 20-day channel on one market, hourly bars."""
+    day = df.index.normalize()
+    state = channel_state(df["close"].groupby(day).last(), days)
     # A day's close is known at its 23:00 bar. Before that, follow the previous day's decision.
     before = state.shift(1).fillna(0)
     return pd.Series(np.where(df.index.hour == 23, state.reindex(day), before.reindex(day)), index=df.index)

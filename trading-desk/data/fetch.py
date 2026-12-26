@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = "https://api.exchange.coinbase.com/products/{}/candles?granularity=3600&start={}&end={}"
+URL = "https://api.exchange.coinbase.com/products/{}/candles?granularity={}&start={}&end={}"
 HOUR = pd.Timedelta(hours=1)
 COLS = ["time", "low", "high", "open", "close", "volume"]   # Coinbase's order
 
@@ -13,8 +13,8 @@ COLS = ["time", "low", "high", "open", "close", "volume"]   # Coinbase's order
 KNOWN_BAD = {"ETH-USD": ["2017-03-01 00:00"]}   # looks like all of March 2017 in one bar: 15.75 -> 50.18, 9.2M ETH
 
 
-def get(product, start, end, tries=6):
-    url = URL.format(product, start.strftime("%Y-%m-%dT%H:%M:%SZ"), end.strftime("%Y-%m-%dT%H:%M:%SZ"))
+def get(product, start, end, tries=6, seconds=3600):
+    url = URL.format(product, seconds, start.strftime("%Y-%m-%dT%H:%M:%SZ"), end.strftime("%Y-%m-%dT%H:%M:%SZ"))
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "trading-desk-research"})

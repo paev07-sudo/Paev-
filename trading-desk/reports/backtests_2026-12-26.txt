@@ -46,3 +46,19 @@ PRACTICE (before cutoff): round trips=16  t=0.04  timing t=-0.12  bar=3.00 (9 tr
   without costs per year=  -0.8%  Sharpe= 0.07  t= 0.12  worst drawdown=33%  time in market=7%
   buy and hold  per year=  +5.5%  Sharpe= 0.40  t= 0.73  worst drawdown=69%  time in market=100%
 EXAM (after cutoff): NOT ENOUGH DATA, 55 days of 365. Not opened.
+
+basket donchian: 2020-01-01 -> 2026-10-31, 15 coins, 0.1% per side
+PRACTICE: round trips=820  t=2.36  timing t=1.71  bar=3.00 (10 trials)  -> REJECT
+  rule           per year= +30.7%  Sharpe= 0.90  t= 2.36  worst drawdown=45%  invested=30%
+  without costs  per year= +33.2%  Sharpe= 0.96  t= 2.50  worst drawdown=43%  invested=30%
+  hold basket    per year= +22.9%  Sharpe= 0.66  t= 1.73  worst drawdown=82%  invested=100%
+       rule   hold
+day               
+2020  +140%  +167%
+2021   +68%  +171%
+2022   -27%   -68%
+2023   +26%   +94%
+2024   +85%   +72%
+2025    -5%   -38%
+2026    -5%   -16%
+EXAM: NOT ENOUGH DATA, 54 days of 365. Not opened.
