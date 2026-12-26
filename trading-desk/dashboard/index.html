@@ -1,0 +1,106 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dk{display:grid;gap:var(--cds-gap-xl);max-width:1100px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.dk h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.dk h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.dk p{margin:0;line-height:1.5;max-width:68ch}.dk .mut{color:var(--color-fg-muted)}
+.dk .now{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:10px}
+.dk .bar{height:10px;border-radius:5px;background:var(--cds-chart-grid);overflow:hidden}
+.dk .bar i{display:block;height:100%}
+.dk .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--color-border-line)}
+.dk .row b{font-weight:var(--cds-font-weight-medium)}.dk .sc{font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-heading);text-align:right}
+.dk .row>*{min-width:0}.dk .full{grid-column:1/-1}
+.dk .track{position:relative;height:14px;background:var(--cds-chart-grid);border-radius:3px}
+.dk .track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.dk .track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--color-fg)}
+.dk .plot{position:relative;min-height:340px}.dk .plot svg{display:block;width:100%}
+.dk .plot text{font:var(--cds-font-size-caption) var(--font-anthropic-sans);fill:var(--cds-text-secondary)}
+.dk .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;line-height:1.5;white-space:nowrap}
+.dk .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0;font-size:14px}.dk .key span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle;background:var(--c)}
+</style>
+<div class="dk">
+<header>
+  <h1><span data-draw="n" data-field="testees" data-source="bilan" data-row="0">—</span> idées testées, <span data-draw="n" data-field="validees" data-source="bilan" data-row="0">—</span> validée</h1>
+  <p>Tout est simulé : aucun ordre, aucun argent. Une idée doit dépasser un score de 3, puis résister au Skeptic.</p>
+</header>
+<section class="now" id="maintenant" data-embeddable>
+  <h2 data-draw="st" data-field="titre" data-source="status" data-row="0">—</h2>
+  <p data-draw="st" data-field="detail" data-source="status" data-row="0">—</p>
+  <div data-draw="prog" data-source="status"></div>
+  <p class="mut">Dernière mise à jour : <span data-draw="maj" data-source="status">—</span>. La page change quand Claude travaille, pas en continu.</p>
+</section>
+<section id="idees" data-embeddable>
+  <h2>Le score de chaque idée</h2>
+  <p class="mut">Le trait vertical est la barre à dépasser. En dessous, la chance suffit à expliquer le résultat. Quatre variantes du Skeptic sur la première idée ne sont pas montrées.</p>
+  <div data-draw="idees" data-source="trials"></div>
+</section>
+<section id="courbes" data-embeddable>
+  <h2>Ce que 100 € seraient devenus, après frais</h2>
+  <p class="mut">Simulation sur le passé, de janvier 2020 à octobre 2026, sur 15 cryptos. L'échelle est resserrée : chaque ligne horizontale vaut un multiple.</p>
+  <div class="key">
+    <span data-k="tendance">Tendance 20 jours</span><span data-k="calmes">Les plus calmes</span><span data-k="garder">Garder le panier</span><span data-k="fortes">Les plus fortes</span>
+  </div>
+  <div class="plot" data-draw="courbes" data-source="curves"></div>
+</section>
+</div>
+<script>
+const KEYS = ['tendance', 'calmes', 'garder', 'fortes'];
+const LABEL = {tendance: 'Tendance', calmes: 'Calmes', garder: 'Garder', fortes: 'Fortes'};
+const color = (k) => dash.colors[KEYS.indexOf(k)];
+const num = (v, d) => v.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const FAIL = 'Ces données n’ont pas pu être chargées.';
+document.querySelectorAll('.dk [data-k]').forEach((e) => e.style.setProperty('--c', color(e.dataset.k)));
+
+dash.calc('bilan', {inputs: ['trials'], title: 'Bilan des idées', description: 'Compte les idées testées et validées',
+  fn: (trials) => [{testees: trials.filter((t) => t.etat !== 'attente').length, validees: trials.filter((t) => t.etat === 'valide').length}]});
+dash.draw('n', (el) => { const g = dash.data('bilan'); el.textContent = g.status === 'ok' ? g.data[0][el.dataset.field] : '—'; });
+dash.draw('st', (el) => { const g = dash.data('status'); el.textContent = g.status === 'ok' ? g.data[0][el.dataset.field] : '—'; });
+dash.draw('maj', (el) => { const g = dash.data('status');
+  el.textContent = g.status === 'ok' ? new Date(g.data[0].maj).toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}) : '—'; });
+dash.draw('prog', (el) => { const g = dash.data('status'); el.replaceChildren();
+  if (g.status !== 'ok' || !g.data[0].total) return;
+  const s = g.data[0], b = make('div', 'bar'), i = make('i');
+  i.style.width = 100 * s.fait / s.total + '%'; i.style.background = dash.colors[0]; b.append(i);
+  el.append(make('p', '', s.fait + ' sur ' + s.total), b); });
+dash.draw('idees', (el) => { const g = dash.data('trials'); el.replaceChildren();
+  if (g.status === 'error') el.textContent = FAIL;
+  if (g.status !== 'ok') return;
+  const lo = Math.min(-2, d3.min(g.data, (d) => d.score ?? 0)), hi = Math.max(5.5, d3.max(g.data, (d) => d.score ?? 0));
+  const x = (v) => 100 * (v - lo) / (hi - lo);
+  for (const d of [...g.data].sort((a, b) => b.essai - a.essai)) {
+    const row = make('div', 'row'), sc = make('span', 'sc', d.score == null ? 'en attente' : num(d.score, 2));
+    if (d.score != null) { sc.dataset.source = 'trials'; sc.dataset.field = 'score'; sc.dataset.where = 'essai=' + d.essai; }
+    const tr = make('div', 'track full'), i = make('i'), u = make('u');
+    if (d.score != null) { i.style.left = x(Math.min(0, d.score)) + '%'; i.style.width = Math.abs(x(d.score) - x(0)) + '%';
+      i.style.background = d.etat === 'valide' ? 'var(--color-ok)' : d.score < 0 ? 'var(--color-bad)' : dash.colors[0]; }
+    u.style.left = x(d.barre) + '%'; tr.append(i, u);
+    row.append(make('b', '', d.idee), sc, tr, make('p', 'mut full', d.pourquoi + (d.trades ? ' ' + num(d.trades, 0) + ' trades.' : '')));
+    el.append(row);
+  } });
+dash.draw('courbes', (el) => { const g = dash.data('curves'); el.replaceChildren();
+  if (g.status === 'error') el.textContent = FAIL;
+  if (g.status !== 'ok') return;
+  const D = g.data.map((d) => ({...d, t: new Date(d.jour + 'T00:00:00Z')})), W = el.clientWidth, H = 340, m = {t: 10, r: 70, b: 26, l: 58};
+  const x = d3.scaleUtc(d3.extent(D, (d) => d.t), [m.l, W - m.r]);
+  const y = d3.scaleLog([d3.min(D, (d) => d3.min(KEYS, (k) => d[k])) * .9, d3.max(D, (d) => d3.max(KEYS, (k) => d[k])) * 1.1], [H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Valeur de 100 euros : ' + KEYS.map((k) => LABEL[k] + ' ' + num(D.at(-1)[k], 0)).join(', '));
+  for (const v of [10, 30, 100, 300, 1000, 3000].filter((v) => v > y.domain()[0] && v < y.domain()[1])) {
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)).style('stroke', v === 100 ? 'var(--cds-chart-reference)' : 'var(--cds-chart-grid)');
+    svg.append('text').attr('x', m.l - 8).attr('y', y(v) + 4).attr('text-anchor', 'end').text(num(v, 0) + ' €'); }
+  for (const t of x.ticks(d3.utcYear.every(W < 520 ? 2 : 1))) svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(t.getUTCFullYear());
+  const ends = KEYS.map((k) => ({k, y: y(D.at(-1)[k])})).sort((a, b) => a.y - b.y);
+  ends.forEach((e, i) => { if (i) e.y = Math.max(e.y, ends[i - 1].y + 16); });
+  for (const k of KEYS) svg.append('path').attr('d', d3.line((d) => x(d.t), (d) => y(d[k]))(D)).attr('fill', 'none').attr('stroke-width', 2).style('stroke', color(k));
+  for (const e of ends) svg.append('text').attr('x', W - m.r + 6).attr('y', e.y + 4).text(num(D.at(-1)[e.k], 0) + ' €');
+  const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').attr('visibility', 'hidden');
+  const tip = make('div', 'tip'); tip.hidden = true; el.append(tip);
+  svg.on('pointermove pointerdown', (ev) => {
+    const d = D[d3.bisector((q) => q.t).center(D, x.invert(d3.pointer(ev)[0]))];
+    tip.replaceChildren(make('div', '', d.t.toLocaleDateString('fr-FR', {timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'})), ...KEYS.map((k) => make('div', '', LABEL[k] + ' : ' + num(d[k], 0) + ' €')));
+    tip.hidden = false; rule.attr('x1', x(d.t)).attr('x2', x(d.t)).attr('visibility', null);
+    tip.style.top = '12px'; tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(d.t) < W / 2 ? x(d.t) + 10 : x(d.t) - tip.offsetWidth - 10)) + 'px';
+  }).on('pointerleave', () => { tip.hidden = true; rule.attr('visibility', 'hidden'); }); });
+</script>

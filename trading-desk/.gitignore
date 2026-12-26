@@ -4,3 +4,4 @@ logs/
 .env
 secrets/
 data/funding_raw/
+dashboard/out/
